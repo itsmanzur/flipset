@@ -128,6 +128,22 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertSame( 'Menu', $seen['title'] );
 	}
 
+	public function test_page_scrubber_is_on_by_default_and_reaches_the_script_config() {
+		$this->assertTrue( Flipset_Viewer::page_scrubber() );
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertNotSame( '', $html );
+		$data = wp_scripts()->get_data( 'flipset-viewer', 'data' );
+		$this->assertIsString( $data );
+		$this->assertStringContainsString( '"scrubber":"1"', $data );
+	}
+
+	public function test_page_scrubber_filter_turns_the_slider_off() {
+		add_filter( 'flipset/page_scrubber', '__return_false' );
+		$off = Flipset_Viewer::page_scrubber();
+		remove_filter( 'flipset/page_scrubber', '__return_false' );
+		$this->assertFalse( $off );
+	}
+
 	public function test_mode_attribute_shows_no_upsell_and_add_ons_can_take_over() {
 		$atts = array(
 			'file' => 'https://example.com/book.epub',

@@ -32,6 +32,14 @@ function seed() {
 	}
 	const url = wp( `post get ${ attachmentId } --field=guid` );
 
+	// The sample above has one page; the page slider needs a longer document.
+	const multiPdf = '/var/www/html/wp-content/plugins/flipset/docs/playground/flipset-demo.pdf';
+	const multiId = wp( `media import ${ multiPdf } --porcelain` );
+	if ( ! /^\d+$/.test( multiId ) ) {
+		throw new Error( `Could not import multi-page PDF (got: ${ multiId })` );
+	}
+	const multiUrl = wp( `post get ${ multiId } --field=guid` );
+
 	function upsertPage( slug, title, content ) {
 		const existing = wp( `post list --post_type=page --name=${ slug } --field=ID --format=ids` );
 		const id = ( existing.match( /\d+/ ) || [] )[ 0 ];
@@ -45,6 +53,7 @@ function seed() {
 	}
 
 	upsertPage( 'flipset-e2e-viewer', 'Flipset E2E Viewer', `[flipset file="${ url }"]` );
+	upsertPage( 'flipset-e2e-multipage', 'Flipset E2E Multipage', `[flipset file="${ multiUrl }" view="page"]` );
 	upsertPage( 'flipset-e2e-library', 'Flipset E2E Library', '[flipset_library]' );
 	upsertPage( 'flipset-e2e-plain', 'Flipset E2E Plain', '<!-- wp:paragraph --><p>A page with no PDF.</p><!-- /wp:paragraph -->' );
 	upsertPage( 'flipset-e2e-poster', 'Flipset E2E Poster', `[flipset file="${ url }" poster="true" title="Poster sample"]` );

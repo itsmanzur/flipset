@@ -341,7 +341,8 @@
 			findAt: 0,
 			findQuery: '',
 			thumbCache: {},
-			thumbPending: {},
+			thumbPromise: {},
+			labels: null, // The PDF's own page labels (i, ii, 1, A-1), or null when it has none worth showing.
 			viewMode: initialView,
 			tool: 'select',
 			presentation: false,
@@ -665,11 +666,68 @@
 				.replace( '%2$s', String( state.findHits.length ) );
 		}
 
+		// The label printed on a page (iv, 12, A-3), or its number when the PDF has no labels.
+		function labelFor( n ) {
+			return state.labels && state.labels[ n - 1 ] ? state.labels[ n - 1 ] : String( n );
+		}
+
+		// What a reader typed into the page box: a printed label wins over a page number.
+		function pageFromInput( text ) {
+			var t = String( text ).trim();
+			var i;
+			if ( ! t ) {
+				return state.page;
+			}
+			if ( state.labels ) {
+				for ( i = 0; i < state.labels.length; i++ ) {
+					if ( String( state.labels[ i ] ).toLowerCase() === t.toLowerCase() ) {
+						return i + 1;
+					}
+				}
+			}
+			var n = parseInt( t, 10 );
+			return isNaN( n ) ? state.page : n;
+		}
+
+		// Keep the PDF's own page labels when they say more than the page numbers do.
+		function setPageLabels( raw ) {
+			var useful = false;
+			if ( Array.isArray( raw ) && raw.length === state.numPages ) {
+				useful = raw.some( function ( l, i ) {
+					return l && String( l ) !== String( i + 1 );
+				} );
+			}
+			state.labels = useful ? raw.map( function ( l, i ) {
+				return l ? String( l ) : String( i + 1 );
+			} ) : null;
+			if ( ! state.labels ) {
+				return;
+			}
+			if ( pageInput ) {
+				pageInput.type = 'text';
+				pageInput.removeAttribute( 'min' );
+				pageInput.removeAttribute( 'max' );
+				pageInput.setAttribute( 'autocomplete', 'off' );
+				pageInput.setAttribute( 'spellcheck', 'false' );
+			}
+			$$( '.flipset-thumb', thumbsPanel ).forEach( function ( btn ) {
+				var n = Number( btn.getAttribute( 'data-page' ) );
+				var text = $( '.flipset-thumb-label', btn );
+				if ( text ) {
+					text.textContent = labelFor( n );
+				}
+			} );
+			updateToolbar();
+		}
+
 		function updateToolbar() {
 			if ( pageInput ) {
-				pageInput.value = String( state.page );
-				pageInput.max = String( state.numPages );
+				pageInput.value = labelFor( state.page );
+				if ( ! state.labels ) {
+					pageInput.max = String( state.numPages );
+				}
 			}
+			updateScrubber();
 			if ( pageCount ) {
 				pageCount.textContent = String( state.numPages );
 			}
@@ -700,7 +758,7 @@
 			}
 			if ( pageLive ) {
 				var tpl = i18n.pageStatus || 'Page %1$s of %2$s';
-				var label = tpl.replace( '%1$s', String( state.page ) ).replace( '%2$s', String( state.numPages ) );
+				var label = tpl.replace( '%1$s', labelFor( state.page ) ).replace( '%2$s', String( state.numPages ) );
 				pageLive.textContent = label;
 				container.setAttribute( 'aria-label', label );
 				slots.forEach( function ( slot ) {
@@ -2205,23 +2263,16 @@
 			} );
 		}
 
-		function renderThumbCanvas( btn ) {
-			var pageNum = Number( btn.getAttribute( 'data-page' ) );
-			var slot = $( '.flipset-thumb-slot', btn );
-			if ( ! pageNum || ! slot || ! state.pdf ) {
-				return;
-			}
+		// A small canvas of one page, drawn once and kept. Shared by the thumbnail panel and the
+		// page slider's preview.
+		function thumbCanvasFor( pageNum ) {
 			if ( state.thumbCache[ pageNum ] ) {
-				if ( ! slot.contains( state.thumbCache[ pageNum ] ) ) {
-					setChildren( slot, state.thumbCache[ pageNum ] );
-				}
-				return;
+				return Promise.resolve( state.thumbCache[ pageNum ] );
 			}
-			if ( state.thumbPending[ pageNum ] ) {
-				return;
+			if ( state.thumbPromise[ pageNum ] ) {
+				return state.thumbPromise[ pageNum ];
 			}
-			state.thumbPending[ pageNum ] = true;
-			state.pdf.getPage( pageNum ).then( function ( page ) {
+			var promise = state.pdf.getPage( pageNum ).then( function ( page ) {
 				var targetW = 96;
 				var base = page.getViewport( { scale: 1 } );
 				var scale = targetW / base.width;
@@ -2235,10 +2286,139 @@
 					viewport: viewport,
 				} ).promise.then( function () {
 					state.thumbCache[ pageNum ] = thumbCanvas;
-					setChildren( slot, thumbCanvas );
+					return thumbCanvas;
 				} );
+			} );
+			state.thumbPromise[ pageNum ] = promise;
+			promise.catch( function () {
+				delete state.thumbPromise[ pageNum ];
+			} );
+			return promise;
+		}
+
+		// Page slider under the toolbar: drag to scan the document; a small preview with the page
+		// label follows the handle, and the page turns when the handle is let go.
+		var scrub = null;
+
+		function updateScrubber() {
+			if ( ! scrub ) {
+				return;
+			}
+			scrub.input.max = String( state.numPages );
+			scrub.input.value = String( state.page );
+			var text = ( i18n.pageStatus || 'Page %1$s of %2$s' )
+				.replace( '%1$s', labelFor( state.page ) )
+				.replace( '%2$s', String( state.numPages ) );
+			scrub.input.setAttribute( 'aria-valuetext', text );
+			scrub.input.style.setProperty( '--flipset-scrub-fill', ( state.numPages > 1 ? ( ( state.page - 1 ) / ( state.numPages - 1 ) ) * 100 : 0 ) + '%' );
+		}
+
+		function showScrubTip( n ) {
+			var tip = scrub.tip;
+			var ratio = state.numPages > 1 ? ( n - 1 ) / ( state.numPages - 1 ) : 0;
+			var track = scrub.input.getBoundingClientRect();
+			var wrapBox = scrub.wrap.getBoundingClientRect();
+			tip.hidden = false;
+			scrub.label.textContent = labelFor( n );
+			// The handle is about 14px wide, so its centre runs from 7px to width - 7px.
+			var x = track.left - wrapBox.left + 7 + ratio * Math.max( 0, track.width - 14 );
+			var half = tip.offsetWidth / 2;
+			x = Math.max( half, Math.min( wrapBox.width - half, x ) );
+			tip.style.left = x + 'px';
+			scrub.shown = n;
+			if ( ! state.pdf ) {
+				return;
+			}
+			thumbCanvasFor( n ).then( function ( source ) {
+				if ( scrub.shown !== n || tip.hidden ) {
+					return;
+				}
+				var ctx = scrub.thumb.getContext( '2d' );
+				scrub.thumb.width = source.width;
+				scrub.thumb.height = source.height;
+				ctx.drawImage( source, 0, 0 );
+				scrub.thumb.hidden = false;
+				tip.style.left = Math.max( tip.offsetWidth / 2, Math.min( wrapBox.width - tip.offsetWidth / 2, x ) ) + 'px';
 			} ).catch( function () {
-				state.thumbPending[ pageNum ] = false;
+				return undefined;
+			} );
+		}
+
+		function hideScrubTip() {
+			if ( scrub ) {
+				scrub.tip.hidden = true;
+				scrub.shown = 0;
+			}
+		}
+
+		function buildScrubber() {
+			var chrome = shell ? $( '.flipset-chrome', shell ) : null;
+			if ( scrub || ! chrome || state.numPages < 3 || String( config.scrubber ) === '0' ) {
+				return;
+			}
+			var wrap = document.createElement( 'div' );
+			wrap.className = 'flipset-scrub';
+			var input = document.createElement( 'input' );
+			input.type = 'range';
+			input.className = 'flipset-scrub-input';
+			input.min = '1';
+			input.step = '1';
+			input.setAttribute( 'aria-label', i18n.pageSlider || 'Go to page' );
+			var tip = document.createElement( 'div' );
+			tip.className = 'flipset-scrub-tip';
+			tip.hidden = true;
+			tip.setAttribute( 'aria-hidden', 'true' );
+			var thumb = document.createElement( 'canvas' );
+			thumb.className = 'flipset-scrub-thumb';
+			thumb.hidden = true;
+			var label = document.createElement( 'span' );
+			label.className = 'flipset-scrub-label';
+			tip.appendChild( thumb );
+			tip.appendChild( label );
+			wrap.appendChild( input );
+			wrap.appendChild( tip );
+			chrome.appendChild( wrap );
+			chrome.classList.add( 'has-scrub' );
+			scrub = { wrap: wrap, input: input, tip: tip, thumb: thumb, label: label, shown: 0, dragging: false };
+
+			input.addEventListener( 'pointerdown', function () {
+				scrub.dragging = true;
+			} );
+			input.addEventListener( 'input', function () {
+				var n = Number( input.value );
+				if ( scrub.dragging ) {
+					showScrubTip( n ); // Preview only; the page turns on release.
+				} else {
+					goTo( n ); // Arrow keys: turn right away.
+				}
+			} );
+			input.addEventListener( 'change', function () {
+				scrub.dragging = false;
+				hideScrubTip();
+				goTo( Number( input.value ) );
+			} );
+			[ 'pointerup', 'pointercancel', 'blur' ].forEach( function ( type ) {
+				input.addEventListener( type, function () {
+					scrub.dragging = false;
+					hideScrubTip();
+				} );
+			} );
+			updateScrubber();
+		}
+
+		function renderThumbCanvas( btn ) {
+			var pageNum = Number( btn.getAttribute( 'data-page' ) );
+			var slot = $( '.flipset-thumb-slot', btn );
+			if ( ! pageNum || ! slot || ! state.pdf ) {
+				return;
+			}
+			if ( state.thumbCache[ pageNum ] && slot.contains( state.thumbCache[ pageNum ] ) ) {
+				return;
+			}
+			thumbCanvasFor( pageNum ).then( function ( thumbCanvas ) {
+				setChildren( slot, thumbCanvas );
+			} ).catch( function () {
+				return undefined;
 			} );
 		}
 
@@ -2306,7 +2486,13 @@
 			pagesEl.hidden = false;
 			container.setAttribute( 'aria-busy', 'false' );
 			buildThumbs();
+			buildScrubber();
 			revealPanelButton( thumbsBtn );
+			if ( pdf.getPageLabels ) {
+				pdf.getPageLabels().then( setPageLabels ).catch( function () {
+					return undefined;
+				} );
+			}
 			if ( pdf.getOutline ) {
 				pdf.getOutline().then( function ( outline ) {
 					if ( outline && outline.length ) {
@@ -2507,7 +2693,8 @@
 		}
 		if ( pageInput ) {
 			pageInput.addEventListener( 'change', function () {
-				goTo( pageInput.value );
+				goTo( pageFromInput( pageInput.value ) );
+				updateToolbar(); // Puts the current page back when the text was not a page.
 			} );
 		}
 		if ( zoomInBtn ) {
@@ -3185,6 +3372,10 @@
 				disconnectPageObserver();
 				cancelPrefetch();
 				retireSlots();
+				if ( scrub && scrub.wrap.parentNode ) {
+					scrub.wrap.parentNode.removeChild( scrub.wrap );
+				}
+				scrub = null;
 				clearChildren( container );
 				container.removeAttribute( 'data-flipset-bound' );
 				delete container._flipsetInstance;

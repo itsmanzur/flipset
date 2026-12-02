@@ -385,6 +385,25 @@ add_filter( 'flipset/mobile_toolbar', function ( $position, $atts ) {
 
 ---
 
+## `flipset/page_scrubber`
+
+**Type:** filter
+**Fired from:** `Flipset_Viewer::page_scrubber()` in `includes/class-flipset-viewer.php`
+
+Whether the viewer shows the page slider under the toolbar. Dragging the handle shows a small preview of the page with its label; the page turns when the handle is let go, and the arrow keys turn pages at once. It appears for documents of three pages or more. Return `false` to hide it on the whole site.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$show` | `bool` | `true` (default) to show the slider |
+
+```php
+add_filter( 'flipset/page_scrubber', '__return_false' );
+```
+
+---
+
 ## `flipset/download_url`
 
 **Type:** filter

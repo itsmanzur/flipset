@@ -1145,6 +1145,7 @@ class Flipset_Viewer {
 			'error'          => __( 'This document could not be loaded.', 'flipset' ),
 			/* translators: 1: current page number, 2: total pages. */
 			'pageStatus'     => __( 'Page %1$s of %2$s', 'flipset' ),
+			'pageSlider'     => __( 'Go to page', 'flipset' ),
 			'passwordPrompt' => __( 'This document is password-protected.', 'flipset' ),
 			'passwordWrong'  => __( 'Incorrect password.', 'flipset' ),
 			'passwordUnlock' => __( 'Unlock', 'flipset' ),
@@ -1255,6 +1256,7 @@ class Flipset_Viewer {
 				'workerSrc'   => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
 				'isPro'       => Flipset_Loader::is_pro_active(),
 				'progressive' => self::progressive_loading() ? '1' : '0',
+				'scrubber'    => self::page_scrubber() ? '1' : '0',
 				'i18n'        => self::viewer_i18n(),
 			)
 		);
@@ -1277,6 +1279,22 @@ class Flipset_Viewer {
 		 * @param array  $atts     Resolved viewer attributes.
 		 */
 		return 'top' !== apply_filters( 'flipset/mobile_toolbar', 'bottom', $atts );
+	}
+
+	/**
+	 * Whether the viewer shows the page slider under the toolbar (documents of three pages or more).
+	 *
+	 * @return bool
+	 */
+	public static function page_scrubber() {
+		/**
+		 * Filter: flipset/page_scrubber
+		 *
+		 * Return false to hide the page slider with its page preview.
+		 *
+		 * @param bool $show Default true.
+		 */
+		return (bool) apply_filters( 'flipset/page_scrubber', true );
 	}
 
 	/**
@@ -1334,6 +1352,7 @@ class Flipset_Viewer {
 					'workerSrc'   => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
 					'isPro'       => Flipset_Loader::is_pro_active(),
 					'progressive' => self::progressive_loading() ? '1' : '0',
+					'scrubber'    => self::page_scrubber() ? '1' : '0',
 					'i18n'        => self::viewer_i18n(),
 				),
 				'i18n'         => array(

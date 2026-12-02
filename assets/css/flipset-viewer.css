@@ -1575,3 +1575,119 @@
 .flipset-poster.is-loading .flipset-poster-btn {
 	opacity: 0.8;
 }
+
+/* ===================================================================
+   Page slider (scrubber) under the toolbar
+   ========================================================================== */
+.flipset-wrap .flipset-chrome.has-scrub {
+	flex-wrap: wrap !important;
+}
+
+.flipset-scrub {
+	position: relative;
+	flex: 0 0 100%;
+	box-sizing: border-box;
+	padding: 0 12px 6px;
+}
+
+.flipset-scrub-input {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	cursor: pointer;
+	touch-action: none;
+}
+
+.flipset-scrub-input::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: 2px;
+	background: linear-gradient(to right, #72aee6 var(--flipset-scrub-fill, 0%), rgba(255, 255, 255, 0.22) var(--flipset-scrub-fill, 0%));
+}
+
+.flipset-scrub-input::-moz-range-track {
+	height: 4px;
+	border-radius: 2px;
+	background: rgba(255, 255, 255, 0.22);
+}
+
+.flipset-scrub-input::-moz-range-progress {
+	height: 4px;
+	border-radius: 2px;
+	background: #72aee6;
+}
+
+.flipset-scrub-input::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 14px;
+	height: 14px;
+	margin-top: -5px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.flipset-scrub-input::-moz-range-thumb {
+	width: 14px;
+	height: 14px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.flipset-scrub-input:focus-visible {
+	outline: 2px solid #72aee6;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* The preview opens over the page, away from the toolbar. */
+.flipset-scrub-tip {
+	position: absolute;
+	top: calc(100% - 2px);
+	z-index: 20;
+	transform: translateX(-50%);
+	padding: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 8px;
+	background: #1d2327;
+	color: #dcdcde;
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+	text-align: center;
+	pointer-events: none;
+}
+
+.flipset-scrub-tip[hidden],
+.flipset-scrub-thumb[hidden] {
+	display: none;
+}
+
+.flipset-scrub-thumb {
+	display: block;
+	max-width: 96px;
+	height: auto;
+	margin: 0 auto 4px;
+	background: #fff;
+}
+
+.flipset-scrub-label {
+	display: block;
+	min-width: 28px;
+	font-size: 12px;
+	line-height: 1.2;
+}
+
+@media (max-width: 720px) {
+	/* In the bottom bar the preview opens upward. */
+	.flipset-wrap .flipset-shell.has-bottom-bar .flipset-scrub-tip {
+		top: auto;
+		bottom: calc(100% - 2px);
+	}
+}

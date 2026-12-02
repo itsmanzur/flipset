@@ -353,7 +353,9 @@ Flipset is developed and maintained by itsmanzur.
 
 = 1.3.0 =
 * Improved: on a phone the viewer toolbar sits at the bottom of the viewer, within reach of a thumb, and slides away a few seconds after you start reading so the page gets the whole screen. Tap the page to bring it back. It stays up while a menu, the search box or a side panel is open, and for keyboard users. Prefer the old toolbar on top? `add_filter( 'flipset/mobile_toolbar', function () { return 'top'; } );`
-* Developer: new `flipset/mobile_toolbar` filter.
+* New: a page slider under the toolbar for documents of three pages or more. Drag it to scan the document: a small preview of the page and its number follows the handle, and the page turns when you let go. The arrow keys on the slider turn pages at once.
+* New: page labels. When the PDF has its own page numbering (roman numerals for the front matter, "A-1" and so on), the page box and the page announcements use those labels instead of plain counts, and you can type a label such as `iv` or `A-3` in the page box to jump there.
+* Developer: new `flipset/mobile_toolbar` and `flipset/page_scrubber` filters.
 
 = 1.2.0 =
 * New: hide any PDF from the document library. Choose "Hide from library" under the file in Flipset → Docs & Features; it is left out of every library that lists all PDFs, including library search. Existing sites keep listing every PDF until a file is hidden.
