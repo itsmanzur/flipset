@@ -334,9 +334,10 @@ test.describe( 'Flipset zoom on a touch screen', () => {
 		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
 		await expect( page.locator( '.flipset-zoom-label' ) ).toHaveText( '200%' );
 
-		const again = await page.locator( '.flipset-viewer canvas' ).first().boundingBox();
-		await page.touchscreen.tap( again.x + 20, again.y + 20 );
-		await page.touchscreen.tap( again.x + 20, again.y + 20 );
+		// Zoomed in, the page is bigger than the pane: tap the middle of the pane, which is always on the page.
+		const pane = await page.locator( '.flipset-pages' ).boundingBox();
+		await page.touchscreen.tap( pane.x + pane.width / 2, pane.y + pane.height / 2 );
+		await page.touchscreen.tap( pane.x + pane.width / 2, pane.y + pane.height / 2 );
 		await expect( page.locator( '.flipset-zoom-label' ) ).toHaveText( 'Fit page' );
 	} );
 } );
