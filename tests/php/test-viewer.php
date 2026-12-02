@@ -163,6 +163,14 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( 'aria-keyshortcuts="?"', $html );
 	}
 
+	public function test_script_config_carries_the_error_state_wording() {
+		Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$data = (string) wp_scripts()->get_data( 'flipset-viewer', 'data' );
+		foreach ( array( 'retry', 'errNotFoundTitle', 'errDamagedTitle', 'errDeniedTitle', 'errServerTitle', 'errNetworkTitle', 'errRenderTitle' ) as $key ) {
+			$this->assertStringContainsString( '"' . $key . '"', $data, $key );
+		}
+	}
+
 	public function test_mode_attribute_shows_no_upsell_and_add_ons_can_take_over() {
 		$atts = array(
 			'file' => 'https://example.com/book.epub',

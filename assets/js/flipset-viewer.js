@@ -1754,8 +1754,23 @@
 			}
 			status.hidden = false;
 			status.classList.add( 'flipset-error' );
-			status.textContent = i18n.error || 'This document could not be loaded.';
-			dispatchEvent( 'flipset:error', { stage: 'render' } );
+			status.setAttribute( 'role', 'alert' );
+			status.textContent = '';
+			status.appendChild( errorCard( {
+				title: i18n.errRenderTitle || 'This page could not be shown',
+				desc: i18n.errRenderDesc || 'The page did not draw. Try again, or open the PDF directly.',
+				onRetry: retryRender,
+				openUrl: fileUrl
+			} ) );
+			dispatchEvent( 'flipset:error', { stage: 'render', kind: 'render', error: err } );
+		}
+
+		function retryRender() {
+			status.classList.remove( 'flipset-error' );
+			status.setAttribute( 'role', 'status' );
+			status.textContent = '';
+			status.hidden = true;
+			renderCurrent();
 		}
 
 		function renderCurrent() {
@@ -3301,73 +3316,153 @@
 					passwordForm.remove();
 					passwordForm = null;
 				}
-				status.hidden = false;
-				pagesEl.hidden = false;
-
-				var isCrossOrigin = false;
-				var remoteDomain = '';
 				try {
-					var parsedUrl = new URL( fileUrl, window.location.href );
-					isCrossOrigin = parsedUrl.origin !== window.location.origin;
-					remoteDomain = parsedUrl.hostname;
+					loadingTask.destroy();
 				} catch ( e ) {
-					isCrossOrigin = false;
+					// Already gone.
 				}
-
-				var isCorsOrNetwork = isCrossOrigin || ( err && ( /network|cors|fetch|cross-origin|failed to fetch/i.test( ( err && err.message ) || '' ) || ( err && err.name === 'MissingPDFException' ) || ( err && err.name === 'UnknownErrorException' ) ) );
-
-				if ( isCrossOrigin && isCorsOrNetwork ) {
-					status.textContent = '';
-					status.classList.add( 'flipset-error', 'flipset-cors-error' );
-
-					var corsCard = document.createElement( 'div' );
-					corsCard.className = 'flipset-cors-card';
-
-					var icon = document.createElement( 'div' );
-					icon.className = 'flipset-cors-icon';
-					icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
-					corsCard.appendChild( icon );
-
-					var title = document.createElement( 'h4' );
-					title.className = 'flipset-cors-title';
-					title.textContent = i18n.corsTitle || 'Unable to load document (Cross-Origin Restriction)';
-					corsCard.appendChild( title );
-
-					var desc = document.createElement( 'p' );
-					desc.className = 'flipset-cors-desc';
-					desc.textContent = ( i18n.corsDesc || 'This PDF is hosted on an external domain (%s) which restricts cross-origin access.' ).replace( '%s', remoteDomain || 'remote host' );
-					corsCard.appendChild( desc );
-
-					var actionBtn = document.createElement( 'a' );
-					actionBtn.className = 'flipset-cors-btn';
-					actionBtn.href = fileUrl;
-					actionBtn.target = '_blank';
-					actionBtn.rel = 'noopener noreferrer';
-					actionBtn.textContent = i18n.corsDownload || 'Open / Download PDF directly';
-					corsCard.appendChild( actionBtn );
-
-					var adminHint = document.createElement( 'div' );
-					adminHint.className = 'flipset-cors-admin-hint';
-					adminHint.textContent = i18n.corsAdminHint || 'Site Admin: To enable direct embedding, configure Access-Control-Allow-Origin headers on the host server or upload the PDF to your WordPress Media Library.';
-					corsCard.appendChild( adminHint );
-
-					status.appendChild( corsCard );
-				} else {
-					status.textContent = i18n.error || 'This document could not be loaded.';
-					status.classList.add( 'flipset-error' );
-				}
-
-				try {
-					container.dispatchEvent( new CustomEvent( 'flipset:error', {
-						bubbles: true,
-						detail: { error: err, isCors: isCrossOrigin, url: fileUrl }
-					} ) );
-				} catch ( e ) {
-					// Fallback if CustomEvent fails
-				}
-
-				container.setAttribute( 'aria-busy', 'false' );
+				showLoadError( err );
 			} );
+		}
+
+		// Say what went wrong in plain words and offer a way forward.
+		function classifyLoadError( err, crossOrigin ) {
+			var name = ( err && err.name ) || '';
+			var msg = ( err && err.message ) || '';
+			var code = Number( err && err.status ) || 0;
+			if ( name === 'InvalidPDFException' ) {
+				return 'damaged';
+			}
+			if ( name === 'MissingPDFException' ) {
+				return 'notfound';
+			}
+			if ( name === 'UnexpectedResponseException' ) {
+				if ( code === 401 || code === 403 ) {
+					return 'denied';
+				}
+				if ( code === 404 || code === 410 ) {
+					return 'notfound';
+				}
+				if ( code >= 500 ) {
+					return 'server';
+				}
+				return code === 0 && crossOrigin ? 'cors' : 'other';
+			}
+			var netLike = name === 'UnknownErrorException' || name === 'TypeError' || /network|cors|fetch|cross-origin|failed to fetch/i.test( msg );
+			if ( netLike && crossOrigin && ! ( window.navigator && window.navigator.onLine === false ) ) {
+				return 'cors';
+			}
+			if ( netLike || ( window.navigator && window.navigator.onLine === false ) ) {
+				return 'network';
+			}
+			return 'other';
+		}
+
+		function errorCard( o ) {
+			var card = document.createElement( 'div' );
+			card.className = 'flipset-cors-card flipset-error-card';
+
+			var icon = document.createElement( 'div' );
+			icon.className = 'flipset-cors-icon';
+			icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+			card.appendChild( icon );
+
+			var title = document.createElement( 'h4' );
+			title.className = 'flipset-cors-title';
+			title.textContent = o.title;
+			card.appendChild( title );
+
+			var desc = document.createElement( 'p' );
+			desc.className = 'flipset-cors-desc';
+			desc.textContent = o.desc;
+			card.appendChild( desc );
+
+			var actions = document.createElement( 'div' );
+			actions.className = 'flipset-error-actions';
+			if ( o.onRetry ) {
+				var retry = document.createElement( 'button' );
+				retry.type = 'button';
+				retry.className = 'flipset-cors-btn flipset-retry';
+				retry.textContent = i18n.retry || 'Try again';
+				retry.addEventListener( 'click', o.onRetry );
+				actions.appendChild( retry );
+			}
+			if ( o.openUrl ) {
+				var open = document.createElement( 'a' );
+				open.className = 'flipset-cors-btn' + ( o.onRetry ? ' is-secondary' : '' );
+				open.href = o.openUrl;
+				open.target = '_blank';
+				open.rel = 'noopener noreferrer';
+				open.textContent = i18n.corsDownload || 'Open / Download PDF directly';
+				actions.appendChild( open );
+			}
+			if ( actions.childNodes.length ) {
+				card.appendChild( actions );
+			}
+
+			if ( o.hint ) {
+				var hint = document.createElement( 'div' );
+				hint.className = 'flipset-cors-admin-hint';
+				hint.textContent = o.hint;
+				card.appendChild( hint );
+			}
+			return card;
+		}
+
+		function showLoadError( err ) {
+			status.hidden = false;
+			pagesEl.hidden = false;
+
+			var crossOrigin = false;
+			var remoteDomain = '';
+			try {
+				var parsedUrl = new URL( fileUrl, window.location.href );
+				crossOrigin = parsedUrl.origin !== window.location.origin;
+				remoteDomain = parsedUrl.hostname;
+			} catch ( e ) {
+				crossOrigin = false;
+			}
+
+			var kind = classifyLoadError( err, crossOrigin );
+			var words = {
+				notfound: [ i18n.errNotFoundTitle || 'This PDF was not found', i18n.errNotFoundDesc || 'The file may have been moved or deleted. Try again, or let the site owner know.' ],
+				damaged: [ i18n.errDamagedTitle || 'This file is not a readable PDF', i18n.errDamagedDesc || 'It may be damaged, or only part of it was uploaded.' ],
+				denied: [ i18n.errDeniedTitle || 'You do not have access to this PDF', i18n.errDeniedDesc || 'The server refused the request. You may need to sign in first.' ],
+				server: [ i18n.errServerTitle || 'The server had a problem', i18n.errServerDesc || 'This is usually short-lived. Try again in a moment.' ],
+				network: [ i18n.errNetworkTitle || 'Could not reach the file', i18n.errNetworkDesc || 'Check your connection and try again.' ],
+				other: [ i18n.error || 'This document could not be loaded.', i18n.errOtherDesc || 'Try again, or open the PDF directly.' ]
+			};
+
+			status.textContent = '';
+			status.setAttribute( 'role', 'alert' );
+			status.classList.add( 'flipset-error' );
+			if ( kind === 'cors' ) {
+				status.classList.add( 'flipset-cors-error' );
+				status.appendChild( errorCard( {
+					title: i18n.corsTitle || 'Unable to load document (Cross-Origin Restriction)',
+					desc: ( i18n.corsDesc || 'This PDF is hosted on an external domain (%s) which restricts cross-origin access.' ).replace( '%s', remoteDomain || 'remote host' ),
+					openUrl: fileUrl,
+					hint: i18n.corsAdminHint || 'Site Admin: To enable direct embedding, configure Access-Control-Allow-Origin headers on the host server or upload the PDF to your WordPress Media Library.'
+				} ) );
+			} else {
+				status.appendChild( errorCard( {
+					title: words[ kind ][ 0 ],
+					desc: words[ kind ][ 1 ],
+					onRetry: retryLoad,
+					openUrl: kind === 'damaged' ? '' : fileUrl
+				} ) );
+			}
+
+			dispatchEvent( 'flipset:error', { stage: 'load', kind: kind, error: err, isCors: crossOrigin, url: fileUrl } );
+			container.setAttribute( 'aria-busy', 'false' );
+		}
+
+		function retryLoad() {
+			status.classList.remove( 'flipset-error', 'flipset-cors-error' );
+			status.setAttribute( 'role', 'status' );
+			status.textContent = i18n.loading || 'Loading document…';
+			container.setAttribute( 'aria-busy', 'true' );
+			startLoadingDocument();
 		}
 
 		var isLazy = container.getAttribute( 'data-loading' ) === 'lazy';

@@ -1324,6 +1324,30 @@
 	transform: translateY(-1px);
 }
 
+.flipset-error-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+}
+
+.flipset-retry {
+	appearance: none;
+	border: 0;
+	cursor: pointer;
+	font-family: inherit;
+}
+
+.flipset-cors-btn.is-secondary {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.flipset-cors-btn.is-secondary:hover,
+.flipset-cors-btn.is-secondary:focus {
+	background: rgba(255, 255, 255, 0.1);
+}
+
 .flipset-cors-admin-hint {
 	margin-top: 18px;
 	padding: 10px 14px;

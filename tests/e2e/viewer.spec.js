@@ -1,3 +1,5 @@
+const fs = require( 'fs' );
+const path = require( 'path' );
 const { test, expect } = require( '@playwright/test' );
 
 test.describe( 'Flipset viewer', () => {
@@ -49,6 +51,42 @@ test.describe( 'Flipset page slider', () => {
 		await page.goto( '/flipset-e2e-viewer/' );
 		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
 		await expect( page.locator( '.flipset-scrub' ) ).toHaveCount( 0 );
+	} );
+} );
+
+test.describe( 'Flipset load errors', () => {
+	test( 'a missing file says so, and Try again loads it once it is there', async ( { page } ) => {
+		const pdf = fs.readFileSync( path.join( __dirname, '../fixtures/sample.pdf' ) );
+		let hits = 0;
+		let fixed = false;
+		await page.route( '**/flipset-e2e-no-such-file.pdf', ( route ) => {
+			hits++;
+			if ( fixed ) {
+				return route.fulfill( { status: 200, contentType: 'application/pdf', body: pdf } );
+			}
+			return route.fulfill( { status: 404, contentType: 'text/plain', body: 'Not found' } );
+		} );
+
+		await page.goto( '/flipset-e2e-missing/' );
+		const status = page.locator( '.flipset-status' );
+		await expect( status ).toContainText( 'This PDF was not found' );
+		await expect( status ).toHaveAttribute( 'role', 'alert' );
+		await expect( status.locator( 'a' ) ).toHaveAttribute( 'href', /flipset-e2e-no-such-file\.pdf$/ );
+
+		fixed = true;
+		await status.getByRole( 'button', { name: 'Try again' } ).click();
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await expect( status ).toBeHidden();
+		expect( hits ).toBeGreaterThan( 1 );
+	} );
+
+	test( 'a response that is not a PDF is called a damaged file', async ( { page } ) => {
+		await page.route( '**/flipset-e2e-no-such-file.pdf', ( route ) =>
+			route.fulfill( { status: 200, contentType: 'application/pdf', body: 'this is not a pdf at all' } )
+		);
+		await page.goto( '/flipset-e2e-missing/' );
+		await expect( page.locator( '.flipset-status' ) ).toContainText( 'not a readable PDF' );
+		await expect( page.getByRole( 'button', { name: 'Try again' } ) ).toBeVisible();
 	} );
 } );
 

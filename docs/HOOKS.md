@@ -449,7 +449,7 @@ These are **not** WordPress hooks. The front-end viewer dispatches bubbling `Cus
 | `flipset:search` | `query`, `hitsCount`, `currentHit` (absent when there are no hits) |
 | `flipset:print` | `page`, `pages` (the page numbers actually sent to the print window) |
 | `flipset:download` | — |
-| `flipset:error` | `stage` (`render`) |
+| `flipset:error` | `stage` (`load` or `render`), `kind`, `error`; for `load` also `isCors` (the file is on another site) and `url`. `kind` is `notfound`, `damaged`, `denied`, `server`, `network`, `cors` or `other` for `load`, and `render` for `render` |
 
 ```js
 document.addEventListener( 'flipset:pagechange', function ( event ) {
