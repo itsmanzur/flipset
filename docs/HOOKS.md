@@ -307,6 +307,36 @@ The first poster on a page gets its cover with `fetchpriority="high"`; the rest 
 
 ---
 
+## `flipset/link_lightbox_rules`
+
+**Type:** filter
+**Fired from:** `Flipset_Viewer::link_lightbox_rules()` in `includes/class-flipset-viewer.php`
+
+Which links to PDFs already in the page open the viewer in a lightbox. The feature is opt-in: it is on only when "Open PDF links in a lightbox" is switched on under Flipset → Settings → Viewer defaults → Links to PDFs, or when this filter returns rules. Nothing else on the page changes.
+
+A link opens in the lightbox when it points at an `http` or `https` address ending in `.pdf`, has no `download` attribute, is not part of a Flipset viewer, and either carries `class="flipset-pdf-link"` (or `data-flipset-lightbox`), matches the CSS `selector`, or points at a listed domain. Modified clicks (new tab, new window) and visitors without JavaScript get the PDF as before.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$rules` | `array\|null` | `selector` (string, a CSS selector) and `domains` (list or text of host names; a domain also covers its subdomains), or `null` when the setting is off |
+
+Return `null` to turn the feature off. With the setting on and both lists empty, only links marked `flipset-pdf-link` open in a lightbox.
+
+```php
+add_filter( 'flipset/link_lightbox_rules', function ( $rules ) {
+	return array(
+		'selector' => '.entry-content a',
+		'domains'  => array( 'files.example.com' ),
+	);
+} );
+```
+
+The viewer loads on the first click, so a page of PDF links stays light. A PDF on another domain still has to allow cross-origin requests, or the viewer shows its load error.
+
+---
+
 ## `flipset/progressive_loading`
 
 **Type:** filter

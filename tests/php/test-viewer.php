@@ -175,6 +175,87 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertMatchesRegularExpression( '/flipset-lightbox-link"[^>]*>guide\.pdf<\/a>/', $html );
 	}
 
+	public function test_link_domains_are_reduced_to_plain_host_names() {
+		$this->assertSame(
+			array( 'docs.example.com', 'cdn.example.net', 'example.org', 'localhost' ),
+			Flipset_Viewer::parse_link_domains( "HTTPS://Docs.Example.com/x, bad_domain\ncdn.example.net:8080/f;www.example.org *.example.org localhost" )
+		);
+		$this->assertSame( array(), Flipset_Viewer::parse_link_domains( 'javascript:alert(1)' ) );
+		$this->assertSame( array( 'a.example.com' ), Flipset_Viewer::parse_link_domains( array( 'a.example.com', 'a.example.com' ) ) );
+	}
+
+	public function test_pdf_link_lightbox_is_off_unless_the_site_turns_it_on() {
+		delete_option( 'flipset_settings' );
+		$this->assertNull( Flipset_Viewer::link_lightbox_rules() );
+		$this->assertNull( Flipset_Viewer::link_lightbox_config() );
+
+		update_option(
+			'flipset_settings',
+			array(
+				'pdf_link_lightbox' => true,
+				'pdf_link_selector' => ' .entry-content a ',
+				'pdf_link_domains'  => 'Files.Example.com, bad_domain',
+			)
+		);
+		$this->assertSame(
+			array(
+				'selector' => '.entry-content a',
+				'domains'  => array( 'files.example.com' ),
+			),
+			Flipset_Viewer::link_lightbox_rules()
+		);
+		$config = Flipset_Viewer::link_lightbox_config();
+		$this->assertSame( '.entry-content a', $config['selector'] );
+		$this->assertSame( 'Document: %s', $config['docLabel'] );
+
+		delete_option( 'flipset_settings' );
+	}
+
+	public function test_pdf_link_lightbox_with_no_rules_matches_only_marked_links() {
+		update_option( 'flipset_settings', array( 'pdf_link_lightbox' => true ) );
+		$this->assertSame(
+			array(
+				'selector' => '',
+				'domains'  => array(),
+			),
+			Flipset_Viewer::link_lightbox_rules()
+		);
+		delete_option( 'flipset_settings' );
+	}
+
+	public function test_pdf_link_lightbox_rules_can_be_set_by_a_filter() {
+		$filter = static function () {
+			return array(
+				'selector' => 'a.brochure',
+				'domains'  => 'cdn.example.com example.org',
+			);
+		};
+		add_filter( 'flipset/link_lightbox_rules', $filter );
+		$rules = Flipset_Viewer::link_lightbox_rules();
+		remove_filter( 'flipset/link_lightbox_rules', $filter );
+
+		$this->assertSame( 'a.brochure', $rules['selector'] );
+		$this->assertSame( array( 'cdn.example.com', 'example.org' ), $rules['domains'] );
+	}
+
+	public function test_pdf_link_lightbox_prints_one_template_in_the_footer() {
+		delete_option( 'flipset_settings' );
+		ob_start();
+		Flipset::instance()->viewer->print_link_lightbox();
+		$this->assertSame( '', ob_get_clean() );
+
+		update_option( 'flipset_settings', array( 'pdf_link_lightbox' => true ) );
+		ob_start();
+		Flipset::instance()->viewer->print_link_lightbox();
+		$html = ob_get_clean();
+
+		$this->assertStringStartsWith( '<template id="flipset-link-lightbox">', $html );
+		$this->assertStringEndsWith( '</template>', $html );
+		$this->assertSame( 1, substr_count( $html, 'class="flipset-lightbox"' ) );
+		$this->assertStringContainsString( 'data-hash="0"', $html );
+		delete_option( 'flipset_settings' );
+	}
+
 	public function test_autoflip_is_off_unless_a_number_is_given() {
 		$this->assertSame( 0.0, Flipset_Viewer::autoflip_seconds( array() ) );
 		$this->assertSame( 0.0, Flipset_Viewer::autoflip_seconds( array( 'autoflip' => 'fast' ) ) );

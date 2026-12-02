@@ -9,6 +9,9 @@
  * The same loader opens a lightbox: a dialog that holds a viewer, opened from a button, a cover or a
  * link (lightbox="button|cover|link"). The dialog traps focus, closes on Esc, the backdrop or its
  * close button, locks page scroll, hides the page behind it and gives focus back to what opened it.
+ *
+ * Links to PDFs that already sit in the page can open the same dialog (opt-in, by class, CSS selector or
+ * domain; see FlipsetPosterConfig.links). Nothing is changed unless a rule matches.
  */
 ( function () {
 	'use strict';
@@ -312,6 +315,14 @@
 			}
 		} );
 
+		bindDialog( dialog );
+	}
+
+	function bindDialog( dialog ) {
+		if ( dialog.getAttribute( 'data-flipset-dialog-bound' ) ) {
+			return;
+		}
+		dialog.setAttribute( 'data-flipset-dialog-bound', '1' );
 		dialog.addEventListener( 'click', function ( e ) {
 			if ( e.target === dialog || e.target.classList.contains( 'flipset-lightbox-backdrop' ) || e.target.closest( '.flipset-lightbox-close' ) ) {
 				closeLightbox();
@@ -344,9 +355,131 @@
 		} );
 	}
 
+	// ----- Links to PDFs -----------------------------------------------------
+	// Opt-in. A link to a PDF opens in the lightbox when it carries class="flipset-pdf-link" or
+	// data-flipset-lightbox, matches the CSS selector, or points at a listed domain. The dialog is
+	// built from the <template> that Flipset_Viewer::print_link_lightbox() prints in the footer.
+	var linkRules = cfg.links || null;
+	var linkDialog = null; // { file, dialog }: the one dialog built for the link opened last.
+
+	function pdfUrl( link ) {
+		var url;
+		try {
+			url = new URL( link.getAttribute( 'href' ) || '', window.location.href );
+		} catch ( e ) {
+			return null;
+		}
+		return /^https?:$/.test( url.protocol ) && /\.pdf$/i.test( url.pathname ) ? url : null;
+	}
+
+	function domainListed( host, list ) {
+		host = String( host ).toLowerCase().replace( /^www\./, '' );
+		return list.some( function ( domain ) {
+			return host === domain || host.slice( -( domain.length + 1 ) ) === '.' + domain;
+		} );
+	}
+
+	function linkMatches( link, url ) {
+		// Flipset's own links, and links that ask for a download, are left alone.
+		if ( link.hasAttribute( 'download' ) || link.closest( '.flipset-wrap, .flipset-lightbox, .flipset-lightbox-wrap, .flipset-poster' ) ) {
+			return false;
+		}
+		if ( link.matches( '.flipset-pdf-link, a[data-flipset-lightbox]' ) ) {
+			return true;
+		}
+		if ( linkRules.selector ) {
+			try {
+				if ( link.matches( linkRules.selector ) ) {
+					return true;
+				}
+			} catch ( e ) {
+				// A selector the browser cannot parse matches nothing.
+			}
+		}
+		return !! ( linkRules.domains && linkRules.domains.length && domainListed( url.hostname, linkRules.domains ) );
+	}
+
+	function linkName( link, url ) {
+		var text = ( link.textContent || '' ).replace( /\s+/g, ' ' ).trim();
+		if ( text ) {
+			return text;
+		}
+		var base = url.pathname.split( '/' ).pop();
+		try {
+			return decodeURIComponent( base );
+		} catch ( e ) {
+			return base;
+		}
+	}
+
+	function buildLinkDialog( link, url ) {
+		var tpl = document.getElementById( 'flipset-link-lightbox' );
+		var source = tpl && tpl.content ? tpl.content.querySelector( '.flipset-lightbox' ) : null;
+		if ( ! source || ! source.querySelector( '.flipset-viewer' ) ) {
+			return null;
+		}
+		var dialog = document.importNode( source, true );
+		dialog.querySelector( '.flipset-viewer' ).setAttribute( 'data-file', url.href );
+		// The no-script fallback names the template's stand-in file, not this one.
+		Array.prototype.forEach.call( dialog.querySelectorAll( 'noscript' ), function ( el ) {
+			el.remove();
+		} );
+		dialog.setAttribute( 'aria-label', ( linkRules.docLabel || '%s' ).replace( '%s', linkName( link, url ) ) );
+		bindDialog( dialog );
+		return dialog;
+	}
+
+	function dropDialog( dialog ) {
+		var viewer = dialog.querySelector( '.flipset-viewer' );
+		if ( viewer && viewer._flipsetInstance && viewer._flipsetInstance.destroy ) {
+			viewer._flipsetInstance.destroy();
+		}
+		dialog.remove();
+	}
+
+	function onLinkClick( e ) {
+		if ( e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || active ) {
+			return; // Let "open in new tab" and similar keep working.
+		}
+		var link = e.target && e.target.closest ? e.target.closest( 'a[href]' ) : null;
+		var url = link ? pdfUrl( link ) : null;
+		if ( ! url || ! linkMatches( link, url ) ) {
+			return;
+		}
+		var dialog = linkDialog && linkDialog.file === url.href ? linkDialog.dialog : null;
+		if ( ! dialog ) {
+			dialog = buildLinkDialog( link, url );
+			if ( ! dialog ) {
+				return; // No dialog to open: the link works as it always did.
+			}
+			if ( linkDialog ) {
+				dropDialog( linkDialog.dialog );
+			}
+			linkDialog = { file: url.href, dialog: dialog };
+		}
+		e.preventDefault();
+		openLightbox( dialog, link );
+	}
+
+	function initLinks() {
+		if ( ! linkRules || initLinks.done ) {
+			return;
+		}
+		initLinks.done = true;
+		document.addEventListener( 'click', onLinkClick );
+		// Tell assistive technology that these links open a dialog.
+		Array.prototype.forEach.call( document.querySelectorAll( 'a[href]' ), function ( link ) {
+			var url = pdfUrl( link );
+			if ( url && linkMatches( link, url ) ) {
+				link.setAttribute( 'aria-haspopup', 'dialog' );
+			}
+		} );
+	}
+
 	function init() {
 		Array.prototype.forEach.call( document.querySelectorAll( '.flipset-poster' ), bind );
 		Array.prototype.forEach.call( document.querySelectorAll( '.flipset-lightbox-open' ), bindLightbox );
+		initLinks();
 	}
 
 	window.FlipsetPoster = { init: init, closeLightbox: closeLightbox };

@@ -570,9 +570,11 @@ class Flipset_Admin {
 			: ( $existing['default_theme'] ?? 'light' );
 
 		$clean = array(
-			'default_width'  => isset( $input['default_width'] ) ? $this->sanitize_css_dimension( $input['default_width'], $existing['default_width'] ?? '100%' ) : ( $existing['default_width'] ?? '100%' ),
-			'default_height' => isset( $input['default_height'] ) ? $this->sanitize_css_dimension( $input['default_height'], $existing['default_height'] ?? '600px' ) : ( $existing['default_height'] ?? '600px' ),
-			'default_theme'  => $theme,
+			'default_width'     => isset( $input['default_width'] ) ? $this->sanitize_css_dimension( $input['default_width'], $existing['default_width'] ?? '100%' ) : ( $existing['default_width'] ?? '100%' ),
+			'default_height'    => isset( $input['default_height'] ) ? $this->sanitize_css_dimension( $input['default_height'], $existing['default_height'] ?? '600px' ) : ( $existing['default_height'] ?? '600px' ),
+			'default_theme'     => $theme,
+			'pdf_link_selector' => isset( $input['pdf_link_selector'] ) ? $this->sanitize_link_selector( $input['pdf_link_selector'] ) : ( $existing['pdf_link_selector'] ?? '' ),
+			'pdf_link_domains'  => isset( $input['pdf_link_domains'] ) ? implode( ', ', Flipset_Viewer::parse_link_domains( (string) $input['pdf_link_domains'] ) ) : ( $existing['pdf_link_domains'] ?? '' ),
 		);
 
 		foreach ( $flag_defaults as $key => $default ) {
@@ -589,6 +591,17 @@ class Flipset_Admin {
 		}
 
 		return $clean;
+	}
+
+	/**
+	 * A CSS selector typed in Settings. It is only ever handed to Element.matches() in the browser,
+	 * so this keeps it to one short line of plain text.
+	 *
+	 * @param mixed $value Raw value from the settings form.
+	 * @return string
+	 */
+	private function sanitize_link_selector( $value ) {
+		return substr( trim( sanitize_text_field( (string) $value ) ), 0, 300 );
 	}
 
 	/**
@@ -1106,6 +1119,7 @@ class Flipset_Admin {
 		return array(
 			'lazy_loading'           => false,
 			'poster_mode'            => false,
+			'pdf_link_lightbox'      => false,
 			'show_branding'          => false,
 			'allow_download'         => true,
 			'allow_print'            => true,
@@ -1134,9 +1148,11 @@ class Flipset_Admin {
 		unset( $flags['setup_copied_shortcode'] );
 		return array_merge(
 			array(
-				'default_width'  => '100%',
-				'default_height' => '600px',
-				'default_theme'  => 'light',
+				'default_width'     => '100%',
+				'default_height'    => '600px',
+				'default_theme'     => 'light',
+				'pdf_link_selector' => '',
+				'pdf_link_domains'  => '',
 			),
 			$flags
 		);
@@ -1178,6 +1194,23 @@ class Flipset_Admin {
 				'label' => __( 'Poster mode', 'flipset' ),
 				'help'  => __( 'Show the cover and an Open button. The PDF viewer (about 1.5 MB of scripts) and the PDF itself load only when a visitor clicks.', 'flipset' ),
 				'hint'  => 'poster="true"',
+			),
+			'pdf_link_lightbox'      => array(
+				'type'  => 'switch',
+				'label' => __( 'Open PDF links in a lightbox', 'flipset' ),
+				'help'  => __( 'Turn links to PDFs that are already in your pages into links that open the viewer in a lightbox. Nothing changes unless a rule below matches, or a link has the class flipset-pdf-link.', 'flipset' ),
+			),
+			'pdf_link_selector'      => array(
+				'type'        => 'text',
+				'label'       => __( 'Only links that match this CSS selector', 'flipset' ),
+				'help'        => __( 'For example .entry-content a, or a.brochure. A link must also point at a .pdf file.', 'flipset' ),
+				'placeholder' => '.entry-content a',
+			),
+			'pdf_link_domains'       => array(
+				'type'        => 'text',
+				'label'       => __( 'Links to these domains', 'flipset' ),
+				'help'        => __( 'Comma separated host names, for example files.example.com. A domain also covers its subdomains. A PDF on another domain needs that server to allow cross-origin requests.', 'flipset' ),
+				'placeholder' => 'files.example.com, example.org',
 			),
 			'allow_download'         => array(
 				'type'  => 'switch',
@@ -1316,6 +1349,18 @@ class Flipset_Admin {
 		$field = $schema[ $key ];
 		$value = $this->setting_value( $key );
 		$id    = 'flipset-' . str_replace( '_', '-', $key );
+
+		if ( 'text' === $field['type'] ) {
+			printf(
+				'<input type="text" class="fa-input" id="%1$s" name="%2$s" value="%3$s" placeholder="%4$s" autocomplete="off" spellcheck="false"%5$s />',
+				esc_attr( $id ),
+				esc_attr( self::OPTION_NAME . '[' . $key . ']' ),
+				esc_attr( (string) $value ),
+				esc_attr( (string) ( $field['placeholder'] ?? '' ) ),
+				'' !== $described ? ' aria-describedby="' . esc_attr( $described ) . '"' : ''
+			);
+			return;
+		}
 
 		if ( 'dimension' === $field['type'] ) {
 			?>
@@ -1589,7 +1634,7 @@ class Flipset_Admin {
 			'viewer'  => array(
 				'label' => __( 'Viewer defaults', 'flipset' ),
 				'emoji' => '🖥',
-				'keys'  => array( 'allow_download', 'allow_print', 'lazy_loading', 'poster_mode', 'show_branding' ),
+				'keys'  => array( 'allow_download', 'allow_print', 'lazy_loading', 'poster_mode', 'pdf_link_lightbox', 'pdf_link_selector', 'pdf_link_domains', 'show_branding' ),
 			),
 			'toolbar' => array(
 				'label' => __( 'Toolbar', 'flipset' ),
@@ -1694,6 +1739,11 @@ class Flipset_Admin {
 								<?php $this->render_field_row( 'default_theme' ); ?>
 								<?php $this->render_field_row( 'lazy_loading' ); ?>
 								<?php $this->render_field_row( 'poster_mode' ); ?>
+
+								<div class="fa-subhead"><h3><?php esc_html_e( 'Links to PDFs', 'flipset' ); ?></h3></div>
+								<?php $this->render_field_row( 'pdf_link_lightbox' ); ?>
+								<?php $this->render_field_row( 'pdf_link_selector' ); ?>
+								<?php $this->render_field_row( 'pdf_link_domains' ); ?>
 
 								<div class="fa-subhead"><h3><?php esc_html_e( 'Toolbar actions', 'flipset' ); ?></h3></div>
 								<?php $this->render_field_row( 'allow_download' ); ?>

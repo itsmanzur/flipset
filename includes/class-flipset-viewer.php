@@ -44,6 +44,8 @@ class Flipset_Viewer {
 		add_shortcode( 'flipset', array( $this, 'render_shortcode' ) );
 		add_action( 'wp_head', array( $this, 'print_resource_hints' ), 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_head_styles' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_link_lightbox' ) );
+		add_action( 'wp_footer', array( $this, 'print_link_lightbox' ), 5 );
 	}
 
 	/**
@@ -239,32 +241,32 @@ class Flipset_Viewer {
 
 		$atts = shortcode_atts(
 			array(
-				'id'           => '',
-				'file'         => '',
-				'width'        => $settings['default_width'] ?? '100%',
-				'height'       => $settings['default_height'] ?? '600px',
-				'mode'         => 'pdf', // Reserved for add-ons: read it in flipset/pre_render_viewer.
-				'page'         => '1',
-				'title'        => '',
-				'theme'        => $settings['default_theme'] ?? 'light',
-				'download'     => '',
-				'print'        => '',
-				'search'       => '',
-				'theme_btn'    => '',
-				'share'        => '',
-				'shortcuts'    => '',
-				'presentation' => '',
-				'fullscreen'   => '',
-				'loading'      => ! empty( $settings['lazy_loading'] ) ? 'lazy' : 'eager',
-				'hide'         => '',
-				'hash'         => 'true',
-				'view'         => 'page',
-				'resume'       => 'true',
-				'poster'       => ! empty( $settings['poster_mode'] ) ? 'true' : 'false',
-				'direction'    => 'auto',
-				'autoflip'     => '',
-				'lightbox'     => '',
-				'label'        => '',
+				'id'            => '',
+				'file'          => '',
+				'width'         => $settings['default_width'] ?? '100%',
+				'height'        => $settings['default_height'] ?? '600px',
+				'mode'          => 'pdf', // Reserved for add-ons: read it in flipset/pre_render_viewer.
+				'page'          => '1',
+				'title'         => '',
+				'theme'         => $settings['default_theme'] ?? 'light',
+				'download'      => '',
+				'print'         => '',
+				'search'        => '',
+				'theme_btn'     => '',
+				'share'         => '',
+				'shortcuts'     => '',
+				'presentation'  => '',
+				'fullscreen'    => '',
+				'loading'       => ! empty( $settings['lazy_loading'] ) ? 'lazy' : 'eager',
+				'hide'          => '',
+				'hash'          => 'true',
+				'view'          => 'page',
+				'resume'        => 'true',
+				'poster'        => ! empty( $settings['poster_mode'] ) ? 'true' : 'false',
+				'direction'     => 'auto',
+				'autoflip'      => '',
+				'lightbox'      => '',
+				'label'         => '',
 				'autoflip_loop' => 'false',
 			),
 			$atts,
@@ -1410,6 +1412,118 @@ class Flipset_Viewer {
 	}
 
 	/**
+	 * Domains from a comma, space or line separated list: lower case, without a scheme, a path,
+	 * a port or a leading "www.", each one a valid host name, no repeats.
+	 *
+	 * @param string|array $list Raw list.
+	 * @return string[]
+	 */
+	public static function parse_link_domains( $list ) {
+		if ( is_array( $list ) ) {
+			$list = implode( ' ', array_map( 'strval', $list ) );
+		}
+		$found = array();
+		foreach ( preg_split( '/[\s,;]+/', strtolower( (string) $list ), -1, PREG_SPLIT_NO_EMPTY ) as $item ) {
+			$item = preg_replace( '#^[a-z][a-z0-9+.\-]*://#', '', $item );
+			$item = preg_replace( '#[/?\#:].*$#', '', (string) $item );
+			$item = preg_replace( '#^(\*\.|www\.)#', '', (string) $item );
+			if ( 'localhost' === $item || preg_match( '/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/', (string) $item ) ) {
+				$found[ $item ] = $item;
+			}
+		}
+		return array_values( $found );
+	}
+
+	/**
+	 * The rules that turn links to PDFs into lightbox links, or null when the feature is off.
+	 *
+	 * Opt-in under Flipset → Settings. With the switch on and no selector or domain, only links
+	 * marked class="flipset-pdf-link" (or data-flipset-lightbox) open in a lightbox.
+	 *
+	 * @return array{selector: string, domains: string[]}|null
+	 */
+	public static function link_lightbox_rules() {
+		$settings = get_option( 'flipset_settings', array() );
+		$rules    = null;
+		if ( is_array( $settings ) && ! empty( $settings['pdf_link_lightbox'] ) ) {
+			$rules = array(
+				'selector' => trim( (string) ( $settings['pdf_link_selector'] ?? '' ) ),
+				'domains'  => self::parse_link_domains( (string) ( $settings['pdf_link_domains'] ?? '' ) ),
+			);
+		}
+
+		/**
+		 * Filter: flipset/link_lightbox_rules
+		 *
+		 * Which links to PDFs open in a lightbox. Return null to turn the feature off, or an array
+		 * with a CSS `selector` string and a `domains` list of host names (a listed domain also
+		 * covers its subdomains). Links marked class="flipset-pdf-link" always open in a lightbox
+		 * while the feature is on.
+		 *
+		 * @param array|null $rules Rules from Flipset → Settings, or null when the switch is off.
+		 */
+		$rules = apply_filters( 'flipset/link_lightbox_rules', $rules );
+		if ( ! is_array( $rules ) ) {
+			return null;
+		}
+		return array(
+			'selector' => isset( $rules['selector'] ) && is_string( $rules['selector'] ) ? trim( $rules['selector'] ) : '',
+			'domains'  => self::parse_link_domains( $rules['domains'] ?? array() ),
+		);
+	}
+
+	/**
+	 * What assets/js/flipset-poster.js needs to find the links, or null when the feature is off.
+	 *
+	 * @return array|null
+	 */
+	public static function link_lightbox_config() {
+		$rules = self::link_lightbox_rules();
+		if ( null === $rules ) {
+			return null;
+		}
+		return array(
+			'selector' => $rules['selector'],
+			'domains'  => $rules['domains'],
+			/* translators: %s: document title. */
+			'docLabel' => __( 'Document: %s', 'flipset' ),
+		);
+	}
+
+	/**
+	 * Load the poster script and stylesheet on every page while PDF links open in a lightbox.
+	 */
+	public function enqueue_link_lightbox() {
+		if ( null !== self::link_lightbox_rules() ) {
+			$this->enqueue_poster_assets();
+		}
+	}
+
+	/**
+	 * Print the dialog that a link to a PDF opens, once, in the page footer.
+	 *
+	 * It sits in a <template>, so it costs nothing until a visitor clicks a matching link. The
+	 * poster script copies it, puts the clicked PDF in the copy and opens it.
+	 */
+	public function print_link_lightbox() {
+		if ( null === self::link_lightbox_rules() ) {
+			return;
+		}
+		$html = $this->render_shortcode(
+			array(
+				'file'     => 'https://flipset.invalid/link.pdf',
+				'lightbox' => 'button',
+				'hash'     => 'false',
+			)
+		);
+		if ( false === strpos( $html, 'flipset-lightbox' ) ) {
+			return; // An add-on took over the viewer: links keep opening the PDF.
+		}
+		// Already escaped and filtered by wp_kses() inside render_shortcode().
+		echo '<template id="flipset-link-lightbox">' . $html . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
 	 * Seconds between turns of the auto-flip slideshow, or 0 when it is off.
 	 *
 	 * Anything that is not a number is off; a number is held between 2 and 120 seconds.
@@ -1548,6 +1662,7 @@ class Flipset_Viewer {
 				'pdfjs'        => add_query_arg( 'ver', FLIPSET_VERSION, FLIPSET_URL . 'assets/vendor/pdfjs/pdf.min.js' ),
 				'viewer'       => add_query_arg( 'ver', FLIPSET_VERSION, Flipset::asset_url( 'assets/js/flipset-viewer.js' ) ),
 				'pdfjsVersion' => self::PDFJS_VERSION,
+				'links'        => self::link_lightbox_config(),
 				'viewerConfig' => array(
 					'workerSrc'   => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
 					'isPro'       => Flipset_Loader::is_pro_active(),
