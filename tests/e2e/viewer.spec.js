@@ -100,6 +100,30 @@ test.describe( 'Flipset right-to-left book', () => {
 	} );
 } );
 
+test.describe( 'Flipset book look', () => {
+	test.use( { viewport: { width: 1100, height: 800 } } );
+
+	test( 'the cover is a hard board with page edges, and a spread has a left and a right page', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-rtl/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+
+		// Right-to-left book: page 1 is the cover, seated at the left.
+		const cover = page.locator( '.flipset-page-wrap' );
+		await expect( cover ).toHaveClass( /is-hard-cover/ );
+		await expect( cover ).toHaveClass( /is-left-page/ );
+		await expect( page.locator( '.flipset-flip-edge' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.flipset-flip-edge.is-right' ) ).toHaveCount( 0 );
+
+		await page.locator( '.flipset-viewer' ).focus();
+		await page.keyboard.press( 'ArrowLeft' );
+		await expect( page.locator( '.flipset-page-input' ) ).toHaveValue( '2' );
+		await expect( page.locator( '.flipset-page-wrap.is-hard-cover' ) ).toHaveCount( 0 );
+		await expect( page.locator( '.flipset-page-wrap.is-left-page.has-mate' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.flipset-page-wrap.is-right-page.has-mate' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.flipset-flip-edge' ) ).toHaveCount( 2 );
+	} );
+} );
+
 test.describe( 'Flipset load errors', () => {
 	test( 'a missing file says so, and Try again loads it once it is there', async ( { page } ) => {
 		const pdf = fs.readFileSync( path.join( __dirname, '../fixtures/sample.pdf' ) );

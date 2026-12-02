@@ -1328,14 +1328,82 @@
 				s.wrap.style.marginLeft = '';
 				s.wrap.style.marginRight = '';
 			} );
-			if ( viewMode() !== 'flip' || slots.length !== 1 || ! state.slotSize ) {
+			if ( viewMode() === 'flip' && slots.length === 1 && state.slotSize ) {
+				var coverSide = slots[ 0 ].pageNum === 1 ? 'marginLeft' : 'marginRight';
+				if ( state.rtl ) {
+					coverSide = coverSide === 'marginLeft' ? 'marginRight' : 'marginLeft';
+				}
+				slots[ 0 ].wrap.style[ coverSide ] = state.slotSize.w + 'px';
+			}
+			decorateFlip();
+		}
+
+		// The look of a real book: which half each page is on, a hard cover on the first and last
+		// page, and the edges of the page block beside the spread, thicker on the side that has
+		// more pages behind it.
+		var edgeEls = [];
+
+		function clearEdges() {
+			edgeEls.forEach( function ( el ) {
+				if ( el.parentNode ) {
+					el.parentNode.removeChild( el );
+				}
+			} );
+			edgeEls = [];
+		}
+
+		function addEdge( slot, side, thickness ) {
+			var el = document.createElement( 'div' );
+			el.className = 'flipset-flip-edge is-' + side;
+			el.setAttribute( 'aria-hidden', 'true' );
+			var board = slot.wrap.classList.contains( 'is-hard-cover' ) ? 3 : 0; // The cover board sticks out a little.
+			el.style.width = thickness + 'px';
+			el.style.top = ( slot.wrap.offsetTop + 3 ) + 'px';
+			el.style.height = Math.max( 0, slot.wrap.offsetHeight - 3 ) + 'px';
+			el.style.left = ( side === 'left' ? slot.wrap.offsetLeft - thickness - board : slot.wrap.offsetLeft + slot.wrap.offsetWidth + board ) + 'px';
+			pagesEl.appendChild( el );
+			edgeEls.push( el );
+		}
+
+		function decorateFlip() {
+			clearEdges();
+			slots.forEach( function ( s ) {
+				s.wrap.classList.remove( 'is-left-page', 'is-right-page', 'has-mate', 'is-hard-cover' );
+			} );
+			if ( viewMode() !== 'flip' || ! slots.length || ! state.slotSize ) {
 				return;
 			}
-			var coverSide = slots[ 0 ].pageNum === 1 ? 'marginLeft' : 'marginRight';
-			if ( state.rtl ) {
-				coverSide = coverSide === 'marginLeft' ? 'marginRight' : 'marginLeft';
+			var roles = slotRoles( slots );
+			var n = state.numPages;
+			slots.forEach( function ( s ) {
+				s.wrap.classList.add( roles.left === s ? 'is-left-page' : 'is-right-page' );
+				if ( slots.length === 2 ) {
+					s.wrap.classList.add( 'has-mate' );
+				}
+				if ( s.pageNum === 1 || s.pageNum === n ) {
+					s.wrap.classList.add( 'is-hard-cover' );
+				}
+			} );
+			if ( n < 3 ) {
+				return;
 			}
-			slots[ 0 ].wrap.style[ coverSide ] = state.slotSize.w + 'px';
+			var nums = slots.map( function ( s ) {
+				return s.pageNum;
+			} );
+			var before = Math.min.apply( null, nums ) - 1;
+			var after = n - Math.max.apply( null, nums );
+			var total = clamp( Math.round( n / 5 ) + 3, 4, 14 ); // The whole block, in pixels.
+			var rest = Math.max( 1, n - nums.length );
+			var behind = Math.round( ( total * before ) / rest );
+			var ahead = Math.round( ( total * after ) / rest );
+			var leftEdge = state.rtl ? ahead : behind;
+			var rightEdge = state.rtl ? behind : ahead;
+			if ( roles.left && leftEdge > 0 ) {
+				addEdge( roles.left, 'left', leftEdge );
+			}
+			if ( roles.right && rightEdge > 0 ) {
+				addEdge( roles.right, 'right', rightEdge );
+			}
 		}
 
 		function snapCanvas( src ) {
@@ -1392,6 +1460,15 @@
 				return null;
 			}
 			var tier = flipTier();
+			// The cover board and the back cover do not bend. The leaf carries the page it lifts
+			// and the one it lands on; if either is the first or last page, it is a board.
+			var landing = slotRoles( visibleNums().map( function ( n ) {
+				return { pageNum: n };
+			} ) );
+			var backSlot = dir > 0 ? landing.left : landing.right;
+			var hardFront = leafSlot.pageNum === 1 || leafSlot.pageNum === state.numPages;
+			var hardBack = !! backSlot && ( backSlot.pageNum === 1 || backSlot.pageNum === state.numPages );
+			var rigid = hardFront || hardBack;
 			// The one-leaf flip copies the canvas directly; strips need it as an image URL
 			// so each strip can show its own slice.
 			var simple = tier <= 1;
@@ -1407,7 +1484,7 @@
 			var top = leafSlot.wrap.offsetTop;
 			var spine = dir > 0 ? leafSlot.wrap.offsetLeft : leafSlot.wrap.offsetLeft + w;
 			// 16 or 8 sub-strips bend the page; a single strip is a rigid leaf.
-			var N = tier >= 3 ? 16 : ( tier === 2 ? 8 : 1 );
+			var N = rigid ? 1 : ( tier >= 3 ? 16 : ( tier === 2 ? 8 : 1 ) );
 			var sw = w / N;
 
 			var stage = document.createElement( 'div' );
@@ -1451,6 +1528,12 @@
 				front.className = 'flipset-flip-face';
 				var back = document.createElement( 'div' );
 				back.className = 'flipset-flip-face is-back';
+				if ( hardFront ) {
+					front.classList.add( 'is-hard' );
+				}
+				if ( hardBack ) {
+					back.classList.add( 'is-hard' );
+				}
 
 				var fShade = document.createElement( 'div' );
 				fShade.className = 'flipset-flip-shade';
@@ -1500,7 +1583,7 @@
 			pagesEl.classList.add( 'is-flip-busy' );
 			flipStage = stage;
 			flipBusy = true;
-			var ctx = { dir: dir, stage: stage, strips: strips, cover: cover, cast: cast, N: N, simple: simple, land: null, swapped: false };
+			var ctx = { dir: dir, stage: stage, strips: strips, cover: cover, cast: cast, N: N, simple: simple, rigid: rigid, land: null, swapped: false };
 			applyLeaf( ctx, 0 );
 			return ctx;
 		}
@@ -1509,7 +1592,7 @@
 			var sgn = ctx.dir > 0 ? -1 : 1;
 			var ang = 180 * e;
 			// Natural paper bend curve: dynamic arch reaching apex mid-flip
-			var bendStrength = 42 * Math.sin( Math.PI * e );
+			var bendStrength = ctx.rigid ? 0 : 42 * Math.sin( Math.PI * e );
 			var bend = bendStrength / ctx.N;
 			var cum = 0;
 

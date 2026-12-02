@@ -1439,9 +1439,65 @@
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* Left page in spread has right-edge spine gradient */
-.flipset-pages.is-flip .flipset-page-wrap:first-of-type:not(:only-of-type) {
+/* The seat of a page (set by the viewer, so right-to-left books get it right). */
+.flipset-pages.is-flip .flipset-page-wrap.is-left-page.has-mate {
 	border-radius: 4px 0 0 4px;
+}
+
+.flipset-pages.is-flip .flipset-page-wrap.is-right-page.has-mate {
+	border-radius: 0 4px 4px 0;
+}
+
+/* First and last page are a hard board: dark rim, round outer corners, a hinge groove. */
+.flipset-pages.is-flip .flipset-page-wrap.is-hard-cover {
+	overflow: hidden;
+	box-shadow: 0 0 0 3px #2c2c34, 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.flipset-pages.is-flip .flipset-page-wrap.is-hard-cover.is-right-page {
+	border-radius: 2px 7px 7px 2px;
+}
+
+.flipset-pages.is-flip .flipset-page-wrap.is-hard-cover.is-left-page {
+	border-radius: 7px 2px 2px 7px;
+}
+
+.flipset-pages.is-flip .flipset-page-wrap.is-hard-cover::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 14px;
+	pointer-events: none;
+	z-index: 5;
+}
+
+.flipset-pages.is-flip .flipset-page-wrap.is-hard-cover.is-right-page::before {
+	left: 0;
+	background: linear-gradient(to right, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.06) 40%, rgba(0, 0, 0, 0));
+}
+
+.flipset-pages.is-flip .flipset-page-wrap.is-hard-cover.is-left-page::before {
+	right: 0;
+	background: linear-gradient(to left, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.06) 40%, rgba(0, 0, 0, 0));
+}
+
+/* Page-edge thickness: thin stripes beside the outer edge of each page stack. */
+.flipset-flip-edge {
+	position: absolute;
+	pointer-events: none;
+	z-index: 1;
+	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.flipset-flip-edge.is-left {
+	background: repeating-linear-gradient(to left, #f4f4f2 0, #f4f4f2 1px, #c9c9c4 1px, #c9c9c4 2px);
+	border-radius: 3px 0 0 3px;
+}
+
+.flipset-flip-edge.is-right {
+	background: repeating-linear-gradient(to right, #f4f4f2 0, #f4f4f2 1px, #c9c9c4 1px, #c9c9c4 2px);
+	border-radius: 0 3px 3px 0;
 }
 
 .flipset-pages.is-flip.is-flip-busy .flipset-page-wrap,
@@ -1493,6 +1549,11 @@
 	transform: rotateY(180deg);
 }
 
+/* A board leaf keeps its dark rim while it turns. */
+.flipset-flip-face.is-hard {
+	box-shadow: inset 0 0 0 3px #2c2c34;
+}
+
 .flipset-flip-shade {
 	position: absolute;
 	left: 0;
@@ -1503,7 +1564,7 @@
 	opacity: 0;
 }
 /* Book spine dividing line */
-.flipset-pages.is-flip .flipset-page-wrap:first-child:not(:only-child)::after {
+.flipset-pages.is-flip .flipset-page-wrap.is-left-page.has-mate::after {
 	content: "";
 	position: absolute;
 	top: 0;
