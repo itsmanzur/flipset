@@ -162,6 +162,30 @@
 								setAttributes( { direction: value } );
 							},
 						} ),
+						el( SelectControl, {
+							label: __( 'Show the book', 'flipset' ),
+							help: __( 'In the page, or in a lightbox that a visitor opens from a button, the cover or a text link.', 'flipset' ),
+							value: attributes.lightbox || '',
+							options: [
+								{ label: __( 'In the page', 'flipset' ), value: '' },
+								{ label: __( 'In a lightbox, from a button', 'flipset' ), value: 'button' },
+								{ label: __( 'In a lightbox, from the cover', 'flipset' ), value: 'cover' },
+								{ label: __( 'In a lightbox, from a text link', 'flipset' ), value: 'link' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { lightbox: value } );
+							},
+						} ),
+						attributes.lightbox
+							? el( TextControl, {
+								label: __( 'Button or link text', 'flipset' ),
+								help: __( 'Leave empty for "Open document", or the title for a text link.', 'flipset' ),
+								value: attributes.label || '',
+								onChange: function ( value ) {
+									setAttributes( { label: value } );
+								},
+							} )
+							: null,
 						el( RangeControl, {
 							label: __( 'Auto-flip every (seconds)', 'flipset' ),
 							help: __( '0 keeps the slideshow off. A visitor who asks for reduced motion has to press play.', 'flipset' ),

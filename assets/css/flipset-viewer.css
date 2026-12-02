@@ -1836,3 +1836,192 @@
 		box-shadow: -8px 0 24px rgba(0, 0, 0, 0.5);
 	}
 }
+
+/* ===================================================================
+   Lightbox: the viewer in a dialog, opened from a button, cover or link
+   ========================================================================== */
+.flipset-lightbox-wrap {
+	display: inline-block;
+	max-width: 100%;
+}
+
+.flipset-lightbox-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: 6px;
+	background: #2271b1;
+	color: #fff;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.flipset-lightbox-button:hover,
+.flipset-lightbox-button:focus {
+	background: #135e96;
+	color: #fff;
+}
+
+.flipset-lightbox-link {
+	cursor: pointer;
+}
+
+.flipset-lightbox-cover {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	max-width: 100%;
+	color: inherit;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.flipset-lightbox-cover .flipset-poster-cover {
+	max-height: none;
+}
+
+.flipset-lightbox-cover .flipset-poster-image {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.flipset-lightbox-cover:hover .flipset-poster-image,
+.flipset-lightbox-cover:focus .flipset-poster-image {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.flipset-lightbox-cover .flipset-poster-icon {
+	color: #50575e;
+}
+
+.flipset-lightbox-open:focus-visible {
+	outline: 3px solid #72aee6;
+	outline-offset: 3px;
+}
+
+html.flipset-lightbox-open,
+html.flipset-lightbox-open body {
+	overflow: hidden;
+}
+
+.flipset-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 100050;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.flipset-lightbox[hidden] {
+	display: none;
+}
+
+.flipset-lightbox-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(8, 10, 14, 0.82);
+}
+
+.flipset-lightbox-panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: min(1200px, 96vw);
+	height: min(920px, 94vh);
+	height: min(920px, 94dvh);
+	border-radius: 10px;
+	background: #1d2327;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+	overflow: hidden;
+}
+
+.flipset-lightbox-panel .flipset-wrap {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	width: 100% !important;
+	min-height: 0;
+}
+
+.flipset-lightbox-panel .flipset-shell {
+	flex: 1 1 auto;
+	height: auto !important;
+	min-height: 0;
+	border-radius: 0;
+}
+
+.flipset-lightbox-close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 20;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	cursor: pointer;
+}
+
+.flipset-lightbox-close:hover,
+.flipset-lightbox-close:focus-visible {
+	background: rgba(0, 0, 0, 0.8);
+}
+
+.flipset-lightbox-close:focus-visible {
+	outline: 3px solid #72aee6;
+	outline-offset: 2px;
+}
+
+/* The toolbar's own right-hand buttons sit under the close button: leave it room. */
+.flipset-lightbox-panel .flipset-chrome {
+	padding-right: 48px;
+}
+
+.flipset-lightbox.is-loading .flipset-lightbox-panel::after {
+	content: attr(data-loading);
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #f0f0f1;
+	font-size: 14px;
+	pointer-events: none;
+}
+
+@media (max-width: 640px) {
+	.flipset-lightbox-panel {
+		width: 100vw;
+		height: 100vh;
+		height: 100dvh;
+		border-radius: 0;
+	}
+}
+
+.flipset-lightbox-panel .flipset-caption {
+	margin: 0;
+	padding: 12px 52px 4px 16px;
+	color: #f0f0f1;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+}

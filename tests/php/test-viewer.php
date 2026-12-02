@@ -137,6 +137,44 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( '"scrubber":"1"', $data );
 	}
 
+	public function test_lightbox_kind_accepts_three_controls_and_one_alias() {
+		$this->assertSame( '', Flipset_Viewer::lightbox_kind( array() ) );
+		$this->assertSame( 'button', Flipset_Viewer::lightbox_kind( array( 'lightbox' => 'Button' ) ) );
+		$this->assertSame( 'cover', Flipset_Viewer::lightbox_kind( array( 'lightbox' => 'thumbnail' ) ) );
+		$this->assertSame( 'link', Flipset_Viewer::lightbox_kind( array( 'lightbox' => 'link' ) ) );
+		$this->assertSame( '', Flipset_Viewer::lightbox_kind( array( 'lightbox' => 'popup' ) ) );
+	}
+
+	public function test_lightbox_prints_a_link_control_and_a_hidden_dialog() {
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'     => 'https://example.com/a.pdf',
+				'lightbox' => 'button',
+				'label'    => 'Read it',
+			)
+		);
+		$this->assertMatchesRegularExpression( '/<a class="flipset-lightbox-open flipset-lightbox-button" href="https:\/\/example\.com\/a\.pdf" aria-haspopup="dialog" aria-controls="flipset-lightbox-\d+">Read it<\/a>/', $html );
+		$this->assertMatchesRegularExpression( '/<div id="flipset-lightbox-\d+" class="flipset-lightbox"[^>]*\bhidden\b[^>]*role="dialog"[^>]*aria-modal="true"/', $html );
+		$this->assertStringContainsString( 'data-flipset-defer="1" data-flipset-lightbox="1"', $html );
+		$this->assertStringContainsString( 'flipset-lightbox-close', $html );
+	}
+
+	public function test_lightbox_without_a_setting_leaves_the_viewer_in_the_page() {
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertStringNotContainsString( 'flipset-lightbox', $html );
+		$this->assertStringNotContainsString( 'data-flipset-defer', $html );
+	}
+
+	public function test_lightbox_link_uses_the_file_name_when_there_is_no_title_or_label() {
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'     => 'https://example.com/docs/guide.pdf',
+				'lightbox' => 'link',
+			)
+		);
+		$this->assertMatchesRegularExpression( '/flipset-lightbox-link"[^>]*>guide\.pdf<\/a>/', $html );
+	}
+
 	public function test_autoflip_is_off_unless_a_number_is_given() {
 		$this->assertSame( 0.0, Flipset_Viewer::autoflip_seconds( array() ) );
 		$this->assertSame( 0.0, Flipset_Viewer::autoflip_seconds( array( 'autoflip' => 'fast' ) ) );

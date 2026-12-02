@@ -138,6 +138,8 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `direction` | `auto` (default), `ltr` or `rtl`. `rtl` makes a right-to-left book: first page on the right, page turns, arrow keys, swipes, the page slider, the toolbar and the side panel all mirror. `auto` follows the PDF's own reading direction (its "Direction" viewer preference, `R2L` for most Arabic, Hebrew and manga PDFs) and falls back to left to right |
 | `autoflip` | Seconds between page turns of the auto-flip slideshow, from 2 to 120. Empty or `0` (the default) leaves the slideshow off and hides its menu item. It starts by itself when the book is on screen, unless the visitor asks for reduced motion; they can press play in the More menu or press `S` |
 | `autoflip_loop` | `true` starts again from page 1 after the last page. By default the slideshow stops there |
+| `lightbox` | `button`, `cover` (alias `thumbnail`) or `link`: print that control instead of the viewer and open the viewer in a dialog on click. Empty (the default) keeps the viewer in the page. The scripts load on the first click, like poster mode, and without JavaScript the control is a link to the PDF. A lightbox ignores `poster` |
+| `label` | Text of the lightbox button, cover button or link. Default: `Open document` (the title for `link`) |
 
 Return an array. Non-array values are discarded and treated as empty attributes.
 
@@ -471,6 +473,7 @@ These are **not** WordPress hooks. The front-end viewer dispatches bubbling `Cus
 |-------|----------------------|
 | `flipset:ready` | `numPages`, `viewMode` |
 | `flipset:pagechange` | `page`, `numPages` |
+| `flipset:lightbox-open`, `flipset:lightbox-close` | Dispatched on `document` (not on the viewer, which is not bound until the first open); `detail.dialog` is the dialog element |
 | `flipset:autoflip` | `playing` (boolean), `seconds` |
 | `flipset:zoom` | `zoom`, `fitMode` (`page`, `width` or `none`) |
 | `flipset:search` | `query`, `hitsCount`, `currentHit` (absent when there are no hits) |

@@ -56,6 +56,7 @@ function seed() {
 	upsertPage( 'flipset-e2e-multipage', 'Flipset E2E Multipage', `[flipset file="${ multiUrl }" view="page"]` );
 	upsertPage( 'flipset-e2e-rtl', 'Flipset E2E RTL', `[flipset file="${ multiUrl }" view="flip" direction="rtl" resume="false"]` );
 	upsertPage( 'flipset-e2e-autoflip', 'Flipset E2E Autoflip', `[flipset file="${ multiUrl }" view="page" autoflip="2" resume="false"]` );
+	upsertPage( 'flipset-e2e-lightbox', 'Flipset E2E Lightbox', `<p>Before.</p>[flipset file="${ multiUrl }" lightbox="button" label="Open the booklet" resume="false"]<p>After.</p>` );
 	upsertPage( 'flipset-e2e-missing', 'Flipset E2E Missing', `[flipset file="${ url.replace( /[^/]+$/, 'flipset-e2e-no-such-file.pdf' ) }"]` );
 	upsertPage( 'flipset-e2e-library', 'Flipset E2E Library', '[flipset_library]' );
 	upsertPage( 'flipset-e2e-plain', 'Flipset E2E Plain', '<!-- wp:paragraph --><p>A page with no PDF.</p><!-- /wp:paragraph -->' );

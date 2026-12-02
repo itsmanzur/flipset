@@ -263,6 +263,8 @@ class Flipset_Viewer {
 				'poster'       => ! empty( $settings['poster_mode'] ) ? 'true' : 'false',
 				'direction'    => 'auto',
 				'autoflip'     => '',
+				'lightbox'     => '',
+				'label'        => '',
 				'autoflip_loop' => 'false',
 			),
 			$atts,
@@ -275,7 +277,7 @@ class Flipset_Viewer {
 		 * Override resolved shortcode/block attributes (every key of the
 		 * shortcode_atts() list: id, file, width, height, mode, page, title, theme,
 		 * download, print, search, theme_btn, share, shortcuts, presentation,
-		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop) without replacing the
+		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label) without replacing the
 		 * entire viewer. Runs after defaults are applied and before the
 		 * empty-file check. See docs/HOOKS.md for the value lists.
 		 *
@@ -318,8 +320,10 @@ class Flipset_Viewer {
 
 		// Poster mode: print the cover and an Open link, and load PDF.js and the
 		// viewer script only when the visitor clicks it (assets/js/flipset-poster.js).
-		$poster = $this->att_flag( $atts['poster'] ?? '', ! empty( $settings['poster_mode'] ) );
-		if ( $poster ) {
+		// A lightbox opens the viewer in a dialog on demand, so it loads like a poster: scripts only on click.
+		$lightbox = self::lightbox_kind( $atts );
+		$poster   = ! $lightbox && $this->att_flag( $atts['poster'] ?? '', ! empty( $settings['poster_mode'] ) );
+		if ( $poster || $lightbox ) {
 			$this->enqueue_poster_assets();
 		} else {
 			$this->enqueue_assets();
@@ -414,11 +418,15 @@ class Flipset_Viewer {
 			$noscript,
 			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ) . ( 'rtl' === $direction ? ' is-rtl' : '' ),
 			$poster_html,
-			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : '',
+			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : ( $lightbox ? ' data-flipset-defer="1" data-flipset-lightbox="1"' : '' ),
 			'auto' === $direction ? '' : ' dir="' . $direction . '"',
 			$direction,
 			$extra
 		);
+
+		if ( $lightbox ) {
+			$container = $this->wrap_lightbox( $container, $lightbox, $file_src, $title, $atts );
+		}
 
 		/**
 		 * Filter: flipset/viewer_html
@@ -435,17 +443,14 @@ class Flipset_Viewer {
 	}
 
 	/**
-	 * Poster for poster mode: the PDF's cover (custom cover or generated first page, when the
-	 * file is in the Media Library), its title and an Open control. It is a plain link to the
-	 * PDF, so it still opens the document when JavaScript is off; flipset-poster.js turns it
-	 * into an in-place Open button.
+	 * The cover picture and the name of a PDF, for a poster or a lightbox cover.
 	 *
-	 * @param string $file_src PDF URL as printed in the viewer.
-	 * @param string $title    Title attribute, may be empty.
+	 * @param string $file_src PDF address.
+	 * @param string $title    Title from the shortcode, or an empty string.
 	 * @param array  $atts     Resolved attributes.
-	 * @return string HTML.
+	 * @return array{image: string, title: string}
 	 */
-	private function render_poster( $file_src, $title, $atts ) {
+	private function poster_cover( $file_src, $title, $atts ) {
 		$attachment_id = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( (string) $file_src ) : 0;
 		if ( $attachment_id && 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
 			$attachment_id = 0;
@@ -493,6 +498,28 @@ class Flipset_Viewer {
 		if ( ! $image ) {
 			$image = '<span class="flipset-poster-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="12" y2="17" /></svg></span>';
 		}
+
+		return array(
+			'image' => $image,
+			'title' => $title,
+		);
+	}
+
+	/**
+	 * Poster for poster mode: the PDF's cover (custom cover or generated first page, when the
+	 * file is in the Media Library), its title and an Open control. It is a plain link to the
+	 * PDF, so it still opens the document when JavaScript is off; flipset-poster.js turns it
+	 * into an in-place Open button.
+	 *
+	 * @param string $file_src PDF URL as printed in the viewer.
+	 * @param string $title    Title attribute, may be empty.
+	 * @param array  $atts     Resolved attributes.
+	 * @return string HTML.
+	 */
+	private function render_poster( $file_src, $title, $atts ) {
+		$cover = $this->poster_cover( $file_src, $title, $atts );
+		$image = $cover['image'];
+		$title = $cover['title'];
 
 		return sprintf(
 			'<div class="flipset-poster"><a class="flipset-poster-open" href="%1$s" aria-label="%2$s"><span class="flipset-poster-cover">%3$s</span><span class="flipset-poster-title">%4$s</span><span class="flipset-poster-btn">%5$s</span></a></div>',
@@ -1321,6 +1348,64 @@ class Flipset_Viewer {
 				'scrubber'    => self::page_scrubber() ? '1' : '0',
 				'i18n'        => self::viewer_i18n(),
 			)
+		);
+	}
+
+	/**
+	 * How a lightbox is opened: 'button', 'cover' (the first page as a picture) or 'link'; empty for an inline viewer.
+	 *
+	 * @param array $atts Resolved attributes.
+	 * @return string
+	 */
+	public static function lightbox_kind( $atts = array() ) {
+		$kind = strtolower( trim( (string) ( $atts['lightbox'] ?? '' ) ) );
+		if ( 'thumbnail' === $kind ) {
+			$kind = 'cover';
+		}
+		return in_array( $kind, array( 'button', 'cover', 'link' ), true ) ? $kind : '';
+	}
+
+	/**
+	 * Put the viewer in a dialog and print the control that opens it.
+	 *
+	 * The dialog starts hidden and its viewer starts unbound; assets/js/flipset-poster.js opens it,
+	 * loads the scripts on the first click and traps focus. Without JavaScript the control is a plain
+	 * link to the PDF.
+	 *
+	 * @param string $container Viewer markup.
+	 * @param string $kind      Control type from lightbox_kind().
+	 * @param string $file_src  PDF address.
+	 * @param string $title     Title from the shortcode.
+	 * @param array  $atts      Resolved attributes.
+	 * @return string
+	 */
+	private function wrap_lightbox( $container, $kind, $file_src, $title, $atts ) {
+		static $count = 0;
+		++$count;
+		$dialog_id = 'flipset-lightbox-' . $count;
+		$cover     = 'cover' === $kind ? $this->poster_cover( $file_src, $title, $atts ) : null;
+		$name      = '' !== $title ? $title : ( $cover ? $cover['title'] : wp_basename( (string) wp_parse_url( (string) $file_src, PHP_URL_PATH ) ) );
+		$label     = trim( sanitize_text_field( (string) ( $atts['label'] ?? '' ) ) );
+		if ( '' === $label ) {
+			$label = 'link' === $kind ? $name : __( 'Open document', 'flipset' );
+		}
+		$open = sprintf(
+			'<a class="flipset-lightbox-open flipset-lightbox-%1$s" href="%2$s" aria-haspopup="dialog" aria-controls="%3$s">%4$s</a>',
+			$kind,
+			esc_url( $file_src ),
+			esc_attr( $dialog_id ),
+			$cover ? '<span class="flipset-poster-cover">' . $cover['image'] . '</span><span class="flipset-poster-title">' . esc_html( $name ) . '</span><span class="flipset-poster-btn">' . esc_html( $label ) . '</span>' : esc_html( $label )
+		);
+		return sprintf(
+			'<div class="flipset-lightbox-wrap">%1$s<div id="%2$s" class="flipset-lightbox" hidden role="dialog" aria-modal="true" aria-label="%3$s"><div class="flipset-lightbox-backdrop"></div><div class="flipset-lightbox-panel" data-loading="%4$s"><button type="button" class="flipset-lightbox-close" aria-label="%5$s">%6$s</button>%7$s</div></div></div>',
+			$open,
+			esc_attr( $dialog_id ),
+			/* translators: %s: document title. */
+			esc_attr( sprintf( __( 'Document: %s', 'flipset' ), $name ) ),
+			esc_attr__( 'Loading document…', 'flipset' ),
+			esc_attr__( 'Close', 'flipset' ),
+			$this->toolbar_icon( 'close' ),
+			$container
 		);
 	}
 

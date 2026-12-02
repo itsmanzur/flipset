@@ -189,6 +189,8 @@ class Flipset_Embeds {
 			'poster'       => Flipset_Viewer::sanitize_flag( $data['poster'] ?? '' ),
 			'direction'    => in_array( $data['direction'] ?? '', array( 'ltr', 'rtl' ), true ) ? $data['direction'] : 'auto',
 			'autoflip'     => Flipset_Viewer::autoflip_seconds( $data ) > 0 ? (string) Flipset_Viewer::autoflip_seconds( $data ) : '',
+			'lightbox'     => Flipset_Viewer::lightbox_kind( $data ),
+			'label'        => sanitize_text_field( (string) ( $data['label'] ?? '' ) ),
 			'autoflip_loop' => Flipset_Viewer::sanitize_flag( $data['autoflip_loop'] ?? '' ),
 			'download'     => Flipset_Viewer::sanitize_flag( $data['download'] ?? '' ),
 			'print'        => Flipset_Viewer::sanitize_flag( $data['print'] ?? '' ),

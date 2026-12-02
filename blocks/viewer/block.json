@@ -57,6 +57,14 @@
 			"type": "string",
 			"default": "auto"
 		},
+		"lightbox": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
 		"autoflip": {
 			"type": "number",
 			"default": 0

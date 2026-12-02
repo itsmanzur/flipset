@@ -164,6 +164,58 @@ test.describe( 'Flipset auto-flip slideshow', () => {
 	} );
 } );
 
+test.describe( 'Flipset lightbox', () => {
+	test.use( { viewport: { width: 1100, height: 800 } } );
+
+	test( 'opens from a button, traps focus, hides the page, and Esc gives focus back', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-lightbox/' );
+		const opener = page.getByRole( 'button', { name: 'Open the booklet' } );
+		await expect( opener ).toBeVisible();
+		const dialog = page.getByRole( 'dialog' );
+		await expect( dialog ).toBeHidden();
+
+		await opener.click();
+		await expect( dialog ).toBeVisible();
+		await expect( dialog.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await expect( page.locator( 'html' ) ).toHaveClass( /flipset-lightbox-open/ );
+		const setAside = await page.evaluate( () =>
+			[ ...document.body.children ]
+				.filter( ( el ) => ! el.matches( '.flipset-lightbox, script, style, link, template' ) )
+				.every( ( el ) => el.hasAttribute( 'inert' ) )
+		);
+		expect( setAside ).toBe( true );
+
+		// Tab goes round inside the dialog: from the last control back to the first.
+		const focusable = dialog.locator( 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])' );
+		await focusable.last().focus();
+		await page.keyboard.press( 'Tab' );
+		await expect( dialog.locator( '.flipset-lightbox-close' ) ).toBeFocused();
+
+		await page.keyboard.press( 'Escape' );
+		await expect( dialog ).toBeHidden();
+		await expect( page.locator( 'html' ) ).not.toHaveClass( /flipset-lightbox-open/ );
+		await expect( opener ).toBeFocused();
+		await expect( page.locator( '[inert]' ) ).toHaveCount( 0 );
+	} );
+
+	test( 'the close button and the backdrop close it, and it opens again', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-lightbox/' );
+		const opener = page.getByRole( 'button', { name: 'Open the booklet' } );
+		const dialog = page.getByRole( 'dialog' );
+
+		await opener.click();
+		await expect( dialog ).toBeVisible();
+		await dialog.getByRole( 'button', { name: 'Close' } ).click();
+		await expect( dialog ).toBeHidden();
+
+		await opener.click();
+		await expect( dialog ).toBeVisible();
+		await expect( dialog.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await page.mouse.click( 8, 400 ); // The dark backdrop, outside the panel.
+		await expect( dialog ).toBeHidden();
+	} );
+} );
+
 test.describe( 'Flipset load errors', () => {
 	test( 'a missing file says so, and Try again loads it once it is there', async ( { page } ) => {
 		const pdf = fs.readFileSync( path.join( __dirname, '../fixtures/sample.pdf' ) );
