@@ -144,7 +144,7 @@ test.describe( 'Flipset shortcuts guide', () => {
 		await viewer.focus();
 
 		const guide = page.locator( '.flipset-shortcuts-modal' );
-		await page.keyboard.press( 'Shift+/' );
+		await page.keyboard.press( '?' );
 		await expect( guide ).toBeVisible();
 		await expect( guide.locator( '.flipset-shortcuts-heading' ) ).toHaveText( [ 'Turn pages', 'View', 'Tools' ] );
 		await expect( page.locator( '.flipset-modal-close' ).first() ).toBeFocused();
@@ -165,7 +165,7 @@ test.describe( 'Flipset shortcuts guide', () => {
 		await page.locator( '.flipset-shortcuts-btn' ).click();
 		const guide = page.locator( '.flipset-shortcuts-modal' );
 		await expect( guide ).toBeVisible();
-		await page.keyboard.press( 'Shift+/' );
+		await page.keyboard.press( '?' );
 		await expect( guide ).toBeHidden();
 		await expect( page.locator( '.flipset-more' ) ).toBeFocused();
 	} );

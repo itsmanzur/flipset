@@ -755,14 +755,14 @@ class Flipset_Viewer {
 							<span class="flipset-shortcut-desc"><?php echo esc_html( $row[0] ); ?></span>
 							<span class="flipset-shortcut-keys">
 								<?php foreach ( $row[1] as $i => $alt ) : ?>
-								<?php
-								if ( $i ) {
-									echo '<span class="flipset-shortcut-or">/</span>';
-								}
-								foreach ( $alt as $key ) {
-									echo '<kbd>' . esc_html( $key ) . '</kbd>';
-								}
-								?>
+									<?php
+									if ( $i ) {
+										echo '<span class="flipset-shortcut-or">/</span>';
+									}
+									foreach ( $alt as $key ) {
+										echo '<kbd>' . esc_html( $key ) . '</kbd>';
+									}
+									?>
 								<?php endforeach; ?>
 							</span>
 						</div>
@@ -1012,12 +1012,12 @@ class Flipset_Viewer {
 				'autocomplete' => true,
 			),
 			'img'      => array(
-				'src'      => true,
-				'srcset'   => true,
-				'sizes'    => true,
-				'alt'      => true,
-				'width'    => true,
-				'height'   => true,
+				'src'           => true,
+				'srcset'        => true,
+				'sizes'         => true,
+				'alt'           => true,
+				'width'         => true,
+				'height'        => true,
 				'loading'       => true,
 				'decoding'      => true,
 				'fetchpriority' => true,
