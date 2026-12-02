@@ -2593,6 +2593,120 @@
 				shell.classList.toggle( 'is-present-show' );
 			} );
 		}
+
+		// Phone bottom bar: the toolbar sits at the bottom edge and slides away a few seconds
+		// after the reader starts using the page, so the page gets the whole screen. A tap on
+		// the page brings it back (and a second tap hides it); keyboard focus, an open menu,
+		// panel or search keep it up. The bar stays put until the first interaction.
+		if ( shell && shell.classList.contains( 'has-bottom-bar' ) && toolbar ) {
+			( function () {
+				var chrome = shell.querySelector( '.flipset-chrome' );
+				var hideTimer = null;
+				var armed = false;
+				var tap = null;
+				var phone = window.matchMedia ? window.matchMedia( '(max-width: 720px)' ) : null;
+
+				function isPhone() {
+					return !! ( phone && phone.matches );
+				}
+
+				// True while something in the bar is in use.
+				function barBusy() {
+					if ( ! chrome ) {
+						return true;
+					}
+					if ( chrome.contains( document.activeElement ) && document.activeElement !== document.body ) {
+						return true;
+					}
+					if ( toolbar.classList.contains( 'is-more-open' ) || ( moreMenu && ! moreMenu.hidden ) ) {
+						return true;
+					}
+					return !! ( findInput && findInput.value ) || !! $( '.flipset-side:not([hidden])', shell ) || !! $( '[aria-expanded="true"]:not(.flipset-more)', chrome );
+				}
+
+				function hideBar() {
+					if ( ! isPhone() || state.presentation ) {
+						return;
+					}
+					if ( barBusy() ) {
+						scheduleHide();
+						return;
+					}
+					shell.classList.add( 'is-chrome-hidden' );
+				}
+
+				function scheduleHide() {
+					window.clearTimeout( hideTimer );
+					if ( armed && isPhone() ) {
+						hideTimer = window.setTimeout( hideBar, 3500 );
+					}
+				}
+
+				function showBar() {
+					shell.classList.remove( 'is-chrome-hidden' );
+					scheduleHide();
+				}
+
+				// Any use of the viewer starts the countdown; any use of the bar restarts it.
+				shell.addEventListener( 'pointerdown', function ( e ) {
+					if ( ! isPhone() ) {
+						return;
+					}
+					armed = true;
+					if ( e.target && e.target.closest && e.target.closest( '.flipset-chrome' ) ) {
+						showBar();
+						return;
+					}
+					tap = { x: e.clientX, y: e.clientY, id: e.pointerId };
+					scheduleHide();
+				} );
+				shell.addEventListener( 'pointerup', function ( e ) {
+					var t = tap;
+					tap = null;
+					if ( ! t || t.id !== e.pointerId || ! isPhone() || state.presentation ) {
+						return;
+					}
+					if ( Math.abs( e.clientX - t.x ) > 12 || Math.abs( e.clientY - t.y ) > 12 ) {
+						return; // A swipe or a drag, not a tap.
+					}
+					if ( e.target && e.target.closest && e.target.closest( '.flipset-chrome, .flipset-side, a, button, input, .flipset-annotation-layer' ) ) {
+						return;
+					}
+					if ( shell.classList.contains( 'is-chrome-hidden' ) ) {
+						showBar();
+					} else {
+						shell.classList.add( 'is-chrome-hidden' );
+						window.clearTimeout( hideTimer );
+					}
+				} );
+				shell.addEventListener( 'pointercancel', function () {
+					tap = null;
+				} );
+				shell.addEventListener( 'focusin', function ( e ) {
+					if ( e.target && e.target.closest && e.target.closest( '.flipset-chrome' ) ) {
+						showBar();
+					}
+				} );
+				shell.addEventListener( 'keydown', function ( e ) {
+					if ( e.target && e.target.closest && e.target.closest( '.flipset-chrome' ) ) {
+						showBar();
+					}
+				} );
+				// Turning to a wider screen puts the bar back for good.
+				var onWidth = function () {
+					if ( ! isPhone() ) {
+						window.clearTimeout( hideTimer );
+						shell.classList.remove( 'is-chrome-hidden' );
+					}
+				};
+				if ( phone && phone.addEventListener ) {
+					phone.addEventListener( 'change', onWidth );
+				} else if ( phone && phone.addListener ) {
+					phone.addListener( onWidth );
+				}
+			}() );
+		}
+
 		if ( findInput ) {
 			findInput.addEventListener( 'keydown', function ( e ) {
 				if ( e.key === 'Enter' ) {

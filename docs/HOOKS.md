@@ -362,6 +362,29 @@ add_filter( 'flipset/head_styles', function ( $found, $post ) {
 
 ---
 
+## `flipset/mobile_toolbar`
+
+**Type:** filter
+**Fired from:** `Flipset_Viewer::bottom_bar()` in `includes/class-flipset-viewer.php`
+
+Where the viewer toolbar sits on a phone (a screen up to 720px wide). The default, `'bottom'`, puts the toolbar over the bottom edge of the viewer, within reach of a thumb. It slides away a few seconds after the reader starts using the page; a tap on the page brings it back, and keyboard focus, an open menu, the search box or an open side panel keep it up. Return `'top'` for the toolbar above the page, always visible, as before. Wider screens are not affected.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$position` | `string` | `'bottom'` (default) or `'top'` |
+| `$atts` | `array` | Resolved viewer attributes |
+
+```php
+// Keep the toolbar on top for one document.
+add_filter( 'flipset/mobile_toolbar', function ( $position, $atts ) {
+	return 'Price list' === $atts['title'] ? 'top' : $position;
+}, 10, 2 );
+```
+
+---
+
 ## `flipset/download_url`
 
 **Type:** filter

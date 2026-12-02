@@ -403,7 +403,7 @@ class Flipset_Viewer {
 			$is_lazy ? 'lazy' : 'eager',
 			$modals,
 			$noscript,
-			$poster ? ' has-poster' : '',
+			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ),
 			$poster_html,
 			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : ''
 		);
@@ -1258,6 +1258,25 @@ class Flipset_Viewer {
 				'i18n'        => self::viewer_i18n(),
 			)
 		);
+	}
+
+	/**
+	 * Whether the toolbar goes to the bottom of the viewer on phones (and slides away while
+	 * the reader is busy with the page) instead of staying at the top.
+	 *
+	 * @param array $atts Resolved viewer attributes.
+	 * @return bool
+	 */
+	public static function bottom_bar( $atts = array() ) {
+		/**
+		 * Filter: flipset/mobile_toolbar
+		 *
+		 * Where the viewer toolbar sits on a phone (a screen up to 720px wide).
+		 *
+		 * @param string $position 'bottom' (default) or 'top' for the toolbar above the page, always visible.
+		 * @param array  $atts     Resolved viewer attributes.
+		 */
+		return 'top' !== apply_filters( 'flipset/mobile_toolbar', 'bottom', $atts );
 	}
 
 	/**

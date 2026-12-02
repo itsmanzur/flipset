@@ -351,6 +351,10 @@ Flipset is developed and maintained by itsmanzur.
 
 == Changelog ==
 
+= 1.3.0 =
+* Improved: on a phone the viewer toolbar sits at the bottom of the viewer, within reach of a thumb, and slides away a few seconds after you start reading so the page gets the whole screen. Tap the page to bring it back. It stays up while a menu, the search box or a side panel is open, and for keyboard users. Prefer the old toolbar on top? `add_filter( 'flipset/mobile_toolbar', function () { return 'top'; } );`
+* Developer: new `flipset/mobile_toolbar` filter.
+
 = 1.2.0 =
 * New: hide any PDF from the document library. Choose "Hide from library" under the file in Flipset → Docs & Features; it is left out of every library that lists all PDFs, including library search. Existing sites keep listing every PDF until a file is hidden.
 * New: `ids` lists only the PDFs you name (`[flipset_library ids="12,34"]`), and `exclude` leaves some out. The Flipset Library block has a matching "Only these PDFs" picker.

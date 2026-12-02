@@ -693,6 +693,44 @@
 		flex-wrap: wrap !important;
 	}
 
+	/* Bottom bar: the toolbar floats over the bottom edge of the viewer, within thumb reach,
+	   and slides away when the reader is busy with the page (see flipset-viewer.js). */
+	.flipset-wrap .flipset-shell.has-bottom-bar:not(.is-present) {
+		position: relative;
+	}
+
+	.flipset-wrap .flipset-shell.has-bottom-bar:not(.is-present) .flipset-chrome {
+		position: absolute !important;
+		top: auto;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 8;
+		padding-bottom: env(safe-area-inset-bottom);
+		background: rgba(29, 35, 39, 0.96);
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		border-bottom: 0;
+		transition: opacity 0.18s ease, transform 0.18s ease;
+	}
+
+	.flipset-wrap .flipset-shell.has-bottom-bar.is-chrome-hidden:not(.is-present) .flipset-chrome:not(:focus-within) {
+		opacity: 0;
+		transform: translateY(100%);
+		pointer-events: none;
+	}
+
+	/* The "more" menu opens upward from the bar. */
+	.flipset-wrap .flipset-shell.has-bottom-bar .flipset-more-menu {
+		top: auto;
+		bottom: calc(100% + 6px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.flipset-wrap .flipset-shell.has-bottom-bar:not(.is-present) .flipset-chrome {
+			transition: none;
+		}
+	}
+
 	.flipset-password-input,
 	.flipset-password-submit {
 		height: 44px;

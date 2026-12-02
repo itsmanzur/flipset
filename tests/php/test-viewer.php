@@ -94,6 +94,40 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( 'data-view="page"', $invalid );
 	}
 
+	public function test_phone_toolbar_goes_to_the_bottom_by_default() {
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertMatchesRegularExpression( '/class="flipset-shell [^"]*has-bottom-bar/', $html );
+		$this->assertTrue( Flipset_Viewer::bottom_bar() );
+	}
+
+	public function test_mobile_toolbar_filter_keeps_the_toolbar_on_top() {
+		$to_top = function () {
+			return 'top';
+		};
+		add_filter( 'flipset/mobile_toolbar', $to_top );
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		remove_filter( 'flipset/mobile_toolbar', $to_top );
+		$this->assertStringNotContainsString( 'has-bottom-bar', $html );
+	}
+
+	public function test_mobile_toolbar_filter_receives_the_viewer_attributes() {
+		$seen = null;
+		$spy  = function ( $position, $atts ) use ( &$seen ) {
+			$seen = $atts;
+			return $position;
+		};
+		add_filter( 'flipset/mobile_toolbar', $spy, 10, 2 );
+		Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'  => 'https://example.com/a.pdf',
+				'title' => 'Menu',
+			)
+		);
+		remove_filter( 'flipset/mobile_toolbar', $spy, 10 );
+		$this->assertIsArray( $seen );
+		$this->assertSame( 'Menu', $seen['title'] );
+	}
+
 	public function test_mode_attribute_shows_no_upsell_and_add_ons_can_take_over() {
 		$atts = array(
 			'file' => 'https://example.com/book.epub',
