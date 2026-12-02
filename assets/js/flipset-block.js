@@ -29,6 +29,24 @@
 		return isNaN( n ) ? 600 : n;
 	}
 
+	// The core File block holds the address as `href` and the link text as `fileName` (rich text).
+	function isPdfFile( attributes ) {
+		return !! attributes && /.pdf(?:$|[?#])/i.test( String( attributes.href || '' ) );
+	}
+
+	function plainText( html ) {
+		var holder = document.createElement( 'div' );
+		holder.innerHTML = html || '';
+		return ( holder.textContent || '' ).trim();
+	}
+
+	// A File block's link text is usually just the file name: only keep it as a caption when it says more.
+	function captionFrom( attributes ) {
+		var text = plainText( attributes.fileName );
+		var base = decodeURIComponent( String( attributes.href || '' ).split( /[?#]/ )[ 0 ].split( '/' ).pop() || '' ).replace( /.pdf$/i, '' );
+		return text.replace( /.pdf$/i, '' ).toLowerCase() === base.toLowerCase() ? '' : text;
+	}
+
 	function PdfFirstPage( props ) {
 		var canvasRef = useRef( null );
 
@@ -337,6 +355,64 @@
 					  )
 			);
 		},
+
+		// One click from the core File block: the PDF it points at becomes a Flipset viewer.
+		transforms: {
+			from: [
+				{
+					type: 'block',
+					blocks: [ 'core/file' ],
+					isMatch: isPdfFile,
+					transform: function ( attributes ) {
+						return blocks.createBlock( 'flipset/viewer', {
+							file: attributes.href,
+							title: captionFrom( attributes ),
+							download: false !== attributes.showDownloadButton,
+						} );
+					},
+				},
+			],
+		},
+
+		// Three starting points in the inserter and the block switcher.
+		variations: [
+			{
+				name: 'viewer',
+				title: __( 'Flipset Viewer', 'flipset' ),
+				description: __( 'A PDF in the page, one page at a time.', 'flipset' ),
+				icon: 'media-document',
+				isDefault: true,
+				attributes: {},
+				scope: [ 'inserter', 'block', 'transform' ],
+				isActive: function ( blockAttributes ) {
+					return ! blockAttributes.lightbox && 'flip' !== blockAttributes.view;
+				},
+			},
+			{
+				name: 'flipbook',
+				title: __( 'Flipset Flipbook', 'flipset' ),
+				description: __( 'A PDF as a 3D book that turns its pages.', 'flipset' ),
+				icon: 'book-alt',
+				keywords: [ 'book', '3d', 'flip' ],
+				attributes: { view: 'flip' },
+				scope: [ 'inserter', 'block', 'transform' ],
+				isActive: function ( blockAttributes ) {
+					return ! blockAttributes.lightbox && 'flip' === blockAttributes.view;
+				},
+			},
+			{
+				name: 'lightbox-button',
+				title: __( 'Flipset Lightbox Button', 'flipset' ),
+				description: __( 'A button that opens the PDF in a lightbox.', 'flipset' ),
+				icon: 'external',
+				keywords: [ 'popup', 'modal', 'button' ],
+				attributes: { lightbox: 'button' },
+				scope: [ 'inserter', 'block', 'transform' ],
+				isActive: function ( blockAttributes ) {
+					return 'button' === blockAttributes.lightbox;
+				},
+			},
+		],
 
 		save: function () {
 			return null;
