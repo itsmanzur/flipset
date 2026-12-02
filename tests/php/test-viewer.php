@@ -144,6 +144,25 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertFalse( $off );
 	}
 
+	public function test_shortcuts_guide_lists_grouped_keys_and_survives_kses() {
+		$groups = Flipset_Viewer::shortcut_groups();
+		$this->assertCount( 3, $groups );
+		foreach ( $groups as $group ) {
+			$this->assertNotSame( '', $group['title'] );
+			$this->assertNotEmpty( $group['rows'] );
+			foreach ( $group['rows'] as $row ) {
+				$this->assertIsString( $row[0] );
+				$this->assertNotEmpty( $row[1] );
+			}
+		}
+
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertStringContainsString( '<h4 class="flipset-shortcuts-heading">Turn pages</h4>', $html );
+		$this->assertStringContainsString( '<kbd>?</kbd>', $html );
+		$this->assertMatchesRegularExpression( '/aria-labelledby="flipset-shortcuts-title-\d+"/', $html );
+		$this->assertStringContainsString( 'aria-keyshortcuts="?"', $html );
+	}
+
 	public function test_mode_attribute_shows_no_upsell_and_add_ons_can_take_over() {
 		$atts = array(
 			'file' => 'https://example.com/book.epub',

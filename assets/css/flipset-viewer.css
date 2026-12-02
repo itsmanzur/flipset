@@ -1044,6 +1044,30 @@
 	gap: 10px;
 }
 
+.flipset-shortcuts-heading {
+	margin: 14px 0 8px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #8c8f94;
+}
+
+.flipset-shortcuts-heading:first-child {
+	margin-top: 0;
+}
+
+.flipset-shortcut-or {
+	margin: 0 2px;
+	color: #8c8f94;
+	font-size: 11px;
+}
+
+.flipset-shortcut-keys {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
 .flipset-shortcut-row {
 	display: flex;
 	align-items: center;

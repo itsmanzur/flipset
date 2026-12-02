@@ -52,6 +52,41 @@ test.describe( 'Flipset page slider', () => {
 	} );
 } );
 
+test.describe( 'Flipset shortcuts guide', () => {
+	test( '? opens it, Esc closes it and focus goes back to the viewer', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-viewer/' );
+		const viewer = page.locator( '.flipset-viewer' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await viewer.focus();
+
+		const guide = page.locator( '.flipset-shortcuts-modal' );
+		await page.keyboard.press( 'Shift+/' );
+		await expect( guide ).toBeVisible();
+		await expect( guide.locator( '.flipset-shortcuts-heading' ) ).toHaveText( [ 'Turn pages', 'View', 'Tools' ] );
+		await expect( page.locator( '.flipset-modal-close' ).first() ).toBeFocused();
+
+		// Tab has nowhere to go but the close button.
+		await page.keyboard.press( 'Tab' );
+		await expect( page.locator( '.flipset-modal-close' ).first() ).toBeFocused();
+
+		await page.keyboard.press( 'Escape' );
+		await expect( guide ).toBeHidden();
+		await expect( viewer ).toBeFocused();
+	} );
+
+	test( 'the More tools item opens it and focus returns to the menu button', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-viewer/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await page.locator( '.flipset-more' ).click();
+		await page.locator( '.flipset-shortcuts-btn' ).click();
+		const guide = page.locator( '.flipset-shortcuts-modal' );
+		await expect( guide ).toBeVisible();
+		await page.keyboard.press( 'Shift+/' );
+		await expect( guide ).toBeHidden();
+		await expect( page.locator( '.flipset-more' ) ).toBeFocused();
+	} );
+} );
+
 test.describe( 'Flipset viewer on a phone', () => {
 	test.use( { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true } );
 

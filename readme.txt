@@ -200,6 +200,10 @@ No. Rendering happens in the visitor's browser with the PDF.js library bundled i
 
 Use `[flipset file="https://example.com/document.pdf" view="flip"]`, choose "3D FlipBook" in the View setting of the Flipset Viewer block, or switch the view from the More tools menu in the toolbar. On narrow screens (under 640 px) it shows a single page.
 
+= Which keyboard shortcuts does the viewer have? =
+
+Click the viewer (or Tab to it) and press `?` to see the list, or choose "Shortcuts Guide" in the More tools menu. In short: `→` `↓` `J` or Page Down for the next page and `←` `↑` `K` or Page Up for the previous one; `Home` and `End` for the first and last page; `+` and `-` zoom and `0` fits the page or the width; `R` rotates; `D` changes the reading theme; `F` is full screen; `P` is presentation mode (`Space` and `Shift+Space` turn pages there); `/` or `Ctrl+F` (`⌘F` on a Mac) finds text; `H` is the hand tool; `Esc` closes a panel or clears the search. The full table is in `docs/KEYBOARD.md`.
+
 = Can I make a PDF flipbook in WordPress? =
 
 Yes, in the free plugin. Add `view="flip"` to the shortcode, or choose "3D FlipBook" in the block's View setting. You get a page curl, a page-turn sound made in the browser and touch swipe. Narrow screens (under 640 px) show a single page.
@@ -355,6 +359,7 @@ Flipset is developed and maintained by itsmanzur.
 * Improved: on a phone the viewer toolbar sits at the bottom of the viewer, within reach of a thumb, and slides away a few seconds after you start reading so the page gets the whole screen. Tap the page to bring it back. It stays up while a menu, the search box or a side panel is open, and for keyboard users. Prefer the old toolbar on top? `add_filter( 'flipset/mobile_toolbar', function () { return 'top'; } );`
 * New: a page slider under the toolbar for documents of three pages or more. Drag it to scan the document: a small preview of the page and its number follows the handle, and the page turns when you let go. The arrow keys on the slider turn pages at once.
 * New: page labels. When the PDF has its own page numbering (roman numerals for the front matter, "A-1" and so on), the page box and the page announcements use those labels instead of plain counts, and you can type a label such as `iv` or `A-3` in the page box to jump there.
+* Improved: the keyboard shortcuts guide (press `?`) is grouped into Turn pages, View and Tools and now lists every key, including the arrow keys up and down and Space in presentation mode. Focus stays inside the guide and the Share window while they are open, and returns to where you were when they close.
 * Developer: new `flipset/mobile_toolbar` and `flipset/page_scrubber` filters.
 
 = 1.2.0 =

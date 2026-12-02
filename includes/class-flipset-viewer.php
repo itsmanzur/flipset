@@ -652,7 +652,7 @@ class Flipset_Viewer {
 						</button>
 						<?php endif; ?>
 						<?php if ( $shortcuts ) : ?>
-						<button type="button" class="flipset-more-item flipset-shortcuts-btn" role="menuitem" aria-expanded="false">
+						<button type="button" class="flipset-more-item flipset-shortcuts-btn" role="menuitem" aria-haspopup="dialog" aria-keyshortcuts="?">
 							<?php $this->the_icon( 'shortcuts' ); ?>
 							<span><?php esc_html_e( 'Shortcuts Guide', 'flipset' ); ?></span>
 						</button>
@@ -680,69 +680,91 @@ class Flipset_Viewer {
 	}
 
 	/**
+	 * The rows of the keyboard shortcuts panel, in groups.
+	 *
+	 * Each row is a label and a list of alternatives; an alternative is the keys pressed together or in
+	 * turn, shown one <kbd> per key. Keep this in step with the keydown handler in flipset-viewer.js and
+	 * with the table in the readme.
+	 *
+	 * @return array<int, array{title: string, rows: array<int, array{0: string, 1: array<int, string[]>}>}>
+	 */
+	public static function shortcut_groups() {
+		return array(
+			array(
+				'title' => __( 'Turn pages', 'flipset' ),
+				'rows'  => array(
+					array( __( 'Next page', 'flipset' ), array( array( '→' ), array( '↓' ), array( 'J' ), array( 'Page Down' ) ) ),
+					array( __( 'Previous page', 'flipset' ), array( array( '←' ), array( '↑' ), array( 'K' ), array( 'Page Up' ) ) ),
+					array( __( 'First / last page', 'flipset' ), array( array( 'Home', 'End' ) ) ),
+					array( __( 'Next / previous in presentation', 'flipset' ), array( array( 'Space' ), array( 'Shift', 'Space' ) ) ),
+				),
+			),
+			array(
+				'title' => __( 'View', 'flipset' ),
+				'rows'  => array(
+					array( __( 'Zoom in / out', 'flipset' ), array( array( '+', '-' ) ) ),
+					array( __( 'Fit page / fit width', 'flipset' ), array( array( '0' ) ) ),
+					array( __( 'Rotate', 'flipset' ), array( array( 'R' ) ) ),
+					array( __( 'Reading theme (light, dark, sepia)', 'flipset' ), array( array( 'D' ) ) ),
+					array( __( 'Full screen', 'flipset' ), array( array( 'F' ) ) ),
+					array( __( 'Presentation mode', 'flipset' ), array( array( 'P' ) ) ),
+				),
+			),
+			array(
+				'title' => __( 'Tools', 'flipset' ),
+				'rows'  => array(
+					array( __( 'Find in document', 'flipset' ), array( array( '/' ), array( 'Ctrl', 'F' ) ) ),
+					array( __( 'Hand (drag to pan)', 'flipset' ), array( array( 'H' ) ) ),
+					array( __( 'This guide', 'flipset' ), array( array( '?' ) ) ),
+					array( __( 'Close a panel or clear the search', 'flipset' ), array( array( 'Esc' ) ) ),
+				),
+			),
+		);
+	}
+
+	/**
 	 * Modals for keyboard shortcuts and sharing.
 	 *
 	 * @return string
 	 */
 	private function render_modals() {
+		static $count = 0;
+		++$count;
+		$shortcuts_title_id = 'flipset-shortcuts-title-' . $count;
 		ob_start();
 		?>
-		<div class="flipset-modal flipset-shortcuts-modal" hidden role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Keyboard shortcuts', 'flipset' ); ?>">
+		<div class="flipset-modal flipset-shortcuts-modal" hidden role="dialog" aria-modal="true" aria-labelledby="<?php echo esc_attr( $shortcuts_title_id ); ?>">
 			<div class="flipset-modal-backdrop"></div>
 			<div class="flipset-modal-card">
 				<div class="flipset-modal-header">
-					<h3 class="flipset-modal-title"><?php esc_html_e( 'Keyboard Shortcuts', 'flipset' ); ?></h3>
+					<h3 class="flipset-modal-title" id="<?php echo esc_attr( $shortcuts_title_id ); ?>"><?php esc_html_e( 'Keyboard Shortcuts', 'flipset' ); ?></h3>
 					<button type="button" class="flipset-modal-close" aria-label="<?php esc_attr_e( 'Close', 'flipset' ); ?>">
 						<?php $this->the_icon( 'close' ); ?>
 					</button>
 				</div>
 				<div class="flipset-modal-body">
+					<?php foreach ( self::shortcut_groups() as $group ) : ?>
+					<h4 class="flipset-shortcuts-heading"><?php echo esc_html( $group['title'] ); ?></h4>
 					<div class="flipset-shortcuts-grid">
+						<?php foreach ( $group['rows'] as $row ) : ?>
 						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Next / Previous Page', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>→</kbd> <kbd>←</kbd> / <kbd>J</kbd> <kbd>K</kbd></span>
+							<span class="flipset-shortcut-desc"><?php echo esc_html( $row[0] ); ?></span>
+							<span class="flipset-shortcut-keys">
+								<?php foreach ( $row[1] as $i => $alt ) : ?>
+								<?php
+								if ( $i ) {
+									echo '<span class="flipset-shortcut-or">/</span>';
+								}
+								foreach ( $alt as $key ) {
+									echo '<kbd>' . esc_html( $key ) . '</kbd>';
+								}
+								?>
+								<?php endforeach; ?>
+							</span>
 						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Zoom In / Out', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>+</kbd> <kbd>-</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Fit Page / Width', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>0</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Rotate Document', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>R</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Toggle Theme (Dark/Sepia/Light)', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>D</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Find in Document', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>/</kbd> or <kbd>Ctrl+F</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Hand / Pan Tool', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>H</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Full Screen', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>F</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Presentation Mode', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>P</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'First / Last Page', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>Home</kbd> <kbd>End</kbd></span>
-						</div>
-						<div class="flipset-shortcut-row">
-							<span class="flipset-shortcut-desc"><?php esc_html_e( 'Close Overlay / Clear Search', 'flipset' ); ?></span>
-							<span class="flipset-shortcut-keys"><kbd>Esc</kbd></span>
-						</div>
+						<?php endforeach; ?>
 					</div>
+					<?php endforeach; ?>
 				</div>
 			</div>
 		</div>
@@ -903,31 +925,32 @@ class Flipset_Viewer {
 	 */
 	public static function allowed_html() {
 		$g = array(
-			'class'            => true,
-			'id'               => true,
-			'hidden'           => true,
-			'role'             => true,
-			'tabindex'         => true,
-			'title'            => true,
-			'style'            => true,
-			'lang'             => true,
-			'dir'              => true,
-			'data-*'           => true,
-			'aria-label'       => true,
-			'aria-labelledby'  => true,
-			'aria-describedby' => true,
-			'aria-hidden'      => true,
-			'aria-live'        => true,
-			'aria-busy'        => true,
-			'aria-expanded'    => true,
-			'aria-pressed'     => true,
-			'aria-controls'    => true,
-			'aria-haspopup'    => true,
-			'aria-current'     => true,
-			'aria-modal'       => true,
-			'aria-valuemin'    => true,
-			'aria-valuemax'    => true,
-			'aria-valuenow'    => true,
+			'class'             => true,
+			'id'                => true,
+			'hidden'            => true,
+			'role'              => true,
+			'tabindex'          => true,
+			'title'             => true,
+			'style'             => true,
+			'lang'              => true,
+			'dir'               => true,
+			'data-*'            => true,
+			'aria-label'        => true,
+			'aria-labelledby'   => true,
+			'aria-describedby'  => true,
+			'aria-hidden'       => true,
+			'aria-live'         => true,
+			'aria-busy'         => true,
+			'aria-expanded'     => true,
+			'aria-pressed'      => true,
+			'aria-controls'     => true,
+			'aria-haspopup'     => true,
+			'aria-keyshortcuts' => true,
+			'aria-current'      => true,
+			'aria-modal'        => true,
+			'aria-valuemin'     => true,
+			'aria-valuemax'     => true,
+			'aria-valuenow'     => true,
 		);
 
 		$tags = array(
@@ -939,6 +962,7 @@ class Flipset_Viewer {
 			'li'       => array(),
 			'h2'       => array(),
 			'h3'       => array(),
+			'h4'       => array(),
 			'strong'   => array(),
 			'kbd'      => array(),
 			'noscript' => array(),
