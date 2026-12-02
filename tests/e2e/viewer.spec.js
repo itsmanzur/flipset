@@ -262,6 +262,33 @@ test.describe( 'Flipset viewer on a phone', () => {
 	} );
 } );
 
+test.describe( 'Flipset zoom on a touch screen', () => {
+	test.use( { viewport: { width: 700, height: 800 }, hasTouch: true } );
+
+	test( 'a double-tap zooms in and another zooms back to fit; the zoom is remembered', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-multipage/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		const label = page.locator( '.flipset-zoom-label' );
+		await expect( label ).toHaveText( 'Fit page' );
+
+		const box = await page.locator( '.flipset-viewer canvas' ).first().boundingBox();
+		const x = box.x + box.width / 2;
+		const y = box.y + box.height / 2;
+		await page.touchscreen.tap( x, y );
+		await page.touchscreen.tap( x, y );
+		await expect( label ).toHaveText( '200%' );
+
+		await page.reload();
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await expect( page.locator( '.flipset-zoom-label' ) ).toHaveText( '200%' );
+
+		const again = await page.locator( '.flipset-viewer canvas' ).first().boundingBox();
+		await page.touchscreen.tap( again.x + 20, again.y + 20 );
+		await page.touchscreen.tap( again.x + 20, again.y + 20 );
+		await expect( page.locator( '.flipset-zoom-label' ) ).toHaveText( 'Fit page' );
+	} );
+} );
+
 test.describe( 'Flipset viewer on a desktop screen', () => {
 	test( 'the toolbar stays on top and never hides', async ( { page } ) => {
 		await page.goto( '/flipset-e2e-viewer/' );
