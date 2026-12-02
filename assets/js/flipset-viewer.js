@@ -347,6 +347,7 @@
 			viewMode: initialView,
 			tool: 'select',
 			presentation: false,
+			autoflip: false, // The slideshow is playing.
 			slotSize: null,
 		};
 
@@ -389,6 +390,7 @@
 		var panBtn = toolbar ? $( '.flipset-pan', toolbar ) : null;
 		var printBtn = toolbar ? $( '.flipset-print', toolbar ) : null;
 		var presentBtn = toolbar ? $( '.flipset-present', toolbar ) : null;
+		var autoflipBtn = toolbar ? $( '.flipset-autoflip', toolbar ) : null;
 		var fsBtn = toolbar ? $( '.flipset-fs', toolbar ) : null;
 		var moreBtn = toolbar ? $( '.flipset-more', toolbar ) : null;
 		var findInput = toolbar ? $( '.flipset-find-input', toolbar ) : null;
@@ -1920,6 +1922,7 @@
 				flipCtx = beginFlip( state.rtl ? -turn : turn );
 			}
 			var after = function () {
+				autoLastTurn = Date.now(); // A turn by hand restarts the slideshow's wait.
 				persistLocation();
 				if ( changed ) {
 					var currentThumb = $( '.flipset-thumb.is-current', thumbsPanel );
@@ -2085,6 +2088,108 @@
 				}
 			} else if ( isFs() ) {
 				exitFs();
+			}
+		}
+
+		// ----- Auto-flip slideshow ---------------------------------------------
+		// Turns the page every few seconds. It waits while the pointer is over the book, the
+		// reader has zoomed in, a dialog is open, the book is off screen or the tab is hidden,
+		// and a turn by hand restarts the wait. It never starts by itself for a visitor who asks
+		// for reduced motion, who can still press play.
+		var autoSecs = clamp( parseFloat( container.getAttribute( 'data-autoflip' ) ) || 0, 0, 120 );
+		var autoLoop = container.getAttribute( 'data-autoflip-loop' ) === '1';
+		var autoTimer = 0;
+		var autoLastTurn = 0;
+		var autoHover = false;
+		var autoSeen = typeof window.IntersectionObserver !== 'function';
+
+		function autoBlocked() {
+			if ( autoHover || ! autoSeen || document.hidden || flipBusy ) {
+				return true;
+			}
+			if ( state.fitMode === 'none' ) {
+				return true; // Zoomed in by the reader.
+			}
+			return !! ( ( shortcutsModal && ! shortcutsModal.hidden ) || ( shareModal && ! shareModal.hidden ) );
+		}
+
+		function autoAtEnd() {
+			return viewMode() === 'scroll' ? state.page >= state.numPages : visibleNums().indexOf( state.numPages ) !== -1;
+		}
+
+		function autoTick() {
+			if ( ! state.autoflip || ! state.pdf ) {
+				return;
+			}
+			var now = Date.now();
+			if ( autoBlocked() ) {
+				autoLastTurn = now; // Count the full wait again once the reader lets go.
+				return;
+			}
+			if ( now - autoLastTurn < autoSecs * 1000 ) {
+				return;
+			}
+			autoLastTurn = now;
+			if ( autoAtEnd() ) {
+				if ( autoLoop && state.numPages > 1 ) {
+					goTo( 1 );
+				} else {
+					setAutoflip( false, i18n.autoflipDone || 'Slideshow finished' );
+				}
+				return;
+			}
+			nextPage();
+		}
+
+		function setAutoflip( on, message ) {
+			on = !! on && autoSecs > 0;
+			var changed = on !== state.autoflip;
+			state.autoflip = on;
+			window.clearInterval( autoTimer );
+			autoTimer = 0;
+			if ( on ) {
+				autoLastTurn = Date.now();
+				autoTimer = window.setInterval( autoTick, 250 );
+			}
+			if ( autoflipBtn ) {
+				autoflipBtn.classList.toggle( 'is-active', on );
+				autoflipBtn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+			}
+			if ( shell ) {
+				shell.classList.toggle( 'is-autoflip', on );
+			}
+			if ( changed ) {
+				if ( pageLive && message !== '' ) {
+					pageLive.textContent = message || ( on ? ( i18n.autoflipOn || 'Slideshow playing' ) : ( i18n.autoflipPaused || 'Slideshow paused' ) );
+				}
+				dispatchEvent( 'flipset:autoflip', { playing: on, seconds: autoSecs } );
+			}
+		}
+
+		function toggleAutoflip() {
+			if ( autoSecs <= 0 ) {
+				return;
+			}
+			if ( ! state.autoflip && autoAtEnd() && state.numPages > 1 ) {
+				goTo( 1 ); // Play again from the start after it has finished.
+			}
+			setAutoflip( ! state.autoflip );
+		}
+
+		if ( autoSecs > 0 ) {
+			var autoTarget = shell || container;
+			autoTarget.addEventListener( 'pointerenter', function ( e ) {
+				autoHover = e.pointerType === 'mouse';
+			} );
+			autoTarget.addEventListener( 'pointerleave', function () {
+				autoHover = false;
+			} );
+			if ( typeof window.IntersectionObserver === 'function' ) {
+				new window.IntersectionObserver( function ( entries ) {
+					autoSeen = entries.some( function ( entry ) {
+						return entry.isIntersecting;
+					} );
+				}, { threshold: 0.35 } ).observe( autoTarget );
 			}
 		}
 
@@ -2720,7 +2825,11 @@
 				numPages: state.numPages,
 				viewMode: viewMode(),
 			} );
-			return goTo( initialPage(), { silent: true } );
+			return goTo( initialPage(), { silent: true } ).then( function () {
+				if ( autoSecs > 0 && state.numPages > 1 && ! reducedMotion() ) {
+					setAutoflip( true, '' );
+				}
+			} );
 		}
 
 		function initialPage() {
@@ -2944,6 +3053,9 @@
 			presentBtn.addEventListener( 'click', function () {
 				setPresentation( ! state.presentation );
 			} );
+		}
+		if ( autoflipBtn ) {
+			autoflipBtn.addEventListener( 'click', toggleAutoflip );
 		}
 		if ( fsBtn ) {
 			fsBtn.addEventListener( 'click', toggleFullscreen );
@@ -3318,6 +3430,11 @@
 			if ( ( e.key === 'f' || e.key === 'F' ) && ! e.ctrlKey && ! e.metaKey ) {
 				e.preventDefault();
 				toggleFullscreen();
+				return;
+			}
+			if ( ( e.key === 's' || e.key === 'S' ) && ! e.ctrlKey && ! e.metaKey && ! e.altKey && autoSecs > 0 ) {
+				e.preventDefault();
+				toggleAutoflip();
 				return;
 			}
 			if ( ( e.key === 'p' || e.key === 'P' ) && ! e.ctrlKey && ! e.metaKey ) {

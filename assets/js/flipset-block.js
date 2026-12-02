@@ -162,6 +162,25 @@
 								setAttributes( { direction: value } );
 							},
 						} ),
+						el( RangeControl, {
+							label: __( 'Auto-flip every (seconds)', 'flipset' ),
+							help: __( '0 keeps the slideshow off. A visitor who asks for reduced motion has to press play.', 'flipset' ),
+							value: attributes.autoflip || 0,
+							min: 0,
+							max: 60,
+							onChange: function ( value ) {
+								setAttributes( { autoflip: value || 0 } );
+							},
+						} ),
+						attributes.autoflip > 0
+							? el( ToggleControl, {
+								label: __( 'Start over after the last page', 'flipset' ),
+								checked: !! attributes.autoflip_loop,
+								onChange: function ( value ) {
+									setAttributes( { autoflip_loop: value } );
+								},
+							} )
+							: null,
 						el( SelectControl, {
 							label: __( 'Poster mode', 'flipset' ),
 							help: __( 'Show the cover and an Open button; the viewer loads only when a visitor clicks.', 'flipset' ),

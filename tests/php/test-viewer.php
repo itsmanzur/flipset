@@ -137,6 +137,44 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( '"scrubber":"1"', $data );
 	}
 
+	public function test_autoflip_is_off_unless_a_number_is_given() {
+		$this->assertSame( 0.0, Flipset_Viewer::autoflip_seconds( array() ) );
+		$this->assertSame( 0.0, Flipset_Viewer::autoflip_seconds( array( 'autoflip' => 'fast' ) ) );
+		$this->assertSame( 0.0, Flipset_Viewer::autoflip_seconds( array( 'autoflip' => '0' ) ) );
+		$this->assertSame( 5.0, Flipset_Viewer::autoflip_seconds( array( 'autoflip' => '5' ) ) );
+		$this->assertSame( 2.0, Flipset_Viewer::autoflip_seconds( array( 'autoflip' => '0.3' ) ) );
+		$this->assertSame( 120.0, Flipset_Viewer::autoflip_seconds( array( 'autoflip' => '9999' ) ) );
+
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertStringNotContainsString( 'data-autoflip', $html );
+		$this->assertStringNotContainsString( 'flipset-autoflip', $html );
+	}
+
+	public function test_autoflip_prints_its_setting_and_a_menu_item() {
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'          => 'https://example.com/a.pdf',
+				'autoflip'      => '4',
+				'autoflip_loop' => 'true',
+			)
+		);
+		$this->assertStringContainsString( 'data-autoflip="4"', $html );
+		$this->assertStringContainsString( 'data-autoflip-loop="1"', $html );
+		$this->assertStringContainsString( 'flipset-autoflip', $html );
+	}
+
+	public function test_autoflip_can_be_hidden_from_the_toolbar() {
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'     => 'https://example.com/a.pdf',
+				'autoflip' => '4',
+				'hide'     => 'autoflip',
+			)
+		);
+		$this->assertStringNotContainsString( 'data-autoflip', $html );
+		$this->assertStringNotContainsString( 'flipset-autoflip', $html );
+	}
+
 	public function test_direction_defaults_to_auto_and_leaves_the_shell_alone() {
 		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
 		$this->assertStringContainsString( 'data-direction="auto"', $html );

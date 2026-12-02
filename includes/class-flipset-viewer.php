@@ -262,6 +262,8 @@ class Flipset_Viewer {
 				'resume'       => 'true',
 				'poster'       => ! empty( $settings['poster_mode'] ) ? 'true' : 'false',
 				'direction'    => 'auto',
+				'autoflip'     => '',
+				'autoflip_loop' => 'false',
 			),
 			$atts,
 			'flipset'
@@ -273,7 +275,7 @@ class Flipset_Viewer {
 		 * Override resolved shortcode/block attributes (every key of the
 		 * shortcode_atts() list: id, file, width, height, mode, page, title, theme,
 		 * download, print, search, theme_btn, share, shortcuts, presentation,
-		 * fullscreen, loading, hide, hash, view, resume, poster, direction) without replacing the
+		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop) without replacing the
 		 * entire viewer. Runs after defaults are applied and before the
 		 * empty-file check. See docs/HOOKS.md for the value lists.
 		 *
@@ -359,6 +361,11 @@ class Flipset_Viewer {
 
 		$is_lazy   = 'lazy' === strtolower( (string) ( $atts['loading'] ?? 'eager' ) );
 		$direction = self::book_direction( $atts );
+		$autoflip  = self::autoflip_seconds( $atts );
+		$extra     = '';
+		if ( $autoflip > 0 && ! in_array( 'autoflip', self::hide_tokens_of( $atts ), true ) ) {
+			$extra = ' data-autoflip="' . esc_attr( (string) $autoflip ) . '"' . ( $this->att_flag( $atts['autoflip_loop'] ?? '', false ) ? ' data-autoflip-loop="1"' : '' );
+		}
 
 		$branding = '';
 		// Off by default (WordPress.org guideline 10); an administrator opts in under Flipset → Settings.
@@ -387,7 +394,7 @@ class Flipset_Viewer {
 		$poster_html = $poster ? $this->render_poster( $file_src, $title, $atts ) : '';
 
 		$container = sprintf(
-			'<div class="flipset-wrap" style="width:%1$s;" role="region" aria-label="%7$s">%9$s<div class="flipset-shell flipset-theme-%14$s%18$s" style="height:%2$s;"%21$s>%19$s<div class="flipset-chrome" style="display:flex;flex-wrap:nowrap;align-items:center;">%3$s%4$s</div><div id="%5$s" class="flipset-viewer" data-file="%6$s" data-page="%10$s" data-hash="%11$s" data-view="%12$s" data-resume="%13$s" data-theme="%14$s" data-loading="%15$s" data-direction="%22$s"%20$s tabindex="0" role="document" aria-busy="true">%17$s</div>%16$s</div>%8$s</div>',
+			'<div class="flipset-wrap" style="width:%1$s;" role="region" aria-label="%7$s">%9$s<div class="flipset-shell flipset-theme-%14$s%18$s" style="height:%2$s;"%21$s>%19$s<div class="flipset-chrome" style="display:flex;flex-wrap:nowrap;align-items:center;">%3$s%4$s</div><div id="%5$s" class="flipset-viewer" data-file="%6$s" data-page="%10$s" data-hash="%11$s" data-view="%12$s" data-resume="%13$s" data-theme="%14$s" data-loading="%15$s" data-direction="%22$s"%20$s%23$s tabindex="0" role="document" aria-busy="true">%17$s</div>%16$s</div>%8$s</div>',
 			esc_attr( $atts['width'] ),
 			esc_attr( $atts['height'] ),
 			$before,
@@ -409,7 +416,8 @@ class Flipset_Viewer {
 			$poster_html,
 			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : '',
 			'auto' === $direction ? '' : ' dir="' . $direction . '"',
-			$direction
+			$direction,
+			$extra
 		);
 
 		/**
@@ -517,6 +525,7 @@ class Flipset_Viewer {
 		$show_rotate = ! in_array( 'rotate', $hide_list, true );
 		$show_view   = ! in_array( 'view', $hide_list, true );
 		$show_pan    = ! in_array( 'pan', $hide_list, true );
+		$show_auto   = ! in_array( 'autoflip', $hide_list, true ) && self::autoflip_seconds( $atts ) > 0;
 
 		$download   = ! in_array( 'download', $hide_list, true ) && $this->att_flag(
 			$atts['download'] ?? '',
@@ -667,6 +676,12 @@ class Flipset_Viewer {
 							<span><?php esc_html_e( 'Print Document', 'flipset' ); ?></span>
 						</button>
 						<?php endif; ?>
+						<?php if ( $show_auto ) : ?>
+						<button type="button" class="flipset-more-item flipset-autoflip" role="menuitem" aria-pressed="false" aria-keyshortcuts="S">
+							<?php $this->the_icon( 'autoflip' ); ?>
+							<span><?php esc_html_e( 'Auto-flip slideshow', 'flipset' ); ?></span>
+						</button>
+						<?php endif; ?>
 						<?php if ( $present ) : ?>
 						<button type="button" class="flipset-more-item flipset-present" role="menuitem" aria-pressed="false">
 							<?php $this->the_icon( 'present' ); ?>
@@ -719,6 +734,7 @@ class Flipset_Viewer {
 				'rows'  => array(
 					array( __( 'Find in document', 'flipset' ), array( array( '/' ), array( 'Ctrl', 'F' ) ) ),
 					array( __( 'Hand (drag to pan)', 'flipset' ), array( array( 'H' ) ) ),
+					array( __( 'Play or pause the auto-flip slideshow', 'flipset' ), array( array( 'S' ) ) ),
 					array( __( 'This guide', 'flipset' ), array( array( '?' ) ) ),
 					array( __( 'Close a panel or clear the search', 'flipset' ), array( array( 'Esc' ) ) ),
 				),
@@ -885,7 +901,7 @@ class Flipset_Viewer {
 	 * @return string
 	 */
 	public static function sanitize_hide_list( $value ) {
-		$known = array( 'nav', 'zoom', 'fit', 'rotate', 'view', 'pan', 'download', 'print', 'search', 'theme', 'share', 'shortcuts', 'presentation', 'fullscreen' );
+		$known = array( 'nav', 'zoom', 'fit', 'rotate', 'view', 'pan', 'download', 'print', 'search', 'theme', 'share', 'shortcuts', 'presentation', 'fullscreen', 'autoflip' );
 
 		/**
 		 * Filter: flipset/hide_tokens
@@ -1148,6 +1164,7 @@ class Flipset_Viewer {
 			'pan'       => '<path d="M18 11V6a2 2 0 0 0-4 0v5" /><path d="M14 10V4a2 2 0 0 0-4 0v8" /><path d="M10 11V6a2 2 0 0 0-4 0v7" /><path d="M6 13v3a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0" />',
 			'more'      => '<circle cx="12" cy="5" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="12" cy="19" r="1.5" />',
 			'present'   => '<rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />',
+			'autoflip'  => '<polygon points="6 4 20 12 6 20 6 4" />',
 			'theme'     => '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />',
 			'share'     => '<circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />',
 			'shortcuts' => '<circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" />',
@@ -1196,6 +1213,9 @@ class Flipset_Viewer {
 			'select'           => __( 'Text select', 'flipset' ),
 			'more'             => __( 'More tools', 'flipset' ),
 			'present'          => __( 'Presentation', 'flipset' ),
+			'autoflipOn'       => __( 'Slideshow playing', 'flipset' ),
+			'autoflipPaused'   => __( 'Slideshow paused', 'flipset' ),
+			'autoflipDone'     => __( 'Slideshow finished', 'flipset' ),
 			'copied'           => __( 'Link copied!', 'flipset' ),
 			'clickToLoad'      => __( 'Click to load document', 'flipset' ),
 			'retry'            => __( 'Try again', 'flipset' ),
@@ -1302,6 +1322,32 @@ class Flipset_Viewer {
 				'i18n'        => self::viewer_i18n(),
 			)
 		);
+	}
+
+	/**
+	 * Seconds between turns of the auto-flip slideshow, or 0 when it is off.
+	 *
+	 * Anything that is not a number is off; a number is held between 2 and 120 seconds.
+	 *
+	 * @param array $atts Resolved attributes.
+	 * @return float
+	 */
+	public static function autoflip_seconds( $atts = array() ) {
+		$raw = trim( (string) ( $atts['autoflip'] ?? '' ) );
+		if ( '' === $raw || ! is_numeric( $raw ) || (float) $raw <= 0 ) {
+			return 0.0;
+		}
+		return min( 120.0, max( 2.0, round( (float) $raw, 1 ) ) );
+	}
+
+	/**
+	 * The names in an attribute set's comma separated "hide" list.
+	 *
+	 * @param array $atts Resolved attributes.
+	 * @return string[]
+	 */
+	private static function hide_tokens_of( $atts ) {
+		return array_values( array_filter( array_map( 'trim', explode( ',', strtolower( (string) ( $atts['hide'] ?? '' ) ) ) ) ) );
 	}
 
 	/**

@@ -16,6 +16,7 @@ Click the viewer (or Tab to it) so it has focus, then press `?` to open the guid
 | Presentation mode | `P` |
 | Find in document | `/`, `Ctrl` + `F` (`⌘` + `F` on a Mac) |
 | Hand tool (drag to pan) | `H` |
+| Play or pause the auto-flip slideshow (when the embed has one) | `S` |
 | Shortcuts guide | `?` |
 | Close a panel, the guide or presentation mode; clear the search | `Esc` |
 

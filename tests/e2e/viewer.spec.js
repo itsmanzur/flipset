@@ -124,6 +124,46 @@ test.describe( 'Flipset book look', () => {
 	} );
 } );
 
+test.describe( 'Flipset auto-flip slideshow', () => {
+	test( 'turns pages by itself, pauses on S and plays again', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-autoflip/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		const input = page.locator( '.flipset-page-input' );
+		await page.locator( '.flipset-shell' ).scrollIntoViewIfNeeded();
+		await expect( page.locator( '.flipset-shell' ) ).toHaveClass( /is-autoflip/ );
+		await expect( input ).not.toHaveValue( '1', { timeout: 8000 } );
+
+		// The pointer is parked away from the book, so it never counts as hovering.
+		await page.locator( '.flipset-viewer' ).focus();
+		await page.keyboard.press( 's' );
+		await expect( page.locator( '.flipset-shell' ) ).not.toHaveClass( /is-autoflip/ );
+		const held = await input.inputValue();
+		await page.waitForTimeout( 3000 );
+		await expect( input ).toHaveValue( held );
+		await expect( page.locator( '.flipset-page-live' ) ).toHaveText( 'Slideshow paused' );
+
+		await page.keyboard.press( 's' );
+		await expect( page.locator( '.flipset-shell' ) ).toHaveClass( /is-autoflip/ );
+		await expect( input ).not.toHaveValue( held, { timeout: 8000 } );
+	} );
+
+	test( 'does not start on its own when the visitor asks for reduced motion, but can be played', async ( { page } ) => {
+		await page.emulateMedia( { reducedMotion: 'reduce' } );
+		await page.goto( '/flipset-e2e-autoflip/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await page.locator( '.flipset-shell' ).scrollIntoViewIfNeeded();
+		await page.waitForTimeout( 3500 );
+		await expect( page.locator( '.flipset-shell' ) ).not.toHaveClass( /is-autoflip/ );
+		await expect( page.locator( '.flipset-page-input' ) ).toHaveValue( '1' );
+
+		await page.locator( '.flipset-more' ).click();
+		await page.locator( '.flipset-autoflip' ).click();
+		await page.mouse.move( 0, 0 ); // A pointer resting on the book holds the slideshow.
+		await expect( page.locator( '.flipset-autoflip' ) ).toHaveAttribute( 'aria-pressed', 'true' );
+		await expect( page.locator( '.flipset-page-input' ) ).not.toHaveValue( '1', { timeout: 8000 } );
+	} );
+} );
+
 test.describe( 'Flipset load errors', () => {
 	test( 'a missing file says so, and Try again loads it once it is there', async ( { page } ) => {
 		const pdf = fs.readFileSync( path.join( __dirname, '../fixtures/sample.pdf' ) );

@@ -128,7 +128,7 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `title` | Optional caption |
 | `theme` | `light` (default from Settings), `dark`, `sepia` |
 | `view` | `page` (default), `scroll`, `spread`, `flip` (3D flipbook). Anything else falls back to `page`; `spread` and `flip` fall back to `page` in containers narrower than 640px |
-| `download`, `print`, `search`, `share`, `shortcuts`, `presentation`, `fullscreen` | `true` / `false` / `''` (Settings default) |
+| `download`, `print`, `search`, `share`, `shortcuts`, `presentation`, `fullscreen`, `autoflip` | `true` / `false` / `''` (Settings default) |
 | `theme_btn` | `true` / `false` / `''` — the light/dark/sepia toggle button |
 | `hide` | Comma list of controls to hide: `nav`, `zoom`, `fit`, `rotate`, `view`, `pan`, `download`, `print`, `search`, `theme`, `share`, `shortcuts`, `presentation`, `fullscreen` |
 | `loading` | `eager` (default) or `lazy` |
@@ -136,6 +136,8 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `resume` | `true` (default) — remember the last page in `localStorage` |
 | `poster` | `true` / `false`; default from Settings → Poster mode. `true` prints the cover and an Open link and loads PDF.js only on click |
 | `direction` | `auto` (default), `ltr` or `rtl`. `rtl` makes a right-to-left book: first page on the right, page turns, arrow keys, swipes, the page slider, the toolbar and the side panel all mirror. `auto` follows the PDF's own reading direction (its "Direction" viewer preference, `R2L` for most Arabic, Hebrew and manga PDFs) and falls back to left to right |
+| `autoflip` | Seconds between page turns of the auto-flip slideshow, from 2 to 120. Empty or `0` (the default) leaves the slideshow off and hides its menu item. It starts by itself when the book is on screen, unless the visitor asks for reduced motion; they can press play in the More menu or press `S` |
+| `autoflip_loop` | `true` starts again from page 1 after the last page. By default the slideshow stops there |
 
 Return an array. Non-array values are discarded and treated as empty attributes.
 
@@ -469,6 +471,7 @@ These are **not** WordPress hooks. The front-end viewer dispatches bubbling `Cus
 |-------|----------------------|
 | `flipset:ready` | `numPages`, `viewMode` |
 | `flipset:pagechange` | `page`, `numPages` |
+| `flipset:autoflip` | `playing` (boolean), `seconds` |
 | `flipset:zoom` | `zoom`, `fitMode` (`page`, `width` or `none`) |
 | `flipset:search` | `query`, `hitsCount`, `currentHit` (absent when there are no hits) |
 | `flipset:print` | `page`, `pages` (the page numbers actually sent to the print window) |
