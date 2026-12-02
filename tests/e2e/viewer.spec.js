@@ -54,6 +54,52 @@ test.describe( 'Flipset page slider', () => {
 	} );
 } );
 
+test.describe( 'Flipset right-to-left book', () => {
+	test.use( { viewport: { width: 1100, height: 800 } } );
+
+	test( 'mirrors the toolbar, seats the first page at the left and turns with the left arrow', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-rtl/' );
+		const shell = page.locator( '.flipset-shell' );
+		await expect( shell ).toHaveAttribute( 'dir', 'rtl' );
+		await expect( shell ).toHaveClass( /is-rtl/ );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+
+		const sides = await page.evaluate( () => {
+			const x = ( sel ) => document.querySelector( sel ).getBoundingClientRect().left;
+			const v = document.querySelector( '.flipset-viewer' ).getBoundingClientRect();
+			const cover = document.querySelector( '.flipset-page-wrap' ).getBoundingClientRect();
+			return {
+				prevIsRightOfNext: x( '.flipset-prev' ) > x( '.flipset-next' ),
+				coverInLeftHalf: cover.left + cover.width / 2 < v.left + v.width / 2,
+			};
+		} );
+		expect( sides.prevIsRightOfNext ).toBe( true );
+		expect( sides.coverInLeftHalf ).toBe( true );
+
+		await page.locator( '.flipset-viewer' ).focus();
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( page.locator( '.flipset-page-input' ) ).toHaveValue( '1' ); // Right goes back: nothing before page 1.
+		await page.keyboard.press( 'ArrowLeft' );
+		await expect( page.locator( '.flipset-page-input' ) ).toHaveValue( '2' );
+
+		// In the spread, page 2 is the right-hand page.
+		await expect( page.locator( '.flipset-flip-stage' ) ).toHaveCount( 0 );
+		const order = await page.evaluate( () =>
+			[ ...document.querySelectorAll( '.flipset-page-wrap' ) ]
+				.sort( ( a, b ) => a.getBoundingClientRect().left - b.getBoundingClientRect().left )
+				.map( ( el ) => el.getAttribute( 'data-page' ) )
+		);
+		expect( order ).toEqual( [ '3', '2' ] );
+	} );
+
+	test( 'a left-to-right book is unchanged', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-multipage/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await expect( page.locator( '.flipset-shell' ) ).not.toHaveClass( /is-rtl/ );
+		await expect( page.locator( '.flipset-shell' ) ).not.toHaveAttribute( 'dir', /.*/ );
+	} );
+} );
+
 test.describe( 'Flipset load errors', () => {
 	test( 'a missing file says so, and Try again loads it once it is there', async ( { page } ) => {
 		const pdf = fs.readFileSync( path.join( __dirname, '../fixtures/sample.pdf' ) );

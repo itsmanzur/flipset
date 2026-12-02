@@ -131,6 +131,7 @@ https://youtu.be/RGBoQxO4mUM
 * `hide` – comma-separated controls to hide, for example `hide="share,fullscreen"`.
 * `loading` – `lazy` or `eager`. `hash` – `true` or `false` for `#page=` deep links. `resume` – `true` or `false` to remember the last page read.
 * `poster` – `true` shows the cover and an Open button and loads the viewer only on click; `false` turns it off. Leave out to use Flipset → Settings → Poster mode.
+* `direction` – `rtl` for a book that reads right to left (first page on the right, pages turn the other way, toolbar mirrors); `ltr`; or `auto` (the default), which follows the PDF's own reading direction.
 
 Example: `[flipset file="https://example.com/catalogue.pdf" view="flip" theme="dark" height="700px" download="false"]`
 
@@ -359,6 +360,8 @@ Flipset is developed and maintained by itsmanzur.
 * Improved: on a phone the viewer toolbar sits at the bottom of the viewer, within reach of a thumb, and slides away a few seconds after you start reading so the page gets the whole screen. Tap the page to bring it back. It stays up while a menu, the search box or a side panel is open, and for keyboard users. Prefer the old toolbar on top? `add_filter( 'flipset/mobile_toolbar', function () { return 'top'; } );`
 * New: a page slider under the toolbar for documents of three pages or more. Drag it to scan the document: a small preview of the page and its number follows the handle, and the page turns when you let go. The arrow keys on the slider turn pages at once.
 * New: page labels. When the PDF has its own page numbering (roman numerals for the front matter, "A-1" and so on), the page box and the page announcements use those labels instead of plain counts, and you can type a label such as `iv` or `A-3` in the page box to jump there.
+* New: right-to-left books for Arabic, Hebrew, Persian and Urdu. Set `direction="rtl"` on the shortcode, or "Reading direction" in the Flipset Viewer block. The first page sits on the right, the 3D flipbook turns pages from left to right, the left arrow key and a swipe to the right go forward, and the page slider, toolbar and side panel mirror. The default, `auto`, follows the PDF's own reading direction when it has one, so a right-to-left PDF works without any setting.
+* Developer: new `flipset/book_direction` filter and `direction` attribute. `docs/HOOKS.md` lists both.
 * Improved: when a PDF cannot be shown, the viewer now says why and offers a Try again button and a link to open the PDF directly. It tells apart a file that was not found, a file that is not a readable PDF, a refused request (401 or 403), a server error, a connection that could not be made, and a file on another site that blocks embedding. A page that fails to draw gets the same Try again button. Screen readers announce the message.
 * Developer: the `flipset:error` event now carries `stage` (`load` or `render`) and `kind`, so a theme can react to a missing or damaged file.
 * Improved: the keyboard shortcuts guide (press `?`) is grouped into Turn pages, View and Tools and now lists every key, including the arrow keys up and down and Space in presentation mode. Focus stays inside the guide and the Share window while they are open, and returns to where you were when they close.

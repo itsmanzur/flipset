@@ -1739,3 +1739,39 @@
 		bottom: calc(100% - 2px);
 	}
 }
+
+/* ==========================================================================
+   Right-to-left books (assets/js/flipset-viewer.js adds .is-rtl and dir="rtl")
+   The toolbar, side panel and slider mirror; the pages keep their own direction so
+   the text layer lines up with the canvas.
+   ========================================================================== */
+.flipset-shell.is-rtl .flipset-pages {
+	direction: rtl;
+}
+
+.flipset-shell.is-rtl .flipset-page-wrap {
+	direction: ltr;
+}
+
+.flipset-shell.is-rtl .flipset-prev svg,
+.flipset-shell.is-rtl .flipset-next svg {
+	transform: scaleX(-1);
+}
+
+.flipset-shell.is-rtl .flipset-side {
+	border-right: 0;
+	border-left: 1px solid #0a0a0a;
+	box-shadow: -4px 0 16px rgba(0, 0, 0, 0.25);
+}
+
+.flipset-shell.is-rtl .flipset-scrub-input::-webkit-slider-runnable-track {
+	background: linear-gradient(to left, #72aee6 var(--flipset-scrub-fill, 0%), rgba(255, 255, 255, 0.22) var(--flipset-scrub-fill, 0%));
+}
+
+@media (max-width: 580px) {
+	.flipset-shell.is-rtl .flipset-side {
+		left: auto;
+		right: 0;
+		box-shadow: -8px 0 24px rgba(0, 0, 0, 0.5);
+	}
+}

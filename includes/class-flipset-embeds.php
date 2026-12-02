@@ -187,6 +187,7 @@ class Flipset_Embeds {
 			'hash'         => ( isset( $data['hash'] ) && 'false' === (string) $data['hash'] ) ? 'false' : 'true',
 			'resume'       => ( isset( $data['resume'] ) && 'false' === (string) $data['resume'] ) ? 'false' : 'true',
 			'poster'       => Flipset_Viewer::sanitize_flag( $data['poster'] ?? '' ),
+			'direction'    => in_array( $data['direction'] ?? '', array( 'ltr', 'rtl' ), true ) ? $data['direction'] : 'auto',
 			'download'     => Flipset_Viewer::sanitize_flag( $data['download'] ?? '' ),
 			'print'        => Flipset_Viewer::sanitize_flag( $data['print'] ?? '' ),
 			'search'       => Flipset_Viewer::sanitize_flag( $data['search'] ?? '' ),

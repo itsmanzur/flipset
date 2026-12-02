@@ -261,6 +261,7 @@ class Flipset_Viewer {
 				'view'         => 'page',
 				'resume'       => 'true',
 				'poster'       => ! empty( $settings['poster_mode'] ) ? 'true' : 'false',
+				'direction'    => 'auto',
 			),
 			$atts,
 			'flipset'
@@ -272,7 +273,7 @@ class Flipset_Viewer {
 		 * Override resolved shortcode/block attributes (every key of the
 		 * shortcode_atts() list: id, file, width, height, mode, page, title, theme,
 		 * download, print, search, theme_btn, share, shortcuts, presentation,
-		 * fullscreen, loading, hide, hash, view, resume, poster) without replacing the
+		 * fullscreen, loading, hide, hash, view, resume, poster, direction) without replacing the
 		 * entire viewer. Runs after defaults are applied and before the
 		 * empty-file check. See docs/HOOKS.md for the value lists.
 		 *
@@ -356,7 +357,8 @@ class Flipset_Viewer {
 			$initial_theme = 'light';
 		}
 
-		$is_lazy = 'lazy' === strtolower( (string) ( $atts['loading'] ?? 'eager' ) );
+		$is_lazy   = 'lazy' === strtolower( (string) ( $atts['loading'] ?? 'eager' ) );
+		$direction = self::book_direction( $atts );
 
 		$branding = '';
 		// Off by default (WordPress.org guideline 10); an administrator opts in under Flipset → Settings.
@@ -385,7 +387,7 @@ class Flipset_Viewer {
 		$poster_html = $poster ? $this->render_poster( $file_src, $title, $atts ) : '';
 
 		$container = sprintf(
-			'<div class="flipset-wrap" style="width:%1$s;" role="region" aria-label="%7$s">%9$s<div class="flipset-shell flipset-theme-%14$s%18$s" style="height:%2$s;">%19$s<div class="flipset-chrome" style="display:flex;flex-wrap:nowrap;align-items:center;">%3$s%4$s</div><div id="%5$s" class="flipset-viewer" data-file="%6$s" data-page="%10$s" data-hash="%11$s" data-view="%12$s" data-resume="%13$s" data-theme="%14$s" data-loading="%15$s"%20$s tabindex="0" role="document" aria-busy="true">%17$s</div>%16$s</div>%8$s</div>',
+			'<div class="flipset-wrap" style="width:%1$s;" role="region" aria-label="%7$s">%9$s<div class="flipset-shell flipset-theme-%14$s%18$s" style="height:%2$s;"%21$s>%19$s<div class="flipset-chrome" style="display:flex;flex-wrap:nowrap;align-items:center;">%3$s%4$s</div><div id="%5$s" class="flipset-viewer" data-file="%6$s" data-page="%10$s" data-hash="%11$s" data-view="%12$s" data-resume="%13$s" data-theme="%14$s" data-loading="%15$s" data-direction="%22$s"%20$s tabindex="0" role="document" aria-busy="true">%17$s</div>%16$s</div>%8$s</div>',
 			esc_attr( $atts['width'] ),
 			esc_attr( $atts['height'] ),
 			$before,
@@ -403,9 +405,11 @@ class Flipset_Viewer {
 			$is_lazy ? 'lazy' : 'eager',
 			$modals,
 			$noscript,
-			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ),
+			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ) . ( 'rtl' === $direction ? ' is-rtl' : '' ),
 			$poster_html,
-			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : ''
+			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : '',
+			'auto' === $direction ? '' : ' dir="' . $direction . '"',
+			$direction
 		);
 
 		/**
@@ -1298,6 +1302,33 @@ class Flipset_Viewer {
 				'i18n'        => self::viewer_i18n(),
 			)
 		);
+	}
+
+	/**
+	 * Which way the book reads: 'ltr', 'rtl', or 'auto' to follow the PDF's own reading
+	 * direction (the "Direction" viewer preference, which Arabic, Hebrew and manga PDFs usually
+	 * set) and fall back to left to right.
+	 *
+	 * @param array $atts Resolved viewer attributes.
+	 * @return string 'auto', 'ltr' or 'rtl'.
+	 */
+	public static function book_direction( $atts = array() ) {
+		$allowed   = array( 'auto', 'ltr', 'rtl' );
+		$direction = strtolower( (string) ( $atts['direction'] ?? 'auto' ) );
+		if ( ! in_array( $direction, $allowed, true ) ) {
+			$direction = 'auto';
+		}
+		/**
+		 * Filter: flipset/book_direction
+		 *
+		 * Which way a book reads. Page turns, the spread order, the arrow keys, swiping, the
+		 * page slider and the toolbar all follow it.
+		 *
+		 * @param string $direction 'auto' (the PDF decides), 'ltr' or 'rtl'.
+		 * @param array  $atts      Resolved viewer attributes.
+		 */
+		$direction = strtolower( (string) apply_filters( 'flipset/book_direction', $direction, $atts ) );
+		return in_array( $direction, $allowed, true ) ? $direction : 'auto';
 	}
 
 	/**

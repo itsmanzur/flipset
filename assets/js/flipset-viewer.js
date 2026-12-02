@@ -343,6 +343,7 @@
 			thumbCache: {},
 			thumbPromise: {},
 			labels: null, // The PDF's own page labels (i, ii, 1, A-1), or null when it has none worth showing.
+			rtl: false, // A right-to-left book: first page on the right, turns go from left to right.
 			viewMode: initialView,
 			tool: 'select',
 			presentation: false,
@@ -1303,21 +1304,25 @@
 
 		function slotRoles( list ) {
 			var out = { left: null, right: null };
+			// In a right-to-left book the lower page of a spread is on the right.
+			var first = state.rtl ? 'right' : 'left';
+			var second = state.rtl ? 'left' : 'right';
 			if ( list.length >= 2 ) {
-				out.left = list[ 0 ];
-				out.right = list[ 1 ];
+				out[ first ] = list[ 0 ];
+				out[ second ] = list[ 1 ];
 			} else if ( list.length === 1 ) {
+				// The closed book shows its cover on the side away from the spine.
 				if ( list[ 0 ].pageNum === 1 ) {
-					out.right = list[ 0 ];
+					out[ second ] = list[ 0 ];
 				} else {
-					out.left = list[ 0 ];
+					out[ first ] = list[ 0 ];
 				}
 			}
 			return out;
 		}
 
 		// Cover (page 1) sits on the right half and a lone last page on the
-		// left half, like a real closed/ending book.
+		// left half, like a real closed/ending book. A right-to-left book is the mirror image.
 		function applyFlipOffsets() {
 			slots.forEach( function ( s ) {
 				s.wrap.style.marginLeft = '';
@@ -1326,11 +1331,11 @@
 			if ( viewMode() !== 'flip' || slots.length !== 1 || ! state.slotSize ) {
 				return;
 			}
-			if ( slots[ 0 ].pageNum === 1 ) {
-				slots[ 0 ].wrap.style.marginLeft = state.slotSize.w + 'px';
-			} else {
-				slots[ 0 ].wrap.style.marginRight = state.slotSize.w + 'px';
+			var coverSide = slots[ 0 ].pageNum === 1 ? 'marginLeft' : 'marginRight';
+			if ( state.rtl ) {
+				coverSide = coverSide === 'marginLeft' ? 'marginRight' : 'marginLeft';
 			}
+			slots[ 0 ].wrap.style[ coverSide ] = state.slotSize.w + 'px';
 		}
 
 		function snapCanvas( src ) {
@@ -1827,7 +1832,9 @@
 			var mode = viewMode();
 			var flipCtx = null;
 			if ( mode === 'flip' && changed && ! silent && state.fitMode !== 'none' && ! reducedMotion() && ! slotsMatch( visibleNums() ) ) {
-				flipCtx = beginFlip( page > prevPage ? 1 : -1 );
+				// beginFlip() thinks in screen terms: +1 turns the right-hand leaf over to the left.
+				var turn = page > prevPage ? 1 : -1;
+				flipCtx = beginFlip( state.rtl ? -turn : turn );
 			}
 			var after = function () {
 				persistLocation();
@@ -2385,6 +2392,9 @@
 		function showScrubTip( n ) {
 			var tip = scrub.tip;
 			var ratio = state.numPages > 1 ? ( n - 1 ) / ( state.numPages - 1 ) : 0;
+			if ( state.rtl ) {
+				ratio = 1 - ratio; // The slider runs right to left.
+			}
 			var track = scrub.input.getBoundingClientRect();
 			var wrapBox = scrub.wrap.getBoundingClientRect();
 			tip.hidden = false;
@@ -2540,7 +2550,58 @@
 			highlightCurrentThumb();
 		}
 
+		// Reading direction: the embed says 'rtl' or 'ltr', or 'auto' leaves it to the PDF, whose
+		// "Direction" viewer preference is R2L for books that read right to left.
+		function resolveDirection( pdf ) {
+			var want = container.getAttribute( 'data-direction' ) || 'auto';
+			if ( want === 'rtl' || want === 'ltr' ) {
+				return Promise.resolve( want === 'rtl' );
+			}
+			if ( ! pdf || typeof pdf.getViewerPreferences !== 'function' ) {
+				return Promise.resolve( false );
+			}
+			return pdf.getViewerPreferences().then( function ( prefs ) {
+				return !! prefs && prefs.Direction === 'R2L';
+			} ).catch( function () {
+				return false;
+			} );
+		}
+
+		function applyDirection( rtl ) {
+			state.rtl = !! rtl;
+			if ( ! shell ) {
+				return;
+			}
+			shell.classList.toggle( 'is-rtl', state.rtl );
+			if ( state.rtl ) {
+				shell.setAttribute( 'dir', 'rtl' );
+				// The buttons name their arrow key in the tooltip.
+				[ prevBtn, nextBtn ].forEach( function ( btn ) {
+					if ( btn && btn.title ) {
+						btn.title = btn.title.replace( '←', '\u0000' ).replace( '→', '←' ).replace( '\u0000', '→' );
+					}
+				} );
+				// The guide lists the arrow keys for a book that reads left to right.
+				if ( shortcutsModal ) {
+					$$( 'kbd', shortcutsModal ).forEach( function ( key ) {
+						if ( key.textContent === '→' ) {
+							key.textContent = '←';
+						} else if ( key.textContent === '←' ) {
+							key.textContent = '→';
+						}
+					} );
+				}
+			}
+		}
+
 		function afterDocumentReady( pdf ) {
+			return resolveDirection( pdf ).then( function ( rtl ) {
+				applyDirection( rtl );
+				return documentReady( pdf );
+			} );
+		}
+
+		function documentReady( pdf ) {
 			state.pdf = pdf;
 			state.numPages = pdf.numPages || 1;
 			updateToolbar();
@@ -3087,7 +3148,8 @@
 				var absX = Math.abs( dx );
 				var absY = Math.abs( dy );
 				if ( absX >= 35 && absX > absY * 1.15 ) {
-					if ( dx < 0 ) {
+					// Swiping left turns forward in a book that reads left to right, right in one that reads right to left.
+					if ( ( dx < 0 ) !== state.rtl ) {
 						nextPage();
 					} else {
 						prevPage();
@@ -3195,10 +3257,10 @@
 			} else if ( e.key === 'PageUp' || e.key === 'k' || e.key === 'K' ) {
 				e.preventDefault();
 				prevPage();
-			} else if ( e.key === 'ArrowLeft' || ( mode !== 'scroll' && e.key === 'ArrowUp' ) ) {
+			} else if ( e.key === ( state.rtl ? 'ArrowRight' : 'ArrowLeft' ) || ( mode !== 'scroll' && e.key === 'ArrowUp' ) ) {
 				e.preventDefault();
 				prevPage();
-			} else if ( e.key === 'ArrowRight' || ( mode !== 'scroll' && e.key === 'ArrowDown' ) ) {
+			} else if ( e.key === ( state.rtl ? 'ArrowLeft' : 'ArrowRight' ) || ( mode !== 'scroll' && e.key === 'ArrowDown' ) ) {
 				e.preventDefault();
 				nextPage();
 			} else if ( e.key === '+' || e.key === '=' ) {

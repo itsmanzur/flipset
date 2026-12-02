@@ -52,6 +52,10 @@
 		"poster": {
 			"type": "string",
 			"default": ""
+		},
+		"direction": {
+			"type": "string",
+			"default": "auto"
 		}
 	},
 	"supports": {

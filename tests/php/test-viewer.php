@@ -137,6 +137,57 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( '"scrubber":"1"', $data );
 	}
 
+	public function test_direction_defaults_to_auto_and_leaves_the_shell_alone() {
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertStringContainsString( 'data-direction="auto"', $html );
+		$this->assertStringNotContainsString( 'is-rtl', $html );
+		$this->assertDoesNotMatchRegularExpression( '/class="flipset-shell[^>]*\sdir=/', $html );
+	}
+
+	public function test_rtl_direction_mirrors_the_shell_from_the_first_paint() {
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'      => 'https://example.com/a.pdf',
+				'direction' => 'rtl',
+			)
+		);
+		$this->assertStringContainsString( 'data-direction="rtl"', $html );
+		$this->assertMatchesRegularExpression( '/class="flipset-shell [^"]*is-rtl[^>]*\sdir="rtl"/', $html );
+	}
+
+	public function test_invalid_direction_falls_back_to_auto() {
+		$this->assertSame( 'auto', Flipset_Viewer::book_direction( array( 'direction' => 'sideways' ) ) );
+		$this->assertSame( 'ltr', Flipset_Viewer::book_direction( array( 'direction' => 'LTR' ) ) );
+	}
+
+	public function test_book_direction_filter_can_make_every_book_rtl() {
+		$all_rtl = function () {
+			return 'rtl';
+		};
+		add_filter( 'flipset/book_direction', $all_rtl );
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		remove_filter( 'flipset/book_direction', $all_rtl );
+		$this->assertStringContainsString( 'data-direction="rtl"', $html );
+
+		$junk = function () {
+			return 'upside-down';
+		};
+		add_filter( 'flipset/book_direction', $junk );
+		$this->assertSame( 'auto', Flipset_Viewer::book_direction() );
+		remove_filter( 'flipset/book_direction', $junk );
+	}
+
+	public function test_saved_embed_keeps_a_valid_direction_only() {
+		$id = Flipset_Embeds::save(
+			array(
+				'file'      => 'https://example.com/a.pdf',
+				'direction' => 'rtl',
+			)
+		);
+		$this->assertNotWPError( $id );
+		$this->assertSame( 'rtl', Flipset_Embeds::get( $id )['direction'] );
+	}
+
 	public function test_page_scrubber_filter_turns_the_slider_off() {
 		add_filter( 'flipset/page_scrubber', '__return_false' );
 		$off = Flipset_Viewer::page_scrubber();

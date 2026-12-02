@@ -150,6 +150,19 @@
 							},
 						} ),
 						el( SelectControl, {
+							label: __( 'Reading direction', 'flipset' ),
+							help: __( 'Right to left puts the first page on the right and turns pages the other way, for Arabic, Hebrew, Persian and Urdu books. Automatic follows the PDF.', 'flipset' ),
+							value: 'rtl' === attributes.direction || 'ltr' === attributes.direction ? attributes.direction : 'auto',
+							options: [
+								{ label: __( 'Automatic (follow the PDF)', 'flipset' ), value: 'auto' },
+								{ label: __( 'Left to right', 'flipset' ), value: 'ltr' },
+								{ label: __( 'Right to left', 'flipset' ), value: 'rtl' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { direction: value } );
+							},
+						} ),
+						el( SelectControl, {
 							label: __( 'Poster mode', 'flipset' ),
 							help: __( 'Show the cover and an Open button; the viewer loads only when a visitor clicks.', 'flipset' ),
 							value: 'true' === attributes.poster || 'false' === attributes.poster ? attributes.poster : '',

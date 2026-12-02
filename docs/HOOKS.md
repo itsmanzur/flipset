@@ -135,6 +135,7 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `hash` | `true` (default) — sync `#page=N` in the URL |
 | `resume` | `true` (default) — remember the last page in `localStorage` |
 | `poster` | `true` / `false`; default from Settings → Poster mode. `true` prints the cover and an Open link and loads PDF.js only on click |
+| `direction` | `auto` (default), `ltr` or `rtl`. `rtl` makes a right-to-left book: first page on the right, page turns, arrow keys, swipes, the page slider, the toolbar and the side panel all mirror. `auto` follows the PDF's own reading direction (its "Direction" viewer preference, `R2L` for most Arabic, Hebrew and manga PDFs) and falls back to left to right |
 
 Return an array. Non-array values are discarded and treated as empty attributes.
 
@@ -380,6 +381,29 @@ Where the viewer toolbar sits on a phone (a screen up to 720px wide). The defaul
 // Keep the toolbar on top for one document.
 add_filter( 'flipset/mobile_toolbar', function ( $position, $atts ) {
 	return 'Price list' === $atts['title'] ? 'top' : $position;
+}, 10, 2 );
+```
+
+---
+
+## `flipset/book_direction`
+
+**Type:** filter
+**Fired from:** `Flipset_Viewer::book_direction()` in `includes/class-flipset-viewer.php`
+
+Which way a book reads, after the `direction` attribute is read. `'rtl'` puts the first page on the right, turns pages from left to right, swaps the left and right arrow keys and swipes, runs the page slider right to left and mirrors the toolbar and side panel. `'auto'` (the default) lets the PDF decide through its "Direction" viewer preference and otherwise reads left to right. Anything other than `auto`, `ltr` or `rtl` is treated as `auto`.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$direction` | `string` | `'auto'`, `'ltr'` or `'rtl'` |
+| `$atts` | `array` | Resolved viewer attributes |
+
+```php
+// Every book on an Arabic site reads right to left, unless the embed says otherwise.
+add_filter( 'flipset/book_direction', function ( $direction, $atts ) {
+	return 'auto' === $direction ? 'rtl' : $direction;
 }, 10, 2 );
 ```
 
