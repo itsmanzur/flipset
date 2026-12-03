@@ -766,7 +766,7 @@ class Flipset_Viewer {
 					array( __( 'Zoom in / out', 'flipset' ), array( array( '+', '-' ) ) ),
 					array( __( 'Fit page / fit width', 'flipset' ), array( array( '0' ) ) ),
 					array( __( 'Rotate', 'flipset' ), array( array( 'R' ) ) ),
-					array( __( 'Reading theme (light, dark, sepia)', 'flipset' ), array( array( 'D' ) ) ),
+					array( __( 'Reading theme (light, dark, sepia, high contrast)', 'flipset' ), array( array( 'D' ) ) ),
 					array( __( 'Full screen', 'flipset' ), array( array( 'F' ) ) ),
 					array( __( 'Presentation mode', 'flipset' ), array( array( 'P' ) ) ),
 				),
@@ -1734,7 +1734,7 @@ class Flipset_Viewer {
 	}
 
 	/**
-	 * The reading theme: 'light', 'dark', 'sepia' or 'auto', which follows the visitor's
+	 * The reading theme: 'light', 'dark', 'sepia', 'contrast' or 'auto', which follows the visitor's
 	 * light or dark preference. An empty value means the site setting.
 	 *
 	 * @param mixed $value    Value from the embed.
@@ -1746,7 +1746,7 @@ class Flipset_Viewer {
 		if ( '' === $value ) {
 			$value = strtolower( (string) ( $settings['default_theme'] ?? 'light' ) );
 		}
-		return in_array( $value, array( 'light', 'dark', 'sepia', 'auto' ), true ) ? $value : 'light';
+		return in_array( $value, array( 'light', 'dark', 'sepia', 'contrast', 'auto' ), true ) ? $value : 'light';
 	}
 
 	/**

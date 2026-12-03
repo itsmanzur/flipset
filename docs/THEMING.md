@@ -30,6 +30,24 @@ body.is-dark .flipset-shell {
 }
 ```
 
+## High contrast
+
+`theme="contrast"` (or **Default theme → High contrast**) is white on black, with yellow for hover, focus and switched-on buttons. The pages of the document are not recoloured. It sets the viewer variables and the accent itself, so it wins over the toolbar style and over an accent colour. To change it, use the same selector:
+
+```css
+.flipset-wrap .flipset-shell.flipset-theme-contrast {
+	--flipset-accent: #00e5ff;
+	--flipset-accent-light: #00e5ff;
+	--flipset-toolbar-hover-bg: #00e5ff;
+	--flipset-toolbar-active-bg: #00e5ff;
+	--flipset-menu-hover-bg: #00e5ff;
+}
+```
+
+## Windows contrast themes
+
+When the visitor uses a Windows contrast theme (`forced-colors: active`), the browser replaces every colour with theirs, whatever theme or accent you picked, and Flipset adds the edges and highlights that colour alone used to show. Rules of your own should use system colours (`CanvasText`, `Highlight`) inside `@media (forced-colors: active)`.
+
 ## Which selector to use
 
 | You want | Selector |
@@ -37,6 +55,7 @@ body.is-dark .flipset-shell {
 | Every viewer | `.flipset-shell` |
 | Light or glass toolbars | `.flipset-shell.flipset-toolbar-light`, `.flipset-shell.flipset-toolbar-glass` |
 | The dark or sepia reading theme | `.flipset-shell.flipset-theme-dark`, `.flipset-shell.flipset-theme-sepia` |
+| The high contrast theme | `.flipset-wrap .flipset-shell.flipset-theme-contrast` |
 | The auto theme | `.flipset-shell.flipset-theme-auto`, inside `@media (prefers-color-scheme: dark)` for its dark side |
 | The document library | `.flipset-library` |
 

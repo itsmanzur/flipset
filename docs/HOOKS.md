@@ -130,12 +130,12 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `mode` | `pdf` (default). Reserved for add-ons: read it in `flipset/pre_render_viewer` to render something other than a PDF |
 | `page` | Start page, default `1` |
 | `title` | Optional caption |
-| `theme` | `light`, `dark`, `sepia` or `auto` (dark for visitors whose device asks for dark); `''` or left out uses Settings → Default theme. A theme the visitor picks with the toggle wins over it |
+| `theme` | `light`, `dark`, `sepia`, `contrast` or `auto` (dark for visitors whose device asks for dark); `''` or left out uses Settings → Default theme. A theme the visitor picks with the toggle wins over it |
 | `accent` | Accent colour for this viewer, `#rgb` or `#rrggbb`, with or without `#`; `''` (default) uses the site colour |
 | `toolbar` | `dark`, `light` or `glass`; `''` (default) uses Settings → Toolbar style. The colours behind each style are CSS custom properties, see [THEMING.md](THEMING.md) |
 | `view` | `page` (default), `scroll`, `spread`, `flip` (3D flipbook). Anything else falls back to `page`; `spread` and `flip` fall back to `page` in containers narrower than 640px |
 | `download`, `print`, `search`, `share`, `shortcuts`, `presentation`, `fullscreen`, `autoflip` | `true` / `false` / `''` (Settings default) |
-| `theme_btn` | `true` / `false` / `''` — the light/dark/sepia toggle button |
+| `theme_btn` | `true` / `false` / `''` — the reading theme toggle button |
 | `hide` | Comma list of controls to hide: `nav`, `zoom`, `fit`, `rotate`, `view`, `pan`, `download`, `print`, `search`, `theme`, `share`, `shortcuts`, `presentation`, `fullscreen` |
 | `loading` | `eager` (default) or `lazy` |
 | `hash` | `true` (default) — sync `#page=N` in the URL |
@@ -212,7 +212,7 @@ add_filter( 'flipset/pre_render_viewer', function ( $output, $atts ) {
 **Type:** action
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
-Fires only on the free PDF path (skipped when `pre_render_viewer` short-circuits). Echo markup; it is captured and inserted into `.flipset-chrome` **before** the free toolbar. Free already ships its own light / dark / sepia theme button (`theme_btn`); do not add a second one.
+Fires only on the free PDF path (skipped when `pre_render_viewer` short-circuits). Echo markup; it is captured and inserted into `.flipset-chrome` **before** the free toolbar. Free already ships its own reading theme button (`theme_btn`); do not add a second one.
 
 **Parameters**
 

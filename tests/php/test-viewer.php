@@ -873,6 +873,23 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertSame( 'auto', $clean['default_theme'] );
 	}
 
+	public function test_high_contrast_is_a_reading_theme() {
+		delete_option( 'flipset_settings' );
+		$this->assertSame( 'contrast', Flipset_Viewer::reading_theme( 'contrast' ) );
+
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'  => 'https://example.com/a.pdf',
+				'theme' => 'contrast',
+			)
+		);
+		$this->assertStringContainsString( 'flipset-theme-contrast', $html );
+		$this->assertStringContainsString( 'data-theme="contrast"', $html );
+
+		$clean = Flipset::instance()->admin->sanitize_settings( array( 'default_theme' => 'contrast' ) );
+		$this->assertSame( 'contrast', $clean['default_theme'] );
+	}
+
 	public function test_one_viewer_can_have_its_own_accent() {
 		delete_option( 'flipset_settings' );
 		$base = array( 'file' => 'https://example.com/a.pdf' );

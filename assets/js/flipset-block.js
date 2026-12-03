@@ -229,6 +229,7 @@
 								{ label: __( 'Light', 'flipset' ), value: 'light' },
 								{ label: __( 'Dark', 'flipset' ), value: 'dark' },
 								{ label: __( 'Sepia', 'flipset' ), value: 'sepia' },
+								{ label: __( 'High contrast', 'flipset' ), value: 'contrast' },
 								{ label: __( 'Auto', 'flipset' ), value: 'auto' },
 							],
 							onChange: function ( value ) {

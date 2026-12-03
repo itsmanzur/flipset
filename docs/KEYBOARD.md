@@ -11,7 +11,7 @@ Click the viewer (or Tab to it) so it has focus, then press `?` to open the guid
 | Zoom in / out | `+` (or `=`), `-` |
 | Fit page / fit width | `0` |
 | Rotate | `R` |
-| Reading theme (light, dark, sepia) | `D` |
+| Reading theme (light, dark, sepia, high contrast) | `D` |
 | Full screen | `F` |
 | Presentation mode | `P` |
 | Find in document | `/`, `Ctrl` + `F` (`⌘` + `F` on a Mac) |

@@ -65,7 +65,7 @@ https://youtu.be/RGBoQxO4mUM
 * Paste a direct `.pdf` link on its own line to embed it. PDF attachment pages can show the viewer too (a setting).
 * Zoom, fit page or width, rotate, find with match count, page thumbnails, document outline, hand tool, fullscreen, presentation mode, print and download.
 * Selectable text and working links inside the PDF; password-protected PDFs ask for the password.
-* Light, dark and sepia reading themes.
+* Light, dark, sepia and high contrast reading themes, and support for Windows contrast themes.
 * Start page, `#page=4` deep links and last-page resume on the visitor's device.
 * Poster mode: show the cover and an Open button; PDF.js (about 1.5 MB) and the PDF load only on click. Per embed (`poster="true"`) or as a site default.
 * Show or hide download, print, search, share and other controls per embed or site-wide.
@@ -128,7 +128,7 @@ https://youtu.be/RGBoQxO4mUM
 * `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
 * `ratio` – a fixed shape such as `16:9`, `4:3` or `3:4` in place of `height`. `max_height` – the tallest the viewer may get, for example `80vh`. The viewer never gets shorter than 280px.
 * `align` – `wide` or `full`, where your theme supports wide layouts. `sticky="true"` keeps the toolbar on screen while the page scrolls past a tall viewer.
-* `theme` – `light`, `dark`, `sepia`, or `auto`, which shows the dark theme to visitors whose device asks for dark. Leave out to use the site setting.
+* `theme` – `light`, `dark`, `sepia`, `contrast` (white on black with yellow highlights), or `auto`, which shows the dark theme to visitors whose device asks for dark. Leave out to use the site setting.
 * `accent` – an accent colour for this viewer only, for example `accent="#b32d2e"`.
 * `toolbar` – `dark`, `light` or `glass`: the look of the toolbar and its panels. Leave out to use Flipset → Settings → Toolbar style.
 * `download`, `print`, `search`, `share`, `fullscreen`, `presentation`, `shortcuts`, `theme_btn` – `true` or `false`; leave out to use the site setting.
@@ -380,6 +380,8 @@ Flipset is developed and maintained by itsmanzur.
 * New: sizing controls. Give a viewer a shape with `ratio="16:9"` (or "Shape" in the block) so it stays in proportion on every screen, cap it with `max_height="80vh"`, widen a shortcode with `align="wide"` or `align="full"`, and add `sticky="true"` to keep the toolbar in view while the page scrolls past a tall viewer. The WordPress admin bar is allowed for; a theme with its own fixed header can set `--flipset-sticky-top`.
 * New: an Auto reading theme that follows the visitor's light or dark preference. Pick it under Flipset → Settings, in the block or with `theme="auto"`. And each viewer can have its own accent colour with `accent="#b32d2e"` or "Accent colour" in the block. The block also gains a "Reading theme" control.
 * Fixed: a viewer no longer saves its theme in the visitor's browser just by being shown, which let the first theme seen override every other viewer. Only a theme the visitor picks is remembered now; a choice made before this update has to be made once more.
+* New: a High contrast reading theme, white on black with yellow for hover, focus and switched-on buttons. Pick it under Flipset → Settings, in the block or with `theme="contrast"`; visitors also reach it with the theme button.
+* Fixed: in Windows contrast themes (forced colours) the page's hidden text layer was painted over the page, and the page slider disappeared. The text layer now stays invisible, the slider is drawn in the visitor's colours, switched-on buttons and the current thumbnail are highlighted, and filled buttons get an edge.
 * Developer: new `flipset/book_direction` filter and `direction` attribute. `docs/HOOKS.md` lists both.
 * Improved: when a PDF cannot be shown, the viewer now says why and offers a Try again button and a link to open the PDF directly. It tells apart a file that was not found, a file that is not a readable PDF, a refused request (401 or 403), a server error, a connection that could not be made, and a file on another site that blocks embedding. A page that fails to draw gets the same Try again button. Screen readers announce the message.
 * Developer: the `flipset:error` event now carries `stage` (`load` or `render`) and `kind`, so a theme can react to a missing or damaged file.

@@ -185,14 +185,19 @@
 	gap: 10px;
 }
 
-/* Four reading themes in one row. */
+/* All the reading themes in one row. */
 .fa-field--theme .fa-theme-pills {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .flipset-settings-wrap .flipset-theme-pill {
 	position: relative;
 	cursor: pointer;
+}
+
+.fa-field--theme .flipset-theme-pill .flipset-pill-box {
+	box-sizing: border-box;
+	height: 100%;
 }
 
 .flipset-settings-wrap .flipset-pill-box {
@@ -264,6 +269,15 @@
 .fa-swatch--sepia {
 	background: #f4ecd8;
 	color: #5b4636;
+}
+
+.fa-swatch--contrast {
+	background: #000;
+	color: #ffe500;
+}
+
+.fa-swatch--contrast i {
+	opacity: 1;
 }
 
 .fa-swatch--auto {

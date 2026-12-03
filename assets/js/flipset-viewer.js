@@ -487,7 +487,7 @@
 		var sharePageCheck = shareModal ? $( '.flipset-share-page-check', shareModal ) : null;
 		var shareCurrPage = shareModal ? $( '.flipset-share-curr-page', shareModal ) : null;
 
-		var THEMES = [ 'light', 'dark', 'sepia' ];
+		var THEMES = [ 'light', 'dark', 'sepia', 'contrast' ];
 		// 'auto' is not a theme of its own: the stylesheet follows the visitor's light or dark preference.
 		var SKINS = THEMES.concat( 'auto' );
 		// Written only when the visitor picks a theme, so an embed's own theme holds until then.

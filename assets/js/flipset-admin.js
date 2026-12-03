@@ -1073,7 +1073,7 @@
 				shell.style.height = height || '520px';
 
 				var theme = getSelectedTheme();
-				[ 'light', 'dark', 'sepia' ].forEach( function ( tName ) {
+				[ 'light', 'dark', 'sepia', 'contrast', 'auto' ].forEach( function ( tName ) {
 					shell.classList.remove( 'flipset-theme-' + tName );
 				} );
 				shell.classList.add( 'flipset-theme-' + theme );

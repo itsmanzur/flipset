@@ -564,7 +564,7 @@ class Flipset_Admin {
 
 		$flag_defaults = $this->flag_defaults();
 
-		$valid_themes = array( 'light', 'dark', 'sepia', 'auto' );
+		$valid_themes = array( 'light', 'dark', 'sepia', 'contrast', 'auto' );
 		$theme        = isset( $input['default_theme'] ) && in_array( $input['default_theme'], $valid_themes, true )
 			? $input['default_theme']
 			: ( $existing['default_theme'] ?? 'light' );
@@ -1451,10 +1451,11 @@ class Flipset_Admin {
 
 		if ( 'theme' === $field['type'] ) {
 			$themes = array(
-				'light' => array( __( 'Light', 'flipset' ), '☀️' ),
-				'dark'  => array( __( 'Dark Mode', 'flipset' ), '🌙' ),
-				'sepia' => array( __( 'Sepia (Warm)', 'flipset' ), '☕' ),
-				'auto'  => array( __( 'Auto', 'flipset' ), '🌓' ),
+				'light'    => array( __( 'Light', 'flipset' ), '☀️' ),
+				'dark'     => array( __( 'Dark Mode', 'flipset' ), '🌙' ),
+				'sepia'    => array( __( 'Sepia (Warm)', 'flipset' ), '☕' ),
+				'contrast' => array( __( 'High contrast', 'flipset' ), '◐' ),
+				'auto'     => array( __( 'Auto', 'flipset' ), '🌓' ),
 			);
 			?>
 			<div class="flipset-theme-pills fa-theme-pills" role="radiogroup" aria-labelledby="<?php echo esc_attr( $id . '-label' ); ?>"<?php echo '' !== $described ? ' aria-describedby="' . esc_attr( $described ) . '"' : ''; ?>>
@@ -1620,7 +1621,7 @@ class Flipset_Admin {
 	 * @param string $file   PDF URL.
 	 * @param string $width  CSS width.
 	 * @param string $height CSS height.
-	 * @param string $theme  light|dark|sepia.
+	 * @param string $theme  light|dark|sepia|contrast|auto.
 	 * @return string
 	 */
 	private function render_settings_preview_viewer( $file, $width, $height, $theme ) {
@@ -1667,7 +1668,7 @@ class Flipset_Admin {
 		$raw_width  = isset( $_POST['width'] ) ? sanitize_text_field( wp_unslash( $_POST['width'] ) ) : '';
 		$raw_height = isset( $_POST['height'] ) ? sanitize_text_field( wp_unslash( $_POST['height'] ) ) : '';
 		$raw_theme  = isset( $_POST['theme'] ) ? sanitize_key( wp_unslash( $_POST['theme'] ) ) : 'light';
-		$theme      = in_array( $raw_theme, array( 'light', 'dark', 'sepia' ), true ) ? $raw_theme : 'light';
+		$theme      = Flipset_Viewer::reading_theme( $raw_theme );
 
 		wp_send_json_success(
 			array(
@@ -2203,6 +2204,13 @@ class Flipset_Admin {
 												<span class="flipset-pill-box">
 													<span class="flipset-pill-icon">☕</span>
 													<span class="flipset-pill-label"><?php esc_html_e( 'Sepia (Warm)', 'flipset' ); ?></span>
+												</span>
+											</label>
+											<label class="flipset-theme-pill flipset-theme-pill-contrast">
+												<input type="radio" name="flipset_b_theme" value="contrast" <?php checked( $default_theme, 'contrast' ); ?> />
+												<span class="flipset-pill-box">
+													<span class="flipset-pill-icon">◐</span>
+													<span class="flipset-pill-label"><?php esc_html_e( 'High contrast', 'flipset' ); ?></span>
 												</span>
 											</label>
 											<label class="flipset-theme-pill flipset-theme-pill-auto">

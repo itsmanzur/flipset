@@ -1253,9 +1253,10 @@
 	}
 }
 
-/* No dark shimmer before the script starts: these two styles keep their own background. */
+/* No dark shimmer before the script starts: these styles keep their own background. */
 .flipset-shell.flipset-toolbar-light .flipset-viewer[aria-busy="true"]:not([data-flipset-bound]),
-.flipset-shell.flipset-toolbar-glass .flipset-viewer[aria-busy="true"]:not([data-flipset-bound]) {
+.flipset-shell.flipset-toolbar-glass .flipset-viewer[aria-busy="true"]:not([data-flipset-bound]),
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-viewer[aria-busy="true"]:not([data-flipset-bound]) {
 	background: var(--flipset-viewer-bg, transparent);
 	animation: none;
 }
@@ -1264,6 +1265,132 @@
 	-webkit-backdrop-filter: blur(14px) saturate(1.4);
 	backdrop-filter: blur(14px) saturate(1.4);
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ===================================================================
+   High contrast theme: white on black, yellow for hover, focus and anything
+   switched on. Pages are left as they are. It sets the same variables as the toolbar styles and wins over them.
+   ========================================================================== */
+.flipset-wrap .flipset-shell.flipset-theme-contrast {
+	--flipset-shell-bg: #000;
+	--flipset-shell-border: #fff;
+	--flipset-viewer-bg: #000;
+	--flipset-viewer-color: #fff;
+	--flipset-viewer-error: #ffb3b3;
+	--flipset-toolbar-bg: #000;
+	--flipset-toolbar-color: #fff;
+	--flipset-toolbar-muted: #fff;
+	--flipset-toolbar-border: #fff;
+	--flipset-toolbar-divider: #fff;
+	--flipset-toolbar-hover-bg: #ffe500;
+	--flipset-toolbar-hover-color: #000;
+	--flipset-toolbar-active-bg: #ffe500;
+	--flipset-toolbar-field-bg: #000;
+	--flipset-toolbar-field-color: #fff;
+	--flipset-toolbar-field-border: #fff;
+	--flipset-menu-bg: #000;
+	--flipset-menu-color: #fff;
+	--flipset-menu-border: #fff;
+	--flipset-menu-hover-bg: #ffe500;
+	--flipset-menu-hover-color: #000;
+	--flipset-panel-bg: #000;
+	--flipset-panel-color: #fff;
+	--flipset-panel-border: #fff;
+	--flipset-panel-hover-bg: #333;
+	--flipset-panel-hover-color: #fff;
+	--flipset-scrub-track: #8a8a8a;
+	--flipset-scrub-thumb: #fff;
+	--flipset-accent: #ffe500;
+	--flipset-accent-hover: #fff;
+	--flipset-accent-contrast: #000;
+	--flipset-accent-light: #ffe500;
+	background: var(--flipset-shell-bg);
+	border: 2px solid var(--flipset-shell-border);
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-chrome {
+	background: var(--flipset-toolbar-bg);
+	border-color: var(--flipset-toolbar-border);
+	color: var(--flipset-toolbar-color);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-panel {
+	background: var(--flipset-panel-bg);
+	border-color: var(--flipset-panel-border);
+	color: var(--flipset-panel-color);
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-toolbar button.flipset-btn[aria-expanded="true"] {
+	background: var(--flipset-toolbar-active-bg) !important;
+	color: var(--flipset-toolbar-hover-color) !important;
+}
+
+/* Dialogs, the side panel and the password prompt have colours of their own. */
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-modal-card,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-side {
+	border: 2px solid #fff;
+	background: #000;
+	color: #fff;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-modal-header,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-side-head,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-shortcut-row {
+	border-color: #fff;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-modal-title,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-side-title,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-shortcuts-heading,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-shortcut-desc,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-share-page-option {
+	color: #fff;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-shortcut-keys kbd,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-share-input,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-password-input,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-share-item {
+	border: 1px solid #fff;
+	background: #000;
+	color: #fff;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-share-item:hover,
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-share-item:focus-visible {
+	border-color: var(--flipset-accent);
+	background: var(--flipset-accent);
+	color: var(--flipset-accent-contrast);
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-share-page-check {
+	accent-color: var(--flipset-accent);
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast :focus-visible {
+	outline: 3px solid var(--flipset-accent-light);
+	outline-offset: 1px;
+}
+
+/* Their own focus rules sit inside the box, where the outline above would be clipped. */
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-viewer:focus-visible {
+	outline-offset: -3px;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-poster-open:focus-visible {
+	outline-offset: -6px;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-poster-open {
+	color: #fff;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-thumb.is-current {
+	border-color: var(--flipset-accent-light);
+	outline: 2px solid var(--flipset-accent-light);
+	outline-offset: -4px;
 }
 
 /* ==========================================================================
@@ -2358,4 +2485,104 @@ html.flipset-lightbox-open body {
 	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.3;
+}
+
+/* ===================================================================
+   Windows contrast themes (forced colours). The browser swaps in the visitor's
+   own palette, which hides anything drawn with a background or a shadow alone.
+   ========================================================================== */
+@media (forced-colors: active) {
+	/* The text layer is invisible text over the page. Forced colours would paint it,
+	   with a block behind every line, on top of the page itself. */
+	.flipset-text-layer,
+	.flipset-annotation-layer {
+		forced-color-adjust: none;
+	}
+
+	.flipset-text-layer span.flipset-hl {
+		outline: 2px solid Highlight;
+	}
+
+	/* Switched-on buttons and open panels were shown by a tint only. */
+	.flipset-wrap .flipset-toolbar button.flipset-btn.is-active,
+	.flipset-wrap .flipset-toolbar button.flipset-btn[aria-pressed="true"],
+	.flipset-wrap .flipset-toolbar button.flipset-btn[aria-expanded="true"],
+	.flipset-wrap button.flipset-more-item[aria-pressed="true"] {
+		forced-color-adjust: none;
+		background: Highlight !important;
+		color: HighlightText !important;
+	}
+
+	.flipset-wrap .flipset-toolbar button.flipset-btn:not(:disabled):hover,
+	.flipset-wrap .flipset-toolbar a.flipset-btn:hover,
+	.flipset-wrap .flipset-more-item:hover,
+	.flipset-wrap .flipset-toc-item:hover,
+	.flipset-wrap .flipset-thumb:hover {
+		outline: 1px solid Highlight;
+		outline-offset: -1px;
+	}
+
+	.flipset-wrap .flipset-btn:focus-visible,
+	.flipset-wrap .flipset-more-item:focus-visible,
+	.flipset-wrap .flipset-toc-item:focus-visible,
+	.flipset-wrap .flipset-thumb:focus-visible,
+	.flipset-wrap .flipset-share-input:focus-visible {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+
+	.flipset-wrap .flipset-thumb.is-current {
+		border: 3px solid Highlight;
+	}
+
+	/* Buttons that are only a filled shape need an edge. */
+	.flipset-wrap .flipset-poster-btn,
+	.flipset-wrap .flipset-share-copy,
+	.flipset-wrap .flipset-cors-btn,
+	.flipset-wrap .flipset-lazy-btn,
+	.flipset-wrap .flipset-password-submit,
+	.flipset-lightbox-wrap .flipset-lightbox-button,
+	.flipset-lightbox-close {
+		border: 1px solid ButtonText !important;
+	}
+
+	/* The page slider is all backgrounds: draw it in the visitor's colours. */
+	.flipset-scrub-input {
+		forced-color-adjust: none;
+	}
+
+	.flipset-scrub-input:focus-visible {
+		outline-color: Highlight;
+	}
+
+	/* Read part filled, the rest an empty outline. */
+	.flipset-scrub-input::-webkit-slider-runnable-track {
+		box-sizing: border-box;
+		height: 6px;
+		border: 1px solid CanvasText;
+		background: linear-gradient(to right, Highlight var(--flipset-scrub-fill, 0%), Canvas var(--flipset-scrub-fill, 0%));
+	}
+
+	.flipset-shell.is-rtl .flipset-scrub-input::-webkit-slider-runnable-track {
+		background: linear-gradient(to left, Highlight var(--flipset-scrub-fill, 0%), Canvas var(--flipset-scrub-fill, 0%));
+	}
+
+	.flipset-scrub-input::-webkit-slider-thumb {
+		border: 2px solid Canvas;
+		background: CanvasText;
+	}
+
+	.flipset-scrub-input::-moz-range-track {
+		border: 1px solid CanvasText;
+		background: Canvas;
+	}
+
+	.flipset-scrub-input::-moz-range-progress {
+		background: Highlight;
+	}
+
+	.flipset-scrub-input::-moz-range-thumb {
+		border: 2px solid Canvas;
+		background: CanvasText;
+	}
 }
