@@ -794,4 +794,63 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertSame( 'dark', $clean['toolbar_style'] );
 		$this->assertSame( '', $admin->sanitize_settings( array( 'accent_color' => '' ) )['accent_color'] );
 	}
+
+	public function test_ratio_and_alignment_are_sanitized() {
+		$this->assertSame( '16 / 9', Flipset_Viewer::sanitize_ratio( '16:9' ) );
+		$this->assertSame( '3 / 4', Flipset_Viewer::sanitize_ratio( ' 3 / 4 ' ) );
+		$this->assertSame( '1 / 1.414', Flipset_Viewer::sanitize_ratio( '1:1.414' ) );
+		foreach ( array( '', '16', '16x9', '0:1', '1:0', '6:1', '1:6', '16:9;color:red', 'calc(1):2', null ) as $bad ) {
+			$this->assertSame( '', Flipset_Viewer::sanitize_ratio( $bad ) );
+		}
+
+		$this->assertSame( 'full', Flipset_Viewer::sanitize_align( ' FULL ' ) );
+		$this->assertSame( '', Flipset_Viewer::sanitize_align( 'left' ) );
+	}
+
+	public function test_sizing_attributes_shape_the_viewer() {
+		$base = array( 'file' => 'https://example.com/a.pdf' );
+
+		$html = Flipset::instance()->viewer->render_shortcode( $base );
+		$this->assertStringContainsString( 'height:600px', $html );
+		$this->assertStringNotContainsString( 'has-ratio', $html );
+		$this->assertStringNotContainsString( 'has-sticky-toolbar', $html );
+
+		$html = Flipset::instance()->viewer->render_shortcode(
+			$base + array(
+				'ratio'      => '16:9',
+				'max_height' => '80vh',
+				'sticky'     => 'true',
+			)
+		);
+		$this->assertStringContainsString( 'aspect-ratio:16 / 9', $html );
+		$this->assertStringContainsString( 'max-height:80vh', $html );
+		$this->assertStringNotContainsString( 'height:600px', $html );
+		$this->assertStringContainsString( 'has-ratio', $html );
+		$this->assertStringContainsString( 'has-sticky-toolbar', $html );
+
+		$html = Flipset::instance()->viewer->render_shortcode( $base + array( 'max_height' => 'url(x)' ) );
+		$this->assertStringNotContainsString( 'max-height', $html );
+	}
+
+	public function test_aligned_viewer_leaves_its_width_to_the_theme() {
+		$base = array( 'file' => 'https://example.com/a.pdf' );
+
+		$html = Flipset::instance()->viewer->render_shortcode( $base + array( 'align' => 'wide' ) );
+		$this->assertStringContainsString( 'flipset-wrap alignwide', $html );
+		$this->assertStringNotContainsString( 'width:100%', $html );
+
+		$html = Flipset::instance()->viewer->render_shortcode(
+			$base + array(
+				'align'    => 'full',
+				'sticky'   => 'true',
+				'lightbox' => 'button',
+			)
+		);
+		$this->assertStringNotContainsString( 'alignfull', $html );
+		$this->assertStringNotContainsString( 'has-sticky-toolbar', $html );
+
+		// The block puts the class on its own wrapper only.
+		$html = do_blocks( '<!-- wp:flipset/viewer {"file":"https://example.com/a.pdf","align":"full"} /-->' );
+		$this->assertSame( 1, substr_count( $html, 'alignfull' ) );
+	}
 }

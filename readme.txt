@@ -126,6 +126,8 @@ https://youtu.be/RGBoQxO4mUM
 * `view` – `page` (default), `scroll`, `spread` or `flip` (3D flipbook).
 * `page` – start page (default `1`). `title` – caption for the viewer, also used as its accessible name.
 * `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
+* `ratio` – a fixed shape such as `16:9`, `4:3` or `3:4` in place of `height`. `max_height` – the tallest the viewer may get, for example `80vh`. The viewer never gets shorter than 280px.
+* `align` – `wide` or `full`, where your theme supports wide layouts. `sticky="true"` keeps the toolbar on screen while the page scrolls past a tall viewer.
 * `theme` – `light`, `dark` or `sepia`.
 * `toolbar` – `dark`, `light` or `glass`: the look of the toolbar and its panels. Leave out to use Flipset → Settings → Toolbar style.
 * `download`, `print`, `search`, `share`, `fullscreen`, `presentation`, `shortcuts`, `theme_btn` – `true` or `false`; leave out to use the site setting.
@@ -374,6 +376,7 @@ Flipset is developed and maintained by itsmanzur.
 * New: Flipset remembers how far you zoomed in on this device, per PDF, the way it remembers the last page. Turn "Remember last page" off (`resume="false"`) to stop both. Books with an auto-flip slideshow always start fitted.
 * New: your own accent colour and three toolbar styles. Pick a colour under Flipset → Settings and the buttons, progress bar, page slider, focus outlines and document library follow it, with hover and text colours worked out for you. Choose a dark (as before), light or glass toolbar for the whole site, or per viewer with `toolbar="light"` or "Toolbar style" in the block.
 * Developer: every viewer colour is now a CSS custom property (`--flipset-accent`, `--flipset-toolbar-bg` and so on), listed in `docs/THEMING.md`. The document library no longer declares `--flipset-accent` on itself, so a value set on `:root` reaches it too.
+* New: sizing controls. Give a viewer a shape with `ratio="16:9"` (or "Shape" in the block) so it stays in proportion on every screen, cap it with `max_height="80vh"`, widen a shortcode with `align="wide"` or `align="full"`, and add `sticky="true"` to keep the toolbar in view while the page scrolls past a tall viewer. The WordPress admin bar is allowed for; a theme with its own fixed header can set `--flipset-sticky-top`.
 * Developer: new `flipset/book_direction` filter and `direction` attribute. `docs/HOOKS.md` lists both.
 * Improved: when a PDF cannot be shown, the viewer now says why and offers a Try again button and a link to open the PDF directly. It tells apart a file that was not found, a file that is not a readable PDF, a refused request (401 or 403), a server error, a connection that could not be made, and a file on another site that blocks embedding. A page that fails to draw gets the same Try again button. Screen readers announce the message.
 * Developer: the `flipset:error` event now carries `stage` (`load` or `render`) and `kind`, so a theme can react to a missing or damaged file.

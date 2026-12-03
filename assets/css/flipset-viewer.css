@@ -1,6 +1,19 @@
-.flipset-wrap {
+.flipset-wrap:where(:not(.alignwide):not(.alignfull)) {
 	margin: 1.5em 0;
 	max-width: 100%;
+}
+
+/* Aligned viewers leave width and side margins to the theme. */
+.flipset-wrap:where(.alignwide, .alignfull) {
+	margin-top: 1.5em;
+	margin-bottom: 1.5em;
+}
+
+.flipset-wrap.alignfull .flipset-shell,
+.flipset-block.alignfull .flipset-shell {
+	border-right: 0;
+	border-left: 0;
+	border-radius: 0;
 }
 
 .flipset-wrap *,
@@ -23,6 +36,8 @@
 .flipset-shell:-webkit-full-screen {
 	width: 100% !important;
 	height: 100% !important;
+	max-height: none !important;
+	aspect-ratio: auto !important;
 	border: 0;
 	border-radius: 0;
 }
@@ -239,6 +254,53 @@
 .flipset-viewer:focus-visible {
 	outline: 2px solid var(--flipset-accent-light, var(--flipset-accent, #72aee6));
 	outline-offset: -2px;
+}
+
+/* A viewer sized by its shape: the page area takes what the toolbar leaves. */
+.flipset-shell.has-ratio {
+	/* A set width: a maximum height then trims the shape instead of narrowing the viewer. */
+	width: 100%;
+}
+
+.flipset-shell.has-ratio .flipset-viewer {
+	flex-basis: 0;
+}
+
+/* Sticky toolbar. "clip" keeps the rounded corners without turning the shell into a scroll box. */
+.flipset-shell.has-sticky-toolbar {
+	overflow: visible;
+	overflow: clip;
+	--flipset-stick: var(--flipset-sticky-top, 0px);
+}
+
+.admin-bar .flipset-shell.has-sticky-toolbar {
+	--flipset-stick: var(--flipset-sticky-top, 32px);
+}
+
+@media (max-width: 782px) {
+	.admin-bar .flipset-shell.has-sticky-toolbar {
+		--flipset-stick: var(--flipset-sticky-top, 46px);
+	}
+}
+
+/* The admin bar scrolls away with the page on the narrowest screens. */
+@media (max-width: 600px) {
+	.admin-bar .flipset-shell.has-sticky-toolbar {
+		--flipset-stick: var(--flipset-sticky-top, 0px);
+	}
+}
+
+/* On a phone the bar at the bottom is always within reach already, so only a toolbar on top sticks there. */
+.flipset-wrap .flipset-shell.has-sticky-toolbar:not(.has-bottom-bar):not(.is-present):not(:fullscreen) .flipset-chrome {
+	position: sticky;
+	top: var(--flipset-stick);
+}
+
+@media (min-width: 721px) {
+	.flipset-wrap .flipset-shell.has-sticky-toolbar.has-bottom-bar:not(.is-present):not(:fullscreen) .flipset-chrome {
+		position: sticky;
+		top: var(--flipset-stick);
+	}
 }
 
 .flipset-caption {
@@ -765,6 +827,10 @@
 	.flipset-wrap .flipset-shell {
 		height: min(85dvh, 100svh - 4rem) !important;
 		max-height: 85dvh;
+	}
+
+	.flipset-wrap .flipset-shell.has-ratio {
+		height: auto !important;
 	}
 
 	.flipset-wrap .flipset-chrome {
@@ -2160,6 +2226,8 @@ html.flipset-lightbox-open body {
 .flipset-lightbox-panel .flipset-shell {
 	flex: 1 1 auto;
 	height: auto !important;
+	max-height: none !important;
+	aspect-ratio: auto !important;
 	min-height: 0;
 	border-radius: 0;
 }

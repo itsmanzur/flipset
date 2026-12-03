@@ -65,6 +65,18 @@
 			"type": "string",
 			"default": ""
 		},
+		"ratio": {
+			"type": "string",
+			"default": ""
+		},
+		"max_height": {
+			"type": "string",
+			"default": ""
+		},
+		"sticky": {
+			"type": "boolean",
+			"default": false
+		},
 		"toolbar": {
 			"type": "string",
 			"default": ""

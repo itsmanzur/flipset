@@ -77,6 +77,16 @@ Defaults are those of the dark toolbar with the light reading theme.
 | `--flipset-toolbar-field-color` | `#f0f0f1` | Text in the fields |
 | `--flipset-toolbar-field-border` | `rgba(255, 255, 255, 0.16)` | Field borders |
 
+With `sticky="true"` the toolbar stops at the top of the window, or under the WordPress admin bar. A theme with its own fixed header sets the distance:
+
+```css
+.flipset-shell {
+	--flipset-sticky-top: 80px;
+}
+```
+
+This replaces the allowance for the admin bar too. `--flipset-stick` is worked out by the stylesheet; do not override it.
+
 ## More tools menu
 
 | Variable | Default | Used for |

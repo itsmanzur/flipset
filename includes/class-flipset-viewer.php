@@ -42,6 +42,7 @@ class Flipset_Viewer {
 	 */
 	public function init() {
 		add_shortcode( 'flipset', array( $this, 'render_shortcode' ) );
+		add_filter( 'safe_style_css', array( __CLASS__, 'allow_aspect_ratio' ) );
 		add_action( 'wp_head', array( $this, 'print_resource_hints' ), 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_head_styles' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_link_lightbox' ) );
@@ -269,6 +270,10 @@ class Flipset_Viewer {
 				'lightbox'      => '',
 				'label'         => '',
 				'toolbar'       => '',
+				'ratio'         => '',
+				'max_height'    => '',
+				'align'         => '',
+				'sticky'        => 'false',
 				'autoflip_loop' => 'false',
 			),
 			$atts,
@@ -281,7 +286,7 @@ class Flipset_Viewer {
 		 * Override resolved shortcode/block attributes (every key of the
 		 * shortcode_atts() list: id, file, width, height, mode, page, title, theme,
 		 * download, print, search, theme_btn, share, shortcuts, presentation,
-		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label, toolbar) without replacing the
+		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label, toolbar, ratio, max_height, align, sticky) without replacing the
 		 * entire viewer. Runs after defaults are applied and before the
 		 * empty-file check. See docs/HOOKS.md for the value lists.
 		 *
@@ -294,8 +299,11 @@ class Flipset_Viewer {
 
 		// width and height end up in an inline style attribute: allow only a
 		// number with a CSS length unit, never free text.
-		$atts['width']  = self::sanitize_dimension( $atts['width'] ?? '', self::sanitize_dimension( $settings['default_width'] ?? '', '100%' ) );
-		$atts['height'] = self::sanitize_dimension( $atts['height'] ?? '', self::sanitize_dimension( $settings['default_height'] ?? '', '600px' ) );
+		$atts['width']      = self::sanitize_dimension( $atts['width'] ?? '', self::sanitize_dimension( $settings['default_width'] ?? '', '100%' ) );
+		$atts['height']     = self::sanitize_dimension( $atts['height'] ?? '', self::sanitize_dimension( $settings['default_height'] ?? '', '600px' ) );
+		$atts['ratio']      = self::sanitize_ratio( $atts['ratio'] ?? '' );
+		$atts['max_height'] = self::sanitize_dimension( $atts['max_height'] ?? '', '' );
+		$atts['align']      = self::sanitize_align( $atts['align'] ?? '' );
 
 		// Only http(s) and site-relative addresses may reach the page, whatever
 		// filter, builder or saved embed supplied them.
@@ -401,10 +409,15 @@ class Flipset_Viewer {
 
 		$poster_html = $poster ? $this->render_poster( $file_src, $title, $atts ) : '';
 
+		// A lightbox fills its dialog, so page alignment and a sticky toolbar do not apply there.
+		$align  = $lightbox ? '' : $atts['align'];
+		$sticky = ! $lightbox && $this->att_flag( $atts['sticky'] ?? '', false );
+
 		$container = sprintf(
-			'<div class="flipset-wrap" style="width:%1$s;" role="region" aria-label="%7$s">%9$s<div class="flipset-shell flipset-theme-%14$s%18$s" style="height:%2$s;"%21$s>%19$s<div class="flipset-chrome" style="display:flex;flex-wrap:nowrap;align-items:center;">%3$s%4$s</div><div id="%5$s" class="flipset-viewer" data-file="%6$s" data-page="%10$s" data-hash="%11$s" data-view="%12$s" data-resume="%13$s" data-theme="%14$s" data-loading="%15$s" data-direction="%22$s"%20$s%23$s tabindex="0" role="document" aria-busy="true">%17$s</div>%16$s</div>%8$s</div>',
-			esc_attr( $atts['width'] ),
-			esc_attr( $atts['height'] ),
+			'<div class="flipset-wrap%24$s"%1$s role="region" aria-label="%7$s">%9$s<div class="flipset-shell flipset-theme-%14$s%18$s" style="%2$s"%21$s>%19$s<div class="flipset-chrome" style="display:flex;flex-wrap:nowrap;align-items:center;">%3$s%4$s</div><div id="%5$s" class="flipset-viewer" data-file="%6$s" data-page="%10$s" data-hash="%11$s" data-view="%12$s" data-resume="%13$s" data-theme="%14$s" data-loading="%15$s" data-direction="%22$s"%20$s%23$s tabindex="0" role="document" aria-busy="true">%17$s</div>%16$s</div>%8$s</div>',
+			// An aligned viewer takes its width from the theme's wide or full layout.
+			'' === $align ? ' style="width:' . esc_attr( $atts['width'] ) . ';"' : '',
+			esc_attr( self::shell_style( $atts ) ),
 			$before,
 			$toolbar,
 			esc_attr( $instance_id ),
@@ -420,12 +433,13 @@ class Flipset_Viewer {
 			$is_lazy ? 'lazy' : 'eager',
 			$modals,
 			$noscript,
-			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ) . ( 'rtl' === $direction ? ' is-rtl' : '' ) . self::toolbar_class( $atts ),
+			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ) . ( 'rtl' === $direction ? ' is-rtl' : '' ) . self::toolbar_class( $atts ) . self::size_classes( $atts ) . ( $sticky ? ' has-sticky-toolbar' : '' ),
 			$poster_html,
 			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : ( $lightbox ? ' data-flipset-defer="1" data-flipset-lightbox="1"' : '' ),
 			'auto' === $direction ? '' : ' dir="' . $direction . '"',
 			$direction,
-			$extra
+			$extra,
+			'' === $align ? '' : ' align' . $align
 		);
 
 		if ( $lightbox ) {
@@ -923,6 +937,74 @@ class Flipset_Viewer {
 			return $value;
 		}
 		return (string) $fallback;
+	}
+
+	/**
+	 * An aspect ratio such as "16:9" or "3/4", as CSS writes it. Anything else, and ratios
+	 * more extreme than 5 to 1 either way, give an empty string.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string For example "16 / 9".
+	 */
+	public static function sanitize_ratio( $value ) {
+		if ( ! preg_match( '#^\s*(\d{1,5}(?:\.\d{1,4})?)\s*[:/]\s*(\d{1,5}(?:\.\d{1,4})?)\s*$#', (string) $value, $m ) ) {
+			return '';
+		}
+		$width  = (float) $m[1];
+		$height = (float) $m[2];
+		if ( $width <= 0 || $height <= 0 || $width / $height > 5 || $height / $width > 5 ) {
+			return '';
+		}
+		return $m[1] . ' / ' . $m[2];
+	}
+
+	/**
+	 * Page alignment: 'wide', 'full' or an empty string.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function sanitize_align( $value ) {
+		$value = strtolower( trim( (string) $value ) );
+		return in_array( $value, array( 'wide', 'full' ), true ) ? $value : '';
+	}
+
+	/**
+	 * The inline style that sizes the viewer. A ratio takes the place of the height.
+	 *
+	 * @param array $atts Attributes with sanitized height, ratio and max_height.
+	 * @return string
+	 */
+	public static function shell_style( $atts ) {
+		$ratio = (string) ( $atts['ratio'] ?? '' );
+		$style = '' !== $ratio ? 'aspect-ratio:' . $ratio . ';height:auto;' : 'height:' . ( $atts['height'] ?? '600px' ) . ';';
+		if ( '' !== (string) ( $atts['max_height'] ?? '' ) ) {
+			$style .= 'max-height:' . $atts['max_height'] . ';';
+		}
+		return $style;
+	}
+
+	/**
+	 * Shell classes that go with the sizing attributes.
+	 *
+	 * @param array $atts Attributes with a sanitized ratio.
+	 * @return string Empty, or classes with a leading space.
+	 */
+	public static function size_classes( $atts ) {
+		return '' !== (string) ( $atts['ratio'] ?? '' ) ? ' has-ratio' : '';
+	}
+
+	/**
+	 * Let inline aspect-ratio through wp_kses() on WordPress older than 6.2.
+	 *
+	 * @param string[] $properties Allowed CSS properties.
+	 * @return string[]
+	 */
+	public static function allow_aspect_ratio( $properties ) {
+		if ( ! in_array( 'aspect-ratio', $properties, true ) ) {
+			$properties[] = 'aspect-ratio';
+		}
+		return $properties;
 	}
 
 	/**

@@ -127,14 +127,52 @@
 								setAttributes( { width: value } );
 							},
 						} ),
-						el( RangeControl, {
-							label: __( 'Height (px)', 'flipset' ),
-							value: heightPx,
-							min: 280,
-							max: 1200,
-							step: 20,
+						el( SelectControl, {
+							label: __( 'Shape', 'flipset' ),
+							help: __( 'A fixed shape keeps the viewer in proportion on every screen. It never gets shorter than 280px.', 'flipset' ),
+							value: attributes.ratio || '',
+							options: [
+								{ label: __( 'Fixed height', 'flipset' ), value: '' },
+								{ label: __( 'Widescreen 16:9', 'flipset' ), value: '16:9' },
+								{ label: __( 'Landscape 4:3', 'flipset' ), value: '4:3' },
+								{ label: __( 'Square 1:1', 'flipset' ), value: '1:1' },
+								{ label: __( 'Portrait 3:4', 'flipset' ), value: '3:4' },
+								{ label: __( 'A4 page', 'flipset' ), value: '210:297' },
+							].concat(
+								attributes.ratio && [ '16:9', '4:3', '1:1', '3:4', '210:297' ].indexOf( attributes.ratio ) < 0
+									? [ { label: attributes.ratio, value: attributes.ratio } ]
+									: []
+							),
 							onChange: function ( value ) {
-								setAttributes( { height: String( value ) + 'px' } );
+								setAttributes( { ratio: value } );
+							},
+						} ),
+						attributes.ratio
+							? null
+							: el( RangeControl, {
+								label: __( 'Height (px)', 'flipset' ),
+								value: heightPx,
+								min: 280,
+								max: 1200,
+								step: 20,
+								onChange: function ( value ) {
+									setAttributes( { height: String( value ) + 'px' } );
+								},
+							} ),
+						el( TextControl, {
+							label: __( 'Maximum height', 'flipset' ),
+							help: __( 'Optional, for example 80vh or 900px.', 'flipset' ),
+							value: attributes.max_height || '',
+							onChange: function ( value ) {
+								setAttributes( { max_height: value } );
+							},
+						} ),
+						el( ToggleControl, {
+							label: __( 'Sticky toolbar', 'flipset' ),
+							help: __( 'Keeps the toolbar on screen while the page scrolls past a tall viewer.', 'flipset' ),
+							checked: !! attributes.sticky,
+							onChange: function ( value ) {
+								setAttributes( { sticky: value } );
 							},
 						} ),
 						el( TextControl, {

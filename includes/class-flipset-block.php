@@ -207,6 +207,9 @@ class Flipset_Block {
 			$attributes = $block->parsed_block['attrs'];
 		}
 
+		// The block wrapper below already carries the wide or full alignment.
+		unset( $attributes['align'] );
+
 		$html = Flipset::instance()->viewer->render_shortcode( $attributes );
 		if ( function_exists( 'get_block_wrapper_attributes' ) ) {
 			$html = '<div ' . get_block_wrapper_attributes( array( 'class' => 'flipset-block' ) ) . '>' . $html . '</div>';

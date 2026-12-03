@@ -123,6 +123,10 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `id` | Saved embed ID (`flipset_embed` post) or `''` |
 | `file` | PDF URL (required) |
 | `width`, `height` | CSS size; defaults from Settings (`100%` / `600px`) |
+| `ratio` | Shape of the viewer as `W:H` or `W/H`, from 1:5 to 5:1; replaces `height`. Empty by default. Passed on as CSS `aspect-ratio` (`16 / 9`) |
+| `max_height` | CSS size the viewer may not exceed. It never gets shorter than 280px |
+| `align` | `wide`, `full` or `''`. Adds the theme's `alignwide` / `alignfull` class and drops `width`. Ignored for a lightbox; the block aligns its own wrapper |
+| `sticky` | `true` keeps the toolbar on screen while the page scrolls past the viewer. Phones with the bottom toolbar and lightboxes are not affected |
 | `mode` | `pdf` (default). Reserved for add-ons: read it in `flipset/pre_render_viewer` to render something other than a PDF |
 | `page` | Start page, default `1` |
 | `title` | Optional caption |
