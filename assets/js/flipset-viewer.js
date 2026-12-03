@@ -438,6 +438,13 @@
 		var flipTimers = [];
 		var pageObserver = null;
 		var thumbObserver = null;
+		// True while the thumbnail list keeps the current page in view; a hand on the list ends it.
+		var thumbFollow = false;
+		[ 'wheel', 'pointerdown', 'touchstart', 'keydown' ].forEach( function ( type ) {
+			thumbsPanel.addEventListener( type, function () {
+				thumbFollow = false;
+			}, { passive: true } );
+		} );
 		var persistTimer = null;
 
 		var panelGroup = toolbar ? $( '.flipset-panel-group', toolbar ) : null;
@@ -799,6 +806,23 @@
 					el.removeAttribute( 'aria-current' );
 				}
 			} );
+		}
+
+		// Scrolls the thumbnail list only: scrollIntoView() would move the visitor's page too.
+		function showCurrentThumb() {
+			var current = $( '.flipset-thumb.is-current', thumbsPanel );
+			if ( ! current || thumbsPanel.hidden ) {
+				return;
+			}
+			thumbFollow = true;
+			var box = thumbsPanel.getBoundingClientRect();
+			var item = current.getBoundingClientRect();
+			if ( item.top < box.top ) {
+				thumbsPanel.scrollTop -= box.top - item.top + 8;
+			} else if ( item.bottom > box.bottom ) {
+				// A thumbnail taller than the list is shown from its top.
+				thumbsPanel.scrollTop += Math.min( item.bottom - box.bottom + 8, item.top - box.top );
+			}
 		}
 
 		function viewLabel() {
@@ -2048,10 +2072,7 @@
 				autoLastTurn = Date.now(); // A turn by hand restarts the slideshow's wait.
 				persistLocation();
 				if ( changed ) {
-					var currentThumb = $( '.flipset-thumb.is-current', thumbsPanel );
-					if ( currentThumb && currentThumb.scrollIntoView && ! thumbsPanel.hidden ) {
-						currentThumb.scrollIntoView( { block: 'nearest' } );
-					}
+					showCurrentThumb();
 				}
 				if ( changed && ! silent ) {
 					if ( mode === 'flip' ) {
@@ -2615,10 +2636,7 @@
 				thumbsBtn.setAttribute( 'aria-expanded', mode === 'thumbs' ? 'true' : 'false' );
 			}
 			if ( mode === 'thumbs' ) {
-				var currentThumb = $( '.flipset-thumb.is-current', thumbsPanel );
-				if ( currentThumb && currentThumb.scrollIntoView ) {
-					currentThumb.scrollIntoView( { block: 'nearest' } );
-				}
+				showCurrentThumb();
 			}
 			if ( state.pdf ) {
 				renderCurrent();
@@ -2814,6 +2832,11 @@
 			}
 			thumbCanvasFor( pageNum ).then( function ( thumbCanvas ) {
 				setChildren( slot, thumbCanvas );
+				slot.style.minHeight = '';
+				// A page shaped unlike the first one still moves the list a little.
+				if ( thumbFollow ) {
+					showCurrentThumb();
+				}
 			} ).catch( function () {
 				return undefined;
 			} );
@@ -2866,6 +2889,26 @@
 				} )( n );
 			}
 			highlightCurrentThumb();
+			reserveThumbSpace();
+		}
+
+		// Thumbnails are drawn as they scroll into view. Until then each holds the height of the
+		// first page, so the list does not grow and push the current page out of sight.
+		function reserveThumbSpace() {
+			state.pdf.getPage( 1 ).then( function ( page ) {
+				var base = page.getViewport( { scale: 1 } );
+				var height = Math.floor( ( 96 * base.height ) / base.width ) + 'px';
+				$$( '.flipset-thumb-slot', thumbsPanel ).forEach( function ( slot ) {
+					if ( ! slot.firstChild ) {
+						slot.style.minHeight = height;
+					}
+				} );
+				if ( thumbFollow ) {
+					showCurrentThumb();
+				}
+			} ).catch( function () {
+				return undefined;
+			} );
 		}
 
 		// Reading direction: the embed says 'rtl' or 'ltr', or 'auto' leaves it to the PDF, whose
