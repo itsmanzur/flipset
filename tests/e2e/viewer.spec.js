@@ -216,6 +216,29 @@ test.describe( 'Flipset lightbox', () => {
 	} );
 } );
 
+test.describe( 'Flipset loader', () => {
+	test( 'shows a page outline and a progress bar until the first page is drawn', async ( { page } ) => {
+		let release;
+		const held = new Promise( ( resolve ) => {
+			release = resolve;
+		} );
+		await page.route( /\.pdf(\?.*)?$/, async ( route ) => {
+			await held;
+			await route.continue();
+		} );
+
+		await page.goto( '/flipset-e2e-viewer/', { waitUntil: 'domcontentloaded' } );
+		const loader = page.locator( '.flipset-loader' );
+		await expect( loader.locator( '.flipset-skeleton' ) ).toBeVisible();
+		await expect( page.getByRole( 'progressbar', { name: 'Loading document…' } ) ).toBeVisible();
+		await expect( page.locator( '.flipset-status' ) ).toHaveText( 'Loading document…' );
+
+		release();
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await expect( loader ).toHaveCount( 0 );
+	} );
+} );
+
 test.describe( 'Flipset load errors', () => {
 	test( 'a missing file says so, and Try again loads it once it is there', async ( { page } ) => {
 		const pdf = fs.readFileSync( path.join( __dirname, '../fixtures/sample.pdf' ) );

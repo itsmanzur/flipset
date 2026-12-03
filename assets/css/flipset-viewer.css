@@ -247,7 +247,8 @@
 	color: #1d2327;
 }
 
-.flipset-viewer[aria-busy="true"] {
+/* Before the script has started the viewer. Once it has, .flipset-loader takes over. */
+.flipset-viewer[aria-busy="true"]:not([data-flipset-bound]) {
 	background: linear-gradient(90deg, #2c3338 0%, #3c434a 40%, #2c3338 80%);
 	background-size: 200% 100%;
 	animation: flipset-shimmer 1.2s ease infinite;
@@ -263,7 +264,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.flipset-viewer[aria-busy="true"] {
+	.flipset-viewer[aria-busy="true"]:not([data-flipset-bound]) {
 		animation: none;
 		background: #2c3338;
 	}
@@ -280,6 +281,137 @@
 
 .flipset-status.flipset-error {
 	color: #f18383;
+}
+
+/* ----- Loader: the outline of a page and a progress bar -------------------- */
+.flipset-status.is-quiet {
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.flipset-loader {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 16px;
+	box-sizing: border-box;
+	background: inherit;
+	color: #dcdcde;
+}
+
+.flipset-loader[hidden] {
+	display: none;
+}
+
+.flipset-skeleton {
+	flex: 0 1 340px;
+	min-height: 0;
+	max-width: 100%;
+	aspect-ratio: 3 / 4;
+	display: flex;
+	flex-direction: column;
+	gap: 5%;
+	padding: 22px 20px;
+	box-sizing: border-box;
+	overflow: hidden;
+	border-radius: 3px;
+	background: #f0f0f1;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+.flipset-skeleton-line {
+	flex: 0 0 4%;
+	border-radius: 3px;
+	background: linear-gradient(90deg, #d5d7da 0%, #e6e7e9 40%, #d5d7da 80%);
+	background-size: 200% 100%;
+	animation: flipset-shimmer 1.2s linear infinite;
+}
+
+.flipset-skeleton-line.is-title {
+	flex-basis: 7%;
+	width: 62%;
+}
+
+.flipset-skeleton-line.is-block {
+	flex: 1 1 30%;
+}
+
+.flipset-skeleton-line.is-short {
+	width: 45%;
+}
+
+.flipset-progress {
+	position: relative;
+	flex: 0 0 auto;
+	width: min(260px, 80%);
+	height: 6px;
+	overflow: hidden;
+	border-radius: 99px;
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.flipset-progress-fill {
+	display: block;
+	height: 100%;
+	border-radius: 99px;
+	background: #72aee6;
+	transition: width 0.2s ease;
+}
+
+.flipset-progress.is-indeterminate .flipset-progress-fill {
+	width: 35%;
+	animation: flipset-progress-slide 1.3s ease-in-out infinite;
+}
+
+.flipset-progress-text {
+	flex: 0 0 auto;
+	max-width: 100%;
+	font-size: 12px;
+	line-height: 1.4;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+@keyframes flipset-progress-slide {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(290%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flipset-skeleton-line {
+		animation: none;
+	}
+	.flipset-progress-fill {
+		transition: none;
+	}
+	.flipset-progress.is-indeterminate .flipset-progress-fill {
+		width: 100%;
+		opacity: 0.45;
+		animation: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.flipset-skeleton,
+	.flipset-progress {
+		border: 1px solid CanvasText;
+	}
+	.flipset-progress-fill {
+		background: Highlight;
+		forced-color-adjust: none;
+	}
 }
 
 .flipset-pages {

@@ -256,6 +256,86 @@
 		status.textContent = i18n.loading || 'Loading document…';
 		container.appendChild( status );
 
+		// While the file arrives: the outline of a page and a progress bar. The status element above
+		// stays the one thing a screen reader is told; the loader is what everyone else looks at.
+		var loader = null;
+
+		function buildLoader() {
+			var wrap = document.createElement( 'div' );
+			wrap.className = 'flipset-loader';
+			var sheet = document.createElement( 'div' );
+			sheet.className = 'flipset-skeleton';
+			sheet.setAttribute( 'aria-hidden', 'true' );
+			[ 'is-title', '', '', 'is-block', '', 'is-short' ].forEach( function ( kind ) {
+				var line = document.createElement( 'span' );
+				line.className = 'flipset-skeleton-line' + ( kind ? ' ' + kind : '' );
+				sheet.appendChild( line );
+			} );
+			var bar = document.createElement( 'div' );
+			bar.className = 'flipset-progress';
+			bar.setAttribute( 'role', 'progressbar' );
+			bar.setAttribute( 'aria-label', i18n.loading || 'Loading document…' );
+			bar.setAttribute( 'aria-valuemin', '0' );
+			bar.setAttribute( 'aria-valuemax', '100' );
+			var fill = document.createElement( 'span' );
+			fill.className = 'flipset-progress-fill';
+			bar.appendChild( fill );
+			var text = document.createElement( 'div' );
+			text.className = 'flipset-progress-text';
+			text.setAttribute( 'aria-hidden', 'true' );
+			wrap.appendChild( sheet );
+			wrap.appendChild( bar );
+			wrap.appendChild( text );
+			return { wrap: wrap, bar: bar, fill: fill, text: text, percent: 0 };
+		}
+
+		function showLoader() {
+			if ( ! loader ) {
+				loader = buildLoader();
+			}
+			loader.percent = 0;
+			loader.bar.classList.add( 'is-indeterminate' );
+			loader.bar.removeAttribute( 'aria-valuenow' );
+			loader.fill.style.width = '';
+			loader.text.textContent = i18n.loading || 'Loading document…';
+			loader.wrap.hidden = false;
+			container.appendChild( loader.wrap );
+			status.classList.add( 'is-quiet' );
+			status.hidden = false;
+		}
+
+		function hideLoader() {
+			status.classList.remove( 'is-quiet' );
+			if ( loader && loader.wrap.parentNode ) {
+				loader.wrap.parentNode.removeChild( loader.wrap );
+			}
+		}
+
+		function formatBytes( bytes ) {
+			var mb = bytes >= 1048576;
+			var value = bytes / ( mb ? 1048576 : 1024 );
+			return value.toLocaleString( undefined, { maximumFractionDigits: mb ? 1 : 0 } ) + ( mb ? ' MB' : ' KB' );
+		}
+
+		// What PDF.js reports: bytes so far and, when the server says, the size of the file.
+		function setProgress( loaded, total ) {
+			if ( ! loader || ! loader.wrap.parentNode || ! ( loaded > 0 ) ) {
+				return;
+			}
+			if ( ! ( total > 0 ) ) {
+				loader.text.textContent = formatBytes( loaded );
+				return;
+			}
+			// Range requests can report out of order: the bar never goes backwards.
+			loader.percent = Math.max( loader.percent, Math.min( 99, Math.round( ( loaded / total ) * 100 ) ) );
+			loader.bar.classList.remove( 'is-indeterminate' );
+			loader.bar.setAttribute( 'aria-valuenow', String( loader.percent ) );
+			loader.fill.style.width = loader.percent + '%';
+			var label = ( i18n.loadingPct || 'Loading %s…' ).replace( '%s', loader.percent + '%' );
+			var amounts = ( i18n.loadedOf || '%1$s of %2$s' ).replace( '%1$s', formatBytes( Math.min( loaded, total ) ) ).replace( '%2$s', formatBytes( total ) );
+			loader.text.textContent = label + ' · ' + amounts;
+		}
+
 		var passwordForm = null;
 		var passwordInput = null;
 		var passwordError = null;
@@ -1875,6 +1955,7 @@
 			if ( window.console && window.console.error ) {
 				window.console.error( 'Flipset: page render failed', err );
 			}
+			hideLoader();
 			if ( ! status.parentNode ) {
 				container.appendChild( status );
 			}
@@ -2843,6 +2924,7 @@
 				passwordError = null;
 				passwordUpdate = null;
 			}
+			status.classList.remove( 'is-quiet' );
 			status.remove();
 			pagesEl.hidden = false;
 			container.setAttribute( 'aria-busy', 'false' );
@@ -2869,10 +2951,20 @@
 				viewMode: viewMode(),
 			} );
 			restoreZoom();
+			if ( loader ) {
+				loader.fill.style.width = '100%';
+				loader.bar.classList.remove( 'is-indeterminate' );
+				loader.bar.setAttribute( 'aria-valuenow', '100' );
+				loader.text.textContent = ( i18n.loadingPct || 'Loading %s…' ).replace( '%s', '100%' );
+			}
 			return goTo( initialPage(), { silent: true } ).then( function () {
+				hideLoader();
 				if ( autoSecs > 0 && state.numPages > 1 && ! reducedMotion() ) {
 					setAutoflip( true, '' );
 				}
+			}, function ( err ) {
+				hideLoader();
+				throw err;
 			} );
 		}
 
@@ -2912,6 +3004,9 @@
 		window.addEventListener( 'hashchange', onHashChange );
 
 		function showPasswordForm( updatePassword, reason ) {
+			if ( loader ) {
+				loader.wrap.hidden = true;
+			}
 			passwordUpdate = updatePassword;
 			status.hidden = true;
 			pagesEl.hidden = true;
@@ -3723,6 +3818,7 @@
 		document.addEventListener( 'webkitfullscreenchange', onFsChange );
 
 		function startLoadingDocument() {
+			showLoader();
 			// Re-assert our worker: a plugin sharing this PDF.js object could have changed it.
 			pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
 			// isEvalSupported:false stops a PDF's fonts from running generated code
@@ -3747,6 +3843,9 @@
 					if ( status && ! state.pdf && ! passwordForm ) {
 						status.hidden = false;
 						status.textContent = i18n.slow || 'Still loading… this file is large or the connection is slow.';
+						if ( loader ) {
+							loader.text.textContent = status.textContent;
+						}
 					}
 				}, 20000 );
 			}
@@ -3769,12 +3868,9 @@
 			if ( loadingTask.onProgress !== undefined ) {
 				loadingTask.onProgress = function ( ev ) {
 					armStallTimer();
-					if ( ! status || ! ev || ! ev.total ) {
-						return;
+					if ( ev ) {
+						setProgress( ev.loaded, ev.total );
 					}
-					var pct = Math.min( 99, Math.round( ( ev.loaded / ev.total ) * 100 ) );
-					var tpl = i18n.loadingPct || 'Loading %s…';
-					status.textContent = tpl.replace( '%s', String( pct ) + '%' );
 				};
 			}
 			loadingTask.promise.then( afterDocumentReady ).catch( function ( err ) {
@@ -3876,6 +3972,7 @@
 		}
 
 		function showLoadError( err ) {
+			hideLoader();
 			status.hidden = false;
 			pagesEl.hidden = false;
 
@@ -3941,6 +4038,7 @@
 			lazyBtn.textContent = i18n.clickToLoad || 'Click to load document';
 			lazyPlaceholder.appendChild( lazyBtn );
 			container.appendChild( lazyPlaceholder );
+			status.hidden = true;
 
 			var lazyObserver = new window.IntersectionObserver( function ( entries ) {
 				if ( entries[ 0 ] && entries[ 0 ].isIntersecting ) {
