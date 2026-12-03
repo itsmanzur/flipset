@@ -666,6 +666,25 @@ Control names accepted in the `hide="..."` list of a saved embed. Unknown names 
 
 ---
 
+## `flipset/review_notice`
+
+**Type:** filter
+**Fired from:** `Flipset_Review::render_notice()` in `includes/class-flipset-review.php`
+
+Whether Flipset may ask an administrator for a WordPress.org review. The question appears only on Flipset's own admin screens, no sooner than 14 days after Flipset was first seen, only once three published posts or pages use it, and at most once every 90 days.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$ask` | `bool` | `true` by default |
+
+```php
+add_filter( 'flipset/review_notice', '__return_false' );
+```
+
+---
+
 ## `flipset/welcome/sections`
 
 **Type:** filter

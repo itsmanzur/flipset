@@ -339,7 +339,7 @@ What the plugin stores on your site:
 * **PDF data** – post meta on your PDF attachments (extracted text, page count, indexed flag, accessibility flag, thumbnail ID) and a combined search index on posts and pages that embed a PDF.
 * **Thumbnails** – first-page PNG images generated in your browser and saved in the Media Library.
 * **Library visibility** – a `_flipset_library_hidden` flag on each PDF you hide from the library.
-* **Admin notice state** – one user meta value per administrator who dismisses the welcome notice or the library notice, a short-lived transient used for the redirect after activation, and one option, `flipset_welcome_seen`, that records that the Welcome screen was shown so the redirect happens only once.
+* **Admin notice state** – one user meta value per administrator who dismisses the welcome notice or the library notice, a short-lived transient used for the redirect after activation, one option, `flipset_welcome_seen`, that records that the Welcome screen was shown so the redirect happens only once, and one option, `flipset_review`, that records when the review question was last asked and whether it was turned down.
 
 In the visitor's own browser, Flipset uses `localStorage` (not cookies) to remember the last page read (`flipset:page:<file URL>`), the chosen reading theme (`flipset_theme`) and the chosen library layout, grid or list (`flipset-library-layout`). These values never leave the browser, and the visitor can clear them at any time.
 
@@ -386,6 +386,8 @@ Flipset is developed and maintained by itsmanzur.
 * Fixed: keyboard use in the lightbox. Esc in the More menu now closes the menu, not the whole lightbox. A click on an empty part of the dialog, "Try again", a password prompt or closing the side panel no longer drops focus to the top of the page.
 * Fixed: the keyboard shortcuts guide can be scrolled from the keyboard, and Esc in an empty search box keeps focus on the viewer.
 * Improved: the More menu works as a menu from the keyboard. Opening it moves to the first item, the arrow keys, Home and End move between items, Esc returns to the button and Tab past the menu closes it.
+* New: after at least two weeks, and once three published pages use Flipset, an administrator may be asked on Flipset's own admin screens for a WordPress.org review. It can be dismissed, comes back no sooner than 90 days later, and "Don't ask again" ends it. Visitors never see it and nothing is sent anywhere. Developers can turn it off with the `flipset/review_notice` filter.
+* Fixed: on the Flipset dashboard and Shortcode Builder, admin notices appeared inside the page header. They now sit above it.
 * Developer: new `flipset/book_direction` filter and `direction` attribute. `docs/HOOKS.md` lists both.
 * Improved: when a PDF cannot be shown, the viewer now says why and offers a Try again button and a link to open the PDF directly. It tells apart a file that was not found, a file that is not a readable PDF, a refused request (401 or 403), a server error, a connection that could not be made, and a file on another site that blocks embedding. A page that fails to draw gets the same Try again button. Screen readers announce the message.
 * Developer: the `flipset:error` event now carries `stage` (`load` or `render`) and `kind`, so a theme can react to a missing or damaged file.

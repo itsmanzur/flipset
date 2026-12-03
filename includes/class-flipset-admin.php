@@ -830,6 +830,8 @@ class Flipset_Admin {
 		$title_attr   = $prefill ? $prefill['title'] : '';
 		?>
 		<div class="wrap flipset-admin fa-dash">
+			<hr class="wp-header-end" />
+
 			<div class="fa-hero">
 				<div class="fa-hero__top">
 					<div class="fa-hero__copy">
@@ -2040,6 +2042,8 @@ class Flipset_Admin {
 		}
 		?>
 		<div class="wrap flipset-admin flipset-builder-wrap">
+			<hr class="wp-header-end" />
+
 			<div class="flipset-builder-header">
 				<div class="flipset-builder-header-copy">
 					<div class="flipset-builder-kicker">

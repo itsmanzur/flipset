@@ -111,6 +111,13 @@ class Flipset {
 	public $welcome;
 
 	/**
+	 * The admin review notice.
+	 *
+	 * @var Flipset_Review
+	 */
+	public $review;
+
+	/**
 	 * The shared plugin instance, created on first use.
 	 *
 	 * @return Flipset
@@ -161,6 +168,7 @@ class Flipset {
 		$this->autoembed  = new Flipset_Autoembed();
 		$this->admin      = new Flipset_Admin();
 		$this->welcome    = new Flipset_Welcome();
+		$this->review     = new Flipset_Review();
 	}
 
 	/**
@@ -184,6 +192,7 @@ class Flipset {
 		if ( is_admin() ) {
 			$this->admin->init();
 			$this->welcome->init();
+			$this->review->init();
 		}
 
 		/**
