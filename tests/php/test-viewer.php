@@ -853,4 +853,48 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$html = do_blocks( '<!-- wp:flipset/viewer {"file":"https://example.com/a.pdf","align":"full"} /-->' );
 		$this->assertSame( 1, substr_count( $html, 'alignfull' ) );
 	}
+
+	public function test_reading_theme_falls_back_to_the_site_setting() {
+		$this->assertSame( 'auto', Flipset_Viewer::reading_theme( ' AUTO ' ) );
+		$this->assertSame( 'light', Flipset_Viewer::reading_theme( '' ) );
+		$this->assertSame( 'sepia', Flipset_Viewer::reading_theme( '', array( 'default_theme' => 'sepia' ) ) );
+		$this->assertSame( 'light', Flipset_Viewer::reading_theme( 'neon', array( 'default_theme' => 'sepia' ) ) );
+
+		update_option( 'flipset_settings', array( 'default_theme' => 'auto' ) );
+		// The block sends an empty theme when its control is left on "Site default".
+		$html = do_blocks( '<!-- wp:flipset/viewer {"file":"https://example.com/a.pdf"} /-->' );
+		$this->assertStringContainsString( 'flipset-theme-auto', $html );
+		$this->assertStringContainsString( 'data-theme="auto"', $html );
+
+		$html = do_blocks( '<!-- wp:flipset/viewer {"file":"https://example.com/a.pdf","theme":"dark"} /-->' );
+		$this->assertStringContainsString( 'flipset-theme-dark', $html );
+
+		$clean = Flipset::instance()->admin->sanitize_settings( array( 'default_theme' => 'auto' ) );
+		$this->assertSame( 'auto', $clean['default_theme'] );
+	}
+
+	public function test_one_viewer_can_have_its_own_accent() {
+		delete_option( 'flipset_settings' );
+		$base = array( 'file' => 'https://example.com/a.pdf' );
+
+		$html = Flipset::instance()->viewer->render_shortcode( $base );
+		$this->assertStringNotContainsString( '--flipset-accent', $html );
+
+		$html = Flipset::instance()->viewer->render_shortcode( $base + array( 'accent' => '000066' ) );
+		$this->assertStringContainsString( '--flipset-accent:#000066', $html );
+		$this->assertStringContainsString( '--flipset-accent-light:#9999c2', $html );
+
+		$html = Flipset::instance()->viewer->render_shortcode(
+			$base + array(
+				'accent'   => '#000066',
+				'lightbox' => 'button',
+			)
+		);
+		// The button sits outside the viewer, so the lightbox wrapper carries the colour too.
+		$this->assertMatchesRegularExpression( '/class="flipset-lightbox-wrap" style="--flipset-accent:#000066/', $html );
+
+		$html = Flipset::instance()->viewer->render_shortcode( $base + array( 'accent' => 'red;color:blue' ) );
+		$this->assertStringNotContainsString( '--flipset-accent', $html );
+		$this->assertStringNotContainsString( 'color:blue', $html );
+	}
 }

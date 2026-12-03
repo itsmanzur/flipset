@@ -1091,6 +1091,36 @@
 	border-right-color: var(--flipset-panel-border, #2c3136);
 }
 
+/* ===================================================================
+   Auto theme: the dark theme, for visitors whose device asks for dark.
+   Keep these rules in step with the dark theme above.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+	.flipset-shell.flipset-theme-auto {
+		background: var(--flipset-shell-bg, #14171a);
+		border-color: var(--flipset-shell-border, #2c3136);
+	}
+
+	.flipset-shell.flipset-theme-auto .flipset-chrome {
+		background: var(--flipset-toolbar-bg, #0d0f11);
+		border-bottom-color: var(--flipset-toolbar-border, #1e2226);
+		color: var(--flipset-toolbar-color, #e2e8f0);
+	}
+
+	.flipset-shell.flipset-theme-auto .flipset-page-wrap canvas {
+		filter: invert(0.92) hue-rotate(180deg) brightness(0.95);
+	}
+
+	.flipset-shell.flipset-theme-auto .flipset-text-layer {
+		mix-blend-mode: difference;
+	}
+
+	.flipset-shell.flipset-theme-auto .flipset-panel {
+		background: var(--flipset-panel-bg, #181b1e);
+		border-right-color: var(--flipset-panel-border, #2c3136);
+	}
+}
+
 .flipset-shell.flipset-theme-sepia {
 	background: var(--flipset-shell-bg, #f4ecd8);
 	border-color: var(--flipset-shell-border, #dfd5be);
@@ -1186,6 +1216,41 @@
 	--flipset-panel-bg: rgba(0, 0, 0, 0.3);
 	--flipset-panel-color: #fff;
 	--flipset-panel-border: rgba(255, 255, 255, 0.18);
+}
+
+/* An auto theme turns a light toolbar dark along with the rest: hand every colour back. */
+@media (prefers-color-scheme: dark) {
+	.flipset-shell.flipset-theme-auto.flipset-toolbar-light {
+		--flipset-shell-bg: inherit;
+		--flipset-shell-border: inherit;
+		--flipset-viewer-bg: inherit;
+		--flipset-viewer-color: inherit;
+		--flipset-viewer-error: inherit;
+		--flipset-toolbar-bg: inherit;
+		--flipset-toolbar-color: inherit;
+		--flipset-toolbar-muted: inherit;
+		--flipset-toolbar-border: inherit;
+		--flipset-toolbar-divider: inherit;
+		--flipset-toolbar-hover-bg: inherit;
+		--flipset-toolbar-hover-color: inherit;
+		--flipset-toolbar-active-bg: inherit;
+		--flipset-toolbar-field-bg: inherit;
+		--flipset-toolbar-field-color: inherit;
+		--flipset-toolbar-field-border: inherit;
+		--flipset-menu-bg: inherit;
+		--flipset-menu-color: inherit;
+		--flipset-menu-border: inherit;
+		--flipset-menu-hover-bg: inherit;
+		--flipset-menu-hover-color: inherit;
+		--flipset-panel-bg: inherit;
+		--flipset-panel-color: inherit;
+		--flipset-panel-border: inherit;
+		--flipset-panel-hover-bg: inherit;
+		--flipset-panel-hover-color: inherit;
+		--flipset-scrub-track: inherit;
+		--flipset-scrub-thumb: inherit;
+		--flipset-accent-light: inherit;
+	}
 }
 
 /* No dark shimmer before the script starts: these two styles keep their own background. */

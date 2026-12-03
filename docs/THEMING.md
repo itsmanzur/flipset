@@ -15,6 +15,21 @@ Everything else is a CSS custom property. Put your rules in the theme's styleshe
 }
 ```
 
+One viewer can have its own colour: `[flipset file="…" accent="#b32d2e"]`, or "Accent colour" in the block. It sets the four accent variables below on that viewer's wrapper, so rules of your own on `.flipset-shell` still win.
+
+## Auto theme
+
+`theme="auto"` (or **Default theme → Auto**) shows the light reading theme, and the dark one when the visitor's device asks for dark (`prefers-color-scheme`). It changes live, needs no script, and turns a light toolbar dark too; a glass toolbar stays glass. A theme the visitor picks with the toolbar button wins from then on.
+
+It follows the device, not a dark-mode switch that a WordPress theme adds on its own. For such a switch, set the viewer variables under the class your theme uses:
+
+```css
+body.is-dark .flipset-shell {
+	--flipset-shell-bg: #14171a;
+	--flipset-toolbar-bg: #0d0f11;
+}
+```
+
 ## Which selector to use
 
 | You want | Selector |
@@ -22,6 +37,7 @@ Everything else is a CSS custom property. Put your rules in the theme's styleshe
 | Every viewer | `.flipset-shell` |
 | Light or glass toolbars | `.flipset-shell.flipset-toolbar-light`, `.flipset-shell.flipset-toolbar-glass` |
 | The dark or sepia reading theme | `.flipset-shell.flipset-theme-dark`, `.flipset-shell.flipset-theme-sepia` |
+| The auto theme | `.flipset-shell.flipset-theme-auto`, inside `@media (prefers-color-scheme: dark)` for its dark side |
 | The document library | `.flipset-library` |
 
 - A value on `.flipset-shell` applies to all three reading themes.

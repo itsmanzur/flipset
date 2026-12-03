@@ -77,6 +77,14 @@
 			"type": "boolean",
 			"default": false
 		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		},
+		"accent": {
+			"type": "string",
+			"default": ""
+		},
 		"toolbar": {
 			"type": "string",
 			"default": ""

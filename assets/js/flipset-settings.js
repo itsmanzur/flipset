@@ -266,7 +266,7 @@
 					container._flipsetInstance.setTheme( theme );
 				}
 			}
-			[ 'light', 'dark', 'sepia' ].forEach( function ( name ) {
+			[ 'light', 'dark', 'sepia', 'auto' ].forEach( function ( name ) {
 				shell.classList.toggle( 'flipset-theme-' + name, name === theme );
 			} );
 

@@ -564,7 +564,7 @@ class Flipset_Admin {
 
 		$flag_defaults = $this->flag_defaults();
 
-		$valid_themes = array( 'light', 'dark', 'sepia' );
+		$valid_themes = array( 'light', 'dark', 'sepia', 'auto' );
 		$theme        = isset( $input['default_theme'] ) && in_array( $input['default_theme'], $valid_themes, true )
 			? $input['default_theme']
 			: ( $existing['default_theme'] ?? 'light' );
@@ -1202,7 +1202,7 @@ class Flipset_Admin {
 			'default_theme'          => array(
 				'type'  => 'theme',
 				'label' => __( 'Default theme', 'flipset' ),
-				'help'  => __( 'Default reader color scheme for visitors.', 'flipset' ),
+				'help'  => __( 'Default reader color scheme for visitors. Auto follows their light or dark preference.', 'flipset' ),
 			),
 			'accent_color'           => array(
 				'type'    => 'color',
@@ -1454,6 +1454,7 @@ class Flipset_Admin {
 				'light' => array( __( 'Light', 'flipset' ), '☀️' ),
 				'dark'  => array( __( 'Dark Mode', 'flipset' ), '🌙' ),
 				'sepia' => array( __( 'Sepia (Warm)', 'flipset' ), '☕' ),
+				'auto'  => array( __( 'Auto', 'flipset' ), '🌓' ),
 			);
 			?>
 			<div class="flipset-theme-pills fa-theme-pills" role="radiogroup" aria-labelledby="<?php echo esc_attr( $id . '-label' ); ?>"<?php echo '' !== $described ? ' aria-describedby="' . esc_attr( $described ) . '"' : ''; ?>>
@@ -2202,6 +2203,13 @@ class Flipset_Admin {
 												<span class="flipset-pill-box">
 													<span class="flipset-pill-icon">☕</span>
 													<span class="flipset-pill-label"><?php esc_html_e( 'Sepia (Warm)', 'flipset' ); ?></span>
+												</span>
+											</label>
+											<label class="flipset-theme-pill flipset-theme-pill-auto">
+												<input type="radio" name="flipset_b_theme" value="auto" <?php checked( $default_theme, 'auto' ); ?> />
+												<span class="flipset-pill-box">
+													<span class="flipset-pill-icon">🌓</span>
+													<span class="flipset-pill-label"><?php esc_html_e( 'Auto', 'flipset' ); ?></span>
 												</span>
 											</label>
 										</div>

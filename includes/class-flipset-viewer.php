@@ -42,7 +42,7 @@ class Flipset_Viewer {
 	 */
 	public function init() {
 		add_shortcode( 'flipset', array( $this, 'render_shortcode' ) );
-		add_filter( 'safe_style_css', array( __CLASS__, 'allow_aspect_ratio' ) );
+		add_filter( 'safe_style_css', array( __CLASS__, 'allow_shell_css' ) );
 		add_action( 'wp_head', array( $this, 'print_resource_hints' ), 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_head_styles' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_link_lightbox' ) );
@@ -274,6 +274,7 @@ class Flipset_Viewer {
 				'max_height'    => '',
 				'align'         => '',
 				'sticky'        => 'false',
+				'accent'        => '',
 				'autoflip_loop' => 'false',
 			),
 			$atts,
@@ -286,7 +287,7 @@ class Flipset_Viewer {
 		 * Override resolved shortcode/block attributes (every key of the
 		 * shortcode_atts() list: id, file, width, height, mode, page, title, theme,
 		 * download, print, search, theme_btn, share, shortcuts, presentation,
-		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label, toolbar, ratio, max_height, align, sticky) without replacing the
+		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label, toolbar, ratio, max_height, align, sticky, accent) without replacing the
 		 * entire viewer. Runs after defaults are applied and before the
 		 * empty-file check. See docs/HOOKS.md for the value lists.
 		 *
@@ -370,10 +371,7 @@ class Flipset_Viewer {
 			$view = 'page';
 		}
 
-		$initial_theme = strtolower( (string) ( $atts['theme'] ?? 'light' ) );
-		if ( ! in_array( $initial_theme, array( 'light', 'dark', 'sepia' ), true ) ) {
-			$initial_theme = 'light';
-		}
+		$initial_theme = self::reading_theme( $atts['theme'] ?? '', $settings );
 
 		$is_lazy   = 'lazy' === strtolower( (string) ( $atts['loading'] ?? 'eager' ) );
 		$direction = self::book_direction( $atts );
@@ -415,8 +413,7 @@ class Flipset_Viewer {
 
 		$container = sprintf(
 			'<div class="flipset-wrap%24$s"%1$s role="region" aria-label="%7$s">%9$s<div class="flipset-shell flipset-theme-%14$s%18$s" style="%2$s"%21$s>%19$s<div class="flipset-chrome" style="display:flex;flex-wrap:nowrap;align-items:center;">%3$s%4$s</div><div id="%5$s" class="flipset-viewer" data-file="%6$s" data-page="%10$s" data-hash="%11$s" data-view="%12$s" data-resume="%13$s" data-theme="%14$s" data-loading="%15$s" data-direction="%22$s"%20$s%23$s tabindex="0" role="document" aria-busy="true">%17$s</div>%16$s</div>%8$s</div>',
-			// An aligned viewer takes its width from the theme's wide or full layout.
-			'' === $align ? ' style="width:' . esc_attr( $atts['width'] ) . ';"' : '',
+			self::wrap_style( $atts, $align ),
 			esc_attr( self::shell_style( $atts ) ),
 			$before,
 			$toolbar,
@@ -995,16 +992,15 @@ class Flipset_Viewer {
 	}
 
 	/**
-	 * Let inline aspect-ratio through wp_kses() on WordPress older than 6.2.
+	 * Let the inline styles of a viewer through wp_kses(): aspect-ratio needs this before
+	 * WordPress 6.2, custom properties before 6.1.
 	 *
 	 * @param string[] $properties Allowed CSS properties.
 	 * @return string[]
 	 */
-	public static function allow_aspect_ratio( $properties ) {
-		if ( ! in_array( 'aspect-ratio', $properties, true ) ) {
-			$properties[] = 'aspect-ratio';
-		}
-		return $properties;
+	public static function allow_shell_css( $properties ) {
+		$ours = array( 'aspect-ratio', '--flipset-accent', '--flipset-accent-hover', '--flipset-accent-contrast', '--flipset-accent-light' );
+		return array_values( array_unique( array_merge( $properties, $ours ) ) );
 	}
 
 	/**
@@ -1486,7 +1482,7 @@ class Flipset_Viewer {
 			$cover ? '<span class="flipset-poster-cover">' . $cover['image'] . '</span><span class="flipset-poster-title">' . esc_html( $name ) . '</span><span class="flipset-poster-btn">' . esc_html( $label ) . '</span>' : esc_html( $label )
 		);
 		return sprintf(
-			'<div class="flipset-lightbox-wrap">%1$s<div id="%2$s" class="flipset-lightbox" hidden role="dialog" aria-modal="true" aria-label="%3$s"><div class="flipset-lightbox-backdrop"></div><div class="flipset-lightbox-panel" data-loading="%4$s"><button type="button" class="flipset-lightbox-close" aria-label="%5$s">%6$s</button>%7$s</div></div></div>',
+			'<div class="flipset-lightbox-wrap"%8$s>%1$s<div id="%2$s" class="flipset-lightbox" hidden role="dialog" aria-modal="true" aria-label="%3$s"><div class="flipset-lightbox-backdrop"></div><div class="flipset-lightbox-panel" data-loading="%4$s"><button type="button" class="flipset-lightbox-close" aria-label="%5$s">%6$s</button>%7$s</div></div></div>',
 			$open,
 			esc_attr( $dialog_id ),
 			/* translators: %s: document title. */
@@ -1494,7 +1490,8 @@ class Flipset_Viewer {
 			esc_attr__( 'Loading document…', 'flipset' ),
 			esc_attr__( 'Close', 'flipset' ),
 			$this->toolbar_icon( 'close' ),
-			$container
+			$container,
+			self::style_attribute( self::accent_style( $atts['accent'] ?? '' ) )
 		);
 	}
 
@@ -1694,23 +1691,73 @@ class Flipset_Viewer {
 	}
 
 	/**
+	 * The accent custom properties for one colour, ready for a style attribute or a rule.
+	 *
+	 * @param mixed $value Colour as #rgb or #rrggbb, with or without the "#".
+	 * @return string Empty for anything else.
+	 */
+	public static function accent_style( $value ) {
+		$value   = trim( (string) $value );
+		$palette = '' === $value ? null : self::accent_palette( '#' . ltrim( $value, '#' ) );
+		if ( null === $palette ) {
+			return '';
+		}
+		return sprintf(
+			'--flipset-accent:%1$s;--flipset-accent-hover:%2$s;--flipset-accent-contrast:%3$s;--flipset-accent-light:%4$s;',
+			$palette['accent'],
+			$palette['hover'],
+			$palette['contrast'],
+			$palette['light']
+		);
+	}
+
+	/**
+	 * A style attribute with a leading space, or nothing for an empty style.
+	 *
+	 * @param string $style CSS declarations.
+	 * @return string
+	 */
+	private static function style_attribute( $style ) {
+		return '' === $style ? '' : ' style="' . esc_attr( $style ) . '"';
+	}
+
+	/**
+	 * The wrapper's style: its width, unless the theme aligns it, and an accent of its own.
+	 *
+	 * @param array  $atts  Attributes with a sanitized width.
+	 * @param string $align 'wide', 'full' or an empty string.
+	 * @return string A style attribute with a leading space, or an empty string.
+	 */
+	private static function wrap_style( $atts, $align ) {
+		$width = '' === $align ? 'width:' . $atts['width'] . ';' : '';
+		return self::style_attribute( $width . self::accent_style( $atts['accent'] ?? '' ) );
+	}
+
+	/**
+	 * The reading theme: 'light', 'dark', 'sepia' or 'auto', which follows the visitor's
+	 * light or dark preference. An empty value means the site setting.
+	 *
+	 * @param mixed $value    Value from the embed.
+	 * @param array $settings Plugin settings.
+	 * @return string
+	 */
+	public static function reading_theme( $value, $settings = array() ) {
+		$value = strtolower( trim( (string) $value ) );
+		if ( '' === $value ) {
+			$value = strtolower( (string) ( $settings['default_theme'] ?? 'light' ) );
+		}
+		return in_array( $value, array( 'light', 'dark', 'sepia', 'auto' ), true ) ? $value : 'light';
+	}
+
+	/**
 	 * The :root rule for the accent colour chosen under Flipset → Settings, or an empty string.
 	 *
 	 * @return string
 	 */
 	public static function theme_css() {
 		$settings = get_option( 'flipset_settings', array() );
-		$palette  = self::accent_palette( is_array( $settings ) ? ( $settings['accent_color'] ?? '' ) : '' );
-		if ( null === $palette ) {
-			return '';
-		}
-		return sprintf(
-			':root{--flipset-accent:%1$s;--flipset-accent-hover:%2$s;--flipset-accent-contrast:%3$s;--flipset-accent-light:%4$s}',
-			$palette['accent'],
-			$palette['hover'],
-			$palette['contrast'],
-			$palette['light']
-		);
+		$style    = self::accent_style( is_array( $settings ) ? ( $settings['accent_color'] ?? '' ) : '' );
+		return '' === $style ? '' : ':root{' . rtrim( $style, ';' ) . '}';
 	}
 
 	/**

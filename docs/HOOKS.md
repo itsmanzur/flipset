@@ -130,7 +130,8 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `mode` | `pdf` (default). Reserved for add-ons: read it in `flipset/pre_render_viewer` to render something other than a PDF |
 | `page` | Start page, default `1` |
 | `title` | Optional caption |
-| `theme` | `light` (default from Settings), `dark`, `sepia` |
+| `theme` | `light`, `dark`, `sepia` or `auto` (dark for visitors whose device asks for dark); `''` or left out uses Settings → Default theme. A theme the visitor picks with the toggle wins over it |
+| `accent` | Accent colour for this viewer, `#rgb` or `#rrggbb`, with or without `#`; `''` (default) uses the site colour |
 | `toolbar` | `dark`, `light` or `glass`; `''` (default) uses Settings → Toolbar style. The colours behind each style are CSS custom properties, see [THEMING.md](THEMING.md) |
 | `view` | `page` (default), `scroll`, `spread`, `flip` (3D flipbook). Anything else falls back to `page`; `spread` and `flip` fall back to `page` in containers narrower than 640px |
 | `download`, `print`, `search`, `share`, `shortcuts`, `presentation`, `fullscreen`, `autoflip` | `true` / `false` / `''` (Settings default) |

@@ -179,7 +179,7 @@ class Flipset_Embeds {
 			'title'        => isset( $data['title'] ) ? sanitize_text_field( $data['title'] ) : '',
 			'width'        => Flipset_Viewer::sanitize_dimension( $data['width'] ?? '', '100%' ),
 			'height'       => Flipset_Viewer::sanitize_dimension( $data['height'] ?? '', '520px' ),
-			'theme'        => in_array( $data['theme'] ?? '', array( 'light', 'dark', 'sepia' ), true ) ? $data['theme'] : 'light',
+			'theme'        => in_array( $data['theme'] ?? '', array( 'light', 'dark', 'sepia', 'auto' ), true ) ? $data['theme'] : 'light',
 			'page'         => max( 1, absint( $data['page'] ?? 1 ) ),
 			'view'         => in_array( $data['view'] ?? '', array( 'page', 'scroll', 'spread', 'flip' ), true ) ? $data['view'] : 'page',
 			'hide'         => Flipset_Viewer::sanitize_hide_list( $data['hide'] ?? '' ),

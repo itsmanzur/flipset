@@ -488,9 +488,13 @@
 		var shareCurrPage = shareModal ? $( '.flipset-share-curr-page', shareModal ) : null;
 
 		var THEMES = [ 'light', 'dark', 'sepia' ];
+		// 'auto' is not a theme of its own: the stylesheet follows the visitor's light or dark preference.
+		var SKINS = THEMES.concat( 'auto' );
+		// Written only when the visitor picks a theme, so an embed's own theme holds until then.
+		var THEME_KEY = 'flipset_theme_choice';
 		var currentTheme = ( function () {
 			try {
-				var saved = window.localStorage.getItem( 'flipset_theme' );
+				var saved = window.localStorage.getItem( THEME_KEY );
 				if ( saved && THEMES.indexOf( saved ) !== -1 ) {
 					return saved;
 				}
@@ -499,24 +503,26 @@
 		} )();
 
 		function applyTheme( t ) {
-			if ( ! shell ) {
+			if ( ! shell || SKINS.indexOf( t ) === -1 ) {
 				return;
 			}
-			THEMES.forEach( function ( name ) {
+			SKINS.forEach( function ( name ) {
 				shell.classList.remove( 'flipset-theme-' + name );
 			} );
 			shell.classList.add( 'flipset-theme-' + t );
 			currentTheme = t;
-			try {
-				window.localStorage.setItem( 'flipset_theme', t );
-			} catch ( e ) {}
 		}
 		applyTheme( currentTheme );
 
 		function cycleTheme() {
-			var idx = THEMES.indexOf( currentTheme );
-			var next = THEMES[ ( idx + 1 ) % THEMES.length ];
-			applyTheme( next );
+			var shown = currentTheme;
+			if ( 'auto' === shown ) {
+				shown = window.matchMedia && window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
+			}
+			applyTheme( THEMES[ ( THEMES.indexOf( shown ) + 1 ) % THEMES.length ] );
+			try {
+				window.localStorage.setItem( THEME_KEY, currentTheme );
+			} catch ( e ) {}
 		}
 
 		var modalOpener = null;
@@ -4065,15 +4071,7 @@
 
 		container._flipsetInstance = {
 			// Re-skin without remembering the choice (used by the Settings preview).
-			setTheme: function ( nextTheme ) {
-				if ( shell && THEMES.indexOf( nextTheme ) !== -1 ) {
-					THEMES.forEach( function ( name ) {
-						shell.classList.remove( 'flipset-theme-' + name );
-					} );
-					shell.classList.add( 'flipset-theme-' + nextTheme );
-					currentTheme = nextTheme;
-				}
-			},
+			setTheme: applyTheme,
 			setViewMode: function ( nextMode ) {
 				if ( VIEW_MODES.indexOf( nextMode ) !== -1 ) {
 					state.viewMode = nextMode;

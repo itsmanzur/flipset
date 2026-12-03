@@ -185,6 +185,11 @@
 	gap: 10px;
 }
 
+/* Four reading themes in one row. */
+.fa-field--theme .fa-theme-pills {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .flipset-settings-wrap .flipset-theme-pill {
 	position: relative;
 	cursor: pointer;
@@ -259,6 +264,11 @@
 .fa-swatch--sepia {
 	background: #f4ecd8;
 	color: #5b4636;
+}
+
+.fa-swatch--auto {
+	background: linear-gradient(105deg, #fff 0 50%, #1e293b 50% 100%);
+	color: #64748b;
 }
 
 .fa-swatch--glass {
@@ -561,6 +571,10 @@
 
 	.fa-theme-pills {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.fa-field--theme .fa-theme-pills {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.fa-dimension {

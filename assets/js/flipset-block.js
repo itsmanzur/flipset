@@ -21,6 +21,8 @@
 	var RangeControl = components.RangeControl;
 	var ToggleControl = components.ToggleControl;
 	var SelectControl = components.SelectControl;
+	var BaseControl = components.BaseControl;
+	var ColorPalette = components.ColorPalette;
 	var Button = components.Button;
 	var config = window.FlipsetBlock || {};
 
@@ -218,6 +220,37 @@
 								setAttributes( { direction: value } );
 							},
 						} ),
+						el( SelectControl, {
+							label: __( 'Reading theme', 'flipset' ),
+							help: __( 'Auto follows the light or dark preference of the visitor.', 'flipset' ),
+							value: attributes.theme || '',
+							options: [
+								{ label: __( 'Site default', 'flipset' ), value: '' },
+								{ label: __( 'Light', 'flipset' ), value: 'light' },
+								{ label: __( 'Dark', 'flipset' ), value: 'dark' },
+								{ label: __( 'Sepia', 'flipset' ), value: 'sepia' },
+								{ label: __( 'Auto', 'flipset' ), value: 'auto' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { theme: value } );
+							},
+						} ),
+						el(
+							BaseControl,
+							{ label: __( 'Accent colour', 'flipset' ), help: __( 'For this viewer only. Clear it to use the site colour.', 'flipset' ), id: 'flipset-accent' },
+							el( ColorPalette, {
+								colors: [
+									{ name: __( 'Blue', 'flipset' ), color: '#2271b1' },
+									{ name: __( 'Green', 'flipset' ), color: '#0a7d5c' },
+									{ name: __( 'Red', 'flipset' ), color: '#b32d2e' },
+									{ name: __( 'Purple', 'flipset' ), color: '#6d28d9' },
+								],
+								value: attributes.accent || undefined,
+								onChange: function ( value ) {
+									setAttributes( { accent: value || '' } );
+								},
+							} )
+						),
 						el( SelectControl, {
 							label: __( 'Toolbar style', 'flipset' ),
 							value: attributes.toolbar || '',
