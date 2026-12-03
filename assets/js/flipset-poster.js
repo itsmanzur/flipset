@@ -323,37 +323,52 @@
 			return;
 		}
 		dialog.setAttribute( 'data-flipset-dialog-bound', '1' );
+		// A click on an empty part of the dialog keeps keyboard focus inside it.
+		var panel = dialog.querySelector( '.flipset-lightbox-panel' );
+		if ( panel ) {
+			panel.setAttribute( 'tabindex', '-1' );
+		}
 		dialog.addEventListener( 'click', function ( e ) {
 			if ( e.target === dialog || e.target.classList.contains( 'flipset-lightbox-backdrop' ) || e.target.closest( '.flipset-lightbox-close' ) ) {
 				closeLightbox();
 			}
 		} );
-		dialog.addEventListener( 'keydown', function ( e ) {
-			if ( 'Escape' === e.key && ! e.defaultPrevented ) {
-				// The viewer takes Esc first for its own panels, dialogs and presentation mode.
-				e.preventDefault();
-				closeLightbox();
-				return;
-			}
-			if ( 'Tab' !== e.key ) {
-				return;
-			}
-			var list = focusables( dialog );
-			if ( ! list.length ) {
-				e.preventDefault();
-				return;
-			}
-			var first = list[ 0 ];
-			var last = list[ list.length - 1 ];
-			if ( e.shiftKey && ( document.activeElement === first || ! dialog.contains( document.activeElement ) ) ) {
-				e.preventDefault();
-				last.focus();
-			} else if ( ! e.shiftKey && ( document.activeElement === last || ! dialog.contains( document.activeElement ) ) ) {
-				e.preventDefault();
-				first.focus();
-			}
-		} );
 	}
+
+	// Listens on the document: when the focused control disappears, focus drops to <body>, and
+	// Esc and Tab still have to belong to the open dialog.
+	function onLightboxKey( e ) {
+		// The viewer takes keys first for its own menu, panels, dialogs and presentation mode.
+		if ( ! active || e.defaultPrevented || ( 'Escape' !== e.key && 'Tab' !== e.key ) ) {
+			return;
+		}
+		var dialog = active.dialog;
+		if ( ! dialog.contains( e.target ) && e.target !== document.body && e.target !== document.documentElement ) {
+			return; // Something else was put on top of the page; its keys are its own.
+		}
+		if ( 'Escape' === e.key ) {
+			e.preventDefault();
+			closeLightbox();
+			return;
+		}
+		var list = focusables( dialog );
+		if ( ! list.length ) {
+			e.preventDefault();
+			return;
+		}
+		var first = list[ 0 ];
+		var last = list[ list.length - 1 ];
+		var el = document.activeElement;
+		var lost = ! dialog.contains( el ) || el.classList.contains( 'flipset-lightbox-panel' );
+		if ( e.shiftKey && ( el === first || lost ) ) {
+			e.preventDefault();
+			last.focus();
+		} else if ( ! e.shiftKey && ( el === last || ! dialog.contains( el ) ) ) {
+			e.preventDefault();
+			first.focus();
+		}
+	}
+	document.addEventListener( 'keydown', onLightboxKey );
 
 	// ----- Links to PDFs -----------------------------------------------------
 	// Opt-in. A link to a PDF opens in the lightbox when it carries class="flipset-pdf-link" or

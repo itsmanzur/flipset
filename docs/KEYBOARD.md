@@ -26,6 +26,14 @@ On the page slider (the bar under the toolbar), `←` and `→` turn pages one a
 
 In the page box you can type a page number, or the page's own label when the PDF has one (`iv`, `A-3`), and press `Enter`.
 
+## More tools menu
+
+Open it with `Enter`, `Space`, `↓` or `↑` on its button. `↑`, `↓`, `Home` and `End` move between the items, `Esc` returns to the button, and tabbing past the menu closes it.
+
+## Lightbox
+
+Focus moves into the dialog and `Tab` stays inside it. `Esc` closes whatever is open on top first (the More tools menu, the guide, the Share window, a side panel, a search, presentation mode) and the lightbox when nothing is. Focus then goes back to what opened it.
+
 ## Hiding the menu item
 
 The **Keyboard shortcuts guide** switch under Flipset → Settings, or `shortcuts="false"` on one embed, removes the *Shortcuts Guide* item from the More tools menu. The keys, including `?`, keep working.

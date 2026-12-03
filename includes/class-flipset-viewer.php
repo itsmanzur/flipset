@@ -804,7 +804,7 @@ class Flipset_Viewer {
 						<?php $this->the_icon( 'close' ); ?>
 					</button>
 				</div>
-				<div class="flipset-modal-body">
+				<div class="flipset-modal-body" tabindex="0" role="group" aria-labelledby="<?php echo esc_attr( $shortcuts_title_id ); ?>">
 					<?php foreach ( self::shortcut_groups() as $group ) : ?>
 					<h4 class="flipset-shortcuts-heading"><?php echo esc_html( $group['title'] ); ?></h4>
 					<div class="flipset-shortcuts-grid">

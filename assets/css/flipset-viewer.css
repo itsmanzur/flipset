@@ -1497,6 +1497,11 @@
 }
 
 /* Shortcuts Grid */
+.flipset-modal-body:focus-visible {
+	outline: 2px solid var(--flipset-accent-light, var(--flipset-accent, #72aee6));
+	outline-offset: -2px;
+}
+
 .flipset-shortcuts-grid {
 	display: flex;
 	flex-direction: column;
@@ -2422,6 +2427,11 @@ html.flipset-lightbox-open body {
 	aspect-ratio: auto !important;
 	min-height: 0;
 	border-radius: 0;
+}
+
+/* Takes focus only from a click on its empty parts. */
+.flipset-lightbox-panel:focus {
+	outline: none;
 }
 
 .flipset-lightbox-close {

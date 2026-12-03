@@ -808,6 +808,14 @@
 			} );
 		}
 
+		// Called before something is taken off the screen: focus moves to the viewer instead of
+		// dropping to the top of the page.
+		function holdFocus( leaving ) {
+			if ( leaving && leaving.contains( document.activeElement ) ) {
+				container.focus( { preventScroll: true } );
+			}
+		}
+
 		// Scrolls the thumbnail list only: scrollIntoView() would move the visitor's page too.
 		function showCurrentThumb() {
 			var current = $( '.flipset-thumb.is-current', thumbsPanel );
@@ -2003,6 +2011,7 @@
 		}
 
 		function retryRender() {
+			holdFocus( status );
 			status.classList.remove( 'flipset-error' );
 			status.setAttribute( 'role', 'status' );
 			status.textContent = '';
@@ -2604,6 +2613,10 @@
 		}
 
 		function closePanel() {
+			if ( side.contains( document.activeElement ) ) {
+				var toggle = side.getAttribute( 'data-mode' ) === 'toc' ? tocBtn : thumbsBtn;
+				( toggle && toggle.offsetParent !== null ? toggle : container ).focus( { preventScroll: true } );
+			}
 			side.hidden = true;
 			side.setAttribute( 'data-mode', '' );
 			container.classList.remove( 'has-side' );
@@ -2967,6 +2980,7 @@
 			state.numPages = pdf.numPages || 1;
 			updateToolbar();
 			if ( passwordForm ) {
+				holdFocus( passwordForm );
 				passwordForm.remove();
 				passwordForm = null;
 				passwordInput = null;
@@ -2974,6 +2988,7 @@
 				passwordUpdate = null;
 			}
 			status.classList.remove( 'is-quiet' );
+			holdFocus( status );
 			status.remove();
 			pagesEl.hidden = false;
 			container.setAttribute( 'aria-busy', 'false' );
@@ -3250,25 +3265,80 @@
 		}
 		var moreMenu = toolbar ? $( '.flipset-more-menu', toolbar ) : null;
 		if ( moreBtn && moreMenu ) {
+			var setMenu = function ( open ) {
+				moreMenu.hidden = ! open;
+				moreBtn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+				moreBtn.classList.toggle( 'is-active', open );
+			};
+			var menuItems = function () {
+				return $$( '.flipset-more-item', moreMenu ).filter( function ( item ) {
+					return ! item.disabled && item.offsetParent !== null;
+				} );
+			};
+			var focusItem = function ( index ) {
+				var items = menuItems();
+				if ( items.length ) {
+					items[ ( index + items.length ) % items.length ].focus();
+				}
+			};
 			moreBtn.addEventListener( 'click', function ( e ) {
 				e.stopPropagation();
-				var isOpen = ! moreMenu.hidden;
-				moreMenu.hidden = isOpen;
-				moreBtn.setAttribute( 'aria-expanded', isOpen ? 'false' : 'true' );
-				moreBtn.classList.toggle( 'is-active', ! isOpen );
+				var open = moreMenu.hidden;
+				setMenu( open );
+				if ( open && e.detail === 0 ) {
+					focusItem( 0 ); // Opened from the keyboard.
+				}
+			} );
+			// The keys of a menu: arrows, Home and End move in it, Esc closes it and nothing else.
+			moreBtn.parentNode.addEventListener( 'keydown', function ( e ) {
+				if ( 'Escape' === e.key && ! moreMenu.hidden ) {
+					e.preventDefault();
+					e.stopPropagation();
+					setMenu( false );
+					moreBtn.focus();
+					return;
+				}
+				var arrow = 'ArrowDown' === e.key || 'ArrowUp' === e.key;
+				if ( ! arrow && 'Home' !== e.key && 'End' !== e.key ) {
+					return;
+				}
+				if ( moreMenu.hidden ) {
+					if ( ! arrow || e.target !== moreBtn ) {
+						return;
+					}
+					setMenu( true );
+				}
+				e.preventDefault();
+				e.stopPropagation();
+				var at = menuItems().indexOf( document.activeElement );
+				if ( 'Home' === e.key ) {
+					focusItem( 0 );
+				} else if ( 'End' === e.key ) {
+					focusItem( -1 );
+				} else if ( 'ArrowDown' === e.key ) {
+					focusItem( at + 1 );
+				} else {
+					focusItem( at < 0 ? -1 : at - 1 );
+				}
+			} );
+			// Tabbing out of the menu closes it.
+			moreBtn.parentNode.addEventListener( 'focusout', function ( e ) {
+				if ( ! moreMenu.hidden && e.relatedTarget && ! moreBtn.parentNode.contains( e.relatedTarget ) ) {
+					setMenu( false );
+				}
 			} );
 			document.addEventListener( 'click', function ( e ) {
 				if ( ! moreMenu.hidden && ! e.target.closest( '.flipset-more-wrap' ) ) {
-					moreMenu.hidden = true;
-					moreBtn.setAttribute( 'aria-expanded', 'false' );
-					moreBtn.classList.remove( 'is-active' );
+					setMenu( false );
 				}
 			} );
 			$$( '.flipset-more-item', moreMenu ).forEach( function ( item ) {
-				item.addEventListener( 'click', function () {
-					moreMenu.hidden = true;
-					moreBtn.setAttribute( 'aria-expanded', 'false' );
-					moreBtn.classList.remove( 'is-active' );
+				item.addEventListener( 'click', function ( e ) {
+					// Picked with the keyboard: the item is about to be hidden, so its button takes over.
+					if ( e.detail === 0 && moreMenu.contains( document.activeElement ) ) {
+						moreBtn.focus();
+					}
+					setMenu( false );
 				} );
 			} );
 		}
@@ -3420,7 +3490,7 @@
 					if ( state.query ) {
 						clearFind();
 					} else {
-						findInput.blur();
+						container.focus( { preventScroll: true } );
 					}
 				}
 			} );
@@ -4070,6 +4140,7 @@
 		}
 
 		function retryLoad() {
+			holdFocus( status );
 			status.classList.remove( 'flipset-error', 'flipset-cors-error' );
 			status.setAttribute( 'role', 'status' );
 			status.textContent = i18n.loading || 'Loading document…';
@@ -4103,6 +4174,7 @@
 
 			lazyBtn.addEventListener( 'click', function () {
 				lazyObserver.disconnect();
+				holdFocus( lazyPlaceholder );
 				if ( lazyPlaceholder.parentNode ) {
 					lazyPlaceholder.remove();
 				}

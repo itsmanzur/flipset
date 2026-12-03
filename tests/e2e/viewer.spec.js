@@ -198,6 +198,33 @@ test.describe( 'Flipset lightbox', () => {
 		await expect( page.locator( '[inert]' ) ).toHaveCount( 0 );
 	} );
 
+	test( 'Esc closes the More menu first, and keys still work after a click on the toolbar', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-lightbox/' );
+		const opener = page.getByRole( 'button', { name: 'Open the booklet' } );
+		const dialog = page.getByRole( 'dialog' );
+		await opener.click();
+		await expect( dialog.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+
+		const more = dialog.locator( '.flipset-more' );
+		const menu = dialog.locator( '.flipset-more-menu' );
+		await more.focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( menu.locator( '.flipset-more-item' ).first() ).toBeFocused();
+		await page.keyboard.press( 'ArrowDown' );
+		await expect( menu.locator( '.flipset-more-item' ).nth( 1 ) ).toBeFocused();
+		await page.keyboard.press( 'Escape' );
+		await expect( menu ).toBeHidden();
+		await expect( dialog ).toBeVisible();
+		await expect( more ).toBeFocused();
+
+		// An empty part of the toolbar.
+		const bar = await dialog.locator( '.flipset-chrome' ).boundingBox();
+		await page.mouse.click( bar.x + 6, bar.y + bar.height - 4 );
+		await page.keyboard.press( 'Escape' );
+		await expect( dialog ).toBeHidden();
+		await expect( opener ).toBeFocused();
+	} );
+
 	test( 'the close button and the backdrop close it, and it opens again', async ( { page } ) => {
 		await page.goto( '/flipset-e2e-lightbox/' );
 		const opener = page.getByRole( 'button', { name: 'Open the booklet' } );
@@ -288,7 +315,9 @@ test.describe( 'Flipset shortcuts guide', () => {
 		await expect( guide.locator( '.flipset-shortcuts-heading' ) ).toHaveText( [ 'Turn pages', 'View', 'Tools' ] );
 		await expect( page.locator( '.flipset-modal-close' ).first() ).toBeFocused();
 
-		// Tab has nowhere to go but the close button.
+		// Tab goes between the close button and the list, which scrolls, and stays in the guide.
+		await page.keyboard.press( 'Tab' );
+		await expect( guide.locator( '.flipset-modal-body' ) ).toBeFocused();
 		await page.keyboard.press( 'Tab' );
 		await expect( page.locator( '.flipset-modal-close' ).first() ).toBeFocused();
 
