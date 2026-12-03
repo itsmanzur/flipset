@@ -710,4 +710,88 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		unset( $_SERVER['HTTPS'] );
 		$this->assertSame( 'http://' . $host . '/a.pdf', Flipset_Viewer::match_page_scheme( 'http://' . $host . '/a.pdf' ) );
 	}
+
+	public function test_accent_palette_picks_readable_shades() {
+		$deep = Flipset_Viewer::accent_palette( '#000066' );
+		$this->assertSame(
+			array(
+				'accent'   => '#000066',
+				'hover'    => '#000052',
+				'contrast' => '#ffffff',
+				'light'    => '#9999c2',
+			),
+			$deep
+		);
+
+		// A pale accent takes dark text and needs no lightening for the dark toolbar.
+		$pale = Flipset_Viewer::accent_palette( '#FD0' );
+		$this->assertSame( '#ffdd00', $pale['accent'] );
+		$this->assertSame( '#ffe433', $pale['hover'] );
+		$this->assertSame( '#1d2327', $pale['contrast'] );
+		$this->assertSame( '#ffdd00', $pale['light'] );
+
+		foreach ( array( '', 'red', '2271b1', '#12345', '#2271b1;}', null ) as $bad ) {
+			$this->assertNull( Flipset_Viewer::accent_palette( $bad ) );
+		}
+	}
+
+	public function test_accent_setting_becomes_css_variables_once() {
+		delete_option( 'flipset_settings' );
+		$this->assertSame( '', Flipset_Viewer::theme_css() );
+
+		update_option( 'flipset_settings', array( 'accent_color' => '#000066' ) );
+		$css = ':root{--flipset-accent:#000066;--flipset-accent-hover:#000052;--flipset-accent-contrast:#ffffff;--flipset-accent-light:#9999c2}';
+		$this->assertSame( $css, Flipset_Viewer::theme_css() );
+
+		wp_deregister_style( 'flipset-viewer' );
+		wp_register_style( 'flipset-viewer', 'https://example.com/flipset-viewer.css', array(), '1' );
+		Flipset::instance()->viewer->add_theme_vars();
+		Flipset::instance()->viewer->add_theme_vars();
+		$this->assertSame( array( $css ), array_values( array_filter( (array) wp_styles()->get_data( 'flipset-viewer', 'after' ) ) ) );
+		wp_deregister_style( 'flipset-viewer' );
+	}
+
+	public function test_toolbar_style_comes_from_the_embed_then_the_setting() {
+		delete_option( 'flipset_settings' );
+		$this->assertSame( '', Flipset_Viewer::toolbar_class( array() ) );
+		$this->assertSame( ' flipset-toolbar-glass', Flipset_Viewer::toolbar_class( array( 'toolbar' => 'GLASS' ) ) );
+
+		update_option( 'flipset_settings', array( 'toolbar_style' => 'light' ) );
+		$this->assertSame( ' flipset-toolbar-light', Flipset_Viewer::toolbar_class( array( 'toolbar' => '' ) ) );
+		$this->assertSame( '', Flipset_Viewer::toolbar_class( array( 'toolbar' => 'dark' ) ) );
+		$this->assertSame( '', Flipset_Viewer::toolbar_class( array( 'toolbar' => 'neon' ) ) );
+
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'    => 'https://example.com/a.pdf',
+				'toolbar' => 'glass',
+			)
+		);
+		$this->assertStringContainsString( 'flipset-toolbar-glass', $html );
+		$this->assertStringNotContainsString( 'flipset-toolbar-light', $html );
+	}
+
+	public function test_theme_settings_are_sanitized() {
+		delete_option( 'flipset_settings' );
+		$admin = Flipset::instance()->admin;
+		$clean = $admin->sanitize_settings(
+			array(
+				'accent_color'  => 'B32D2E',
+				'toolbar_style' => 'glass',
+			)
+		);
+		$this->assertSame( '#b32d2e', $clean['accent_color'] );
+		$this->assertSame( 'glass', $clean['toolbar_style'] );
+
+		update_option( 'flipset_settings', $clean );
+		$clean = $admin->sanitize_settings(
+			array(
+				'accent_color'  => 'url(x)',
+				'toolbar_style' => 'neon',
+			)
+		);
+		$this->assertSame( '#b32d2e', $clean['accent_color'] );
+		$this->assertSame( 'dark', $clean['toolbar_style'] );
+		$this->assertSame( '', $admin->sanitize_settings( array( 'accent_color' => '' ) )['accent_color'] );
+	}
 }

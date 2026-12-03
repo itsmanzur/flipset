@@ -4,13 +4,13 @@
  * Everything is scoped under .flipset-library. Colours come from the custom properties declared
  * once on the wrapper, so a theme can restyle the grid with a single rule, e.g.
  *   .flipset-library { --flipset-accent: #b32d2e; }
+ * The accent is not declared here, so a value on :root (or from Flipset → Settings) reaches the grid.
  * Surfaces, borders and muted text are derived from the surrounding text colour (currentColor), so
  * the grid follows light and dark themes without a separate dark stylesheet.
  */
 
 .flipset-library {
 	/* Fallbacks for browsers without color-mix(); all pairs meet WCAG AA on a white page. */
-	--flipset-accent: #2271b1;
 	--flipset-text: currentColor;
 	--flipset-muted: #50575e;
 	--flipset-surface: #fff;
@@ -81,7 +81,7 @@
 	z-index: 1;
 	height: 3px;
 	border-radius: 3px;
-	background: linear-gradient(90deg, transparent, var(--flipset-accent), transparent) 0 0 / 40% 100% no-repeat;
+	background: linear-gradient(90deg, transparent, var(--flipset-accent, #2271b1), transparent) 0 0 / 40% 100% no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -133,9 +133,9 @@
 	margin: 0;
 	padding-block: 0;
 	padding-inline: var(--flipset-space-2);
-	border: 1px solid var(--flipset-accent);
+	border: 1px solid var(--flipset-accent, #2271b1);
 	border-radius: 8px;
-	background: var(--flipset-accent);
+	background: var(--flipset-accent, #2271b1);
 	color: #fff;
 	font: inherit;
 	font-weight: 600;
@@ -234,7 +234,7 @@
 }
 
 .flipset-library .flipset-library-layout-btn[aria-pressed="true"] {
-	background: var(--flipset-accent);
+	background: var(--flipset-accent, #2271b1);
 	color: #fff;
 }
 
@@ -307,7 +307,7 @@
 
 @media (hover: hover) {
 	.flipset-library .flipset-library-card:hover {
-		border-color: var(--flipset-accent);
+		border-color: var(--flipset-accent, #2271b1);
 		box-shadow: var(--flipset-shadow-lift);
 	}
 }
@@ -319,11 +319,11 @@
 }
 
 .flipset-library .flipset-library-card:focus {
-	border-color: var(--flipset-accent);
+	border-color: var(--flipset-accent, #2271b1);
 }
 
 .flipset-library .flipset-library-card:focus-visible {
-	outline: 3px solid var(--flipset-accent);
+	outline: 3px solid var(--flipset-accent, #2271b1);
 	outline-offset: 3px;
 	box-shadow: var(--flipset-shadow-lift);
 }
@@ -335,7 +335,7 @@
 }
 
 .flipset-library .flipset-library-card[aria-expanded="true"] {
-	border-color: var(--flipset-accent);
+	border-color: var(--flipset-accent, #2271b1);
 }
 
 /* Cover: always 3:4, cropped to fill, neutral placeholder when there is no thumbnail. */
@@ -462,7 +462,7 @@
 .flipset-library .flipset-library-embed {
 	margin: 0;
 	padding: var(--flipset-space-1);
-	border: 1px solid var(--flipset-accent);
+	border: 1px solid var(--flipset-accent, #2271b1);
 	border-block-start: 0;
 	border-end-start-radius: var(--flipset-radius);
 	border-end-end-radius: var(--flipset-radius);
@@ -516,19 +516,19 @@
 }
 
 .flipset-library .flipset-library-pager a.page-numbers:hover {
-	border-color: var(--flipset-accent);
-	color: var(--flipset-accent);
+	border-color: var(--flipset-accent, #2271b1);
+	color: var(--flipset-accent, #2271b1);
 }
 
 .flipset-library .flipset-library-pager a.page-numbers:focus-visible {
-	outline: 3px solid var(--flipset-accent);
+	outline: 3px solid var(--flipset-accent, #2271b1);
 	outline-offset: 2px;
 }
 
 .flipset-library .flipset-library-pager .page-numbers.current,
 .flipset-library .flipset-library-pager [aria-current="page"] {
-	border-color: var(--flipset-accent);
-	background: var(--flipset-accent);
+	border-color: var(--flipset-accent, #2271b1);
+	background: var(--flipset-accent, #2271b1);
 	color: #fff;
 	font-weight: 600;
 }
@@ -543,12 +543,12 @@
 .flipset-library .flipset-library-search input[type="search"]:focus-visible,
 .flipset-library .flipset-library-search-submit:focus-visible,
 .flipset-library .flipset-library-sort-select:focus-visible {
-	outline: 3px solid var(--flipset-accent);
+	outline: 3px solid var(--flipset-accent, #2271b1);
 	outline-offset: 2px;
 }
 
 .flipset-library .flipset-library-layout-btn:focus-visible {
-	outline: 3px solid var(--flipset-accent);
+	outline: 3px solid var(--flipset-accent, #2271b1);
 	outline-offset: -3px;
 }
 
@@ -571,7 +571,7 @@
 }
 
 .flipset-library .flipset-library-empty a {
-	color: var(--flipset-accent);
+	color: var(--flipset-accent, #2271b1);
 }
 
 /* Windows high-contrast / forced colours: keep the card edges and the focus ring. */

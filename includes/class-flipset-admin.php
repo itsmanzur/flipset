@@ -573,6 +573,8 @@ class Flipset_Admin {
 			'default_width'     => isset( $input['default_width'] ) ? $this->sanitize_css_dimension( $input['default_width'], $existing['default_width'] ?? '100%' ) : ( $existing['default_width'] ?? '100%' ),
 			'default_height'    => isset( $input['default_height'] ) ? $this->sanitize_css_dimension( $input['default_height'], $existing['default_height'] ?? '600px' ) : ( $existing['default_height'] ?? '600px' ),
 			'default_theme'     => $theme,
+			'accent_color'      => isset( $input['accent_color'] ) ? $this->sanitize_accent( $input['accent_color'], $existing['accent_color'] ?? '' ) : ( $existing['accent_color'] ?? '' ),
+			'toolbar_style'     => Flipset_Viewer::toolbar_style( $input['toolbar_style'] ?? ( $existing['toolbar_style'] ?? 'dark' ) ),
 			'pdf_link_selector' => isset( $input['pdf_link_selector'] ) ? $this->sanitize_link_selector( $input['pdf_link_selector'] ) : ( $existing['pdf_link_selector'] ?? '' ),
 			'pdf_link_domains'  => isset( $input['pdf_link_domains'] ) ? implode( ', ', Flipset_Viewer::parse_link_domains( (string) $input['pdf_link_domains'] ) ) : ( $existing['pdf_link_domains'] ?? '' ),
 		);
@@ -602,6 +604,22 @@ class Flipset_Admin {
 	 */
 	private function sanitize_link_selector( $value ) {
 		return substr( trim( sanitize_text_field( (string) $value ) ), 0, 300 );
+	}
+
+	/**
+	 * The accent colour from Settings. Empty means the built-in blue.
+	 *
+	 * @param mixed  $value    Raw value, with or without a leading "#".
+	 * @param string $fallback Kept when the value is not a colour.
+	 * @return string
+	 */
+	private function sanitize_accent( $value, $fallback ) {
+		$value = strtolower( trim( sanitize_text_field( (string) $value ) ) );
+		if ( '' === $value ) {
+			return '';
+		}
+		$palette = Flipset_Viewer::accent_palette( '#' . ltrim( $value, '#' ) );
+		return $palette ? $palette['accent'] : (string) $fallback;
 	}
 
 	/**
@@ -1151,6 +1169,8 @@ class Flipset_Admin {
 				'default_width'     => '100%',
 				'default_height'    => '600px',
 				'default_theme'     => 'light',
+				'accent_color'      => '',
+				'toolbar_style'     => 'dark',
 				'pdf_link_selector' => '',
 				'pdf_link_domains'  => '',
 			),
@@ -1183,6 +1203,23 @@ class Flipset_Admin {
 				'type'  => 'theme',
 				'label' => __( 'Default theme', 'flipset' ),
 				'help'  => __( 'Default reader color scheme for visitors.', 'flipset' ),
+			),
+			'accent_color'           => array(
+				'type'    => 'color',
+				'label'   => __( 'Accent colour', 'flipset' ),
+				'help'    => __( 'Colour of buttons, the progress bar, the page slider and focus outlines. Leave it empty for the default blue.', 'flipset' ),
+				'presets' => array( '#2271b1', '#0a7d5c', '#b32d2e', '#6d28d9' ),
+			),
+			'toolbar_style'          => array(
+				'type'    => 'choice',
+				'label'   => __( 'Toolbar style', 'flipset' ),
+				'help'    => __( 'Look of the toolbar and its panels.', 'flipset' ),
+				'hint'    => 'toolbar="glass"',
+				'choices' => array(
+					'dark'  => __( 'Dark', 'flipset' ),
+					'light' => __( 'Light', 'flipset' ),
+					'glass' => __( 'Glass', 'flipset' ),
+				),
 			),
 			'lazy_loading'           => array(
 				'type'  => 'switch',
@@ -1349,6 +1386,41 @@ class Flipset_Admin {
 		$field = $schema[ $key ];
 		$value = $this->setting_value( $key );
 		$id    = 'flipset-' . str_replace( '_', '-', $key );
+
+		if ( 'color' === $field['type'] ) {
+			?>
+			<div class="fa-dimension fa-color-field">
+				<span class="fa-color-row">
+					<input type="color" class="fa-color" data-fa-color="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ? (string) $value : '#2271b1' ); ?>" aria-label="<?php esc_attr_e( 'Pick a colour', 'flipset' ); ?>" />
+					<input type="text" class="fa-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( self::OPTION_NAME . '[' . $key . ']' ); ?>" value="<?php echo esc_attr( (string) $value ); ?>" placeholder="#2271b1" maxlength="7" autocomplete="off" spellcheck="false" aria-describedby="<?php echo esc_attr( $described ); ?>" />
+				</span>
+				<div class="fa-presets" role="group" aria-label="<?php esc_attr_e( 'Quick values', 'flipset' ); ?>">
+					<?php foreach ( $field['presets'] as $preset ) : ?>
+						<button type="button" class="fa-chip fa-chip--light" data-fa-preset="<?php echo esc_attr( $preset ); ?>" data-target="<?php echo esc_attr( $id ); ?>"><span class="fa-color-dot" style="background:<?php echo esc_attr( $preset ); ?>" aria-hidden="true"></span><?php echo esc_html( $preset ); ?></button>
+					<?php endforeach; ?>
+					<button type="button" class="fa-chip fa-chip--light" data-fa-preset="" data-target="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Default', 'flipset' ); ?></button>
+				</div>
+			</div>
+			<?php
+			return;
+		}
+
+		if ( 'choice' === $field['type'] ) {
+			?>
+			<div class="flipset-theme-pills fa-theme-pills" role="radiogroup" aria-labelledby="<?php echo esc_attr( $id . '-label' ); ?>" aria-describedby="<?php echo esc_attr( $described ); ?>">
+				<?php foreach ( $field['choices'] as $slug => $name ) : ?>
+					<label class="flipset-theme-pill flipset-theme-pill-<?php echo esc_attr( $slug ); ?>">
+						<input type="radio" name="<?php echo esc_attr( self::OPTION_NAME . '[' . $key . ']' ); ?>" value="<?php echo esc_attr( $slug ); ?>" <?php checked( Flipset_Viewer::toolbar_style( $value ), $slug ); ?> />
+						<span class="flipset-pill-box">
+							<span class="fa-swatch fa-swatch--<?php echo esc_attr( $slug ); ?>" aria-hidden="true"><i></i><i></i><i></i></span>
+							<span class="flipset-pill-label"><?php echo esc_html( $name ); ?></span>
+						</span>
+					</label>
+				<?php endforeach; ?>
+			</div>
+			<?php
+			return;
+		}
 
 		if ( 'text' === $field['type'] ) {
 			printf(
@@ -1634,7 +1706,7 @@ class Flipset_Admin {
 			'viewer'  => array(
 				'label' => __( 'Viewer defaults', 'flipset' ),
 				'emoji' => '🖥',
-				'keys'  => array( 'allow_download', 'allow_print', 'lazy_loading', 'poster_mode', 'pdf_link_lightbox', 'pdf_link_selector', 'pdf_link_domains', 'show_branding' ),
+				'keys'  => array( 'allow_download', 'allow_print', 'lazy_loading', 'poster_mode', 'pdf_link_lightbox', 'pdf_link_selector', 'pdf_link_domains', 'show_branding', 'default_theme', 'toolbar_style', 'accent_color' ),
 			),
 			'toolbar' => array(
 				'label' => __( 'Toolbar', 'flipset' ),
@@ -1737,6 +1809,8 @@ class Flipset_Admin {
 
 								<div class="fa-subhead"><h3><?php esc_html_e( 'Reader', 'flipset' ); ?></h3></div>
 								<?php $this->render_field_row( 'default_theme' ); ?>
+								<?php $this->render_field_row( 'toolbar_style' ); ?>
+								<?php $this->render_field_row( 'accent_color' ); ?>
 								<?php $this->render_field_row( 'lazy_loading' ); ?>
 								<?php $this->render_field_row( 'poster_mode' ); ?>
 

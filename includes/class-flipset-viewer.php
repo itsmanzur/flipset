@@ -75,6 +75,7 @@ class Flipset_Viewer {
 
 		// Registered either way: the library stylesheet depends on it.
 		wp_register_style( 'flipset-viewer', Flipset::asset_url( 'assets/css/flipset-viewer.css' ), array(), FLIPSET_VERSION );
+		$this->add_theme_vars();
 		if ( ! empty( $found['viewer'] ) ) {
 			wp_enqueue_style( 'flipset-viewer' );
 		}
@@ -267,6 +268,7 @@ class Flipset_Viewer {
 				'autoflip'      => '',
 				'lightbox'      => '',
 				'label'         => '',
+				'toolbar'       => '',
 				'autoflip_loop' => 'false',
 			),
 			$atts,
@@ -279,7 +281,7 @@ class Flipset_Viewer {
 		 * Override resolved shortcode/block attributes (every key of the
 		 * shortcode_atts() list: id, file, width, height, mode, page, title, theme,
 		 * download, print, search, theme_btn, share, shortcuts, presentation,
-		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label) without replacing the
+		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label, toolbar) without replacing the
 		 * entire viewer. Runs after defaults are applied and before the
 		 * empty-file check. See docs/HOOKS.md for the value lists.
 		 *
@@ -418,7 +420,7 @@ class Flipset_Viewer {
 			$is_lazy ? 'lazy' : 'eager',
 			$modals,
 			$noscript,
-			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ) . ( 'rtl' === $direction ? ' is-rtl' : '' ),
+			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ) . ( 'rtl' === $direction ? ' is-rtl' : '' ) . self::toolbar_class( $atts ),
 			$poster_html,
 			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : ( $lightbox ? ' data-flipset-defer="1" data-flipset-lightbox="1"' : '' ),
 			'auto' === $direction ? '' : ' dir="' . $direction . '"',
@@ -1330,6 +1332,7 @@ class Flipset_Viewer {
 			array(),
 			FLIPSET_VERSION
 		);
+		$this->add_theme_vars();
 
 		self::register_pdfjs();
 		wp_enqueue_script( 'flipset-pdfjs' );
@@ -1526,6 +1529,124 @@ class Flipset_Viewer {
 	}
 
 	/**
+	 * A toolbar style: 'light', 'glass' or 'dark' (the default, also for anything else).
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function toolbar_style( $value ) {
+		$value = strtolower( trim( (string) $value ) );
+		return in_array( $value, array( 'light', 'glass' ), true ) ? $value : 'dark';
+	}
+
+	/**
+	 * The class a toolbar style puts on the viewer shell. An embed without a toolbar attribute
+	 * follows the site setting.
+	 *
+	 * @param array $atts Resolved attributes.
+	 * @return string Empty for the dark default, otherwise a class with a leading space.
+	 */
+	public static function toolbar_class( $atts = array() ) {
+		$value = trim( (string) ( $atts['toolbar'] ?? '' ) );
+		if ( '' === $value ) {
+			$settings = get_option( 'flipset_settings', array() );
+			$value    = (string) ( $settings['toolbar_style'] ?? '' );
+		}
+		$style = self::toolbar_style( $value );
+		return 'dark' === $style ? '' : ' flipset-toolbar-' . $style;
+	}
+
+	/**
+	 * The shades the viewer needs from one accent colour.
+	 *
+	 * @param string $hex Colour as #rgb or #rrggbb.
+	 * @return array{accent: string, hover: string, contrast: string, light: string}|null Null for anything else.
+	 */
+	public static function accent_palette( $hex ) {
+		$hex = strtolower( trim( (string) $hex ) );
+		if ( ! preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/', $hex ) ) {
+			return null;
+		}
+		if ( 4 === strlen( $hex ) ) {
+			$hex = '#' . $hex[1] . $hex[1] . $hex[2] . $hex[2] . $hex[3] . $hex[3];
+		}
+		$rgb = array_map( 'hexdec', str_split( substr( $hex, 1 ), 2 ) );
+
+		// Relative luminance (WCAG).
+		$luminance = static function ( $color ) {
+			$linear = array();
+			foreach ( $color as $channel ) {
+				$c        = $channel / 255;
+				$linear[] = $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 );
+			}
+			return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
+		};
+		$mix       = static function ( $color, $target, $amount ) {
+			$out = array();
+			foreach ( $color as $i => $channel ) {
+				$out[ $i ] = (int) round( $channel + ( $target - $channel ) * $amount );
+			}
+			return $out;
+		};
+		$css       = static function ( $color ) {
+			return sprintf( '#%02x%02x%02x', $color[0], $color[1], $color[2] );
+		};
+
+		$own = $luminance( $rgb );
+		// Text on the accent: white or the dark ink, whichever reads better.
+		$white_text = 1.05 / ( $own + 0.05 ) >= ( $own + 0.05 ) / ( $luminance( array( 29, 35, 39 ) ) + 0.05 );
+		// Hover moves away from the text colour, so the label never gets harder to read.
+		$hover = $white_text ? $mix( $rgb, 0, 0.2 ) : $mix( $rgb, 255, 0.2 );
+		// On the dark toolbar a deep accent is lightened until focus rings and the slider stand out.
+		$light = $rgb;
+		for ( $step = 1; $step <= 10 && $luminance( $light ) < 0.25; $step++ ) {
+			$light = $mix( $rgb, 255, $step / 10 );
+		}
+
+		return array(
+			'accent'   => $hex,
+			'hover'    => $css( $hover ),
+			'contrast' => $white_text ? '#ffffff' : '#1d2327',
+			'light'    => $css( $light ),
+		);
+	}
+
+	/**
+	 * The :root rule for the accent colour chosen under Flipset → Settings, or an empty string.
+	 *
+	 * @return string
+	 */
+	public static function theme_css() {
+		$settings = get_option( 'flipset_settings', array() );
+		$palette  = self::accent_palette( is_array( $settings ) ? ( $settings['accent_color'] ?? '' ) : '' );
+		if ( null === $palette ) {
+			return '';
+		}
+		return sprintf(
+			':root{--flipset-accent:%1$s;--flipset-accent-hover:%2$s;--flipset-accent-contrast:%3$s;--flipset-accent-light:%4$s}',
+			$palette['accent'],
+			$palette['hover'],
+			$palette['contrast'],
+			$palette['light']
+		);
+	}
+
+	/**
+	 * Attach the accent colour to the viewer stylesheet, once.
+	 */
+	public function add_theme_vars() {
+		$css = self::theme_css();
+		if ( '' === $css ) {
+			return;
+		}
+		$after = wp_styles()->get_data( 'flipset-viewer', 'after' );
+		if ( is_array( $after ) && in_array( $css, $after, true ) ) {
+			return;
+		}
+		wp_add_inline_style( 'flipset-viewer', $css );
+	}
+
+	/**
 	 * Seconds between turns of the auto-flip slideshow, or 0 when it is off.
 	 *
 	 * Anything that is not a number is off; a number is held between 2 and 120 seconds.
@@ -1644,6 +1765,7 @@ class Flipset_Viewer {
 			array(),
 			FLIPSET_VERSION
 		);
+		$this->add_theme_vars();
 
 		if ( wp_script_is( 'flipset-poster', 'enqueued' ) ) {
 			return;

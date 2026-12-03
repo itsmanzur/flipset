@@ -127,6 +127,7 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `page` | Start page, default `1` |
 | `title` | Optional caption |
 | `theme` | `light` (default from Settings), `dark`, `sepia` |
+| `toolbar` | `dark`, `light` or `glass`; `''` (default) uses Settings → Toolbar style. The colours behind each style are CSS custom properties, see [THEMING.md](THEMING.md) |
 | `view` | `page` (default), `scroll`, `spread`, `flip` (3D flipbook). Anything else falls back to `page`; `spread` and `flip` fall back to `page` in containers narrower than 640px |
 | `download`, `print`, `search`, `share`, `shortcuts`, `presentation`, `fullscreen`, `autoflip` | `true` / `false` / `''` (Settings default) |
 | `theme_btn` | `true` / `false` / `''` — the light/dark/sepia toggle button |

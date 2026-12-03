@@ -181,6 +181,19 @@
 							},
 						} ),
 						el( SelectControl, {
+							label: __( 'Toolbar style', 'flipset' ),
+							value: attributes.toolbar || '',
+							options: [
+								{ label: __( 'Site default', 'flipset' ), value: '' },
+								{ label: __( 'Dark', 'flipset' ), value: 'dark' },
+								{ label: __( 'Light', 'flipset' ), value: 'light' },
+								{ label: __( 'Glass', 'flipset' ), value: 'glass' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { toolbar: value } );
+							},
+						} ),
+						el( SelectControl, {
 							label: __( 'Show the book', 'flipset' ),
 							help: __( 'In the page, or in a lightbox that a visitor opens from a button, the cover or a text link.', 'flipset' ),
 							value: attributes.lightbox || '',

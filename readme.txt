@@ -127,6 +127,7 @@ https://youtu.be/RGBoQxO4mUM
 * `page` – start page (default `1`). `title` – caption for the viewer, also used as its accessible name.
 * `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
 * `theme` – `light`, `dark` or `sepia`.
+* `toolbar` – `dark`, `light` or `glass`: the look of the toolbar and its panels. Leave out to use Flipset → Settings → Toolbar style.
 * `download`, `print`, `search`, `share`, `fullscreen`, `presentation`, `shortcuts`, `theme_btn` – `true` or `false`; leave out to use the site setting.
 * `hide` – comma-separated controls to hide, for example `hide="share,fullscreen"`.
 * `loading` – `lazy` or `eager`. `hash` – `true` or `false` for `#page=` deep links. `resume` – `true` or `false` to remember the last page read.
@@ -371,6 +372,8 @@ Flipset is developed and maintained by itsmanzur.
 * New: turn a File block into a Flipset in one click. In the block editor, select a core File block that points at a PDF, open the block switcher and pick Flipset Viewer. The file and its link text carry over, and the File block's download button setting becomes the viewer's download button. The Flipset block also gets three variations in the inserter and the switcher: Viewer, Flipbook (3D page turn) and Lightbox Button.
 * New: touch zoom and pan. Double-tap a page to zoom in on that spot and double-tap again to fit it back; a zoomed page can be dragged with a finger and keeps gliding when you let go, and the Hand tool does the same with the mouse (double-click zooms there too). A drag no longer turns the page of the 3D book. In the 3D book a tap still turns the page, so use the pinch there.
 * New: Flipset remembers how far you zoomed in on this device, per PDF, the way it remembers the last page. Turn "Remember last page" off (`resume="false"`) to stop both. Books with an auto-flip slideshow always start fitted.
+* New: your own accent colour and three toolbar styles. Pick a colour under Flipset → Settings and the buttons, progress bar, page slider, focus outlines and document library follow it, with hover and text colours worked out for you. Choose a dark (as before), light or glass toolbar for the whole site, or per viewer with `toolbar="light"` or "Toolbar style" in the block.
+* Developer: every viewer colour is now a CSS custom property (`--flipset-accent`, `--flipset-toolbar-bg` and so on), listed in `docs/THEMING.md`. The document library no longer declares `--flipset-accent` on itself, so a value set on `:root` reaches it too.
 * Developer: new `flipset/book_direction` filter and `direction` attribute. `docs/HOOKS.md` lists both.
 * Improved: when a PDF cannot be shown, the viewer now says why and offers a Try again button and a link to open the PDF directly. It tells apart a file that was not found, a file that is not a readable PDF, a refused request (401 or 403), a server error, a connection that could not be made, and a file on another site that blocks embedding. A page that fails to draw gets the same Try again button. Screen readers announce the message.
 * Developer: the `flipset:error` event now carries `stage` (`load` or `render`) and `kind`, so a theme can react to a missing or damaged file.

@@ -65,6 +65,10 @@
 			"type": "string",
 			"default": ""
 		},
+		"toolbar": {
+			"type": "string",
+			"default": ""
+		},
 		"autoflip": {
 			"type": "number",
 			"default": 0

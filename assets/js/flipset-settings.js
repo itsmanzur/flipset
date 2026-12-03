@@ -284,10 +284,68 @@
 				} );
 			} );
 
+			var style = value( 'toolbar_style' ) || 'dark';
+			[ 'light', 'glass' ].forEach( function ( name ) {
+				shell.classList.toggle( 'flipset-toolbar-' + name, name === style );
+			} );
+			applyAccent( shell );
+
 			var sizeChip = $( '#fa-preview-size' );
 			if ( sizeChip ) {
 				sizeChip.textContent = String( i18n.heightChip || 'Height %s · scaled to fit' ).replace( '%s', height || '—' );
 			}
+		}
+
+		// Accent, hover, text on the accent and the pale shade, as Flipset_Viewer::accent_palette() works them out.
+		function accentShades( hex ) {
+			var rgb = [ 1, 3, 5 ].map( function ( at ) {
+				return parseInt( hex.substr( at, 2 ), 16 );
+			} );
+			function luminance( color ) {
+				var linear = color.map( function ( channel ) {
+					var c = channel / 255;
+					return c <= 0.03928 ? c / 12.92 : Math.pow( ( c + 0.055 ) / 1.055, 2.4 );
+				} );
+				return 0.2126 * linear[ 0 ] + 0.7152 * linear[ 1 ] + 0.0722 * linear[ 2 ];
+			}
+			function mix( color, target, amount ) {
+				return color.map( function ( channel ) {
+					return Math.round( channel + ( target - channel ) * amount );
+				} );
+			}
+			function css( color ) {
+				return '#' + color.map( function ( channel ) {
+					return ( '0' + channel.toString( 16 ) ).slice( -2 );
+				} ).join( '' );
+			}
+			var own = luminance( rgb );
+			var whiteText = 1.05 / ( own + 0.05 ) >= ( own + 0.05 ) / ( luminance( [ 29, 35, 39 ] ) + 0.05 );
+			var light = rgb;
+			for ( var step = 1; step <= 10 && luminance( light ) < 0.25; step++ ) {
+				light = mix( rgb, 255, step / 10 );
+			}
+			return [ hex.toLowerCase(), css( mix( rgb, whiteText ? 0 : 255, 0.2 ) ), whiteText ? '#ffffff' : '#1d2327', css( light ) ];
+		}
+
+		// Show the accent in the preview before it is saved, and keep the swatch in step.
+		function applyAccent( shell ) {
+			var field = document.getElementById( 'flipset-accent-color' );
+			if ( ! field ) {
+				return;
+			}
+			var typed = field.value.trim().replace( /^#?/, '#' );
+			var valid = /^#[0-9a-f]{6}$/i.test( typed );
+			var swatch = $( '[data-fa-color="flipset-accent-color"]' );
+			if ( swatch ) {
+				swatch.value = valid ? typed : '#2271b1';
+			}
+			if ( ! valid && field.value.trim() !== '' ) {
+				return; // Still being typed.
+			}
+			var shades = valid ? accentShades( typed ) : [ '#2271b1', '#135e96', '#ffffff', '#72aee6' ];
+			[ '--flipset-accent', '--flipset-accent-hover', '--flipset-accent-contrast', '--flipset-accent-light' ].forEach( function ( name, index ) {
+				shell.style.setProperty( name, shades[ index ] );
+			} );
 		}
 
 		function refreshAll() {
@@ -412,6 +470,16 @@
 			el.dispatchEvent( new window.Event( 'input', { bubbles: true } ) );
 			el.dispatchEvent( new window.Event( 'change', { bubbles: true } ) );
 		}
+
+		$$( '[data-fa-color]', form ).forEach( function ( swatch ) {
+			swatch.addEventListener( 'input', function () {
+				var field = document.getElementById( swatch.getAttribute( 'data-fa-color' ) );
+				if ( field ) {
+					field.value = swatch.value;
+					fire( field );
+				}
+			} );
+		} );
 
 		$$( '[data-fa-preset]', form ).forEach( function ( btn ) {
 			btn.addEventListener( 'click', function () {
