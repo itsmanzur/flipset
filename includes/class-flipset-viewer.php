@@ -1296,7 +1296,7 @@ class Flipset_Viewer {
 			/* translators: %s: percent loaded. */
 			'loadingPct'       => __( 'Loading %s…', 'flipset' ),
 			/* translators: 1: amount downloaded, 2: file size, for example "1.2 MB of 3.4 MB". */
-			'loadedOf'         => __( '%1$s of %2$s', 'flipset' ),
+			'loadedOf'         => _x( '%1$s of %2$s', 'download progress', 'flipset' ),
 			'slow'             => __( 'Still loading… this file is large or the connection is slow.', 'flipset' ),
 			'error'            => __( 'This document could not be loaded.', 'flipset' ),
 			/* translators: 1: current page number, 2: total pages. */

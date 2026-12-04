@@ -4,7 +4,7 @@ Tags: pdf, pdf viewer, pdf embed, flipbook, document library
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,19 +65,27 @@ https://youtu.be/RGBoQxO4mUM
 * Paste a direct `.pdf` link on its own line to embed it. PDF attachment pages can show the viewer too (a setting).
 * Zoom, fit page or width, rotate, find with match count, page thumbnails, document outline, hand tool, fullscreen, presentation mode, print and download.
 * Selectable text and working links inside the PDF; password-protected PDFs ask for the password.
-* Light, dark, sepia and high contrast reading themes, and support for Windows contrast themes.
+* Light, dark, sepia and high contrast reading themes, or Auto to follow the visitor's device, and support for Windows contrast themes.
 * Start page, `#page=4` deep links and last-page resume on the visitor's device.
 * Poster mode: show the cover and an Open button; PDF.js (about 1.5 MB) and the PDF load only on click. Per embed (`poster="true"`) or as a site default.
 * Show or hide download, print, search, share and other controls per embed or site-wide.
 * Share dialog with X, Facebook, LinkedIn, WhatsApp, email and copy link.
+* Page slider with preview, and the PDF's own page labels.
+* Lightbox: open a document in a full-screen dialog from a button, a cover or a link, including PDF links you already have.
+* Your own accent colour and a dark, light or glass toolbar. Shape and size each viewer with `ratio`, `max_height`, wide or full alignment and a sticky toolbar.
+* On phones the toolbar sits within reach of a thumb and gets out of the way while you read.
+* A progress bar while the PDF loads, and a plain explanation with a Try again button when it cannot be shown.
 * Clear message with a direct link when a PDF on another domain blocks cross-origin access (CORS).
 
 **Flipbook and view modes**
 
 * Single page, continuous scroll, two-page spread and 3D flipbook (`view="flip"`).
 * Realistic page curl with a short page-turn sound generated in the browser, no audio files.
+* Hard covers and page stacks that show how far you are through the book.
+* Right-to-left books for Arabic, Hebrew, Persian and Urdu.
+* Auto-flip slideshow with play and pause.
 * Spread and flipbook fall back to a single page on narrow screens.
-* Touch support: pinch to zoom and swipe to turn pages.
+* Touch support: pinch or double-tap to zoom, drag to pan and swipe to turn pages.
 
 **Document library**
 
@@ -114,7 +122,8 @@ https://youtu.be/RGBoQxO4mUM
 
 **Developer friendly**
 
-* Public filters and actions, and DOM events such as `flipset:ready` and `flipset:pagechange`, documented in `docs/HOOKS.md`.
+* Public filters and actions, and DOM events such as `flipset:ready` and `flipset:pagechange`, documented in the [hooks reference](https://github.com/itsmanzur/flipset/blob/main/docs/HOOKS.md).
+* Turn a core File block that points at a PDF into a Flipset from the block switcher.
 * WP-CLI: `wp flipset status`, `wp flipset reindex`, `wp flipset clear_cache`.
 * Clean uninstall: settings and Flipset data are removed, your media is kept.
 
@@ -176,7 +185,7 @@ Flipset does not contact any server on its own. It has no analytics, no licence 
 
 * **PDF.js 3.11.174** by Mozilla – Apache License 2.0. Bundled in `assets/vendor/pdfjs/` as `pdf.min.js` and `pdf.worker.min.js`, the official minified build from the `pdfjs-dist` 3.11.174 release. Upstream project: https://github.com/mozilla/pdf.js – the human-readable source for this version is at https://github.com/mozilla/pdf.js/tree/v3.11.174. Licence text: https://www.apache.org/licenses/LICENSE-2.0
 * **Inter** by The Inter Project Authors – SIL Open Font License 1.1. Bundled in `assets/fonts/inter/` (a Latin-subset, weight-axis-only variable `woff2` made from the official font with `subset-font`, plus `OFL.txt`) and used only on the Flipset screens in wp-admin. Upstream project: https://github.com/rsms/inter – licence text: https://openfontlicense.org
-* No other third-party library or font is bundled. The plugin's own JavaScript and CSS are shipped unminified.
+* No other third-party library or font is bundled. The plugin's own scripts and stylesheets are minified, and their readable source ships next to them (see "Source code and minified files").
 
 == Installation ==
 
@@ -209,7 +218,7 @@ Use `[flipset file="https://example.com/document.pdf" view="flip"]`, choose "3D 
 
 = Which keyboard shortcuts does the viewer have? =
 
-Click the viewer (or Tab to it) and press `?` to see the list, or choose "Shortcuts Guide" in the More tools menu. In short: `→` `↓` `J` or Page Down for the next page and `←` `↑` `K` or Page Up for the previous one; `Home` and `End` for the first and last page; `+` and `-` zoom and `0` fits the page or the width; `R` rotates; `D` changes the reading theme; `F` is full screen; `P` is presentation mode (`Space` and `Shift+Space` turn pages there); `/` or `Ctrl+F` (`⌘F` on a Mac) finds text; `H` is the hand tool; `Esc` closes a panel or clears the search. The full table is in `docs/KEYBOARD.md`.
+Click the viewer (or Tab to it) and press `?` to see the list, or choose "Shortcuts Guide" in the More tools menu. In short: `→` `↓` `J` or Page Down for the next page and `←` `↑` `K` or Page Up for the previous one; `Home` and `End` for the first and last page; `+` and `-` zoom and `0` fits the page or the width; `R` rotates; `D` changes the reading theme; `F` is full screen; `P` is presentation mode (`Space` and `Shift+Space` turn pages there); `/` or `Ctrl+F` (`⌘F` on a Mac) finds text; `H` is the hand tool; `Esc` closes a panel or clears the search. The full table is in the [keyboard guide](https://github.com/itsmanzur/flipset/blob/main/docs/KEYBOARD.md).
 
 = Can I make a PDF flipbook in WordPress? =
 
@@ -311,7 +320,7 @@ Please do not post it in the public forum. Use GitHub's private reporting: https
 
 == Developer Hooks ==
 
-Add-ons can extend the viewer through public WordPress filters and actions. The full list, parameters and copy-paste examples are in `docs/HOOKS.md` in the GitHub repository: https://github.com/itsmanzur/flipset/blob/main/docs/HOOKS.md – also online at https://flipset.thereadscope.com/flipset-docs/hooks/ (DOM events: https://flipset.thereadscope.com/flipset-docs/dom-events-js/).
+Add-ons can extend the viewer through public WordPress filters and actions. The full list, parameters and copy-paste examples are in `docs/HOOKS.md` in the GitHub repository: https://github.com/itsmanzur/flipset/blob/main/docs/HOOKS.md – also online at https://flipset.thereadscope.com/flipset-docs/hooks/ (DOM events: https://flipset.thereadscope.com/flipset-docs/dom-events-js/). The CSS custom properties for restyling the viewer are listed in the [theming guide](https://github.com/itsmanzur/flipset/blob/main/docs/THEMING.md).
 
 = Source code and minified files =
 
@@ -341,7 +350,7 @@ What the plugin stores on your site:
 * **Library visibility** – a `_flipset_library_hidden` flag on each PDF you hide from the library.
 * **Admin notice state** – one user meta value per administrator who dismisses the welcome notice or the library notice, a short-lived transient used for the redirect after activation, one option, `flipset_welcome_seen`, that records that the Welcome screen was shown so the redirect happens only once, and one option, `flipset_review`, that records when the review question was last asked and whether it was turned down.
 
-In the visitor's own browser, Flipset uses `localStorage` (not cookies) to remember the last page read (`flipset:page:<file URL>`), the chosen reading theme (`flipset_theme`) and the chosen library layout, grid or list (`flipset-library-layout`). These values never leave the browser, and the visitor can clear them at any time.
+In the visitor's own browser, Flipset uses `localStorage` (not cookies) to remember the last page read (`flipset:page:<file URL>`), the zoom level (`flipset:zoom:<file URL>`), the reading theme the visitor picked (`flipset_theme_choice`) and the chosen library layout, grid or list (`flipset-library-layout`). It also keeps one value in `sessionStorage` (`flipset-flip-tier`), how detailed a page turn the device can draw smoothly. These values never leave the browser, and the visitor can clear them at any time.
 
 The share feature only builds links; it contacts no one until the visitor clicks a link.
 
@@ -363,36 +372,30 @@ Flipset is developed and maintained by itsmanzur.
 == Changelog ==
 
 = 1.3.0 =
-* Improved: on a phone the viewer toolbar sits at the bottom of the viewer, within reach of a thumb, and slides away a few seconds after you start reading so the page gets the whole screen. Tap the page to bring it back. It stays up while a menu, the search box or a side panel is open, and for keyboard users. Prefer the old toolbar on top? `add_filter( 'flipset/mobile_toolbar', function () { return 'top'; } );`
-* New: a page slider under the toolbar for documents of three pages or more. Drag it to scan the document: a small preview of the page and its number follows the handle, and the page turns when you let go. The arrow keys on the slider turn pages at once.
-* New: page labels. When the PDF has its own page numbering (roman numerals for the front matter, "A-1" and so on), the page box and the page announcements use those labels instead of plain counts, and you can type a label such as `iv` or `A-3` in the page box to jump there.
-* New: right-to-left books for Arabic, Hebrew, Persian and Urdu. Set `direction="rtl"` on the shortcode, or "Reading direction" in the Flipset Viewer block. The first page sits on the right, the 3D flipbook turns pages from left to right, the left arrow key and a swipe to the right go forward, and the page slider, toolbar and side panel mirror. The default, `auto`, follows the PDF's own reading direction when it has one, so a right-to-left PDF works without any setting.
-* New: the 3D flipbook looks like a real book. The first and last page are hard boards with a dark rim, rounded outer corners and a hinge groove, and they turn stiff instead of bending. Beside each page stack, thin stripes show how many pages sit behind and ahead of the spread. They grow and shrink as you read. Hide them with `.flipset-flip-edge { display: none; }` if you prefer a flat look.
-* New: auto-flip slideshow. Add `autoflip="5"` to the shortcode (or set "Auto-flip every (seconds)" in the block) and the book turns a page every 5 seconds. It waits while the pointer is over the book, while a visitor has zoomed in, while a dialog is open, while the book is off screen or the tab is hidden, and a page turned by hand restarts the wait. Play and pause sit in the More menu and on the `S` key. A visitor who asks their device for reduced motion never gets it started for them. Hide the control with `hide="autoflip"`.
-* New: lightbox mode. Add `lightbox="button"`, `lightbox="cover"` or `lightbox="link"` (or pick it in the block) and the book opens in a full-screen dialog on click. Focus stays inside the dialog, Esc, the close button and a click on the dark backdrop close it, the page behind stops scrolling and is hidden from keyboards and screen readers, and focus goes back to what opened it. The viewer's scripts load on the first click, so a page of lightbox links stays light.
-* Improved: while a document loads, the viewer shows the outline of a page and a real progress bar with the amount downloaded ("Loading 42%… · 1.2 MB of 3.4 MB"). It stays until the first page is drawn. When a server does not report the file size, the bar moves without a number. Screen readers hear "Loading document…" once instead of every percent, and the animation stops for visitors who ask for reduced motion. A viewer set to load on scroll now shows only its button until it starts.
-* New: open the PDF links you already have in a lightbox. Switch on "Open PDF links in a lightbox" under Flipset → Settings, then say which links by CSS selector (for example `.entry-content a`) or by domain. Links marked `class="flipset-pdf-link"` always qualify. Nothing changes until a rule matches, links with a `download` attribute are left alone, and Ctrl-click or a visitor without JavaScript still gets the PDF. The viewer loads on the first click. Developers can set the rules with the `flipset/link_lightbox_rules` filter.
-* New: turn a File block into a Flipset in one click. In the block editor, select a core File block that points at a PDF, open the block switcher and pick Flipset Viewer. The file and its link text carry over, and the File block's download button setting becomes the viewer's download button. The Flipset block also gets three variations in the inserter and the switcher: Viewer, Flipbook (3D page turn) and Lightbox Button.
-* New: touch zoom and pan. Double-tap a page to zoom in on that spot and double-tap again to fit it back; a zoomed page can be dragged with a finger and keeps gliding when you let go, and the Hand tool does the same with the mouse (double-click zooms there too). A drag no longer turns the page of the 3D book. In the 3D book a tap still turns the page, so use the pinch there.
-* New: Flipset remembers how far you zoomed in on this device, per PDF, the way it remembers the last page. Turn "Remember last page" off (`resume="false"`) to stop both. Books with an auto-flip slideshow always start fitted.
-* New: your own accent colour and three toolbar styles. Pick a colour under Flipset → Settings and the buttons, progress bar, page slider, focus outlines and document library follow it, with hover and text colours worked out for you. Choose a dark (as before), light or glass toolbar for the whole site, or per viewer with `toolbar="light"` or "Toolbar style" in the block.
-* Developer: every viewer colour is now a CSS custom property (`--flipset-accent`, `--flipset-toolbar-bg` and so on), listed in `docs/THEMING.md`. The document library no longer declares `--flipset-accent` on itself, so a value set on `:root` reaches it too.
-* New: sizing controls. Give a viewer a shape with `ratio="16:9"` (or "Shape" in the block) so it stays in proportion on every screen, cap it with `max_height="80vh"`, widen a shortcode with `align="wide"` or `align="full"`, and add `sticky="true"` to keep the toolbar in view while the page scrolls past a tall viewer. The WordPress admin bar is allowed for; a theme with its own fixed header can set `--flipset-sticky-top`.
-* New: an Auto reading theme that follows the visitor's light or dark preference. Pick it under Flipset → Settings, in the block or with `theme="auto"`. And each viewer can have its own accent colour with `accent="#b32d2e"` or "Accent colour" in the block. The block also gains a "Reading theme" control.
-* Fixed: a viewer no longer saves its theme in the visitor's browser just by being shown, which let the first theme seen override every other viewer. Only a theme the visitor picks is remembered now; a choice made before this update has to be made once more.
-* New: a High contrast reading theme, white on black with yellow for hover, focus and switched-on buttons. Pick it under Flipset → Settings, in the block or with `theme="contrast"`; visitors also reach it with the theme button.
-* Fixed: in Windows contrast themes (forced colours) the page's hidden text layer was painted over the page, and the page slider disappeared. The text layer now stays invisible, the slider is drawn in the visitor's colours, switched-on buttons and the current thumbnail are highlighted, and filled buttons get an edge.
-* Fixed: the page thumbnail panel opens on the current page and stays on it while the thumbnails are drawn. Opening it or turning a page no longer scrolls the whole web page.
-* Fixed: keyboard use in the lightbox. Esc in the More menu now closes the menu, not the whole lightbox. A click on an empty part of the dialog, "Try again", a password prompt or closing the side panel no longer drops focus to the top of the page.
-* Fixed: the keyboard shortcuts guide can be scrolled from the keyboard, and Esc in an empty search box keeps focus on the viewer.
-* Improved: the More menu works as a menu from the keyboard. Opening it moves to the first item, the arrow keys, Home and End move between items, Esc returns to the button and Tab past the menu closes it.
-* New: after at least two weeks, and once three published pages use Flipset, an administrator may be asked on Flipset's own admin screens for a WordPress.org review. It can be dismissed, comes back no sooner than 90 days later, and "Don't ask again" ends it. Visitors never see it and nothing is sent anywhere. Developers can turn it off with the `flipset/review_notice` filter.
-* Fixed: on the Flipset dashboard and Shortcode Builder, admin notices appeared inside the page header. They now sit above it.
-* Developer: new `flipset/book_direction` filter and `direction` attribute. `docs/HOOKS.md` lists both.
-* Improved: when a PDF cannot be shown, the viewer now says why and offers a Try again button and a link to open the PDF directly. It tells apart a file that was not found, a file that is not a readable PDF, a refused request (401 or 403), a server error, a connection that could not be made, and a file on another site that blocks embedding. A page that fails to draw gets the same Try again button. Screen readers announce the message.
-* Developer: the `flipset:error` event now carries `stage` (`load` or `render`) and `kind`, so a theme can react to a missing or damaged file.
-* Improved: the keyboard shortcuts guide (press `?`) is grouped into Turn pages, View and Tools and now lists every key, including the arrow keys up and down and Space in presentation mode. Focus stays inside the guide and the Share window while they are open, and returns to where you were when they close.
-* Developer: new `flipset/mobile_toolbar` and `flipset/page_scrubber` filters.
+* New: lightbox mode. `lightbox="button"`, `lightbox="cover"` or `lightbox="link"` (also in the block) opens the book in a full-screen dialog on click. The viewer's scripts load on the first click.
+* New: open the PDF links you already have in a lightbox. Switch it on under Flipset → Settings and choose the links by CSS selector or domain, or mark them `class="flipset-pdf-link"`. Ctrl-click and visitors without JavaScript still get the PDF.
+* New: right-to-left books for Arabic, Hebrew, Persian and Urdu with `direction="rtl"` or "Reading direction" in the block. The default, `auto`, follows the PDF's own reading direction.
+* New: auto-flip slideshow. `autoflip="5"` turns a page every 5 seconds, with play and pause in the More menu and on the `S` key. It never starts by itself for visitors who ask for reduced motion.
+* New: the 3D flipbook looks like a real book, with hard covers and page stacks that grow and shrink as you read.
+* New: a page slider with a page preview for documents of three pages or more.
+* New: page labels. When the PDF has its own numbering (roman numerals, "A-1"), the page box shows it and accepts it.
+* New: touch zoom and pan. Double-tap to zoom and drag the zoomed page; the zoom is remembered per PDF on the visitor's device. In the 3D book a tap turns the page, so pinch to zoom there.
+* New: your own accent colour, for the site or per viewer with `accent="#b32d2e"`, and a dark, light or glass toolbar.
+* New: two reading themes: Auto, which follows the visitor's light or dark preference, and High contrast. The block gains a "Reading theme" control.
+* New: sizing controls: `ratio="16:9"`, `max_height="80vh"`, `align="wide"` or `align="full"`, and `sticky="true"` to keep the toolbar in view.
+* New: turn a core File block that points at a PDF into a Flipset in one click. The Flipset block adds Viewer, Flipbook and Lightbox Button variations.
+* New: after at least two weeks, and once three published pages use Flipset, an administrator may be asked on Flipset's own admin screens for a WordPress.org review. It can be dismissed, comes back no sooner than 90 days later, and "Don't ask again" ends it. Visitors never see it and nothing is sent anywhere.
+* Improved: on a phone the toolbar sits at the bottom of the viewer and slides away while you read; tap the page to bring it back. Prefer it on top? Use the `flipset/mobile_toolbar` filter.
+* Improved: while a document loads, the viewer shows the outline of a page and a real progress bar.
+* Improved: when a PDF cannot be shown, the viewer says why and offers a Try again button and a link to open the PDF directly.
+* Improved: the keyboard shortcuts guide (press `?`) is grouped and lists every key, and the More menu works as a menu from the keyboard.
+* Fixed: a viewer no longer saves its theme in the visitor's browser just by being shown, which let the first theme seen override every other viewer. A theme a visitor picked before this update has to be picked once more.
+* Fixed: in Windows contrast themes (forced colours) the page's hidden text layer was painted over the page.
+* Fixed: the page thumbnail panel opens on the current page, and opening it or turning a page no longer scrolls the whole web page.
+* Fixed: keyboard use. The shortcuts guide can be scrolled, focus stays in the guide and the Share window and returns when they close, and closing the side panel or an empty search no longer loses your place.
+* Fixed: on the Flipset dashboard and Shortcode Builder, admin notices appeared inside the page header.
+* Developer: new filters `flipset/mobile_toolbar`, `flipset/page_scrubber`, `flipset/book_direction`, `flipset/link_lightbox_rules` and `flipset/review_notice`, and new events `flipset:autoflip`, `flipset:lightbox-open` and `flipset:lightbox-close`. `flipset:error` now carries `stage` and `kind`. See `docs/HOOKS.md`.
+* Developer: viewer colours are CSS custom properties (`--flipset-accent`, `--flipset-toolbar-bg` and so on), listed in `docs/THEMING.md`. The document library no longer declares `--flipset-accent` on itself, so a value set on `:root` reaches it too.
 
 = 1.2.0 =
 * New: hide any PDF from the document library. Choose "Hide from library" under the file in Flipset → Docs & Features; it is left out of every library that lists all PDFs, including library search. Existing sites keep listing every PDF until a file is hidden.
@@ -462,6 +465,9 @@ Flipset is developed and maintained by itsmanzur.
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Lightbox, right-to-left books, auto-flip, page slider, new themes and a bottom toolbar on phones. Visitors who picked a reading theme need to pick it once more.
 
 = 1.2.0 =
 Faster PDFs (page 1 first, smaller minified files, lighter page turns), poster mode, a Welcome screen and more library controls. No settings change needed.

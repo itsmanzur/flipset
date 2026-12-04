@@ -1,49 +1,79 @@
-# Flipset 1.1.0 — manual release checklist
+# Flipset 1.3.0 — manual release checklist
 
-Docker was unavailable, so these are the items that could not be verified automatically (see `RELEASE-REPORT.md`). Run them on a fresh site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
+CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
+
+## Version
+
+- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 1.3.0.
+- [ ] `readme.txt` has a `= 1.3.0 =` changelog entry and upgrade notice.
+- [ ] `languages/flipset.pot` was generated after the last string change.
+- [ ] CI is green on the commit being released.
+
+## Build the zip
+
+- [ ] `npm run build:zip` writes `flipset.zip`.
+- [ ] The zip has `*.min.js` / `*.min.css` next to the readable files, and no `tests/`, `docs/`, `bin/`, `.github`, `.claude`, `translations-src/`, `vendor/`, `node_modules/` or hidden files.
 
 ## Fresh install
 
-- [ ] Upload `flipset.zip` via Plugins → Add New → Upload. Activate. It redirects to the Flipset dashboard.
-- [ ] Dashboard shows the right PDF count after uploading a PDF; "Upload a PDF" step turns done.
-- [ ] No "Powered by Flipset" link under any viewer on a fresh install. Tick Flipset → Settings → Credit link, save: the link appears; untick: it disappears.
-- [ ] Only one top-level **Flipset** menu; submenu: Dashboard, Shortcode Builder, Docs & Features, Settings.
+- [ ] Upload `flipset.zip` via Plugins → Add New → Upload and activate. The Welcome screen opens once.
+- [ ] One top-level **Flipset** menu: Dashboard, Shortcode Builder, Docs & Features, Settings, Welcome.
+- [ ] Upload a PDF, click **Embed**, paste the shortcode into a page. It renders on the front end.
+- [ ] No "Powered by Flipset" link under any viewer unless Settings → Credit link is ticked.
+
+## Upgrade from 1.2.0
+
+- [ ] On a site with 1.2.0, saved embeds and settings, upload the 1.3.0 zip and choose **Replace current with uploaded**.
+- [ ] Settings, saved embeds, hidden-from-library flags and pages look as before.
+- [ ] No redirect to the Welcome screen and nothing new in `debug.log`.
+- [ ] No review question on the first day.
 
 ## Embed flow (wp-admin)
 
-- [ ] Upload a PDF, click **Embed**, copy the shortcode, paste it into a page. The PDF renders on the front end.
-- [ ] Shortcode Builder: create, **Save Embed & Get Shortcode**, use `[flipset id="N"]`. Edit the embed; the front end updates.
-- [ ] Saved Embeds: **Duplicate** creates a copy; **Delete** removes it after confirmation.
-- [ ] Block editor: insert **Flipset Viewer**, pick a PDF, preview shows page 1. Insert the block with a saved embed `id`.
+- [ ] Shortcode Builder: **Save Embed & Get Shortcode**, use `[flipset id="N"]`. Edit the embed; the front end updates. **Duplicate** and **Delete** work.
+- [ ] Block editor: insert **Flipset Viewer**, pick a PDF, preview shows page 1. Insert it with a saved embed.
+- [ ] A core File block with a PDF turns into Flipset Viewer from the block switcher. The Viewer, Flipbook and Lightbox Button variations insert.
 
-## Viewer controls (front end)
+## New in 1.3.0 (front end)
 
+- [ ] **Real phone** (iOS Safari and Android Chrome): toolbar at the bottom, hides while reading, a tap brings it back; pinch, double-tap, drag and swipe; page slider with a finger.
+- [ ] **Lightbox**: button, cover and link. Esc, close button and backdrop close it; the page behind does not scroll.
+- [ ] **PDF links in a lightbox** (Settings): matching links open in it; Ctrl-click still opens the PDF.
+- [ ] **Right-to-left** book with an Arabic or Urdu PDF in flip view.
+- [ ] **Auto-flip**: pauses on hover and in a hidden tab; does not start with "reduce motion" on.
+- [ ] **Themes**: auto follows the device; high contrast; a per-embed accent colour; dark, light and glass toolbars.
+- [ ] **Windows contrast theme** (a real one, not browser emulation): toolbar, slider, thumbnails and page text are usable.
+- [ ] **Screen reader** (NVDA or VoiceOver): page changes, loading, errors, the More menu and the lightbox are announced sensibly.
+- [ ] **Password PDF**: the prompt works and focus stays in the viewer after unlocking.
+- [ ] **Slow connection**: skeleton and progress bar, then page 1.
+- [ ] A missing PDF shows the explanation and **Try again**.
+- [ ] A PDF with roman-numeral page labels shows them and accepts them in the page box.
 - [ ] Flip view: a short page-turn sound plays on each turn (there is no mute control).
-- [ ] Fullscreen button and Presentation button (enable them in Settings first).
-- [ ] Print button: see "What Print should produce" below.
-- [ ] Touch pinch-zoom and swipe on a real phone.
+- [ ] Fullscreen and Presentation (enable them in Settings first).
 
 ## Other plugins
 
-- [ ] **Yoast SEO** or **Rank Math** active: Flipset outputs no Open Graph tags (they supply their own).
-- [ ] **Elementor** active: the Flipset widgets appear and render. Repeat with **Divi** and **Beaver Builder**.
-- [ ] Without Elementor/Divi/Beaver nothing fatals.
-- [ ] A page-cache plugin (WP Rocket, LiteSpeed Cache, W3TC): the viewer still works on a cached page; it still works after "minify/defer JS".
+- [ ] **Yoast SEO** or **Rank Math** active: Flipset outputs no Open Graph tags.
+- [ ] **Elementor**, **Divi** and **Beaver Builder**: the widgets appear and render. Without them nothing fatals.
+- [ ] A page-cache plugin (WP Rocket, LiteSpeed Cache, W3TC): the viewer works on a cached page, also with "minify/defer JS", including the lightbox's first click.
+- [ ] A theme with a fixed header and a classic theme: sizing, sticky toolbar and wide/full alignment look right.
 
 ## Languages
 
-- [ ] Settings → General → Site Language = **বাংলা**. Flipset admin pages, the front-end toolbar and the block editor labels are Bengali. No English strings remain.
+- [ ] Site Language = **বাংলা**: note which new 1.3.0 strings are still English until translate.wordpress.org has them.
 
-## Uninstall (use a disposable site)
+## Uninstall (disposable site)
 
-- [ ] Delete the plugin. `flipset_settings`, saved embeds, Flipset post meta and thumbnails are gone; **your PDFs and other media stay**.
+- [ ] Delete the plugin. `flipset_settings`, `flipset_welcome_seen`, `flipset_review`, saved embeds, Flipset post meta and thumbnails are gone; **PDFs and other media stay**.
 
-## WordPress.org submission
+## WordPress.org
 
-- [ ] Zip contains no `tests/`, `docs/`, `bin/`, `.github`, hidden files (checked: 64 files, forward-slash paths).
 - [ ] Plugin Check on the uploaded zip shows 0 errors.
-- [ ] `readme.txt` renders correctly in the WordPress.org readme validator.
-- [ ] SVN `assets/` has the files from `.wordpress-org/`, including `blueprints/blueprint.json`. The Live Preview opens the demo page with the flipbook (see `docs/playground/README.md`).
+- [ ] `readme.txt` passes the WordPress.org readme validator.
+- [ ] SVN: `trunk/` matches the zip, `tags/1.3.0/` copied from it.
+- [ ] SVN `assets/` matches `.wordpress-org/`, including `blueprints/blueprint.json`. Live Preview opens the demo.
+- [ ] The plugin page shows 1.3.0 and an update appears on a 1.2.0 site.
+- [ ] `git tag 1.3.0` on the released commit and push the tag.
 
 ## What Print should produce
 
@@ -61,6 +91,6 @@ Also check:
 
 - [ ] **Single-page PDF**: exactly one sheet in all four views.
 - [ ] **Password PDF**: pressing Print before unlocking does nothing (no empty tab); after unlocking it prints normally.
-- [ ] **Large PDF** (hundreds of pages): Print only renders the pages listed above, never the whole file, and opens the dialog within a few seconds. Memory stays low (each sheet is capped at 16 megapixels).
+- [ ] **Large PDF** (hundreds of pages): Print only renders the pages listed above and opens the dialog within a few seconds. Each sheet is capped at 16 megapixels.
 - [ ] **Popup blocker on**: nothing prints and nothing breaks; allowing popups for the site fixes it.
 - [ ] If page rendering ever fails, the new tab shows the PDF file itself so it can be printed from the browser's own viewer.
