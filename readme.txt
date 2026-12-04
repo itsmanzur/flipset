@@ -47,16 +47,6 @@ https://youtu.be/RGBoQxO4mUM
 * Course material and handouts – an accessible PDF viewer with download and print switched on or off per embed.
 * Magazines and newsletters – a flipbook in spread view with a share dialog.
 
-**Why Flipset?**
-
-* **Fast and local** – bundled PDF.js, nothing loaded from a CDN, optional lazy loading, and a poster mode that loads the viewer only when a visitor opens the document.
-* **Accessible** – keyboard controls, screen reader page announcements, and a check that flags PDFs without accessibility tags.
-* **3D flipbook** – page, scroll, spread and flipbook views, all in the free plugin.
-* **Searchable PDF text** – WordPress site search can find words inside your embedded PDFs.
-* **Safe by default** – only `http` and `https` PDF addresses are accepted, and PDFs cannot run code from their embedded fonts.
-* **Works where you build** – Gutenberg, Elementor, Divi and Beaver Builder.
-* **Translation-ready** – WPML and Polylang support; translations come from translate.wordpress.org.
-
 = Features =
 
 **Viewer**
@@ -129,40 +119,7 @@ https://youtu.be/RGBoQxO4mUM
 
 = Shortcode reference =
 
-**`[flipset]` – PDF viewer.** Only `file` (or `id`) is required.
-
-* `file` – URL of the PDF. `id` – ID of an embed saved in Flipset → Shortcode Builder.
-* `view` – `page` (default), `scroll`, `spread` or `flip` (3D flipbook).
-* `page` – start page (default `1`). `title` – caption for the viewer, also used as its accessible name.
-* `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
-* `ratio` – a fixed shape such as `16:9`, `4:3` or `3:4` in place of `height`. `max_height` – the tallest the viewer may get, for example `80vh`. The viewer never gets shorter than 280px.
-* `align` – `wide` or `full`, where your theme supports wide layouts. `sticky="true"` keeps the toolbar on screen while the page scrolls past a tall viewer.
-* `theme` – `light`, `dark`, `sepia`, `contrast` (white on black with yellow highlights), or `auto`, which shows the dark theme to visitors whose device asks for dark. Leave out to use the site setting.
-* `accent` – an accent colour for this viewer only, for example `accent="#b32d2e"`.
-* `toolbar` – `dark`, `light` or `glass`: the look of the toolbar and its panels. Leave out to use Flipset → Settings → Toolbar style.
-* `download`, `print`, `search`, `share`, `fullscreen`, `presentation`, `shortcuts`, `theme_btn` – `true` or `false`; leave out to use the site setting.
-* `hide` – comma-separated controls to hide, for example `hide="share,fullscreen"`.
-* `loading` – `lazy` or `eager`. `hash` – `true` or `false` for `#page=` deep links. `resume` – `true` or `false` to remember the last page read.
-* `poster` – `true` shows the cover and an Open button and loads the viewer only on click; `false` turns it off. Leave out to use Flipset → Settings → Poster mode.
-* `direction` – `rtl` for a book that reads right to left (first page on the right, pages turn the other way, toolbar mirrors); `ltr`; or `auto` (the default), which follows the PDF's own reading direction.
-* `autoflip` – seconds between page turns of an auto-flip slideshow, 2 to 120. Off by default. Add `autoflip_loop="true"` to start over after the last page.
-* `lightbox` – `button`, `cover` or `link`: show that control and open the book in a lightbox when it is clicked. `label="Read the catalogue"` sets its text.
-
-Example: `[flipset file="https://example.com/catalogue.pdf" view="flip" theme="dark" height="700px" download="false"]`
-
-**`[flipset_library]` – PDF document library.** No attributes are required.
-
-* `columns` – number of grid columns (default `3`). `per_page` – documents per page (default `12`).
-* `orderby` – `date` (default), `title` or `modified`. `order` – `DESC` (default) or `ASC`.
-* `search` – `true` (default) or `false` for the search field.
-* `sort_control` – `true` shows a Newest / Oldest / Title A–Z / Title Z–A menu (default `false`).
-* `layout` – `grid` (default) or `list`. `layout_toggle` – `true` shows a grid / list switch (default `false`).
-* `ids` – list only these PDFs, by Media Library ID, for example `ids="12,34"`. Named PDFs are listed even when hidden. Leave empty to list every PDF that is not hidden.
-* `exclude` – leave these PDFs out, for example `exclude="56"`.
-
-Example: `[flipset_library columns="4" per_page="8" sort_control="true" layout_toggle="true"]`
-
-Full reference with every value: https://flipset.thereadscope.com/flipset-docs/shortcode/
+Every `[flipset]` and `[flipset_library]` attribute is listed in the FAQ under "Which attributes do the shortcodes accept?" and at https://flipset.thereadscope.com/flipset-docs/shortcode/
 
 = Extending Flipset =
 
@@ -199,6 +156,43 @@ Flipset does not contact any server on its own. It has no analytics, no licence 
 = How do I embed a PDF in WordPress? =
 
 Add `[flipset file="https://example.com/document.pdf"]` to a post or page, insert the "Flipset Viewer" block and pick a PDF from the Media Library, or paste a direct `.pdf` link on its own line. Step-by-step guide: https://flipset.thereadscope.com/flipset-docs/quick-start/
+
+= Which attributes do the shortcodes accept? =
+
+**`[flipset]` – PDF viewer.** Only `file` (or `id`) is required.
+
+* `file` – URL of the PDF. `id` – ID of an embed saved in Flipset → Shortcode Builder.
+* `view` – `page` (default), `scroll`, `spread` or `flip` (3D flipbook).
+* `page` – start page (default `1`). `title` – caption for the viewer, also used as its accessible name.
+* `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
+* `ratio` – a fixed shape such as `16:9`, `4:3` or `3:4` in place of `height`. `max_height` – the tallest the viewer may get, for example `80vh`. The viewer never gets shorter than 280px.
+* `align` – `wide` or `full`, where your theme supports wide layouts. `sticky="true"` keeps the toolbar on screen while the page scrolls past a tall viewer.
+* `theme` – `light`, `dark`, `sepia`, `contrast` (white on black with yellow highlights), or `auto`, which shows the dark theme to visitors whose device asks for dark. Leave out to use the site setting.
+* `accent` – an accent colour for this viewer only, for example `accent="#b32d2e"`.
+* `toolbar` – `dark`, `light` or `glass`: the look of the toolbar and its panels. Leave out to use Flipset → Settings → Toolbar style.
+* `download`, `print`, `search`, `share`, `fullscreen`, `presentation`, `shortcuts`, `theme_btn` – `true` or `false`; leave out to use the site setting.
+* `hide` – comma-separated controls to hide, for example `hide="share,fullscreen"`.
+* `loading` – `lazy` or `eager`. `hash` – `true` or `false` for `#page=` deep links. `resume` – `true` or `false` to remember the last page read.
+* `poster` – `true` shows the cover and an Open button and loads the viewer only on click; `false` turns it off. Leave out to use Flipset → Settings → Poster mode.
+* `direction` – `rtl` for a book that reads right to left (first page on the right, pages turn the other way, toolbar mirrors); `ltr`; or `auto` (the default), which follows the PDF's own reading direction.
+* `autoflip` – seconds between page turns of an auto-flip slideshow, 2 to 120. Off by default. Add `autoflip_loop="true"` to start over after the last page.
+* `lightbox` – `button`, `cover` or `link`: show that control and open the book in a lightbox when it is clicked. `label="Read the catalogue"` sets its text.
+
+Example: `[flipset file="https://example.com/catalogue.pdf" view="flip" theme="dark" height="700px" download="false"]`
+
+**`[flipset_library]` – PDF document library.** No attributes are required.
+
+* `columns` – number of grid columns (default `3`). `per_page` – documents per page (default `12`).
+* `orderby` – `date` (default), `title` or `modified`. `order` – `DESC` (default) or `ASC`.
+* `search` – `true` (default) or `false` for the search field.
+* `sort_control` – `true` shows a Newest / Oldest / Title A–Z / Title Z–A menu (default `false`).
+* `layout` – `grid` (default) or `list`. `layout_toggle` – `true` shows a grid / list switch (default `false`).
+* `ids` – list only these PDFs, by Media Library ID, for example `ids="12,34"`. Named PDFs are listed even when hidden. Leave empty to list every PDF that is not hidden.
+* `exclude` – leave these PDFs out, for example `exclude="56"`.
+
+Example: `[flipset_library columns="4" per_page="8" sort_control="true" layout_toggle="true"]`
+
+Full reference with every value: https://flipset.thereadscope.com/flipset-docs/shortcode/
 
 = Is Flipset a free PDF viewer plugin? =
 
