@@ -171,6 +171,64 @@ class Flipset_Elementor_Library extends \Elementor\Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_open',
+			array(
+				'label' => __( 'When a document opens', 'flipset' ),
+			)
+		);
+
+		$this->add_control(
+			'view',
+			array(
+				'label'   => __( 'View', 'flipset' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => '',
+				'options' => array(
+					'' => __( 'Same as Flipset settings', 'flipset' ),
+					'page' => __( 'One page at a time', 'flipset' ),
+					'spread' => __( 'Two pages side by side', 'flipset' ),
+					'flip' => __( '3D flip book', 'flipset' ),
+					'scroll' => __( 'Scroll', 'flipset' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'theme',
+			array(
+				'label'   => __( 'Reader colors', 'flipset' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => '',
+				'options' => array(
+					'' => __( 'Same as Flipset settings', 'flipset' ),
+					'light' => __( 'Light', 'flipset' ),
+					'dark' => __( 'Dark', 'flipset' ),
+					'sepia' => __( 'Sepia', 'flipset' ),
+					'contrast' => __( 'High contrast', 'flipset' ),
+					'auto' => __( 'Follow the visitor', 'flipset' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'height',
+			array(
+				'label'   => __( 'Reader height', 'flipset' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => '',
+				'options' => array(
+					'' => __( 'Same as Flipset settings', 'flipset' ),
+					'500px' => __( 'Short (500px)', 'flipset' ),
+					'650px' => __( 'Medium (650px)', 'flipset' ),
+					'800px' => __( 'Tall (800px)', 'flipset' ),
+					'85vh' => __( 'Almost the whole screen', 'flipset' ),
+				),
+			)
+		);
+
+		$this->end_controls_section();
 	}
 
 	/**
@@ -186,6 +244,9 @@ class Flipset_Elementor_Library extends \Elementor\Widget_Base {
 			'search'   => ( ! isset( $settings['search'] ) || 'yes' === $settings['search'] ) ? 'true' : 'false',
 			'ids'      => isset( $settings['ids'] ) ? sanitize_text_field( (string) $settings['ids'] ) : '',
 			'exclude'  => isset( $settings['exclude'] ) ? sanitize_text_field( (string) $settings['exclude'] ) : '',
+			'view'     => isset( $settings['view'] ) ? sanitize_key( $settings['view'] ) : '',
+			'theme'    => isset( $settings['theme'] ) ? sanitize_key( $settings['theme'] ) : '',
+			'height'   => isset( $settings['height'] ) ? sanitize_text_field( (string) $settings['height'] ) : '',
 		);
 
 		echo wp_kses( Flipset::instance()->library->render_shortcode( $atts ), Flipset_Viewer::allowed_html() );

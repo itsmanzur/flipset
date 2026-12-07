@@ -288,6 +288,48 @@ class Flipset_Builders {
 								),
 							),
 						),
+						'open'      => array(
+							'title'  => __( 'When a document opens', 'flipset' ),
+							'fields' => array(
+								'view' => array(
+									'type'    => 'select',
+									'label'   => __( 'View', 'flipset' ),
+									'default' => '',
+									'options' => array(
+										'' => __( 'Same as Flipset settings', 'flipset' ),
+										'page' => __( 'One page at a time', 'flipset' ),
+										'spread' => __( 'Two pages side by side', 'flipset' ),
+										'flip' => __( '3D flip book', 'flipset' ),
+										'scroll' => __( 'Scroll', 'flipset' ),
+									),
+								),
+								'theme' => array(
+									'type'    => 'select',
+									'label'   => __( 'Reader colors', 'flipset' ),
+									'default' => '',
+									'options' => array(
+										'' => __( 'Same as Flipset settings', 'flipset' ),
+										'light' => __( 'Light', 'flipset' ),
+										'dark' => __( 'Dark', 'flipset' ),
+										'sepia' => __( 'Sepia', 'flipset' ),
+										'contrast' => __( 'High contrast', 'flipset' ),
+										'auto' => __( 'Follow the visitor', 'flipset' ),
+									),
+								),
+								'height' => array(
+									'type'    => 'select',
+									'label'   => __( 'Reader height', 'flipset' ),
+									'default' => '',
+									'options' => array(
+										'' => __( 'Same as Flipset settings', 'flipset' ),
+										'500px' => __( 'Short (500px)', 'flipset' ),
+										'650px' => __( 'Medium (650px)', 'flipset' ),
+										'800px' => __( 'Tall (800px)', 'flipset' ),
+										'85vh' => __( 'Almost the whole screen', 'flipset' ),
+									),
+								),
+							),
+						),
 					),
 				),
 			)

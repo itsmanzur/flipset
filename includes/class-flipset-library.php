@@ -66,7 +66,7 @@ class Flipset_Library {
 		}
 
 		$atts = array();
-		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle' ) as $key ) {
+		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height' ) as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
 				$atts[ $key ] = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
 			}
@@ -196,7 +196,7 @@ class Flipset_Library {
 
 	/**
 	 * [flipset_library columns="3" per_page="12" orderby="date" order="DESC" search="true"
-	 * sort_control="false" layout="grid" layout_toggle="false" ids="" exclude=""]
+	 * sort_control="false" layout="grid" layout_toggle="false" ids="" exclude="" view="" theme="" height=""]
 	 *
 	 * @param array $atts Shortcode attributes.
 	 * @return string
@@ -214,6 +214,9 @@ class Flipset_Library {
 				'layout_toggle' => 'false',
 				'ids'           => '',
 				'exclude'       => '',
+				'view'          => '',
+				'theme'         => '',
+				'height'        => '',
 			),
 			$atts,
 			'flipset_library'
@@ -227,6 +230,7 @@ class Flipset_Library {
 		$sort_on   = $this->att_flag( $atts['sort_control'] ?? 'false', false );
 		$layout    = $this->sanitize_layout( $atts['layout'] ?? 'grid' );
 		$toggle_on = $this->att_flag( $atts['layout_toggle'] ?? 'false', false );
+		$open_atts = $this->open_atts( $atts );
 
 		$uid         = ++self::$instance_n;
 		$instance_id = 'flipset-library-' . $uid;
@@ -309,7 +313,7 @@ class Flipset_Library {
 			<?php echo wp_kses( $head, Flipset_Viewer::allowed_html() ); ?>
 			<ul class="flipset-library-grid" role="list" style="--flipset-cols: <?php echo esc_attr( (string) $columns ); ?>;">
 				<?php foreach ( $query->posts as $attachment ) : ?>
-					<?php echo wp_kses( $this->render_item( $attachment ), Flipset_Viewer::allowed_html() ); ?>
+					<?php echo wp_kses( $this->render_item( $attachment, $open_atts ), Flipset_Viewer::allowed_html() ); ?>
 				<?php endforeach; ?>
 			</ul>
 			<?php echo wp_kses( $this->render_pagination( $query, $paged, $query_var, $search_var, $search ), Flipset_Viewer::allowed_html() ); ?>
@@ -323,9 +327,10 @@ class Flipset_Library {
 	 * Markup for one library card and its hidden in-place viewer.
 	 *
 	 * @param WP_Post $attachment PDF attachment.
+	 * @param array   $open_atts  How the viewer opens: any of view, theme and height (see open_atts()).
 	 * @return string HTML, or an empty string when the file has no URL.
 	 */
-	private function render_item( $attachment ) {
+	private function render_item( $attachment, $open_atts = array() ) {
 		$id  = (int) $attachment->ID;
 		$url = wp_get_attachment_url( $id );
 		if ( ! $url ) {
@@ -361,12 +366,15 @@ class Flipset_Library {
 		$meta = $this->item_meta( $id );
 
 		$viewer = Flipset::instance()->viewer->render_shortcode(
-			array(
-				'file'   => $url,
-				'width'  => '100%',
-				'hash'   => 'false',
-				// The card already is the poster; the viewer opens as soon as it is clicked.
-				'poster' => 'false',
+			array_merge(
+				array(
+					'file'   => $url,
+					'width'  => '100%',
+					'hash'   => 'false',
+					// The card already is the poster; the viewer opens as soon as it is clicked.
+					'poster' => 'false',
+				),
+				$open_atts
 			)
 		);
 		$viewer = str_replace( ' class="flipset-viewer"', ' class="flipset-viewer" data-flipset-defer="1"', $viewer );
@@ -690,6 +698,31 @@ class Flipset_Library {
 		$value   = sanitize_key( $value );
 		$allowed = array( 'date', 'title', 'modified' );
 		return in_array( $value, $allowed, true ) ? $value : 'date';
+	}
+
+	/**
+	 * How a document opens from a card: the view (page, spread, 3D flip book or scroll), the reading theme
+	 * and the height. Only values that were given and are valid are passed on; the rest follow the
+	 * viewer settings, as a single [flipset] does.
+	 *
+	 * @param array $atts Library attributes.
+	 * @return array view, theme and height, each present only when set and valid.
+	 */
+	private function open_atts( $atts ) {
+		$open  = array();
+		$view  = isset( $atts['view'] ) && is_scalar( $atts['view'] ) ? strtolower( trim( (string) $atts['view'] ) ) : '';
+		$theme = isset( $atts['theme'] ) && is_scalar( $atts['theme'] ) ? strtolower( trim( (string) $atts['theme'] ) ) : '';
+		if ( in_array( $view, array( 'page', 'spread', 'flip', 'scroll' ), true ) ) {
+			$open['view'] = $view;
+		}
+		if ( in_array( $theme, array( 'light', 'dark', 'sepia', 'contrast', 'auto' ), true ) ) {
+			$open['theme'] = $theme;
+		}
+		$height = isset( $atts['height'] ) && is_scalar( $atts['height'] ) ? Flipset_Viewer::sanitize_dimension( (string) $atts['height'], '' ) : '';
+		if ( '' !== $height ) {
+			$open['height'] = $height;
+		}
+		return $open;
 	}
 
 	/**

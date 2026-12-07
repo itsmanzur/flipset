@@ -131,6 +131,49 @@ class Flipset_Divi_Library extends ET_Builder_Module {
 				'option_category' => 'basic_option',
 				'toggle_slug'     => 'main_content',
 			),
+			'view' => array(
+				'label'           => __( 'View', 'flipset' ),
+				'type'            => 'select',
+				'options'         => array(
+					'' => __( 'Same as Flipset settings', 'flipset' ),
+					'page' => __( 'One page at a time', 'flipset' ),
+					'spread' => __( 'Two pages side by side', 'flipset' ),
+					'flip' => __( '3D flip book', 'flipset' ),
+					'scroll' => __( 'Scroll', 'flipset' ),
+				),
+				'default'         => '',
+				'option_category' => 'basic_option',
+				'toggle_slug'     => 'main_content',
+			),
+			'theme' => array(
+				'label'           => __( 'Reader colors', 'flipset' ),
+				'type'            => 'select',
+				'options'         => array(
+					'' => __( 'Same as Flipset settings', 'flipset' ),
+					'light' => __( 'Light', 'flipset' ),
+					'dark' => __( 'Dark', 'flipset' ),
+					'sepia' => __( 'Sepia', 'flipset' ),
+					'contrast' => __( 'High contrast', 'flipset' ),
+					'auto' => __( 'Follow the visitor', 'flipset' ),
+				),
+				'default'         => '',
+				'option_category' => 'basic_option',
+				'toggle_slug'     => 'main_content',
+			),
+			'height' => array(
+				'label'           => __( 'Reader height', 'flipset' ),
+				'type'            => 'select',
+				'options'         => array(
+					'' => __( 'Same as Flipset settings', 'flipset' ),
+					'500px' => __( 'Short (500px)', 'flipset' ),
+					'650px' => __( 'Medium (650px)', 'flipset' ),
+					'800px' => __( 'Tall (800px)', 'flipset' ),
+					'85vh' => __( 'Almost the whole screen', 'flipset' ),
+				),
+				'default'         => '',
+				'option_category' => 'basic_option',
+				'toggle_slug'     => 'main_content',
+			),
 		);
 	}
 
@@ -154,6 +197,9 @@ class Flipset_Divi_Library extends ET_Builder_Module {
 				'search'   => ( isset( $this->props['search'] ) && 'off' === $this->props['search'] ) ? 'false' : 'true',
 				'ids'      => isset( $this->props['ids'] ) ? sanitize_text_field( (string) $this->props['ids'] ) : '',
 				'exclude'  => isset( $this->props['exclude'] ) ? sanitize_text_field( (string) $this->props['exclude'] ) : '',
+				'view'     => isset( $this->props['view'] ) ? sanitize_key( $this->props['view'] ) : '',
+				'theme'    => isset( $this->props['theme'] ) ? sanitize_key( $this->props['theme'] ) : '',
+				'height'   => isset( $this->props['height'] ) ? sanitize_text_field( (string) $this->props['height'] ) : '',
 			)
 		);
 	}

@@ -90,6 +90,64 @@
 		);
 	}
 
+	/**
+	 * "When a document opens": the view, theme and height of the viewer a card opens.
+	 * Empty values follow the Flipset viewer settings.
+	 *
+	 * @param {Object}   attributes    Block attributes.
+	 * @param {Function} setAttributes Attribute setter.
+	 * @return {Object} Element.
+	 */
+	function openPanel( attributes, setAttributes ) {
+		return el(
+			PanelBody,
+			{ title: __( 'When a document opens', 'flipset' ), initialOpen: false },
+			el( SelectControl, {
+				label: __( 'View', 'flipset' ),
+				value: attributes.view || '',
+				options: [
+					{ label: __( 'Same as Flipset settings', 'flipset' ), value: '' },
+					{ label: __( 'One page at a time', 'flipset' ), value: 'page' },
+					{ label: __( 'Two pages side by side', 'flipset' ), value: 'spread' },
+					{ label: __( '3D flip book', 'flipset' ), value: 'flip' },
+					{ label: __( 'Scroll', 'flipset' ), value: 'scroll' },
+				],
+				onChange: function ( value ) {
+					setAttributes( { view: value } );
+				},
+			} ),
+			el( SelectControl, {
+				label: __( 'Theme', 'flipset' ),
+				value: attributes.theme || '',
+				options: [
+					{ label: __( 'Same as Flipset settings', 'flipset' ), value: '' },
+					{ label: __( 'Light', 'flipset' ), value: 'light' },
+					{ label: __( 'Dark', 'flipset' ), value: 'dark' },
+					{ label: __( 'Sepia', 'flipset' ), value: 'sepia' },
+					{ label: __( 'High contrast', 'flipset' ), value: 'contrast' },
+					{ label: __( 'Follow the visitor', 'flipset' ), value: 'auto' },
+				],
+				onChange: function ( value ) {
+					setAttributes( { theme: value } );
+				},
+			} ),
+			el( SelectControl, {
+				label: __( 'Height', 'flipset' ),
+				value: attributes.height || '',
+				options: [
+					{ label: __( 'Same as Flipset settings', 'flipset' ), value: '' },
+					{ label: __( 'Short (500px)', 'flipset' ), value: '500px' },
+					{ label: __( 'Medium (650px)', 'flipset' ), value: '650px' },
+					{ label: __( 'Tall (800px)', 'flipset' ), value: '800px' },
+					{ label: __( 'Almost the whole screen', 'flipset' ), value: '85vh' },
+				],
+				onChange: function ( value ) {
+					setAttributes( { height: value } );
+				},
+			} )
+		);
+	}
+
 	registerBlockType( 'flipset/library', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
@@ -178,7 +236,8 @@
 							},
 						} )
 					),
-					selectionPanel( attributes, setAttributes )
+					selectionPanel( attributes, setAttributes ),
+					openPanel( attributes, setAttributes )
 				),
 				el( ServerSideRender, {
 					block: 'flipset/library',

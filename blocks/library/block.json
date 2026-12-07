@@ -47,6 +47,18 @@
 				"type": "number"
 			},
 			"default": []
+		},
+		"view": {
+			"type": "string",
+			"default": ""
+		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		},
+		"height": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {

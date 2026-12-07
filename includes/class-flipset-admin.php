@@ -2815,6 +2815,27 @@ class Flipset_Admin {
 								<span class="fa-gallery__label"><?php esc_html_e( 'Search', 'flipset' ); ?></span>
 								<label class="fa-gallery__check"><input type="checkbox" id="flipset-gallery-search" data-gallery-att="search" data-default="true" checked /> <?php esc_html_e( 'Show a search box', 'flipset' ); ?></label>
 							</div>
+							<div class="fa-gallery__row">
+								<label class="fa-gallery__label" for="flipset-gallery-view"><?php esc_html_e( 'When a PDF opens', 'flipset' ); ?></label>
+								<select id="flipset-gallery-view" data-gallery-att="view" data-default="">
+									<option value=""><?php esc_html_e( 'Same as Flipset settings', 'flipset' ); ?></option>
+									<option value="page"><?php esc_html_e( 'One page at a time', 'flipset' ); ?></option>
+									<option value="spread"><?php esc_html_e( 'Two pages side by side', 'flipset' ); ?></option>
+									<option value="flip"><?php esc_html_e( '3D flip book', 'flipset' ); ?></option>
+									<option value="scroll"><?php esc_html_e( 'Scroll', 'flipset' ); ?></option>
+								</select>
+							</div>
+							<div class="fa-gallery__row">
+								<label class="fa-gallery__label" for="flipset-gallery-theme"><?php esc_html_e( 'Reader colors', 'flipset' ); ?></label>
+								<select id="flipset-gallery-theme" data-gallery-att="theme" data-default="">
+									<option value=""><?php esc_html_e( 'Same as Flipset settings', 'flipset' ); ?></option>
+									<option value="light"><?php esc_html_e( 'Light', 'flipset' ); ?></option>
+									<option value="dark"><?php esc_html_e( 'Dark', 'flipset' ); ?></option>
+									<option value="sepia"><?php esc_html_e( 'Sepia', 'flipset' ); ?></option>
+									<option value="contrast"><?php esc_html_e( 'High contrast', 'flipset' ); ?></option>
+									<option value="auto"><?php esc_html_e( 'Follow the visitor', 'flipset' ); ?></option>
+								</select>
+							</div>
 
 							<details class="fa-gallery__more">
 								<summary><?php esc_html_e( 'More options', 'flipset' ); ?></summary>
@@ -2835,6 +2856,16 @@ class Flipset_Admin {
 									<select id="flipset-gallery-order" data-gallery-att="order" data-default="DESC">
 										<option value="DESC"><?php esc_html_e( 'Newest or Z–A first', 'flipset' ); ?></option>
 										<option value="ASC"><?php esc_html_e( 'Oldest or A–Z first', 'flipset' ); ?></option>
+									</select>
+								</div>
+								<div class="fa-gallery__row">
+									<label class="fa-gallery__label" for="flipset-gallery-height"><?php esc_html_e( 'Reader height', 'flipset' ); ?></label>
+									<select id="flipset-gallery-height" data-gallery-att="height" data-default="">
+										<option value=""><?php esc_html_e( 'Same as Flipset settings', 'flipset' ); ?></option>
+										<option value="500px"><?php esc_html_e( 'Short (500px)', 'flipset' ); ?></option>
+										<option value="650px"><?php esc_html_e( 'Medium (650px)', 'flipset' ); ?></option>
+										<option value="800px"><?php esc_html_e( 'Tall (800px)', 'flipset' ); ?></option>
+										<option value="85vh"><?php esc_html_e( 'Almost the whole screen', 'flipset' ); ?></option>
 									</select>
 								</div>
 								<div class="fa-gallery__row">
@@ -3961,6 +3992,30 @@ class Flipset_Admin {
 								</td>
 								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Leave these PDFs out, by Media Library ID, for example exclude="56". To hide a PDF from every library, use "Hide from library" under it on the Documents tab.', 'flipset' ); ?></p></td>
 							</tr>
+								<tr>
+									<td><code class="flipset-param-code">view</code></td>
+									<td>
+										<span class="flipset-type-pill">Enum</span>
+										<span class="flipset-default-pill">default: ""</span>
+									</td>
+									<td><p class="flipset-tbl-desc"><?php esc_html_e( 'How a document opens: page (one page), spread (two pages), flip (3D flip book) or scroll. Empty follows your Flipset settings.', 'flipset' ); ?></p></td>
+								</tr>
+								<tr>
+									<td><code class="flipset-param-code">theme</code></td>
+									<td>
+										<span class="flipset-type-pill">Enum</span>
+										<span class="flipset-default-pill">default: ""</span>
+									</td>
+									<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Reader colors of an opened document: light, dark, sepia, contrast or auto. Empty follows your Flipset settings.', 'flipset' ); ?></p></td>
+								</tr>
+								<tr>
+									<td><code class="flipset-param-code">height</code></td>
+									<td>
+										<span class="flipset-type-pill">Size</span>
+										<span class="flipset-default-pill">default: ""</span>
+									</td>
+									<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Height of an opened document, for example 650px or 85vh. Empty follows your Flipset settings.', 'flipset' ); ?></p></td>
+								</tr>
 						</tbody>
 					</table>
 				</div>

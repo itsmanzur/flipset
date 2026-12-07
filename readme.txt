@@ -189,6 +189,7 @@ Example: `[flipset file="https://example.com/catalogue.pdf" view="flip" theme="d
 * `layout` – `grid` (default) or `list`. `layout_toggle` – `true` shows a grid / list switch (default `false`).
 * `ids` – list only these PDFs, by Media Library ID, for example `ids="12,34"`. Named PDFs are listed even when hidden. Leave empty to list every PDF that is not hidden.
 * `exclude` – leave these PDFs out, for example `exclude="56"`.
+* `view` – how a document opens: `page`, `spread`, `flip` (3D flip book) or `scroll`. `theme` – `light`, `dark`, `sepia`, `contrast` or `auto`. `height` – for example `650px`. Leave empty to follow the Flipset settings.
 
 Example: `[flipset_library columns="4" per_page="8" sort_control="true" layout_toggle="true"]`
 

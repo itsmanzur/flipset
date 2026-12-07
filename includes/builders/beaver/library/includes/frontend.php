@@ -17,6 +17,9 @@ $flipset_atts = array(
 	'search'   => isset( $settings->search ) ? sanitize_text_field( (string) $settings->search ) : 'true',
 	'ids'      => isset( $settings->ids ) ? sanitize_text_field( (string) $settings->ids ) : '',
 	'exclude'  => isset( $settings->exclude ) ? sanitize_text_field( (string) $settings->exclude ) : '',
+	'view'     => isset( $settings->view ) ? sanitize_key( $settings->view ) : '',
+	'theme'    => isset( $settings->theme ) ? sanitize_key( $settings->theme ) : '',
+	'height'   => isset( $settings->height ) ? sanitize_text_field( (string) $settings->height ) : '',
 );
 
 echo wp_kses( Flipset::instance()->library->render_shortcode( $flipset_atts ), Flipset_Viewer::allowed_html() );
