@@ -157,6 +157,14 @@
 	color: var(--fb-muted);
 }
 
+.fa-doc__id {
+	padding: 0 4px;
+	background: transparent;
+	font-size: inherit;
+	color: inherit;
+	user-select: all;
+}
+
 .fa-row-actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -964,4 +972,24 @@
 	.fa-docs-card .flipset-thumb-placeholder::after {
 		animation: none;
 	}
+}
+
+.fa-col-pick {
+	width: 32px;
+	padding-inline-end: 0;
+}
+
+.fa-docs-pickbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-block: 0 12px;
+	padding: 10px 14px;
+	border: 1px solid var(--fb-accent, #4f46e5);
+	border-radius: 10px;
+	background: #eef2ff;
+}
+
+.fa-docs-pickbar[hidden] {
+	display: none;
 }

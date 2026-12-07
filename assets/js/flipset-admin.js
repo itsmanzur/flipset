@@ -1344,12 +1344,12 @@
 				var match = btn.getAttribute( 'data-view' ) === viewName;
 				btn.classList.toggle( 'is-active', match );
 			} );
-			var builderView = $( '#flipset-view-builder' );
-			var embedsView = $( '#flipset-view-embeds' );
-			if ( builderView && embedsView ) {
-				builderView.style.display = ( viewName === 'builder' ) ? '' : 'none';
-				embedsView.style.display = ( viewName === 'embeds' ) ? '' : 'none';
-			}
+			[ 'builder', 'embeds' ].forEach( function ( name ) {
+				var view = $( '#flipset-view-' + name );
+				if ( view ) {
+					view.style.display = ( viewName === name ) ? '' : 'none';
+				}
+			} );
 		}
 
 		$$( '.flipset-view-tab-btn' ).forEach( function ( btn ) {
@@ -1606,10 +1606,229 @@
 		} );
 	}
 
+	/**
+	 * Document Gallery screen: pick PDFs and options, see the gallery, copy the shortcode or make a page from it.
+	 */
+	function bindGalleryBuilder() {
+		var root = $( '#flipset-gallery-page' );
+		var output = $( '#flipset-gallery-output' );
+		var preview = $( '#flipset-gallery-preview' );
+		if ( ! root || ! output || ! preview ) {
+			return;
+		}
+
+		var picker = $( '#flipset-gallery-picker' );
+		var countEl = $( '#flipset-gallery-count' );
+		var filter = $( '#flipset-gallery-filter' );
+		var copyBtn = $( '#flipset-gallery-copy' );
+		var createBtn = $( '#flipset-gallery-create' );
+		var created = $( '#flipset-gallery-created' );
+		var previewTimer = 0;
+		var previewRequest = 0;
+
+		function boxes() {
+			return $$( 'input[name="flipset_gallery_id"]', root );
+		}
+
+		function showPreviewMessage( text ) {
+			preview.classList.remove( 'is-loading' );
+			preview.textContent = '';
+			var p = document.createElement( 'p' );
+			p.className = 'flipset-gallery-preview-msg';
+			p.textContent = text;
+			preview.appendChild( p );
+		}
+
+		// Ask the server for the library exactly as the shortcode prints it, and show it here.
+		function refreshPreview( atts ) {
+			var request = ++previewRequest;
+			preview.classList.add( 'is-loading' );
+			post(
+				'flipset_library_preview',
+				atts,
+				function ( data ) {
+					if ( request !== previewRequest ) {
+						return;
+					}
+					preview.classList.remove( 'is-loading' );
+					preview.innerHTML = data.html || '';
+					// Search, sort and page links reload the page they sit on, so they stay off here.
+					$$( '.flipset-library-controls, .flipset-library-search, .flipset-library-sort, .flipset-library-pager', preview ).forEach( function ( el ) {
+						el.setAttribute( 'inert', '' );
+					} );
+					if ( window.FlipsetLibrary && window.FlipsetLibrary.bind ) {
+						$$( '.flipset-library', preview ).forEach( window.FlipsetLibrary.bind );
+					}
+				},
+				function () {
+					if ( request === previewRequest ) {
+						showPreviewMessage( t( 'previewFailed', 'Could not load the preview.' ) );
+					}
+				}
+			);
+		}
+
+		function update() {
+			var modeInput = $( 'input[name="flipset_gallery_mode"]:checked', root );
+			var choose = !! modeInput && 'choose' === modeInput.value;
+			var ids = choose ? boxes().filter( function ( box ) {
+				return box.checked;
+			} ).map( function ( box ) {
+				return box.value;
+			} ) : [];
+			var needsPick = choose && 0 === ids.length;
+
+			if ( picker ) {
+				picker.hidden = ! choose;
+			}
+			if ( countEl ) {
+				countEl.textContent = choose ? t( 'galleryCount', '%s selected' ).replace( '%s', String( ids.length ) ) : '';
+			}
+
+			var parts = [ '[flipset_library' ];
+			var atts = { ids: ids.join( ',' ) };
+			if ( ids.length ) {
+				parts.push( 'ids="' + atts.ids + '"' );
+			}
+			$$( '[data-gallery-att]', root ).forEach( function ( field ) {
+				if ( 'radio' === field.type && ! field.checked ) {
+					return;
+				}
+				var value = 'checkbox' === field.type ? ( field.checked ? 'true' : 'false' ) : String( field.value );
+				atts[ field.getAttribute( 'data-gallery-att' ) ] = value;
+				if ( '' !== value && value !== field.getAttribute( 'data-default' ) ) {
+					parts.push( field.getAttribute( 'data-gallery-att' ) + '="' + value.replace( /"/g, '' ) + '"' );
+				}
+			} );
+			output.value = needsPick ? '' : parts.join( ' ' ) + ']';
+			if ( copyBtn ) {
+				copyBtn.disabled = needsPick;
+			}
+			if ( createBtn ) {
+				createBtn.disabled = needsPick;
+			}
+
+			window.clearTimeout( previewTimer );
+			if ( needsPick ) {
+				previewRequest++;
+				showPreviewMessage( t( 'galleryPickOne', 'Tick at least one PDF to see the gallery.' ) );
+				return;
+			}
+			previewTimer = window.setTimeout( function () {
+				refreshPreview( atts );
+			}, 300 );
+		}
+
+		root.addEventListener( 'change', update );
+		$$( '[data-gallery-att]', root ).forEach( function ( field ) {
+			field.addEventListener( 'input', update );
+		} );
+
+		if ( filter ) {
+			filter.addEventListener( 'input', function () {
+				var needle = filter.value.trim().toLowerCase();
+				$$( '#flipset-gallery-list li' ).forEach( function ( li ) {
+					li.hidden = '' !== needle && -1 === ( li.getAttribute( 'data-title' ) || '' ).indexOf( needle );
+				} );
+			} );
+		}
+
+		[ [ '#flipset-gallery-all', true ], [ '#flipset-gallery-none', false ] ].forEach( function ( pair ) {
+			var button = $( pair[ 0 ] );
+			if ( button ) {
+				button.addEventListener( 'click', function () {
+					$$( '#flipset-gallery-list li' ).forEach( function ( li ) {
+						if ( ! li.hidden ) {
+							$( 'input', li ).checked = pair[ 1 ];
+						}
+					} );
+					update();
+				} );
+			}
+		} );
+
+		if ( copyBtn ) {
+			copyBtn.addEventListener( 'click', function () {
+				copyText( output.value, copyBtn );
+			} );
+		}
+
+		if ( createBtn ) {
+			createBtn.addEventListener( 'click', function () {
+				if ( ! output.value ) {
+					return;
+				}
+				createBtn.disabled = true;
+				created.hidden = true;
+				post(
+					'flipset_create_gallery_page',
+					{ shortcode: output.value },
+					function ( data ) {
+						createBtn.disabled = false;
+						created.textContent = t( 'pageCreated', 'A draft page was created.' ) + ' ';
+						[ [ data.editUrl, t( 'editPage', 'Edit the page' ) ], [ data.viewUrl, t( 'previewPage', 'Preview it' ) ] ].forEach( function ( item, index ) {
+							if ( ! item[ 0 ] ) {
+								return;
+							}
+							var link = document.createElement( 'a' );
+							link.href = item[ 0 ];
+							link.textContent = item[ 1 ];
+							if ( index ) {
+								link.target = '_blank';
+								link.rel = 'noopener noreferrer';
+							}
+							if ( index ) {
+								created.appendChild( document.createTextNode( ' · ' ) );
+							}
+							created.appendChild( link );
+						} );
+						created.hidden = false;
+					},
+					function ( err ) {
+						createBtn.disabled = false;
+						toast( ( err && err.message ) || t( 'pageFailed', 'Could not create the page.' ) );
+					}
+				);
+			} );
+		}
+
+		update();
+	}
+
+	/**
+	 * My PDFs: tick PDFs, then open the Document Gallery with exactly those chosen.
+	 */
+	function bindDocPicks() {
+		var bar = $( '#flipset-docs-pickbar' );
+		var go = $( '#flipset-docs-pickgo' );
+		var count = $( '#flipset-docs-pickcount' );
+		if ( ! bar || ! go || ! count ) {
+			return;
+		}
+
+		function refresh() {
+			var ids = $$( '.flipset-doc-pick' ).filter( function ( box ) {
+				return box.checked;
+			} ).map( function ( box ) {
+				return box.value;
+			} );
+			bar.hidden = 0 === ids.length;
+			count.textContent = t( 'docsPicked', '%s selected' ).replace( '%s', String( ids.length ) );
+			go.href = ( bar.getAttribute( 'data-gallery-url' ) || '' ) + '&ids=' + ids.join( ',' );
+		}
+
+		$$( '.flipset-doc-pick' ).forEach( function ( box ) {
+			box.addEventListener( 'change', refresh );
+		} );
+		refresh();
+	}
+
 	onReady( function () {
 		bindDashboard();
 		bindDocuments();
 		bindShortcodeBuilder();
+		bindGalleryBuilder();
+		bindDocPicks();
 		bindWelcome();
 	} );
 } )();

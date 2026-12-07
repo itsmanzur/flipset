@@ -218,7 +218,7 @@ class Flipset_Builders {
 				'general' => array(
 					'title'    => __( 'Library', 'flipset' ),
 					'sections' => array(
-						'grid' => array(
+						'grid'      => array(
 							'title'  => __( 'Grid', 'flipset' ),
 							'fields' => array(
 								'columns'  => array(
@@ -266,6 +266,25 @@ class Flipset_Builders {
 										'true'  => __( 'Show', 'flipset' ),
 										'false' => __( 'Hide', 'flipset' ),
 									),
+								),
+							),
+						),
+						'selection' => array(
+							'title'  => __( 'Which PDFs', 'flipset' ),
+							'fields' => array(
+								'ids'     => array(
+									'type'        => 'text',
+									'label'       => __( 'Only these PDFs', 'flipset' ),
+									'default'     => '',
+									'placeholder' => '12, 34',
+									'help'        => __( 'Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → Docs & Features.', 'flipset' ),
+								),
+								'exclude' => array(
+									'type'        => 'text',
+									'label'       => __( 'Leave these out', 'flipset' ),
+									'default'     => '',
+									'placeholder' => '56',
+									'help'        => __( 'Media Library IDs of PDFs to skip, separated by commas.', 'flipset' ),
 								),
 							),
 						),

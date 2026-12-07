@@ -118,7 +118,7 @@ class Flipset_Review {
 	 */
 	public function render_notice() {
 		$page    = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- admin screen routing.
-		$screens = array( Flipset_Admin::PAGE_SLUG, Flipset_Admin::BUILDER_SLUG, Flipset_Admin::SETTINGS_SLUG, Flipset_Admin::DOCS_SLUG );
+		$screens = array( Flipset_Admin::PAGE_SLUG, Flipset_Admin::BUILDER_SLUG, Flipset_Admin::GALLERY_SLUG, Flipset_Admin::SETTINGS_SLUG, Flipset_Admin::DOCS_SLUG );
 		if ( ! in_array( $page, $screens, true ) || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}

@@ -115,6 +115,22 @@ class Flipset_Divi_Library extends ET_Builder_Module {
 				'option_category' => 'layout',
 				'toggle_slug'     => 'main_content',
 			),
+			'ids'      => array(
+				'label'           => __( 'Only these PDFs', 'flipset' ),
+				'type'            => 'text',
+				'default'         => '',
+				'description'     => __( 'Media Library IDs, separated by commas, for example 12, 34. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → Docs & Features.', 'flipset' ),
+				'option_category' => 'basic_option',
+				'toggle_slug'     => 'main_content',
+			),
+			'exclude'  => array(
+				'label'           => __( 'Leave these out', 'flipset' ),
+				'type'            => 'text',
+				'default'         => '',
+				'description'     => __( 'Media Library IDs of PDFs to skip, separated by commas.', 'flipset' ),
+				'option_category' => 'basic_option',
+				'toggle_slug'     => 'main_content',
+			),
 		);
 	}
 
@@ -136,6 +152,8 @@ class Flipset_Divi_Library extends ET_Builder_Module {
 				'orderby'  => isset( $this->props['orderby'] ) ? $this->props['orderby'] : 'date',
 				'order'    => isset( $this->props['order'] ) ? $this->props['order'] : 'DESC',
 				'search'   => ( isset( $this->props['search'] ) && 'off' === $this->props['search'] ) ? 'false' : 'true',
+				'ids'      => isset( $this->props['ids'] ) ? sanitize_text_field( (string) $this->props['ids'] ) : '',
+				'exclude'  => isset( $this->props['exclude'] ) ? sanitize_text_field( (string) $this->props['exclude'] ) : '',
 			)
 		);
 	}

@@ -15,6 +15,8 @@ $flipset_atts = array(
 	'orderby'  => isset( $settings->orderby ) ? sanitize_key( $settings->orderby ) : 'date',
 	'order'    => isset( $settings->order ) ? sanitize_key( $settings->order ) : 'DESC',
 	'search'   => isset( $settings->search ) ? sanitize_text_field( (string) $settings->search ) : 'true',
+	'ids'      => isset( $settings->ids ) ? sanitize_text_field( (string) $settings->ids ) : '',
+	'exclude'  => isset( $settings->exclude ) ? sanitize_text_field( (string) $settings->exclude ) : '',
 );
 
 echo wp_kses( Flipset::instance()->library->render_shortcode( $flipset_atts ), Flipset_Viewer::allowed_html() );

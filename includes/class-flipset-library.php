@@ -52,6 +52,27 @@ class Flipset_Library {
 	public function init() {
 		add_shortcode( 'flipset_library', array( $this, 'render_shortcode' ) );
 		add_action( 'wp_ajax_flipset_set_library_hidden', array( $this, 'ajax_set_hidden' ) );
+		add_action( 'wp_ajax_flipset_library_preview', array( $this, 'ajax_preview' ) );
+	}
+
+	/**
+	 * AJAX: the library as the shortcode would print it, for the live preview in the Shortcode Builder.
+	 */
+	public function ajax_preview() {
+		check_ajax_referer( 'flipset_admin', 'nonce' );
+
+		if ( ! current_user_can( 'upload_files' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Forbidden.', 'flipset' ) ), 403 );
+		}
+
+		$atts = array();
+		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle' ) as $key ) {
+			if ( isset( $_POST[ $key ] ) ) {
+				$atts[ $key ] = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+			}
+		}
+
+		wp_send_json_success( array( 'html' => $this->render_shortcode( $atts ) ) );
 	}
 
 	/**

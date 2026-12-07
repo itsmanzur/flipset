@@ -35,6 +35,7 @@ class Flipset_Admin {
 	const BUILDER_SLUG  = 'flipset-shortcode-builder';
 	const SETTINGS_SLUG = 'flipset-viewer-settings';
 	const DOCS_SLUG     = 'flipset-documents';
+	const GALLERY_SLUG  = 'flipset-gallery';
 
 	/**
 	 * Hidden field that only the Settings screen form posts. Checkboxes are
@@ -52,6 +53,7 @@ class Flipset_Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		add_action( 'wp_ajax_flipset_mark_setup_copied', array( $this, 'ajax_mark_setup_copied' ) );
 		add_action( 'wp_ajax_flipset_create_test_page', array( $this, 'ajax_create_test_page' ) );
+		add_action( 'wp_ajax_flipset_create_gallery_page', array( $this, 'ajax_create_gallery_page' ) );
 		add_action( 'wp_ajax_flipset_settings_preview', array( $this, 'ajax_settings_preview' ) );
 		add_action( 'wp_ajax_flipset_dismiss_welcome', array( $this, 'ajax_dismiss_welcome' ) );
 		add_action( 'wp_ajax_flipset_dismiss_library_notice', array( $this, 'ajax_dismiss_library_notice' ) );
@@ -100,8 +102,8 @@ class Flipset_Admin {
 
 		add_submenu_page(
 			self::PAGE_SLUG,
-			__( 'Flipset Shortcode Builder', 'flipset' ),
-			__( 'Shortcode Builder', 'flipset' ),
+			__( 'Embed a PDF', 'flipset' ),
+			__( 'Embed a PDF', 'flipset' ),
 			'manage_options',
 			self::BUILDER_SLUG,
 			array( $this, 'render_builder_page' )
@@ -109,8 +111,17 @@ class Flipset_Admin {
 
 		add_submenu_page(
 			self::PAGE_SLUG,
-			__( 'Flipset Docs & Features', 'flipset' ),
-			__( 'Docs & Features', 'flipset' ),
+			__( 'Document Gallery', 'flipset' ),
+			__( 'Document Gallery', 'flipset' ),
+			'manage_options',
+			self::GALLERY_SLUG,
+			array( $this, 'render_gallery_page' )
+		);
+
+		add_submenu_page(
+			self::PAGE_SLUG,
+			__( 'My PDFs and help', 'flipset' ),
+			__( 'My PDFs', 'flipset' ),
 			'manage_options',
 			self::DOCS_SLUG,
 			array( $this, 'render_documents_page' )
@@ -137,8 +148,9 @@ class Flipset_Admin {
 		$is_builder   = ( self::BUILDER_SLUG === $page || self::PAGE_SLUG . '_page_' . self::BUILDER_SLUG === $hook || 'flipset_page_' . self::BUILDER_SLUG === $hook );
 		$is_settings  = ( self::SETTINGS_SLUG === $page || self::PAGE_SLUG . '_page_' . self::SETTINGS_SLUG === $hook );
 		$is_docs      = ( self::DOCS_SLUG === $page || self::PAGE_SLUG . '_page_' . self::DOCS_SLUG === $hook || 'flipset_page_' . self::DOCS_SLUG === $hook );
+		$is_gallery   = ( self::GALLERY_SLUG === $page || self::PAGE_SLUG . '_page_' . self::GALLERY_SLUG === $hook || 'flipset_page_' . self::GALLERY_SLUG === $hook );
 
-		if ( ! $is_dashboard && ! $is_builder && ! $is_settings && ! $is_docs ) {
+		if ( ! $is_dashboard && ! $is_builder && ! $is_settings && ! $is_docs && ! $is_gallery ) {
 			return;
 		}
 
@@ -184,7 +196,7 @@ class Flipset_Admin {
 			);
 		}
 
-		if ( $is_settings || $is_builder ) {
+		if ( $is_settings || $is_builder || $is_gallery ) {
 			wp_enqueue_style(
 				'flipset-viewer',
 				Flipset::asset_url( 'assets/css/flipset-viewer.css' ),
@@ -208,6 +220,23 @@ class Flipset_Admin {
 					'isPro'     => Flipset_Loader::is_pro_active(),
 					'i18n'      => Flipset_Viewer::viewer_i18n(),
 				)
+			);
+		}
+
+		if ( $is_gallery ) {
+			// The Document Gallery preview prints the real library markup, so it needs the library styles and script.
+			wp_enqueue_style(
+				'flipset-library',
+				Flipset::asset_url( 'assets/css/flipset-library.css' ),
+				array( 'flipset-viewer' ),
+				$this->asset_ver( 'assets/css/flipset-library.css' )
+			);
+			wp_enqueue_script(
+				'flipset-library',
+				Flipset::asset_url( 'assets/js/flipset-library.js' ),
+				array( 'flipset-viewer' ),
+				$this->asset_ver( 'assets/js/flipset-library.js' ),
+				true
 			);
 		}
 
@@ -308,6 +337,16 @@ class Flipset_Admin {
 					'libraryHidden'   => __( 'Hidden from the library', 'flipset' ),
 					'libraryShown'    => __( 'Shown in the library again', 'flipset' ),
 					'libraryFailed'   => __( 'Could not change the library setting.', 'flipset' ),
+					'previewFailed'   => __( 'Could not load the preview.', 'flipset' ),
+					'galleryPickOne'  => __( 'Tick at least one PDF to see the gallery.', 'flipset' ),
+					/* translators: %s: number of PDFs ticked. */
+					'galleryCount'    => __( '%s selected', 'flipset' ),
+					'pageCreated'     => __( 'A draft page was created.', 'flipset' ),
+					'editPage'        => __( 'Edit the page', 'flipset' ),
+					'previewPage'     => __( 'Preview it', 'flipset' ),
+					'pageFailed'      => __( 'Could not create the page.', 'flipset' ),
+					/* translators: %s: number of PDFs ticked. */
+					'docsPicked'      => __( '%s selected', 'flipset' ),
 				),
 				'uploadNonce' => wp_create_nonce( 'media-form' ),
 				'canUpload'   => current_user_can( 'upload_files' ),
@@ -824,6 +863,7 @@ class Flipset_Admin {
 		$guide_url    = admin_url( 'admin.php?page=' . self::DOCS_SLUG . '&tab=docs' );
 		$settings_url = admin_url( 'admin.php?page=' . self::SETTINGS_SLUG );
 		$builder_url  = admin_url( 'admin.php?page=' . self::BUILDER_SLUG );
+		$gallery_url  = admin_url( 'admin.php?page=' . self::GALLERY_SLUG );
 		$embeds_url   = add_query_arg( 'view', 'embeds', $builder_url );
 		$open_url     = ( $prefill && ! empty( $prefill['id'] ) ) ? add_query_arg( 'pdf_id', (int) $prefill['id'], $builder_url ) : $builder_url;
 		$show_welcome = ! $setup_done && ! get_user_meta( get_current_user_id(), 'flipset_welcome_dismissed', true );
@@ -867,7 +907,7 @@ class Flipset_Admin {
 							</a>
 							<a class="fa-btn fa-btn--ghost-dark" href="<?php echo esc_url( $docs_url ); ?>">
 								<span class="dashicons dashicons-media-document" aria-hidden="true"></span>
-								<?php esc_html_e( 'Documents', 'flipset' ); ?>
+								<?php esc_html_e( 'My PDFs', 'flipset' ); ?>
 							</a>
 						</div>
 					</div>
@@ -880,12 +920,30 @@ class Flipset_Admin {
 							<span aria-hidden="true">📤</span> <?php esc_html_e( 'Upload PDF', 'flipset' ); ?>
 						</button>
 						<input type="file" id="fa-upload-input" accept="application/pdf,.pdf" hidden />
-						<a class="fa-chip" href="<?php echo esc_url( $builder_url ); ?>"><span aria-hidden="true">🧩</span> <?php esc_html_e( 'Shortcode Builder', 'flipset' ); ?></a>
+						<a class="fa-chip" href="<?php echo esc_url( $builder_url ); ?>"><span aria-hidden="true">🧩</span> <?php esc_html_e( 'Embed a PDF', 'flipset' ); ?></a>
+						<a class="fa-chip" href="<?php echo esc_url( $gallery_url ); ?>"><span aria-hidden="true">🖼️</span> <?php esc_html_e( 'Document Gallery', 'flipset' ); ?></a>
 						<a class="fa-chip" href="<?php echo esc_url( $embeds_url ); ?>"><span aria-hidden="true">📁</span> <?php esc_html_e( 'Saved Embeds', 'flipset' ); ?></a>
 						<a class="fa-chip" href="<?php echo esc_url( $settings_url ); ?>"><span aria-hidden="true">⚙️</span> <?php esc_html_e( 'Viewer Settings', 'flipset' ); ?></a>
-						<a class="fa-chip" href="<?php echo esc_url( $guide_url ); ?>"><span aria-hidden="true">📘</span> <?php esc_html_e( 'Docs & Features', 'flipset' ); ?></a>
+						<a class="fa-chip" href="<?php echo esc_url( $guide_url ); ?>"><span aria-hidden="true">📘</span> <?php esc_html_e( 'My PDFs and help', 'flipset' ); ?></a>
 					</div>
 				</div>
+			</div>
+
+			<div class="fa-choose" role="list">
+				<a class="fa-card fa-card--lift fa-choose__card" role="listitem" href="<?php echo esc_url( $builder_url ); ?>">
+					<span class="fa-choose__icon dashicons dashicons-media-document" aria-hidden="true"></span>
+					<span class="fa-choose__text">
+						<strong><?php esc_html_e( 'Show one PDF', 'flipset' ); ?></strong>
+						<span><?php esc_html_e( 'Pick a PDF, choose how it looks, and copy the shortcode.', 'flipset' ); ?></span>
+					</span>
+				</a>
+				<a class="fa-card fa-card--lift fa-choose__card" role="listitem" href="<?php echo esc_url( $gallery_url ); ?>">
+					<span class="fa-choose__icon dashicons dashicons-grid-view" aria-hidden="true"></span>
+					<span class="fa-choose__text">
+						<strong><?php esc_html_e( 'Show many PDFs', 'flipset' ); ?></strong>
+						<span><?php esc_html_e( 'A searchable grid of covers. You choose which PDFs go in.', 'flipset' ); ?></span>
+					</span>
+				</a>
 			</div>
 
 			<?php if ( $show_welcome ) : ?>
@@ -2048,10 +2106,10 @@ class Flipset_Admin {
 				<div class="flipset-builder-header-copy">
 					<div class="flipset-builder-kicker">
 						<span class="flipset-mark dashicons dashicons-admin-customizer" aria-hidden="true"></span>
-						<h1><?php esc_html_e( 'Shortcode Builder & Live Preview', 'flipset' ); ?></h1>
+						<h1><?php esc_html_e( 'Embed a PDF', 'flipset' ); ?></h1>
 					</div>
 					<p class="flipset-builder-lede">
-						<?php esc_html_e( 'Visually configure your PDF embed with real-time preview, then save to generate a clean shortcode like [flipset id="1"].', 'flipset' ); ?>
+						<?php esc_html_e( 'Pick a PDF, choose how it looks and watch the live preview, then save to get a short shortcode like [flipset id="1"]. To show many PDFs at once, use Document Gallery.', 'flipset' ); ?>
 					</p>
 				</div>
 				<div class="flipset-builder-presets">
@@ -2083,7 +2141,7 @@ class Flipset_Admin {
 			<div class="flipset-builder-view-nav">
 				<button type="button" class="flipset-view-tab-btn is-active" data-view="builder">
 					<span class="dashicons dashicons-admin-customizer" aria-hidden="true"></span>
-					<span><?php esc_html_e( 'Shortcode Builder', 'flipset' ); ?></span>
+					<span><?php esc_html_e( 'New embed', 'flipset' ); ?></span>
 				</button>
 				<button type="button" class="flipset-view-tab-btn" data-view="embeds">
 					<span class="dashicons dashicons-portfolio" aria-hidden="true"></span>
@@ -2569,7 +2627,7 @@ class Flipset_Admin {
 							<h3><?php esc_html_e( 'No saved embeds yet', 'flipset' ); ?></h3>
 							<p><?php esc_html_e( 'Create your first PDF embed in the Shortcode Builder and click "Save Embed & Get Shortcode" to generate a shortcode like [flipset id="1"].', 'flipset' ); ?></p>
 							<button type="button" class="button button-primary flipset-switch-to-builder">
-								<?php esc_html_e( 'Open Shortcode Builder', 'flipset' ); ?>
+								<?php esc_html_e( 'Embed a PDF', 'flipset' ); ?>
 							</button>
 						</div>
 						<?php endif; ?>
@@ -2578,6 +2636,284 @@ class Flipset_Admin {
 			</div>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Document Gallery screen: pick which PDFs a [flipset_library] lists and how it looks, see it, copy it.
+	 *
+	 * @return void
+	 */
+	public function render_gallery_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$limit  = 200;
+		$pdfs   = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'post_mime_type' => 'application/pdf',
+				'posts_per_page' => $limit, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- a bounded checklist.
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'no_found_rows'  => true,
+			)
+		);
+		$total  = $this->count_pdfs();
+		$picked = array();
+		if ( isset( $_GET['ids'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- preselection from the My PDFs screen.
+			$picked = Flipset_Library::parse_ids( sanitize_text_field( wp_unslash( $_GET['ids'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		}
+		$choose = ! empty( $picked );
+		?>
+		<div class="wrap flipset-admin fa-gallery" id="flipset-gallery-page">
+			<hr class="wp-header-end" />
+
+			<div class="fa-hero">
+				<div class="fa-hero__top">
+					<div class="fa-hero__copy">
+						<div class="fa-hero__kicker">
+							<span class="fa-mark dashicons dashicons-grid-view" aria-hidden="true"></span>
+							<h1 class="fa-hero__title"><?php esc_html_e( 'Document Gallery', 'flipset' ); ?></h1>
+						</div>
+						<p class="fa-hero__lede"><?php esc_html_e( 'Show many PDFs on one page, as a grid visitors can search and open.', 'flipset' ); ?></p>
+					</div>
+				</div>
+			</div>
+
+			<?php if ( empty( $pdfs ) ) : ?>
+				<section class="fa-card">
+					<div class="fa-card__body fa-gallery__empty">
+						<h2 class="fa-card__title"><?php esc_html_e( 'Upload a PDF first', 'flipset' ); ?></h2>
+						<p><?php esc_html_e( 'A gallery lists the PDFs in your Media Library. Add at least one to build a gallery.', 'flipset' ); ?></p>
+						<a class="fa-btn fa-btn--primary" href="<?php echo esc_url( admin_url( 'media-new.php' ) ); ?>"><?php esc_html_e( 'Upload PDF', 'flipset' ); ?></a>
+					</div>
+				</section>
+			<?php else : ?>
+			<div class="fa-gallery__layout">
+				<div class="fa-gallery__steps">
+					<section class="fa-card" aria-labelledby="fa-gallery-step1">
+						<div class="fa-card__head">
+							<span class="fa-num" aria-hidden="true">1</span>
+							<div class="fa-card__titles">
+								<h2 class="fa-card__title" id="fa-gallery-step1"><?php esc_html_e( 'Which PDFs?', 'flipset' ); ?></h2>
+							</div>
+						</div>
+						<div class="fa-card__body">
+							<fieldset class="fa-gallery__modes">
+								<legend class="screen-reader-text"><?php esc_html_e( 'Which PDFs?', 'flipset' ); ?></legend>
+								<label class="fa-gallery__mode">
+									<input type="radio" name="flipset_gallery_mode" value="all"<?php checked( ! $choose ); ?> />
+									<span>
+										<strong><?php esc_html_e( 'All my PDFs', 'flipset' ); ?></strong>
+										<small>
+											<?php
+											printf(
+												/* translators: %s: number of PDFs in the Media Library. */
+												esc_html( _n( '%s PDF now. New uploads show up by themselves. PDFs hidden in My PDFs stay out.', '%s PDFs now. New uploads show up by themselves. PDFs hidden in My PDFs stay out.', $total, 'flipset' ) ),
+												esc_html( number_format_i18n( $total ) )
+											);
+											?>
+										</small>
+									</span>
+								</label>
+								<label class="fa-gallery__mode">
+									<input type="radio" name="flipset_gallery_mode" value="choose"<?php checked( $choose ); ?> />
+									<span>
+										<strong><?php esc_html_e( 'Only the PDFs I pick', 'flipset' ); ?></strong>
+										<small><?php esc_html_e( 'Tick the ones to show. Nothing else will be listed.', 'flipset' ); ?></small>
+									</span>
+								</label>
+							</fieldset>
+
+							<div class="fa-gallery__picker" id="flipset-gallery-picker"<?php echo $choose ? '' : ' hidden'; ?>>
+								<div class="fa-gallery__picker-bar">
+									<label class="screen-reader-text" for="flipset-gallery-filter"><?php esc_html_e( 'Find a PDF', 'flipset' ); ?></label>
+									<input type="search" id="flipset-gallery-filter" class="fa-gallery__filter" placeholder="<?php esc_attr_e( 'Find a PDF…', 'flipset' ); ?>" />
+									<button type="button" class="button-link" id="flipset-gallery-all"><?php esc_html_e( 'Tick all', 'flipset' ); ?></button>
+									<button type="button" class="button-link" id="flipset-gallery-none"><?php esc_html_e( 'Untick all', 'flipset' ); ?></button>
+								</div>
+								<ul class="fa-gallery__list" id="flipset-gallery-list">
+									<?php foreach ( $pdfs as $pdf ) : ?>
+										<?php
+										$pdf_id   = (int) $pdf->ID;
+										$thumb_id = Flipset_Thumbnails::get_thumbnail_id( $pdf_id );
+										$title    = get_the_title( $pdf );
+										if ( '' === $title ) {
+											$title = wp_basename( (string) wp_get_attachment_url( $pdf_id ) );
+										}
+										?>
+										<li data-title="<?php echo esc_attr( function_exists( 'mb_strtolower' ) ? mb_strtolower( $title ) : strtolower( $title ) ); ?>">
+											<label>
+												<input type="checkbox" name="flipset_gallery_id" value="<?php echo esc_attr( (string) $pdf_id ); ?>"<?php checked( in_array( $pdf_id, $picked, true ) ); ?> />
+												<span class="fa-gallery__thumb" aria-hidden="true">
+													<?php
+													if ( $thumb_id ) {
+														echo wp_get_attachment_image(
+															$thumb_id,
+															'thumbnail',
+															false,
+															array(
+																'loading' => 'lazy',
+																'alt'     => '',
+															)
+														);
+													} else {
+														echo '<span class="dashicons dashicons-media-document"></span>';
+													}
+													?>
+												</span>
+												<span class="fa-gallery__name"><?php echo esc_html( $title ); ?></span>
+												<?php if ( Flipset_Library::is_hidden( $pdf_id ) ) : ?>
+													<span class="fa-status is-empty" title="<?php esc_attr_e( 'Hidden from galleries that list every PDF. It shows here because you picked it.', 'flipset' ); ?>"><?php esc_html_e( 'Hidden', 'flipset' ); ?></span>
+												<?php endif; ?>
+											</label>
+										</li>
+									<?php endforeach; ?>
+								</ul>
+								<p class="description" id="flipset-gallery-count" aria-live="polite"></p>
+								<?php if ( $total > $limit ) : ?>
+									<p class="description">
+										<?php
+										printf(
+											/* translators: %d: number of PDFs listed. */
+											esc_html__( 'Showing the newest %d PDFs.', 'flipset' ),
+											(int) $limit
+										);
+										?>
+									</p>
+								<?php endif; ?>
+							</div>
+						</div>
+					</section>
+
+					<section class="fa-card" aria-labelledby="fa-gallery-step2">
+						<div class="fa-card__head">
+							<span class="fa-num" aria-hidden="true">2</span>
+							<div class="fa-card__titles">
+								<h2 class="fa-card__title" id="fa-gallery-step2"><?php esc_html_e( 'How should it look?', 'flipset' ); ?></h2>
+							</div>
+						</div>
+						<div class="fa-card__body">
+							<div class="fa-gallery__row">
+								<span class="fa-gallery__label" id="fa-gallery-layout-label"><?php esc_html_e( 'Layout', 'flipset' ); ?></span>
+								<div class="fa-gallery__choices" role="radiogroup" aria-labelledby="fa-gallery-layout-label">
+									<label><input type="radio" name="flipset_gallery_layout" value="grid" data-gallery-att="layout" data-default="grid" checked /> <span><?php esc_html_e( 'Grid of covers', 'flipset' ); ?></span></label>
+									<label><input type="radio" name="flipset_gallery_layout" value="list" data-gallery-att="layout" data-default="grid" /> <span><?php esc_html_e( 'List', 'flipset' ); ?></span></label>
+								</div>
+							</div>
+							<div class="fa-gallery__row">
+								<label class="fa-gallery__label" for="flipset-gallery-columns"><?php esc_html_e( 'Columns', 'flipset' ); ?></label>
+								<select id="flipset-gallery-columns" data-gallery-att="columns" data-default="3">
+									<?php for ( $flipset_c = 1; $flipset_c <= 6; $flipset_c++ ) : ?>
+										<option value="<?php echo esc_attr( (string) $flipset_c ); ?>"<?php selected( 3, $flipset_c ); ?>><?php echo esc_html( (string) $flipset_c ); ?></option>
+									<?php endfor; ?>
+								</select>
+							</div>
+							<div class="fa-gallery__row">
+								<span class="fa-gallery__label"><?php esc_html_e( 'Search', 'flipset' ); ?></span>
+								<label class="fa-gallery__check"><input type="checkbox" id="flipset-gallery-search" data-gallery-att="search" data-default="true" checked /> <?php esc_html_e( 'Show a search box', 'flipset' ); ?></label>
+							</div>
+
+							<details class="fa-gallery__more">
+								<summary><?php esc_html_e( 'More options', 'flipset' ); ?></summary>
+								<div class="fa-gallery__row">
+									<label class="fa-gallery__label" for="flipset-gallery-per-page"><?php esc_html_e( 'PDFs per page', 'flipset' ); ?></label>
+									<input type="number" id="flipset-gallery-per-page" min="1" max="48" value="12" data-gallery-att="per_page" data-default="12" />
+								</div>
+								<div class="fa-gallery__row">
+									<label class="fa-gallery__label" for="flipset-gallery-orderby"><?php esc_html_e( 'Sort by', 'flipset' ); ?></label>
+									<select id="flipset-gallery-orderby" data-gallery-att="orderby" data-default="date">
+										<option value="date"><?php esc_html_e( 'Date added', 'flipset' ); ?></option>
+										<option value="title"><?php esc_html_e( 'Title', 'flipset' ); ?></option>
+										<option value="modified"><?php esc_html_e( 'Last changed', 'flipset' ); ?></option>
+									</select>
+								</div>
+								<div class="fa-gallery__row">
+									<label class="fa-gallery__label" for="flipset-gallery-order"><?php esc_html_e( 'Order', 'flipset' ); ?></label>
+									<select id="flipset-gallery-order" data-gallery-att="order" data-default="DESC">
+										<option value="DESC"><?php esc_html_e( 'Newest or Z–A first', 'flipset' ); ?></option>
+										<option value="ASC"><?php esc_html_e( 'Oldest or A–Z first', 'flipset' ); ?></option>
+									</select>
+								</div>
+								<div class="fa-gallery__row">
+									<span class="fa-gallery__label"><?php esc_html_e( 'Visitors can', 'flipset' ); ?></span>
+									<div class="fa-gallery__choices fa-gallery__choices--stack">
+										<label><input type="checkbox" id="flipset-gallery-sort" data-gallery-att="sort_control" data-default="false" /> <span><?php esc_html_e( 'Change the sort order', 'flipset' ); ?></span></label>
+										<label><input type="checkbox" id="flipset-gallery-toggle" data-gallery-att="layout_toggle" data-default="false" /> <span><?php esc_html_e( 'Switch between grid and list', 'flipset' ); ?></span></label>
+									</div>
+								</div>
+							</details>
+						</div>
+					</section>
+				</div>
+
+				<section class="fa-card fa-gallery__result" aria-labelledby="fa-gallery-step3">
+					<div class="fa-card__head">
+						<span class="fa-num" aria-hidden="true">3</span>
+						<div class="fa-card__titles">
+							<h2 class="fa-card__title" id="fa-gallery-step3"><?php esc_html_e( 'Preview and use it', 'flipset' ); ?></h2>
+							<p class="fa-card__sub"><?php esc_html_e( 'Opening a document works here. Search, sorting and page links work on the page itself.', 'flipset' ); ?></p>
+						</div>
+					</div>
+					<div class="fa-card__body">
+						<div class="flipset-gallery-preview" id="flipset-gallery-preview" aria-live="polite"></div>
+
+						<div class="fa-gallery__use">
+							<div class="fa-gallery__use-actions">
+								<button type="button" class="fa-btn fa-btn--primary" id="flipset-gallery-create"><?php esc_html_e( 'Create a page with this gallery', 'flipset' ); ?></button>
+								<button type="button" class="fa-btn fa-btn--secondary" id="flipset-gallery-copy"><?php esc_html_e( 'Copy shortcode', 'flipset' ); ?></button>
+							</div>
+							<p class="fa-gallery__created" id="flipset-gallery-created" role="status" hidden></p>
+							<label class="fa-gallery__label" for="flipset-gallery-output"><?php esc_html_e( 'Shortcode, to paste into any page', 'flipset' ); ?></label>
+							<textarea id="flipset-gallery-output" class="flipset-gallery-output" rows="2" readonly></textarea>
+						</div>
+					</div>
+				</section>
+			</div>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * AJAX: make a draft page that holds a [flipset_library] shortcode from the Document Gallery screen.
+	 *
+	 * @return void
+	 */
+	public function ajax_create_gallery_page() {
+		check_ajax_referer( 'flipset_admin', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'edit_pages' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Forbidden.', 'flipset' ) ), 403 );
+		}
+
+		$shortcode = isset( $_POST['shortcode'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['shortcode'] ) ) ) : '';
+		// Only a library shortcode with plain key="value" attributes can be turned into a page here.
+		if ( ! preg_match( '/^\[flipset_library( [a-z_]+="[^"\[\]]*")*\]$/', $shortcode ) ) {
+			wp_send_json_error( array( 'message' => __( 'That is not a gallery shortcode.', 'flipset' ) ) );
+		}
+
+		$page_id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'draft',
+				'post_title'   => __( 'Document gallery', 'flipset' ),
+				'post_content' => '<!-- wp:shortcode -->' . "\n" . $shortcode . "\n" . '<!-- /wp:shortcode -->',
+			),
+			true
+		);
+		if ( is_wp_error( $page_id ) || ! $page_id ) {
+			wp_send_json_error( array( 'message' => is_wp_error( $page_id ) ? $page_id->get_error_message() : __( 'Could not create the page.', 'flipset' ) ) );
+		}
+
+		wp_send_json_success(
+			array(
+				'id'      => $page_id,
+				'editUrl' => get_edit_post_link( $page_id, 'raw' ),
+				'viewUrl' => get_preview_post_link( $page_id ),
+			)
+		);
 	}
 
 	/**
@@ -2626,6 +2962,7 @@ class Flipset_Admin {
 		$guide_url   = add_query_arg( 'tab', 'docs', $docs_url );
 		$feat_url    = add_query_arg( 'tab', 'features', $docs_url );
 		$builder_url = admin_url( 'admin.php?page=' . self::BUILDER_SLUG );
+		$gallery_url = admin_url( 'admin.php?page=' . self::GALLERY_SLUG );
 
 		$query     = null;
 		$total     = 0;
@@ -2749,7 +3086,7 @@ class Flipset_Admin {
 					<div class="fa-hero__copy">
 						<div class="fa-hero__kicker">
 							<span class="fa-mark dashicons dashicons-book-alt" aria-hidden="true"></span>
-							<h1 class="fa-hero__title"><?php esc_html_e( 'Docs & Features', 'flipset' ); ?></h1>
+							<h1 class="fa-hero__title"><?php esc_html_e( 'My PDFs and help', 'flipset' ); ?></h1>
 						</div>
 						<p class="fa-hero__lede"><?php echo esc_html( $ledes[ $current_tab ] ); ?></p>
 					</div>
@@ -2761,7 +3098,7 @@ class Flipset_Admin {
 							</a>
 							<a class="fa-btn fa-btn--ghost-dark" href="<?php echo esc_url( $builder_url ); ?>">
 								<span class="dashicons dashicons-admin-customizer" aria-hidden="true"></span>
-								<?php esc_html_e( 'Open Shortcode Builder', 'flipset' ); ?>
+								<?php esc_html_e( 'Embed a PDF', 'flipset' ); ?>
 							</a>
 						</div>
 					</div>
@@ -2922,10 +3259,15 @@ class Flipset_Admin {
 				</div>
 
 				<?php if ( $query && $query->have_posts() ) : ?>
+				<div class="fa-docs-pickbar" id="flipset-docs-pickbar" data-gallery-url="<?php echo esc_url( $gallery_url ); ?>" hidden>
+					<span id="flipset-docs-pickcount" aria-live="polite"></span>
+					<a class="fa-btn fa-btn--primary fa-btn--sm" id="flipset-docs-pickgo" href="<?php echo esc_url( $gallery_url ); ?>"><?php esc_html_e( 'Make a gallery from these', 'flipset' ); ?></a>
+				</div>
 				<div class="fa-table-wrap">
 				<table class="flipset-docs-table fa-table">
 					<thead>
 						<tr>
+							<th scope="col" class="fa-col-pick"><span class="screen-reader-text"><?php esc_html_e( 'Select', 'flipset' ); ?></span></th>
 							<th scope="col" class="flipset-docs-thumb-col"><?php esc_html_e( 'Preview', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Document', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Search', 'flipset' ); ?></th>
@@ -2965,6 +3307,9 @@ class Flipset_Admin {
 								data-needs-index="<?php echo ( $index_on && ! $indexed ) ? '1' : '0'; ?>"
 								data-needs-a11y="<?php echo ( $a11y_on && ! $a11y_done ) ? '1' : '0'; ?>"
 							>
+								<td class="fa-col-pick">
+									<input type="checkbox" class="flipset-doc-pick" value="<?php echo esc_attr( (string) $attachment->ID ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: PDF title. */ __( 'Select %s', 'flipset' ), $title ) ); ?>" />
+								</td>
 								<td class="flipset-docs-thumb-col fa-col-thumb">
 									<?php if ( $thumb_id ) : ?>
 										<?php
@@ -2989,7 +3334,16 @@ class Flipset_Admin {
 								</td>
 								<td class="fa-col-doc">
 									<a class="fa-doc__title" href="<?php echo esc_url( $edit ); ?>" title="<?php echo esc_attr( $title ); ?>"><?php echo esc_html( $title ); ?></a>
-									<span class="fa-doc__meta"><?php echo esc_html( $size . ' · ' . get_the_date( '', $attachment ) ); ?></span>
+									<span class="fa-doc__meta">
+										<?php
+										echo esc_html( $size . ' · ' . get_the_date( '', $attachment ) . ' · ' );
+										printf(
+											/* translators: %s: Media Library ID of the PDF, as used in ids="12,34". */
+											esc_html__( 'ID %s', 'flipset' ),
+											'<code class="fa-doc__id" title="' . esc_attr__( 'Media Library ID. Use it in ids="…" or exclude="…" of [flipset_library].', 'flipset' ) . '">' . esc_html( (string) $attachment->ID ) . '</code>'
+										);
+										?>
+									</span>
 									<span class="fa-status is-empty flipset-doc-hidden-badge" title="<?php esc_attr_e( 'Not listed in document libraries that show every PDF. It can still be embedded on its own or listed with ids.', 'flipset' ); ?>"<?php echo $lib_hidden ? '' : ' hidden'; ?>><?php esc_html_e( 'Hidden from library', 'flipset' ); ?></span>
 									<div class="fa-row-actions">
 										<button type="button" class="fa-link flipset-doc-create-test-btn" data-pdf-url="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Create test page', 'flipset' ); ?></button>
@@ -4023,7 +4377,7 @@ class Flipset_Admin {
 	 */
 	public function render_library_notice() {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- admin screen routing.
-		if ( ! in_array( $page, array( self::PAGE_SLUG, self::BUILDER_SLUG, self::SETTINGS_SLUG, self::DOCS_SLUG ), true ) ) {
+		if ( ! in_array( $page, array( self::PAGE_SLUG, self::BUILDER_SLUG, self::GALLERY_SLUG, self::SETTINGS_SLUG, self::DOCS_SLUG ), true ) ) {
 			return;
 		}
 		if ( ! current_user_can( 'manage_options' ) || get_user_meta( get_current_user_id(), 'flipset_library_notice_dismissed', true ) ) {
@@ -4035,7 +4389,7 @@ class Flipset_Admin {
 		<div class="notice notice-info is-dismissible flipset-library-notice">
 			<p>
 				<strong><?php esc_html_e( 'The document library lists every PDF in your Media Library.', 'flipset' ); ?></strong>
-				<?php esc_html_e( 'This is how [flipset_library] and the Flipset Library block have always worked. To keep a file out, choose "Hide from library" under it in Docs & Features. To list only certain PDFs, use ids, for example [flipset_library ids="12,34"], or "Only these PDFs" in the block.', 'flipset' ); ?>
+				<?php esc_html_e( 'This is how [flipset_library] and the Flipset Library block have always worked. To keep a file out, choose "Hide from library" under it in My PDFs. To list only certain PDFs, build the gallery in Document Gallery, or use "Only these PDFs" in the block.', 'flipset' ); ?>
 			</p>
 			<p>
 				<a class="button button-secondary" href="<?php echo esc_url( $docs_url ); ?>"><?php esc_html_e( 'Review my PDFs', 'flipset' ); ?></a>

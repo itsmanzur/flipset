@@ -138,6 +138,39 @@ class Flipset_Elementor_Library extends \Elementor\Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_selection',
+			array(
+				'label' => __( 'Which PDFs', 'flipset' ),
+			)
+		);
+
+		$this->add_control(
+			'ids',
+			array(
+				'label'       => __( 'Only these PDFs', 'flipset' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => '12, 34',
+				'description' => __( 'Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → Docs & Features.', 'flipset' ),
+				'label_block' => true,
+			)
+		);
+
+		$this->add_control(
+			'exclude',
+			array(
+				'label'       => __( 'Leave these out', 'flipset' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => '56',
+				'description' => __( 'Media Library IDs of PDFs to skip, separated by commas.', 'flipset' ),
+				'label_block' => true,
+			)
+		);
+
+		$this->end_controls_section();
 	}
 
 	/**
@@ -151,6 +184,8 @@ class Flipset_Elementor_Library extends \Elementor\Widget_Base {
 			'orderby'  => isset( $settings['orderby'] ) ? sanitize_key( $settings['orderby'] ) : 'date',
 			'order'    => isset( $settings['order'] ) ? sanitize_key( $settings['order'] ) : 'DESC',
 			'search'   => ( ! isset( $settings['search'] ) || 'yes' === $settings['search'] ) ? 'true' : 'false',
+			'ids'      => isset( $settings['ids'] ) ? sanitize_text_field( (string) $settings['ids'] ) : '',
+			'exclude'  => isset( $settings['exclude'] ) ? sanitize_text_field( (string) $settings['exclude'] ) : '',
 		);
 
 		echo wp_kses( Flipset::instance()->library->render_shortcode( $atts ), Flipset_Viewer::allowed_html() );
