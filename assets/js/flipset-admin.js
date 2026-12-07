@@ -735,8 +735,8 @@
 						row.setAttribute( 'data-library-hidden', hidden ? '1' : '0' );
 						button.setAttribute( 'aria-pressed', hidden ? 'true' : 'false' );
 						button.textContent = hidden
-							? t( 'showLibrary', 'Show in library' )
-							: t( 'hideLibrary', 'Hide from library' );
+							? t( 'showLibrary', 'Show in gallery' )
+							: t( 'hideLibrary', 'Hide from gallery' );
 						if ( badge ) {
 							badge.hidden = ! hidden;
 						}
@@ -1439,7 +1439,7 @@
 				};
 
 				saveBtn.disabled = true;
-				var originalLabel = saveBtnText ? saveBtnText.textContent : 'Save Embed';
+				var originalLabel = saveBtnText ? saveBtnText.textContent : 'Save this embed';
 				if ( saveBtnText ) {
 					saveBtnText.textContent = t( 'saving', 'Saving…' );
 				}
@@ -1465,7 +1465,7 @@
 
 							window.setTimeout( function () {
 								if ( saveBtnText ) {
-									saveBtnText.textContent = t( 'updateEmbed', 'Update Embed & Copy' );
+									saveBtnText.textContent = t( 'updateEmbed', 'Update this embed' );
 								}
 							}, 2200 );
 						}

@@ -145,6 +145,15 @@ class Test_Review extends Flipset_TestCase {
 		$this->assertSame( 0, $this->review->state()['next_ask'] );
 	}
 
+	public function test_a_new_install_has_no_library_notice_to_wait_for() {
+		$this->publish_pages( 3 );
+		$this->seed();
+		delete_user_meta( get_current_user_id(), 'flipset_library_notice_dismissed' );
+		add_option( 'flipset_fresh_install', time(), '', false );
+		$this->assertNotSame( '', $this->notice() );
+		delete_option( 'flipset_fresh_install' );
+	}
+
 	public function test_filter_turns_it_off() {
 		$this->publish_pages( 3 );
 		$this->seed();

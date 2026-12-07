@@ -119,7 +119,7 @@ class Flipset_Divi_Library extends ET_Builder_Module {
 				'label'           => __( 'Only these PDFs', 'flipset' ),
 				'type'            => 'text',
 				'default'         => '',
-				'description'     => __( 'Media Library IDs, separated by commas, for example 12, 34. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → Docs & Features.', 'flipset' ),
+				'description'     => __( 'Media Library IDs, separated by commas, for example 12, 34. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs.', 'flipset' ),
 				'option_category' => 'basic_option',
 				'toggle_slug'     => 'main_content',
 			),

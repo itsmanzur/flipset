@@ -3,7 +3,7 @@
  * Flipset_A11y
  *
  * Detects whether a Media Library PDF is a tagged (accessible) file.
- * PDF.js reads the MarkInfo dictionary on Flipset → Documents; the
+ * PDF.js reads the MarkInfo dictionary on Flipset → My PDFs; the
  * result is stored on the attachment so editors see a warning when
  * screen-reader structure is missing.
  *

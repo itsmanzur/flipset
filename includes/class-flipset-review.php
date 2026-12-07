@@ -123,7 +123,7 @@ class Flipset_Review {
 			return;
 		}
 		// One notice at a time: the library notice comes first.
-		if ( ! get_user_meta( get_current_user_id(), 'flipset_library_notice_dismissed', true ) ) {
+		if ( ! get_option( 'flipset_fresh_install' ) && ! get_user_meta( get_current_user_id(), 'flipset_library_notice_dismissed', true ) ) {
 			return;
 		}
 		$now = time();

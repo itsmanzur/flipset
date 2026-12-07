@@ -71,6 +71,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
  */
 function flipset_activate( $network_wide = false ) {
 	if ( false === get_option( 'flipset_settings' ) ) {
+		// A brand-new site has nothing to be told about earlier versions (see Flipset_Admin::render_library_notice()).
+		add_option( 'flipset_fresh_install', time(), '', false );
 		add_option(
 			'flipset_settings',
 			array(

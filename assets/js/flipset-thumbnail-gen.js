@@ -203,19 +203,19 @@
 			job.a11yEl.classList.add( 'is-ready' );
 			job.a11yEl.textContent = config.i18n && config.i18n.tagged
 				? config.i18n.tagged
-				: 'Tagged';
+				: 'Good';
 			job.a11yEl.setAttribute(
 				'title',
 				config.i18n && config.i18n.taggedHint
 					? config.i18n.taggedHint
-					: 'Tagged PDF. Screen readers can follow its structure.'
+					: 'Good. Screen readers can follow this PDF.'
 			);
 			return;
 		}
 		job.a11yEl.classList.add( 'is-warn' );
 		job.a11yEl.textContent = config.i18n && config.i18n.untagged
 			? config.i18n.untagged
-			: 'Untagged';
+			: 'Can improve';
 		job.a11yEl.setAttribute(
 			'title',
 			config.i18n && config.i18n.untaggedHint
@@ -255,7 +255,7 @@
 			);
 			job.statusEl.textContent = config.i18n && config.i18n.noText
 				? config.i18n.noText
-				: 'No text';
+				: 'Image only';
 			return;
 		}
 		job.statusEl.classList.add( 'is-ready' );
@@ -267,7 +267,7 @@
 		);
 		job.statusEl.textContent = config.i18n && config.i18n.indexed
 			? config.i18n.indexed
-			: 'Indexed';
+			: 'Searchable';
 	}
 
 	function processNext() {

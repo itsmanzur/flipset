@@ -120,7 +120,7 @@ class Flipset_Admin {
 
 		add_submenu_page(
 			self::PAGE_SLUG,
-			__( 'My PDFs and help', 'flipset' ),
+			__( 'My PDFs', 'flipset' ),
 			__( 'My PDFs', 'flipset' ),
 			'manage_options',
 			self::DOCS_SLUG,
@@ -260,14 +260,14 @@ class Flipset_Admin {
 					'maxPages'  => 40,
 					'maxChars'  => 80000,
 					'i18n'      => array(
-						'indexed'      => __( 'Indexed', 'flipset' ),
-						'noText'       => __( 'No text', 'flipset' ),
-						'tagged'       => __( 'Tagged', 'flipset' ),
-						'untagged'     => __( 'Untagged', 'flipset' ),
-						'untaggedHint' => __( 'This PDF has no accessibility tags. Export it from Word, InDesign, or Acrobat as a tagged PDF so screen readers can follow headings and reading order.', 'flipset' ),
-						'taggedHint'   => __( 'Tagged PDF. Screen readers can follow its structure.', 'flipset' ),
-						'indexedHint'  => __( 'Text extracted. WordPress search can find words in this PDF.', 'flipset' ),
-						'noTextHint'   => __( 'No selectable text was found (a scanned image PDF), so it cannot be searched.', 'flipset' ),
+						'indexed'      => __( 'Searchable', 'flipset' ),
+						'noText'       => __( 'Image only', 'flipset' ),
+						'tagged'       => __( 'Good', 'flipset' ),
+						'untagged'     => __( 'Can improve', 'flipset' ),
+						'untaggedHint' => __( 'Blind visitors may find this PDF hard to follow. To improve it, save the PDF again from Word, InDesign or Acrobat with the "tagged PDF" option on.', 'flipset' ),
+						'taggedHint'   => __( 'Good. Screen readers can follow this PDF.', 'flipset' ),
+						'indexedHint'  => __( 'Done. The search on your site can find words inside this PDF.', 'flipset' ),
+						'noTextHint'   => __( 'This PDF is a picture of pages, with no text to search.', 'flipset' ),
 					),
 				)
 			);
@@ -313,7 +313,7 @@ class Flipset_Admin {
 					'selectPdfFirst'  => __( 'Please select a PDF file.', 'flipset' ),
 					'previewEmpty'    => __( 'Select or upload a PDF above to see live interactive preview.', 'flipset' ),
 					'saving'          => __( 'Saving…', 'flipset' ),
-					'updateEmbed'     => __( 'Update Embed & Copy', 'flipset' ),
+					'updateEmbed'     => __( 'Update this embed', 'flipset' ),
 					'savedCopiedBtn'  => __( '✓ Saved! Copied', 'flipset' ),
 					/* translators: %s: shortcode that was copied. */
 					'toastSaved'      => __( 'Saved! %s copied to clipboard.', 'flipset' ),
@@ -332,8 +332,8 @@ class Flipset_Admin {
 					'coverSaved'      => __( 'Cover updated', 'flipset' ),
 					'coverReset'      => __( 'Cover reset to the first page', 'flipset' ),
 					'coverFailed'     => __( 'Could not change the cover.', 'flipset' ),
-					'hideLibrary'     => __( 'Hide from library', 'flipset' ),
-					'showLibrary'     => __( 'Show in library', 'flipset' ),
+					'hideLibrary'     => __( 'Hide from gallery', 'flipset' ),
+					'showLibrary'     => __( 'Show in gallery', 'flipset' ),
 					'libraryHidden'   => __( 'Hidden from the library', 'flipset' ),
 					'libraryShown'    => __( 'Shown in the library again', 'flipset' ),
 					'libraryFailed'   => __( 'Could not change the library setting.', 'flipset' ),
@@ -924,7 +924,7 @@ class Flipset_Admin {
 						<a class="fa-chip" href="<?php echo esc_url( $gallery_url ); ?>"><span aria-hidden="true">🖼️</span> <?php esc_html_e( 'Document Gallery', 'flipset' ); ?></a>
 						<a class="fa-chip" href="<?php echo esc_url( $embeds_url ); ?>"><span aria-hidden="true">📁</span> <?php esc_html_e( 'Saved Embeds', 'flipset' ); ?></a>
 						<a class="fa-chip" href="<?php echo esc_url( $settings_url ); ?>"><span aria-hidden="true">⚙️</span> <?php esc_html_e( 'Viewer Settings', 'flipset' ); ?></a>
-						<a class="fa-chip" href="<?php echo esc_url( $guide_url ); ?>"><span aria-hidden="true">📘</span> <?php esc_html_e( 'My PDFs and help', 'flipset' ); ?></a>
+						<a class="fa-chip" href="<?php echo esc_url( $guide_url ); ?>"><span aria-hidden="true">📘</span> <?php esc_html_e( 'My PDFs', 'flipset' ); ?></a>
 					</div>
 				</div>
 			</div>
@@ -934,7 +934,7 @@ class Flipset_Admin {
 					<span class="fa-choose__icon dashicons dashicons-media-document" aria-hidden="true"></span>
 					<span class="fa-choose__text">
 						<strong><?php esc_html_e( 'Show one PDF', 'flipset' ); ?></strong>
-						<span><?php esc_html_e( 'Pick a PDF, choose how it looks, and copy the shortcode.', 'flipset' ); ?></span>
+						<span><?php esc_html_e( 'Pick a PDF, choose how it looks, then put it on a page.', 'flipset' ); ?></span>
 					</span>
 				</a>
 				<a class="fa-card fa-card--lift fa-choose__card" role="listitem" href="<?php echo esc_url( $gallery_url ); ?>">
@@ -949,7 +949,7 @@ class Flipset_Admin {
 			<?php if ( $show_welcome ) : ?>
 				<div class="fa-banner" id="flipset-welcome" role="status">
 					<p>
-						<?php esc_html_e( 'Pick a cover on the right — or drop a PDF — then copy the shortcode.', 'flipset' ); ?>
+						<?php esc_html_e( 'New here? Click "Show one PDF" and follow the steps. It takes about a minute.', 'flipset' ); ?>
 					</p>
 					<button type="button" class="fa-banner__dismiss" id="flipset-welcome-dismiss">
 						<span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice.', 'flipset' ); ?></span>
@@ -1064,7 +1064,7 @@ class Flipset_Admin {
 							<p class="fa-card__sub"><?php esc_html_e( 'Drop a PDF, pick a cover, or browse the library.', 'flipset' ); ?></p>
 						</div>
 						<a class="fa-btn fa-btn--secondary fa-btn--sm fa-card__action" id="fa-open-builder" href="<?php echo esc_url( $open_url ); ?>" data-base="<?php echo esc_url( $builder_url ); ?>">
-							<span class="dashicons dashicons-admin-customizer" aria-hidden="true"></span><?php esc_html_e( 'Open in Builder', 'flipset' ); ?>
+							<span class="dashicons dashicons-admin-customizer" aria-hidden="true"></span><?php esc_html_e( 'Customize', 'flipset' ); ?>
 						</a>
 					</div>
 
@@ -1099,7 +1099,7 @@ class Flipset_Admin {
 								</div>
 								<div class="fa-stage__actions">
 									<button type="button" class="fa-btn fa-btn--ghost-dark fa-btn--sm" id="flipset-create-test-page" <?php disabled( ! $prefill_code ); ?>>
-										<?php esc_html_e( 'Create test page', 'flipset' ); ?>
+										<?php esc_html_e( 'Show on a page', 'flipset' ); ?>
 									</button>
 									<button type="button" class="fa-link" id="flipset-pick-pdf"><?php esc_html_e( 'Browse Media Library', 'flipset' ); ?></button>
 								</div>
@@ -1283,30 +1283,30 @@ class Flipset_Admin {
 			),
 			'lazy_loading'           => array(
 				'type'  => 'switch',
-				'label' => __( 'Lazy loading', 'flipset' ),
-				'help'  => __( 'Only load PDF documents when they scroll into the visitor viewport (faster initial page load).', 'flipset' ),
+				'label' => __( 'Load PDFs as visitors scroll', 'flipset' ),
+				'help'  => __( 'A PDF loads only when the visitor scrolls to it, so the page opens faster.', 'flipset' ),
 			),
 			'poster_mode'            => array(
 				'type'  => 'switch',
-				'label' => __( 'Poster mode', 'flipset' ),
-				'help'  => __( 'Show the cover and an Open button. The PDF viewer (about 1.5 MB of scripts) and the PDF itself load only when a visitor clicks.', 'flipset' ),
+				'label' => __( 'Show a cover first', 'flipset' ),
+				'help'  => __( 'Shows the cover with an Open button. The PDF loads only when a visitor clicks, so the page stays light.', 'flipset' ),
 				'hint'  => 'poster="true"',
 			),
 			'pdf_link_lightbox'      => array(
 				'type'  => 'switch',
-				'label' => __( 'Open PDF links in a lightbox', 'flipset' ),
-				'help'  => __( 'Turn links to PDFs that are already in your pages into links that open the viewer in a lightbox. Nothing changes unless a rule below matches, or a link has the class flipset-pdf-link.', 'flipset' ),
+				'label' => __( 'Open PDF links in a pop-up', 'flipset' ),
+				'help'  => __( 'Links to PDFs that are already in your pages open the PDF in a pop-up on the same page. Nothing changes until a rule below matches, or a link has the class flipset-pdf-link.', 'flipset' ),
 			),
 			'pdf_link_selector'      => array(
 				'type'        => 'text',
-				'label'       => __( 'Only links that match this CSS selector', 'flipset' ),
-				'help'        => __( 'For example .entry-content a, or a.brochure. A link must also point at a .pdf file.', 'flipset' ),
+				'label'       => __( 'Only links inside this part of the page (advanced)', 'flipset' ),
+				'help'        => __( 'Leave empty unless you know CSS. For example .entry-content a. A link must also point at a .pdf file.', 'flipset' ),
 				'placeholder' => '.entry-content a',
 			),
 			'pdf_link_domains'       => array(
 				'type'        => 'text',
 				'label'       => __( 'Links to these domains', 'flipset' ),
-				'help'        => __( 'Comma separated host names, for example files.example.com. A domain also covers its subdomains. A PDF on another domain needs that server to allow cross-origin requests.', 'flipset' ),
+				'help'        => __( 'Separate with commas, for example files.example.com. Subdomains are included. A PDF on another website only opens if that website allows it.', 'flipset' ),
 				'placeholder' => 'files.example.com, example.org',
 			),
 			'allow_download'         => array(
@@ -1370,28 +1370,28 @@ class Flipset_Admin {
 			),
 			'index_pdf_text'         => array(
 				'type'  => 'switch',
-				'label' => __( 'Site search', 'flipset' ),
-				'help'  => __( 'Include text from embedded PDFs in WordPress site search (and in the document library search). Visit Flipset → Documents to extract text.', 'flipset' ),
+				'label' => __( 'Make PDF text searchable', 'flipset' ),
+				'help'  => __( 'Lets the search on your site find words inside your PDFs, and powers the gallery search. Open My PDFs once so Flipset can read each PDF.', 'flipset' ),
 			),
 			'check_pdf_a11y'         => array(
 				'type'  => 'switch',
-				'label' => __( 'Accessibility tags', 'flipset' ),
-				'help'  => __( 'Warn on Flipset → Documents when a PDF is not tagged. Tagged PDFs include structure (headings, reading order) that screen readers can follow.', 'flipset' ),
+				'label' => __( 'Check PDFs for screen readers', 'flipset' ),
+				'help'  => __( 'In My PDFs, mark a PDF "Can improve" when blind visitors may find it hard to follow.', 'flipset' ),
 			),
 			'social_preview'         => array(
 				'type'  => 'switch',
 				'label' => __( 'Social preview', 'flipset' ),
-				'help'  => __( 'Use the PDF first-page thumbnail as the Open Graph / Twitter image when a post or page embeds Flipset and no SEO plugin already set an image.', 'flipset' ),
+				'help'  => __( 'When someone shares a page that shows a Flipset PDF, use the first page of the PDF as the picture, unless an SEO plugin already set one.', 'flipset' ),
 			),
 			'autoembed_url'          => array(
 				'type'  => 'switch',
-				'label' => __( 'Direct PDF auto-embed', 'flipset' ),
-				'help'  => __( 'Automatically convert standalone .pdf URLs pasted on their own line into an interactive Flipset viewer.', 'flipset' ),
+				'label' => __( 'Show pasted PDF links as a viewer', 'flipset' ),
+				'help'  => __( 'A link to a PDF, pasted on a line of its own in a post or page, turns into a Flipset viewer.', 'flipset' ),
 			),
 			'embed_attachment_pages' => array(
 				'type'  => 'switch',
-				'label' => __( 'Attachment pages', 'flipset' ),
-				'help'  => __( 'Automatically display the interactive Flipset PDF viewer on standard WordPress PDF attachment pages.', 'flipset' ),
+				'label' => __( 'PDF attachment pages', 'flipset' ),
+				'help'  => __( 'Show the Flipset viewer on the page WordPress makes for each PDF.', 'flipset' ),
 			),
 		);
 	}
@@ -1571,7 +1571,7 @@ class Flipset_Admin {
 				<span class="fa-field__help" id="<?php echo esc_attr( $id . '-help' ); ?>">
 					<?php echo esc_html( $field['help'] ); ?>
 					<?php if ( ! empty( $field['hint'] ) ) : ?>
-						<span class="fa-field__hint"><?php esc_html_e( 'Override per embed with', 'flipset' ); ?> <?php $this->render_hint( $field['hint'] ); ?></span>
+						<span class="fa-field__hint"><?php esc_html_e( 'Shortcode option for a single embed:', 'flipset' ); ?> <?php $this->render_hint( $field['hint'] ); ?></span>
 					<?php endif; ?>
 				</span>
 				<?php
@@ -1788,26 +1788,26 @@ class Flipset_Admin {
 			esc_html(
 				sprintf(
 					/* translators: 1: number of indexed PDFs, 2: total PDFs. */
-					__( '%1$s of %2$s PDFs indexed', 'flipset' ),
+					__( '%1$s of %2$s PDFs are searchable', 'flipset' ),
 					number_format_i18n( $stats['indexed'] ),
 					number_format_i18n( $stats['total'] )
 				)
 			),
 			esc_url( $docs_url ),
-			esc_html__( 'Manage in Documents →', 'flipset' )
+			esc_html__( 'Open My PDFs →', 'flipset' )
 		);
 		$a11y_status = sprintf(
 			'<span class="fa-field__status">%1$s <a class="fa-link" href="%2$s">%3$s</a></span>',
 			esc_html(
 				sprintf(
 					/* translators: 1: number of tagged PDFs, 2: number of checked PDFs. */
-					__( '%1$s of %2$s checked PDFs are tagged', 'flipset' ),
+					__( '%1$s of %2$s checked PDFs are good for screen readers', 'flipset' ),
 					number_format_i18n( $stats['tagged'] ),
 					number_format_i18n( $stats['checked'] )
 				)
 			),
 			esc_url( add_query_arg( 'status', 'attention', $docs_url ) ),
-			esc_html__( 'Manage in Documents →', 'flipset' )
+			esc_html__( 'Open My PDFs →', 'flipset' )
 		);
 
 		$form_id  = 'flipset-settings-form';
@@ -2020,7 +2020,7 @@ class Flipset_Admin {
 	}
 
 	/**
-	 * Render the Shortcode Builder screen.
+	 * Render the Embed a PDF screen.
 	 */
 	public function render_builder_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -2054,7 +2054,7 @@ class Flipset_Admin {
 			$default_pdf   = $preview_url ? $preview_url : '';
 			$default_title = ! empty( $recent_pdfs[0]['title'] ) ? $recent_pdfs[0]['title'] : '';
 
-			// Read-only prefill from the dashboard's "Open in Builder" link.
+			// Read-only prefill from the dashboard's "Customize" link.
 			$pdf_param = isset( $_GET['pdf_id'] ) ? absint( wp_unslash( $_GET['pdf_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only prefill, validated below.
 			if ( $pdf_param && 'application/pdf' === get_post_mime_type( $pdf_param ) ) {
 				$pdf_param_url = wp_get_attachment_url( $pdf_param );
@@ -2198,15 +2198,6 @@ class Flipset_Admin {
 							<!-- Tab 1: Document & Style Pane -->
 							<div class="flipset-ctrl-pane is-active" id="flipset-pane-doc" role="tabpanel">
 								<div class="flipset-pane-body">
-									<div class="flipset-form-row">
-										<label for="flipset-builder-name" class="flipset-label"><?php esc_html_e( 'Embed Name / Title:', 'flipset' ); ?></label>
-										<input type="text" id="flipset-builder-name" class="regular-text" value="<?php echo esc_attr( $default_name ); ?>" placeholder="<?php esc_attr_e( 'e.g. Annual Company Report 2026', 'flipset' ); ?>" />
-										<input type="hidden" id="flipset-builder-id" value="<?php echo esc_attr( (string) $editing_id ); ?>" />
-										<p class="description"><?php esc_html_e( 'Name for your internal reference in the Saved Embeds manager.', 'flipset' ); ?></p>
-									</div>
-
-									<hr class="flipset-pane-divider" />
-
 									<div class="flipset-section-subhead">
 										<h3><?php esc_html_e( 'PDF Document Source', 'flipset' ); ?></h3>
 									</div>
@@ -2289,6 +2280,13 @@ class Flipset_Admin {
 										<label for="flipset-builder-title" class="flipset-label"><?php esc_html_e( 'Viewer Caption / Subtitle (Optional):', 'flipset' ); ?></label>
 										<input type="text" id="flipset-builder-title" class="regular-text" value="<?php echo esc_attr( $default_title ); ?>" placeholder="<?php esc_attr_e( 'e.g. Official Edition', 'flipset' ); ?>" />
 									</div>
+
+									<div class="flipset-form-row">
+										<label for="flipset-builder-name" class="flipset-label"><?php esc_html_e( 'Name for this embed (optional):', 'flipset' ); ?></label>
+										<input type="text" id="flipset-builder-name" class="regular-text" value="<?php echo esc_attr( $default_name ); ?>" placeholder="<?php esc_attr_e( 'e.g. Annual report 2026', 'flipset' ); ?>" />
+										<input type="hidden" id="flipset-builder-id" value="<?php echo esc_attr( (string) $editing_id ); ?>" />
+										<p class="description"><?php esc_html_e( 'Only you see this name. It fills in by itself when you pick a PDF, so you can find the embed later in My Saved Embeds.', 'flipset' ); ?></p>
+									</div>
 								</div>
 								<div class="flipset-pane-footer">
 									<span></span>
@@ -2338,23 +2336,23 @@ class Flipset_Admin {
 											<input type="number" id="flipset-builder-page" class="small-text" min="1" value="<?php echo esc_attr( (string) $default_page ); ?>" />
 										</div>
 										<div class="flipset-form-row">
-											<label class="flipset-label"><?php esc_html_e( 'Initial View Layout:', 'flipset' ); ?></label>
+											<label class="flipset-label"><?php esc_html_e( 'How should it open?', 'flipset' ); ?></label>
 											<div class="flipset-view-pills">
 												<label class="flipset-view-pill">
 													<input type="radio" name="flipset_b_view" value="page" <?php checked( $default_view, 'page' ); ?> />
-													<span><?php esc_html_e( 'Single Page', 'flipset' ); ?></span>
+													<span><?php esc_html_e( 'One page at a time', 'flipset' ); ?></span>
 												</label>
 												<label class="flipset-view-pill">
 													<input type="radio" name="flipset_b_view" value="scroll" <?php checked( $default_view, 'scroll' ); ?> />
-													<span><?php esc_html_e( 'Continuous Scroll', 'flipset' ); ?></span>
+													<span><?php esc_html_e( 'Scroll down', 'flipset' ); ?></span>
 												</label>
 												<label class="flipset-view-pill">
 													<input type="radio" name="flipset_b_view" value="spread" <?php checked( $default_view, 'spread' ); ?> />
-													<span><?php esc_html_e( 'Two-Page Spread', 'flipset' ); ?></span>
+													<span><?php esc_html_e( 'Two pages side by side', 'flipset' ); ?></span>
 												</label>
 												<label class="flipset-view-pill flipset-view-pill-flip">
 													<input type="radio" name="flipset_b_view" value="flip" <?php checked( $default_view, 'flip' ); ?> />
-													<span>✨ <?php esc_html_e( '3D FlipBook', 'flipset' ); ?></span>
+													<span>✨ <?php esc_html_e( '3D flip book', 'flipset' ); ?></span>
 												</label>
 											</div>
 										</div>
@@ -2445,19 +2443,19 @@ class Flipset_Admin {
 									<div class="flipset-checkbox-group">
 										<label class="flipset-check-label">
 											<input type="checkbox" id="flipset-builder-lazy" <?php checked( $default_lazy ); ?> />
-											<span><strong><?php esc_html_e( 'Lazy Loading (loading="lazy")', 'flipset' ); ?></strong> — <?php esc_html_e( 'Only load PDF when scrolled into viewport.', 'flipset' ); ?></span>
+											<span><strong><?php esc_html_e( 'Load the PDF only when it is seen', 'flipset' ); ?></strong> — <?php esc_html_e( 'The page opens faster.', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-check-label">
 											<input type="checkbox" id="flipset-builder-hash" <?php checked( $default_hash ); ?> />
-											<span><strong><?php esc_html_e( 'Sync Browser URL Hash (hash="true")', 'flipset' ); ?></strong> — <?php esc_html_e( 'Update #page=N in address bar for easy bookmarking.', 'flipset' ); ?></span>
+											<span><strong><?php esc_html_e( 'Link to the page being read', 'flipset' ); ?></strong> — <?php esc_html_e( 'The web address changes as pages turn, so a visitor can bookmark or share one page.', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-check-label">
 											<input type="checkbox" id="flipset-builder-resume" <?php checked( $default_resume ); ?> />
-											<span><strong><?php esc_html_e( 'Remember Last Read Page (resume="true")', 'flipset' ); ?></strong> — <?php esc_html_e( 'Auto-resume where visitor left off.', 'flipset' ); ?></span>
+											<span><strong><?php esc_html_e( 'Remember where the visitor stopped', 'flipset' ); ?></strong> — <?php esc_html_e( 'The PDF opens on the page they were last reading.', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-check-label">
 											<input type="checkbox" id="flipset-builder-poster" data-site="<?php echo empty( $settings['poster_mode'] ) ? '0' : '1'; ?>" <?php checked( $default_poster ); ?> />
-											<span><strong><?php esc_html_e( 'Poster Mode (poster="true")', 'flipset' ); ?></strong> — <?php esc_html_e( 'Show the cover and an Open button; the viewer loads only on click. The preview here always shows the viewer.', 'flipset' ); ?></span>
+											<span><strong><?php esc_html_e( 'Show a cover first', 'flipset' ); ?></strong> — <?php esc_html_e( 'Shows the cover with an Open button. The PDF loads only on click. This preview always shows the PDF.', 'flipset' ); ?></span>
 										</label>
 									</div>
 								</div>
@@ -2515,8 +2513,8 @@ class Flipset_Admin {
 							<div class="flipset-card flipset-builder-output-card">
 								<div class="flipset-output-tabs">
 									<button type="button" class="flipset-tab-btn is-active" data-format="shortcode"><?php esc_html_e( 'Shortcode', 'flipset' ); ?></button>
-									<button type="button" class="flipset-tab-btn" data-format="php"><?php esc_html_e( 'PHP Snippet', 'flipset' ); ?></button>
-									<button type="button" class="flipset-tab-btn" data-format="block"><?php esc_html_e( 'Block Code', 'flipset' ); ?></button>
+									<button type="button" class="flipset-tab-btn" data-format="php"><?php esc_html_e( 'For theme developers', 'flipset' ); ?></button>
+									<button type="button" class="flipset-tab-btn" data-format="block"><?php esc_html_e( 'For the block editor', 'flipset' ); ?></button>
 								</div>
 
 								<div class="flipset-output-box">
@@ -2526,20 +2524,22 @@ class Flipset_Admin {
 								<div class="flipset-output-actions">
 									<button type="button" class="button button-primary button-hero" id="flipset-builder-save">
 										<span class="dashicons dashicons-saved" aria-hidden="true"></span>
-										<span id="flipset-save-btn-text"><?php echo $editing_id ? esc_html__( 'Update Embed & Copy', 'flipset' ) : esc_html__( 'Save Embed & Get Shortcode', 'flipset' ); ?></span>
+										<span id="flipset-save-btn-text"><?php echo $editing_id ? esc_html__( 'Update this embed', 'flipset' ) : esc_html__( 'Save this embed', 'flipset' ); ?></span>
 									</button>
 									<button type="button" class="button button-secondary" id="flipset-builder-copy" title="<?php esc_attr_e( 'Copy code to clipboard', 'flipset' ); ?>">
 										<span class="dashicons dashicons-clipboard" aria-hidden="true"></span> <?php esc_html_e( 'Copy', 'flipset' ); ?>
 									</button>
 									<button type="button" class="button button-secondary" id="flipset-builder-create-page">
-										<span class="dashicons dashicons-admin-page" aria-hidden="true"></span> <?php esc_html_e( 'Create Test Page', 'flipset' ); ?>
+										<span class="dashicons dashicons-admin-page" aria-hidden="true"></span> <?php esc_html_e( 'Show it on a new page', 'flipset' ); ?>
 									</button>
 								</div>
+
+								<p class="description flipset-output-help"><?php esc_html_e( 'Easiest: click "Show it on a new page" to see it live. To use it on your own page, click Copy and paste it into the page editor.', 'flipset' ); ?></p>
 
 								<div class="flipset-code-mode-row">
 									<label class="flipset-code-mode-toggle">
 										<input type="checkbox" id="flipset-toggle-raw-shortcode" />
-										<span><?php esc_html_e( 'Developer: Show full inline shortcode', 'flipset' ); ?></span>
+										<span><?php esc_html_e( 'Show the long version of the shortcode (for developers)', 'flipset' ); ?></span>
 									</label>
 								</div>
 							</div>
@@ -2625,7 +2625,7 @@ class Flipset_Admin {
 						<div class="flipset-embeds-empty-state">
 							<span class="dashicons dashicons-portfolio" aria-hidden="true"></span>
 							<h3><?php esc_html_e( 'No saved embeds yet', 'flipset' ); ?></h3>
-							<p><?php esc_html_e( 'Create your first PDF embed in the Shortcode Builder and click "Save Embed & Get Shortcode" to generate a shortcode like [flipset id="1"].', 'flipset' ); ?></p>
+							<p><?php esc_html_e( 'Pick a PDF on the Embed a PDF screen and click "Save this embed". You get a short shortcode like [flipset id="1"].', 'flipset' ); ?></p>
 							<button type="button" class="button button-primary flipset-switch-to-builder">
 								<?php esc_html_e( 'Embed a PDF', 'flipset' ); ?>
 							</button>
@@ -2972,7 +2972,7 @@ class Flipset_Admin {
 	}
 
 	/**
-	 * Render the Documents screen.
+	 * Render the My PDFs screen.
 	 */
 	public function render_documents_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -3117,7 +3117,7 @@ class Flipset_Admin {
 					<div class="fa-hero__copy">
 						<div class="fa-hero__kicker">
 							<span class="fa-mark dashicons dashicons-book-alt" aria-hidden="true"></span>
-							<h1 class="fa-hero__title"><?php esc_html_e( 'My PDFs and help', 'flipset' ); ?></h1>
+							<h1 class="fa-hero__title"><?php esc_html_e( 'My PDFs', 'flipset' ); ?></h1>
 						</div>
 						<p class="fa-hero__lede"><?php echo esc_html( $ledes[ $current_tab ] ); ?></p>
 					</div>
@@ -3136,10 +3136,10 @@ class Flipset_Admin {
 				</div>
 			</div>
 
-			<nav class="fa-segmented fa-docs-nav" aria-label="<?php esc_attr_e( 'Docs & Features sections', 'flipset' ); ?>">
+			<nav class="fa-segmented fa-docs-nav" aria-label="<?php esc_attr_e( 'My PDFs sections', 'flipset' ); ?>">
 				<a class="fa-segmented__btn<?php echo 'documents' === $current_tab ? ' is-active' : ''; ?>" href="<?php echo esc_url( $docs_url ); ?>"<?php echo 'documents' === $current_tab ? ' aria-current="page"' : ''; ?>>
 					<span aria-hidden="true">📄</span>
-					<span><?php esc_html_e( 'Documents Library', 'flipset' ); ?></span>
+					<span><?php esc_html_e( 'PDF list', 'flipset' ); ?></span>
 					<span class="fa-pill"><?php echo esc_html( (string) $this->count_pdfs() ); ?></span>
 				</a>
 				<a class="fa-segmented__btn<?php echo 'docs' === $current_tab ? ' is-active' : ''; ?>" href="<?php echo esc_url( $guide_url ); ?>"<?php echo 'docs' === $current_tab ? ' aria-current="page"' : ''; ?>>
@@ -3174,29 +3174,29 @@ class Flipset_Admin {
 							<div class="fa-tile">
 								<span class="fa-num" aria-hidden="true">1</span>
 								<div class="fa-tile__copy">
-									<span class="fa-tile__title"><?php esc_html_e( 'Shortcode Builder', 'flipset' ); ?></span>
-									<p><?php esc_html_e( 'Use the visual Shortcode Builder to configure 3D FlipBook, theme, and toolbar to generate clean [flipset id="1"] shortcodes.', 'flipset' ); ?></p>
+									<span class="fa-tile__title"><?php esc_html_e( 'Embed a PDF', 'flipset' ); ?></span>
+									<p><?php esc_html_e( 'Open Embed a PDF to choose the look (3D flip book, colors, buttons), then copy the short code it gives you.', 'flipset' ); ?></p>
 								</div>
 							</div>
 							<div class="fa-tile">
 								<span class="fa-num" aria-hidden="true">2</span>
 								<div class="fa-tile__copy">
-									<span class="fa-tile__title"><?php esc_html_e( 'Direct Shortcode Copy', 'flipset' ); ?></span>
-									<p><?php esc_html_e( 'Click "Copy" on any row below to quickly copy [flipset file="..."] and paste it into classic editor, pages, or widgets.', 'flipset' ); ?></p>
+									<span class="fa-tile__title"><?php esc_html_e( 'Copy and paste', 'flipset' ); ?></span>
+									<p><?php esc_html_e( 'Click the copy button on any PDF below, then paste it into a page, a post or a widget.', 'flipset' ); ?></p>
 								</div>
 							</div>
 							<div class="fa-tile">
 								<span class="fa-num" aria-hidden="true">3</span>
 								<div class="fa-tile__copy">
-									<span class="fa-tile__title"><?php esc_html_e( '1-Click Test Page', 'flipset' ); ?></span>
-									<p><?php esc_html_e( 'Hover over any document title below and click "Create test page" to publish and preview instantly in a new tab.', 'flipset' ); ?></p>
+									<span class="fa-tile__title"><?php esc_html_e( 'See it live', 'flipset' ); ?></span>
+									<p><?php esc_html_e( 'Under any PDF below, click "Show on a page" to see it live in a new tab.', 'flipset' ); ?></p>
 								</div>
 							</div>
 							<div class="fa-tile">
 								<span class="fa-num" aria-hidden="true">4</span>
 								<div class="fa-tile__copy">
-									<span class="fa-tile__title"><?php esc_html_e( 'Gutenberg & oEmbed', 'flipset' ); ?></span>
-									<p><?php esc_html_e( 'Insert the "Flipset Viewer" block, or simply paste any direct .pdf link on a new line to auto-embed.', 'flipset' ); ?></p>
+									<span class="fa-tile__title"><?php esc_html_e( 'Block or pasted link', 'flipset' ); ?></span>
+									<p><?php esc_html_e( 'In the page editor, add the "Flipset Viewer" block, or paste a link to a PDF on a line of its own.', 'flipset' ); ?></p>
 								</div>
 							</div>
 						</div>
@@ -3204,14 +3204,14 @@ class Flipset_Admin {
 					<div class="fa-infobar">
 						<span class="fa-infobar__text">
 							<span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>
-							<?php esc_html_e( 'Opening this screen automatically generates first-page preview thumbnails, indexes PDF text for site search, and checks accessibility tags.', 'flipset' ); ?>
+							<?php esc_html_e( 'When you open this screen, Flipset makes a cover picture for each PDF, makes its text searchable on your site, and checks it for screen readers. This can take a moment.', 'flipset' ); ?>
 						</span>
-						<a class="fa-link" href="<?php echo esc_url( $guide_url ); ?>"><?php esc_html_e( 'Full Documentation & Cheatsheet', 'flipset' ); ?> &rarr;</a>
+						<a class="fa-link" href="<?php echo esc_url( $guide_url ); ?>"><?php esc_html_e( 'Open the User Guide', 'flipset' ); ?> &rarr;</a>
 					</div>
 				</div>
 			</section>
 
-			<p class="flipset-thumb-status" hidden><?php esc_html_e( 'Generating thumbnails, indexing PDF text, and checking accessibility tags…', 'flipset' ); ?></p>
+			<p class="flipset-thumb-status" hidden><?php esc_html_e( 'Getting your PDFs ready: covers, search and screen-reader checks. Please keep this page open.', 'flipset' ); ?></p>
 
 				<?php if ( $untagged_n ) : ?>
 				<div class="notice notice-warning inline flipset-a11y-notice">
@@ -3252,8 +3252,8 @@ class Flipset_Admin {
 						$filters = array(
 							'all'       => __( 'All', 'flipset' ),
 							'ready'     => __( 'Ready', 'flipset' ),
-							'pending'   => __( 'Pending', 'flipset' ),
-							'attention' => __( 'Needs attention', 'flipset' ),
+							'pending'   => __( 'Getting ready', 'flipset' ),
+							'attention' => __( 'Can improve', 'flipset' ),
 						);
 						foreach ( $filters as $key => $label ) :
 							$link = add_query_arg(
@@ -3301,7 +3301,7 @@ class Flipset_Admin {
 							<th scope="col" class="fa-col-pick"><span class="screen-reader-text"><?php esc_html_e( 'Select', 'flipset' ); ?></span></th>
 							<th scope="col" class="flipset-docs-thumb-col"><?php esc_html_e( 'Preview', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Document', 'flipset' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Search', 'flipset' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Site search', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Accessibility', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Shortcode', 'flipset' ); ?></th>
 						</tr>
@@ -3375,42 +3375,41 @@ class Flipset_Admin {
 										);
 										?>
 									</span>
-									<span class="fa-status is-empty flipset-doc-hidden-badge" title="<?php esc_attr_e( 'Not listed in document libraries that show every PDF. It can still be embedded on its own or listed with ids.', 'flipset' ); ?>"<?php echo $lib_hidden ? '' : ' hidden'; ?>><?php esc_html_e( 'Hidden from library', 'flipset' ); ?></span>
+									<span class="fa-status is-empty flipset-doc-hidden-badge" title="<?php esc_attr_e( 'Left out of galleries that show every PDF. You can still embed it on its own, or pick it by name in the Document Gallery.', 'flipset' ); ?>"<?php echo $lib_hidden ? '' : ' hidden'; ?>><?php esc_html_e( 'Hidden from galleries', 'flipset' ); ?></span>
 									<div class="fa-row-actions">
-										<button type="button" class="fa-link flipset-doc-create-test-btn" data-pdf-url="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Create test page', 'flipset' ); ?></button>
-										<a class="fa-link" href="<?php echo esc_url( $open_url ); ?>"><?php esc_html_e( 'Open in Builder', 'flipset' ); ?></a>
+										<button type="button" class="fa-link flipset-doc-create-test-btn" data-pdf-url="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Show on a page', 'flipset' ); ?></button>
+										<a class="fa-link" href="<?php echo esc_url( $open_url ); ?>"><?php esc_html_e( 'Customize', 'flipset' ); ?></a>
 										<?php if ( current_user_can( 'upload_files' ) ) : ?>
 											<button type="button" class="fa-link flipset-doc-cover-btn"><?php esc_html_e( 'Change cover', 'flipset' ); ?></button>
 											<button type="button" class="fa-link flipset-doc-cover-reset"<?php echo $has_cover ? '' : ' hidden'; ?>><?php esc_html_e( 'Reset cover', 'flipset' ); ?></button>
-											<button type="button" class="fa-link flipset-doc-library-toggle" aria-pressed="<?php echo $lib_hidden ? 'true' : 'false'; ?>"><?php echo $lib_hidden ? esc_html__( 'Show in library', 'flipset' ) : esc_html__( 'Hide from library', 'flipset' ); ?></button>
+											<button type="button" class="fa-link flipset-doc-library-toggle" aria-pressed="<?php echo $lib_hidden ? 'true' : 'false'; ?>"><?php echo $lib_hidden ? esc_html__( 'Show in gallery', 'flipset' ) : esc_html__( 'Hide from gallery', 'flipset' ); ?></button>
 										<?php endif; ?>
-										<a class="fa-link" href="<?php echo esc_url( $edit ); ?>"><?php esc_html_e( 'View in Media', 'flipset' ); ?></a>
 										<a class="fa-link" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open file', 'flipset' ); ?></a>
 									</div>
 								</td>
 								<td class="fa-col-search">
 									<?php if ( $indexed && $has_text ) : ?>
-										<span class="fa-status flipset-index-status is-ready" title="<?php esc_attr_e( 'Text extracted. WordPress search can find words in this PDF.', 'flipset' ); ?>"><?php esc_html_e( 'Indexed', 'flipset' ); ?></span>
+										<span class="fa-status flipset-index-status is-ready" title="<?php esc_attr_e( 'Done. The search on your site can find words inside this PDF.', 'flipset' ); ?>"><?php esc_html_e( 'Searchable', 'flipset' ); ?></span>
 									<?php elseif ( $indexed ) : ?>
-										<span class="fa-status flipset-index-status is-empty" title="<?php esc_attr_e( 'No selectable text was found (a scanned image PDF), so it cannot be searched.', 'flipset' ); ?>"><?php esc_html_e( 'No text', 'flipset' ); ?></span>
+										<span class="fa-status flipset-index-status is-empty" title="<?php esc_attr_e( 'This PDF is a picture of pages, with no text to search.', 'flipset' ); ?>"><?php esc_html_e( 'Image only', 'flipset' ); ?></span>
 									<?php elseif ( ! $index_on ) : ?>
 										<span class="fa-status is-empty" title="<?php esc_attr_e( 'PDF text indexing is turned off in Settings.', 'flipset' ); ?>"><?php esc_html_e( 'Off', 'flipset' ); ?></span>
 									<?php else : ?>
-										<span class="fa-status flipset-index-status is-pending" title="<?php esc_attr_e( 'Waiting for text extraction. Keep this screen open.', 'flipset' ); ?>"><?php esc_html_e( 'Pending', 'flipset' ); ?></span>
+										<span class="fa-status flipset-index-status is-pending" title="<?php esc_attr_e( 'Getting this PDF ready for search. Please keep this page open.', 'flipset' ); ?>"><?php esc_html_e( 'Checking…', 'flipset' ); ?></span>
 									<?php endif; ?>
 								</td>
 								<td class="fa-col-a11y">
 									<?php if ( $a11y_done && $a11y_tagged ) : ?>
-										<span class="fa-status flipset-a11y-status is-ready" title="<?php esc_attr_e( 'Tagged PDF. Screen readers can follow its structure.', 'flipset' ); ?>"><?php esc_html_e( 'Tagged', 'flipset' ); ?></span>
+										<span class="fa-status flipset-a11y-status is-ready" title="<?php esc_attr_e( 'Good. Screen readers can follow this PDF.', 'flipset' ); ?>"><?php esc_html_e( 'Good', 'flipset' ); ?></span>
 									<?php elseif ( $a11y_done ) : ?>
 										<span
 											class="fa-status flipset-a11y-status is-warn"
-											title="<?php esc_attr_e( 'This PDF has no accessibility tags. Export it from Word, InDesign, or Acrobat as a tagged PDF so screen readers can follow headings and reading order.', 'flipset' ); ?>"
-										><?php esc_html_e( 'Untagged', 'flipset' ); ?></span>
+											title="<?php esc_attr_e( 'Blind visitors may find this PDF hard to follow. To improve it, save the PDF again from Word, InDesign or Acrobat with the "tagged PDF" option on.', 'flipset' ); ?>"
+										><?php esc_html_e( 'Can improve', 'flipset' ); ?></span>
 									<?php elseif ( ! $a11y_on ) : ?>
 										<span class="fa-status is-empty" title="<?php esc_attr_e( 'Accessibility checks are turned off in Settings.', 'flipset' ); ?>"><?php esc_html_e( 'Off', 'flipset' ); ?></span>
 									<?php else : ?>
-										<span class="fa-status flipset-a11y-status is-pending" title="<?php esc_attr_e( 'Waiting for the accessibility check. Keep this screen open.', 'flipset' ); ?>"><?php esc_html_e( 'Pending', 'flipset' ); ?></span>
+										<span class="fa-status flipset-a11y-status is-pending" title="<?php esc_attr_e( 'Checking this PDF for screen readers. Please keep this page open.', 'flipset' ); ?>"><?php esc_html_e( 'Checking…', 'flipset' ); ?></span>
 									<?php endif; ?>
 								</td>
 								<td class="fa-col-code">
@@ -3517,7 +3516,7 @@ class Flipset_Admin {
 						<div class="fa-num" aria-hidden="true">A</div>
 						<div class="fa-tile__copy">
 							<h4><?php esc_html_e( 'Shortcode (Anywhere)', 'flipset' ); ?></h4>
-							<p><?php esc_html_e( 'Copy [flipset file="..."] from the Documents Library tab and paste it into any post, page, widget, or template.', 'flipset' ); ?></p>
+							<p><?php esc_html_e( 'Copy [flipset file="..."] from My PDFs and paste it into any post, page, widget, or template.', 'flipset' ); ?></p>
 							<div class="flipset-mini-code-box">
 								<code>[flipset file="https://site.com/doc.pdf"]</code>
 								<button type="button" class="flipset-copy-snippet-btn" data-flipset-copy='[flipset file="https://site.com/doc.pdf"]' title="<?php esc_attr_e( 'Copy shortcode', 'flipset' ); ?>">
@@ -3586,7 +3585,7 @@ class Flipset_Admin {
 									<span class="flipset-default-pill"><?php esc_html_e( 'Saved Embed ID', 'flipset' ); ?></span>
 								</td>
 								<td>
-									<p class="flipset-tbl-desc"><strong><?php esc_html_e( 'Clean Saved Embed Shortcode:', 'flipset' ); ?></strong> <?php esc_html_e( 'Encapsulates all PDF settings, dimensions, themes, 3D flipbook mode, and toolbar options generated from the Shortcode Builder into a clean, short code.', 'flipset' ); ?></p>
+									<p class="flipset-tbl-desc"><strong><?php esc_html_e( 'Clean Saved Embed Shortcode:', 'flipset' ); ?></strong> <?php esc_html_e( 'Encapsulates all PDF settings, dimensions, themes, 3D flipbook mode, and toolbar options made on the Embed a PDF screen into a clean, short code.', 'flipset' ); ?></p>
 								</td>
 								<td>
 									<div class="flipset-code-chip-copy" data-flipset-copy='[flipset id="1"]'>
@@ -3990,7 +3989,7 @@ class Flipset_Admin {
 									<span class="flipset-type-pill">IDs</span>
 									<span class="flipset-default-pill">default: ""</span>
 								</td>
-								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Leave these PDFs out, by Media Library ID, for example exclude="56". To hide a PDF from every library, use "Hide from library" under it on the Documents tab.', 'flipset' ); ?></p></td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Leave these PDFs out, by Media Library ID, for example exclude="56". To hide a PDF from every gallery, use "Hide from gallery" under it in My PDFs.', 'flipset' ); ?></p></td>
 							</tr>
 								<tr>
 									<td><code class="flipset-param-code">view</code></td>
@@ -4123,7 +4122,7 @@ class Flipset_Admin {
 	}
 
 	/**
-	 * Questions and answers shared by Docs & Features → Docs and the Welcome screen.
+	 * Questions and answers shared by My PDFs → User Guide and the Welcome screen.
 	 *
 	 * Answers follow the readme.txt FAQ. Text between backticks is shown as code.
 	 * `welcome` marks the short list the Welcome screen shows.
@@ -4144,7 +4143,7 @@ class Flipset_Admin {
 			),
 			array(
 				'q'       => __( 'Can I save an embed and reuse it?', 'flipset' ),
-				'a'       => __( 'Yes. Build it in Flipset → Shortcode Builder, save it, and use `[flipset id="1"]` or the block\'s saved-embed ID. Edit the saved embed later and every page that uses it updates.', 'flipset' ),
+				'a'       => __( 'Yes. Build it in Flipset → Embed a PDF, save it, and use `[flipset id="1"]` or the block\'s saved-embed ID. Edit the saved embed later and every page that uses it updates.', 'flipset' ),
 				'welcome' => true,
 			),
 			array(
@@ -4169,7 +4168,7 @@ class Flipset_Admin {
 			),
 			array(
 				'q'       => __( 'How do thumbnail generation and search indexing work?', 'flipset' ),
-				'a'       => __( 'The first time an admin visits the Documents Library tab, the browser renders page 1 of each PDF and saves a high-quality cover thumbnail in your Media Library, while simultaneously extracting text so visitors can search for PDF contents using WordPress site search.', 'flipset' ),
+				'a'       => __( 'The first time an admin opens My PDFs, the browser renders page 1 of each PDF and saves a high-quality cover thumbnail in your Media Library, while simultaneously extracting text so visitors can search for PDF contents using WordPress site search.', 'flipset' ),
 				'welcome' => false,
 			),
 		);
@@ -4177,7 +4176,7 @@ class Flipset_Admin {
 		/**
 		 * Filter: flipset/faq_items
 		 *
-		 * Add or change the questions on Docs & Features → Docs and the Welcome screen.
+		 * Add or change the questions on My PDFs → User Guide and the Welcome screen.
 		 *
 		 * @param array[] $items Each: q, a, welcome (bool).
 		 */
@@ -4232,7 +4231,7 @@ class Flipset_Admin {
 			array(
 				'icon'  => 'dashicons-admin-customizer',
 				'tint'  => 'is-violet',
-				'title' => __( 'Shortcode Builder & Saved Embeds', 'flipset' ),
+				'title' => __( 'Embed a PDF & Saved Embeds', 'flipset' ),
 				'items' => array(
 					array( __( 'Clean ID Shortcodes [flipset id="1"]:', 'flipset' ), __( 'Encapsulates long attributes into a clean, easy-to-manage ID-based shortcode.', 'flipset' ) ),
 					array( __( 'Saved Embeds Manager:', 'flipset' ), __( 'Dedicated manager with instant search, 1-click copy, duplicate, and live editing.', 'flipset' ) ),
@@ -4244,12 +4243,12 @@ class Flipset_Admin {
 			array(
 				'icon'  => 'dashicons-layout',
 				'tint'  => 'is-sky',
-				'title' => __( 'Page Builders & Documents Library', 'flipset' ),
+				'title' => __( 'Page Builders & Document Gallery', 'flipset' ),
 				'items' => array(
 					array( __( 'Gutenberg Native Block:', 'flipset' ), __( 'Flipset Viewer block with Media picker & live first-page preview.', 'flipset' ) ),
 					array( __( 'Auto oEmbed:', 'flipset' ), __( 'Simply paste any direct .pdf link on a new line to embed instantly.', 'flipset' ) ),
 					array( __( 'Page Builders Compatibility:', 'flipset' ), __( 'Native widgets for Elementor, Divi and Beaver Builder; the shortcode works everywhere else.', 'flipset' ) ),
-					array( __( 'Documents Library Grid:', 'flipset' ), __( '[flipset_library] shortcode for searchable PDF galleries.', 'flipset' ) ),
+					array( __( 'Document Gallery:', 'flipset' ), __( '[flipset_library] shortcode for searchable PDF galleries.', 'flipset' ) ),
 					array( __( 'Library Sort & List Layout:', 'flipset' ), __( 'Optional sort menu and a grid or list layout with a visitor switch; cards show the page count of indexed PDFs.', 'flipset' ) ),
 					array( __( 'Custom Cover Images:', 'flipset' ), __( 'Pick your own cover for any PDF. It is used in the library, social cards and structured data.', 'flipset' ) ),
 					array( __( 'Library Privacy:', 'flipset' ), __( 'Hide any PDF from the library, list only the PDFs you choose with ids, or leave some out with exclude.', 'flipset' ) ),
@@ -4273,7 +4272,7 @@ class Flipset_Admin {
 	}
 
 	/**
-	 * Render the Features Showcase tab on the Docs & Features page.
+	 * Render the Features Showcase tab on the My PDFs page.
 	 */
 	public function render_features_tab() {
 		$cards = self::feature_cards();
@@ -4424,30 +4423,35 @@ class Flipset_Admin {
 	}
 
 	/**
-	 * One-time notice on the Flipset screens: the document library lists every Media Library
-	 * PDF unless a file is hidden or the library names its PDFs with ids. Shown until the
-	 * administrator dismisses it.
+	 * One-time notice for sites that already used an earlier version: a gallery lists every Media
+	 * Library PDF unless the PDFs are chosen. Not shown on a new install. Shown on the Dashboard,
+	 * Document Gallery and My PDFs until the administrator dismisses it.
 	 *
 	 * @return void
 	 */
 	public function render_library_notice() {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- admin screen routing.
-		if ( ! in_array( $page, array( self::PAGE_SLUG, self::BUILDER_SLUG, self::GALLERY_SLUG, self::SETTINGS_SLUG, self::DOCS_SLUG ), true ) ) {
+		if ( ! in_array( $page, array( self::PAGE_SLUG, self::GALLERY_SLUG, self::DOCS_SLUG ), true ) ) {
+			return;
+		}
+		// A brand-new site never knew the older behaviour, so there is nothing to tell it.
+		if ( get_option( 'flipset_fresh_install' ) ) {
 			return;
 		}
 		if ( ! current_user_can( 'manage_options' ) || get_user_meta( get_current_user_id(), 'flipset_library_notice_dismissed', true ) ) {
 			return;
 		}
 
-		$docs_url = admin_url( 'admin.php?page=' . self::DOCS_SLUG );
+		$gallery_url = admin_url( 'admin.php?page=' . self::GALLERY_SLUG );
 		?>
 		<div class="notice notice-info is-dismissible flipset-library-notice">
 			<p>
-				<strong><?php esc_html_e( 'The document library lists every PDF in your Media Library.', 'flipset' ); ?></strong>
-				<?php esc_html_e( 'This is how [flipset_library] and the Flipset Library block have always worked. To keep a file out, choose "Hide from library" under it in My PDFs. To list only certain PDFs, build the gallery in Document Gallery, or use "Only these PDFs" in the block.', 'flipset' ); ?>
+				<?php esc_html_e( 'Good to know: a Flipset gallery shows every PDF in your Media Library, unless you choose which ones.', 'flipset' ); ?>
 			</p>
 			<p>
-				<a class="button button-secondary" href="<?php echo esc_url( $docs_url ); ?>"><?php esc_html_e( 'Review my PDFs', 'flipset' ); ?></a>
+				<?php if ( self::GALLERY_SLUG !== $page ) : ?>
+					<a class="button button-secondary" href="<?php echo esc_url( $gallery_url ); ?>"><?php esc_html_e( 'Choose which PDFs', 'flipset' ); ?></a>
+				<?php endif; ?>
 				<button type="button" class="button-link flipset-library-notice-dismiss"><?php esc_html_e( 'Got it', 'flipset' ); ?></button>
 			</p>
 		</div>

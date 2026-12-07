@@ -21,7 +21,7 @@
 
 	/**
 	 * "Only these PDFs": pick PDFs from the Media Library. An empty list means every PDF
-	 * that is not hidden in Docs & Features.
+	 * that is not hidden in My PDFs.
 	 *
 	 * @param {Object}   attributes    Block attributes.
 	 * @param {Function} setAttributes Attribute setter.
@@ -43,7 +43,7 @@
 							i18n._n( 'Only %d PDF is listed.', 'Only %d PDFs are listed.', count, 'flipset' ),
 							count
 					  )
-					: __( 'Every PDF in the Media Library is listed, except the ones hidden in Flipset → Docs & Features.', 'flipset' )
+					: __( 'Every PDF in the Media Library is listed, except the ones hidden in Flipset → My PDFs.', 'flipset' )
 			),
 			el(
 				MediaUploadCheck,

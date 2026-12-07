@@ -144,7 +144,7 @@ class Flipset_Builders {
 									'type'        => 'text',
 									'label'       => __( 'PDF URL', 'flipset' ),
 									'connections' => array( 'url', 'string' ),
-									'help'        => __( 'Paste a Media Library PDF URL, or copy one from Flipset → Documents.', 'flipset' ),
+									'help'        => __( 'Paste a Media Library PDF URL, or copy one from Flipset → My PDFs.', 'flipset' ),
 								),
 								'title' => array(
 									'type'    => 'text',
@@ -277,7 +277,7 @@ class Flipset_Builders {
 									'label'       => __( 'Only these PDFs', 'flipset' ),
 									'default'     => '',
 									'placeholder' => '12, 34',
-									'help'        => __( 'Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → Docs & Features.', 'flipset' ),
+									'help'        => __( 'Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs.', 'flipset' ),
 								),
 								'exclude' => array(
 									'type'        => 'text',

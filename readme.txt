@@ -37,7 +37,7 @@ https://youtu.be/RGBoQxO4mUM
 2. Embed one PDF: `[flipset file="https://example.com/document.pdf"]`
 3. Open it as a 3D flipbook: `[flipset file="https://example.com/document.pdf" view="flip"]`
 4. Show every PDF in your Media Library: `[flipset_library]`
-5. Prefer clicks to code? Use the "Flipset Viewer" or "Flipset Library" block, or Flipset → Shortcode Builder with its live preview.
+5. Prefer clicks to code? Use the "Flipset Viewer" or "Flipset Library" block, or Flipset → Embed a PDF with its live preview.
 
 **Common use cases**
 
@@ -80,13 +80,13 @@ https://youtu.be/RGBoQxO4mUM
 **Document library**
 
 * `[flipset_library]` shortcode and "Flipset Library" block: a grid or list of your Media Library PDFs with first-page thumbnails, search, an optional sort menu and pagination; a document opens in place.
-* Choose what the library shows: hide any PDF with "Hide from library" in Flipset → Docs & Features, list only the PDFs you pick (`ids`, or "Only these PDFs" in the block), or leave some out (`exclude`).
-* Flipset → Docs & Features lists your PDFs with preview, search-index status and accessibility status, and copies shortcodes.
-* Shortcode Builder with live preview and one-click presets; save an embed once and reuse it as `[flipset id="1"]` or with the block.
+* Choose what the library shows: hide any PDF with "Hide from gallery" in Flipset → My PDFs, list only the PDFs you pick (`ids`, or "Only these PDFs" in the block), or leave some out (`exclude`).
+* Flipset → My PDFs lists your PDFs with preview, search-index status and accessibility status, and copies shortcodes.
+* The Embed a PDF screen with live preview and one-click presets; save an embed once and reuse it as `[flipset id="1"]` or with the block.
 
 **SEO and search**
 
-* PDF text is extracted in your browser from Flipset → Docs & Features and stored on your site, so posts and pages that embed a PDF match in WordPress search.
+* PDF text is extracted in your browser from Flipset → My PDFs and stored on your site, so posts and pages that embed a PDF match in WordPress search.
 * Open Graph and Twitter image from the PDF's first page, unless an SEO plugin already provides one.
 * Schema.org DigitalDocument structured data.
 * A plain link to the PDF is shown when JavaScript is off.
@@ -95,7 +95,7 @@ https://youtu.be/RGBoQxO4mUM
 
 * Labelled toolbar buttons, visible keyboard focus and full keyboard control.
 * Page changes are announced to screen readers; reduced-motion preference is respected.
-* Flipset → Docs & Features marks PDFs that are not tagged for accessibility.
+* Flipset → My PDFs marks PDFs that are not tagged for accessibility.
 
 **Security**
 
@@ -148,7 +148,7 @@ Flipset does not contact any server on its own. It has no analytics, no licence 
 
 1. Upload the `flipset` folder to `/wp-content/plugins/`, or install the plugin from the Plugins screen.
 2. Activate the plugin. The first time, you will land on the Flipset Welcome screen.
-3. Upload a PDF in Media, or open Flipset → Docs & Features.
+3. Upload a PDF in Media, or open Flipset → My PDFs.
 4. Copy a shortcode, create a test page, or insert the "Flipset Viewer" block in the editor.
 
 == Frequently Asked Questions ==
@@ -161,7 +161,7 @@ Add `[flipset file="https://example.com/document.pdf"]` to a post or page, inser
 
 **`[flipset]` – PDF viewer.** Only `file` (or `id`) is required.
 
-* `file` – URL of the PDF. `id` – ID of an embed saved in Flipset → Shortcode Builder.
+* `file` – URL of the PDF. `id` – ID of an embed saved in Flipset → Embed a PDF.
 * `view` – `page` (default), `scroll`, `spread` or `flip` (3D flipbook).
 * `page` – start page (default `1`). `title` – caption for the viewer, also used as its accessible name.
 * `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
@@ -229,7 +229,7 @@ They render the same viewer. Use the block in the editor if you want a file pick
 
 = Can I save an embed and reuse it? =
 
-Yes. Build it in Flipset → Shortcode Builder, save it, and use `[flipset id="1"]` or the block's saved-embed ID. Edit the saved embed later and every page that uses it updates.
+Yes. Build it in Flipset → Embed a PDF, save it, and use `[flipset id="1"]` or the block's saved-embed ID. Edit the saved embed later and every page that uses it updates.
 
 = Does it work with WPML or Polylang? =
 
@@ -251,7 +251,7 @@ Partial downloads need the server to answer HTTP range requests. Apache, Nginx, 
 
 = Can I keep a PDF out of the library? =
 
-Yes. In Flipset → Docs & Features, choose **Hide from library** under the file. It no longer appears in any library that lists every PDF, including its search. The file itself stays in your Media Library and can still be embedded on its own. To list only certain PDFs, use `[flipset_library ids="12,34"]` or "Only these PDFs" in the Flipset Library block; to leave a few out, use `exclude="56"`.
+Yes. In Flipset → My PDFs, choose **Hide from gallery** under the file. It no longer appears in any library that lists every PDF, including its search. The file itself stays in your Media Library and can still be embedded on its own. To list only certain PDFs, use `[flipset_library ids="12,34"]` or "Only these PDFs" in the Flipset Library block; to leave a few out, use `exclude="56"`.
 
 = How do I show a gallery of all my PDFs? =
 
@@ -259,7 +259,7 @@ Add `[flipset_library]` to a page, or insert the Flipset Library block. Visitors
 
 = How do library thumbnails get generated? =
 
-The first time you open Flipset → Docs & Features, the plugin draws each PDF's first page in your browser (bundled PDF.js) and saves a PNG in the Media Library, parented to that PDF. After that the library reuses the stored image. Thumbnails are not regenerated on every page load.
+The first time you open Flipset → My PDFs, the plugin draws each PDF's first page in your browser (bundled PDF.js) and saves a PNG in the Media Library, parented to that PDF. After that the library reuses the stored image. Thumbnails are not regenerated on every page load.
 
 = What does "Untagged" mean on the Documents list? =
 
@@ -271,7 +271,7 @@ Flipset is translation-ready (text domain `flipset`). Translations are delivered
 
 = Does WordPress search find text inside PDFs? =
 
-Yes. Opening Flipset → Docs & Features extracts text from each PDF (the same visit that generates thumbnails) and stores it so posts and pages that embed those files match in the site search. The library search uses that text too. Password-protected PDFs are skipped, and scanned image-only PDFs have no text to find. Turn it off under Flipset → Settings → Search and sharing.
+Yes. Opening Flipset → My PDFs extracts text from each PDF (the same visit that generates thumbnails) and stores it so posts and pages that embed those files match in the site search. The library search uses that text too. Password-protected PDFs are skipped, and scanned image-only PDFs have no text to find. Turn it off under Flipset → Settings → Search and sharing.
 
 = Why does a shared page show a PDF cover image? =
 
@@ -279,7 +279,7 @@ If the page embeds a Flipset PDF and a first-page thumbnail exists, Flipset adds
 
 = Can I use my own cover image for a PDF? =
 
-Yes. Open Flipset → Docs & Features, choose **Change cover** under a document and pick any image from the Media Library. That image is then used in the library grid, as the Open Graph and Twitter image, and in the structured data. **Reset cover** goes back to the generated first page. Your image is never deleted by Flipset.
+Yes. Open Flipset → My PDFs, choose **Change cover** under a document and pick any image from the Media Library. That image is then used in the library grid, as the Open Graph and Twitter image, and in the structured data. **Reset cover** goes back to the generated first page. Your image is never deleted by Flipset.
 
 = How do I hide download or print? =
 
@@ -326,8 +326,8 @@ Flipset loads minified scripts and stylesheets (`*.min.js`, `*.min.css`). The re
 1. Front-end viewer with the compact toolbar (page, zoom, find, theme, share, fullscreen).
 2. The 3D flipbook view.
 3. Flipset dashboard with the setup checklist.
-4. Shortcode Builder with live preview and saved embeds.
-5. Docs & Features screen listing Media Library PDFs with previews, custom covers and search/accessibility status.
+4. The Embed a PDF screen with live preview and saved embeds.
+5. My PDFs screen listing Media Library PDFs with previews, custom covers and search/accessibility status.
 6. Settings with a live width and height preview.
 7. Gutenberg "Flipset Viewer" block with a Media Library picker and first-page preview.
 8. Front-end document library grid (`[flipset_library]`).

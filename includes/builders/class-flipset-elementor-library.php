@@ -153,7 +153,7 @@ class Flipset_Elementor_Library extends \Elementor\Widget_Base {
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => '',
 				'placeholder' => '12, 34',
-				'description' => __( 'Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → Docs & Features.', 'flipset' ),
+				'description' => __( 'Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs.', 'flipset' ),
 				'label_block' => true,
 			)
 		);

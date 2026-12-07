@@ -56,7 +56,7 @@ class Flipset_Library {
 	}
 
 	/**
-	 * AJAX: the library as the shortcode would print it, for the live preview in the Shortcode Builder.
+	 * AJAX: the library as the shortcode would print it, for the live preview on the Embed a PDF screen.
 	 */
 	public function ajax_preview() {
 		check_ajax_referer( 'flipset_admin', 'nonce' );
@@ -104,7 +104,7 @@ class Flipset_Library {
 	}
 
 	/**
-	 * AJAX: hide a PDF from the library or show it again (Docs & Features).
+	 * AJAX: hide a PDF from the library or show it again (My PDFs).
 	 */
 	public function ajax_set_hidden() {
 		check_ajax_referer( 'flipset_admin', 'nonce' );
@@ -166,7 +166,7 @@ class Flipset_Library {
 	 *
 	 * With ids, exactly those PDFs are listed (minus any in exclude), whether or not they are
 	 * hidden: naming a file is an explicit choice. Without ids, every PDF is listed except the
-	 * ones in exclude and the ones hidden in Docs & Features.
+	 * ones in exclude and the ones hidden in My PDFs.
 	 *
 	 * @param int[] $ids     IDs from the ids attribute.
 	 * @param int[] $exclude IDs from the exclude attribute.
