@@ -1,6 +1,6 @@
 <?php
 /**
- * Divi module: Flipset Library.
+ * Divi module: Flipset Gallery.
  *
  * @package Flipset
  */
@@ -42,7 +42,7 @@ class Flipset_Divi_Library extends ET_Builder_Module {
 	 * Set the module name and settings toggles.
 	 */
 	public function init() {
-		$this->name                   = __( 'Flipset Library', 'flipset' );
+		$this->name                   = __( 'Flipset Gallery', 'flipset' );
 		$this->settings_modal_toggles = array(
 			'general' => array(
 				'toggles' => array(

@@ -1,6 +1,6 @@
 <?php
 /**
- * Beaver Builder module: Flipset Library.
+ * Beaver Builder module: Flipset Gallery.
  *
  * @package Flipset
  */
@@ -20,7 +20,7 @@ class Flipset_Beaver_Library extends FLBuilderModule {
 	public function __construct() {
 		parent::__construct(
 			array(
-				'name'            => __( 'Flipset Library', 'flipset' ),
+				'name'            => __( 'Flipset Gallery', 'flipset' ),
 				'description'     => __( 'A grid of Media Library PDFs.', 'flipset' ),
 				'group'           => __( 'Flipset', 'flipset' ),
 				'category'        => __( 'Media', 'flipset' ),

@@ -2,10 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "flipset/library",
-	"title": "Flipset Library",
+	"title": "Flipset Gallery",
 	"category": "media",
 	"icon": "grid-view",
-	"description": "A browsable grid of PDFs from the Media Library.",
+	"description": "A searchable grid of your PDFs, from the Media Library.",
 	"keywords": [ "pdf", "library", "gallery", "documents" ],
 	"textdomain": "flipset",
 	"attributes": {

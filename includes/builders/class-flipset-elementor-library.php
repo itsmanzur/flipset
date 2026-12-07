@@ -1,6 +1,6 @@
 <?php
 /**
- * Elementor widget: Flipset Library.
+ * Elementor widget: Flipset Gallery.
  *
  * @package Flipset
  */
@@ -29,7 +29,7 @@ class Flipset_Elementor_Library extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Flipset Library', 'flipset' );
+		return __( 'Flipset Gallery', 'flipset' );
 	}
 
 	/**

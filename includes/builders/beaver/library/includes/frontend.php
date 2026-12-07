@@ -1,6 +1,6 @@
 <?php
 /**
- * Beaver Builder frontend: Flipset Library.
+ * Beaver Builder frontend: Flipset Gallery.
  *
  * @package Flipset
  */

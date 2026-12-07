@@ -161,7 +161,7 @@ class Flipset_Welcome {
 		$sections = array(
 			'start'     => array(
 				'kicker'   => __( 'Add a PDF', 'flipset' ),
-				'title'    => __( 'Add a PDF your way', 'flipset' ),
+				'title'    => __( 'Ways to add a PDF', 'flipset' ),
 				'sub'      => __( 'All of these show the same viewer.', 'flipset' ),
 				'priority' => 10,
 				'callback' => array( $this, 'section_start' ),
@@ -236,7 +236,7 @@ class Flipset_Welcome {
 	private function hero_actions() {
 		$actions = array(
 			array(
-				'label' => __( 'Create your first embed', 'flipset' ),
+				'label' => __( 'Add your first PDF', 'flipset' ),
 				'url'   => admin_url( 'admin.php?page=' . Flipset_Admin::BUILDER_SLUG ),
 				'style' => 'primary',
 				'icon'  => 'plus-alt2',
@@ -317,10 +317,10 @@ class Flipset_Welcome {
 			}
 		}
 		$modes = array(
-			'page'   => __( 'Page', 'flipset' ),
+			'page'   => __( 'One page', 'flipset' ),
 			'scroll' => __( 'Scroll', 'flipset' ),
-			'spread' => __( 'Spread', 'flipset' ),
-			'flip'   => __( '3D flipbook', 'flipset' ),
+			'spread' => __( 'Two pages', 'flipset' ),
+			'flip'   => __( '3D flip book', 'flipset' ),
 		);
 		?>
 		<div class="wrap flipset-admin fw-welcome">
@@ -332,11 +332,11 @@ class Flipset_Welcome {
 							<span class="fa-mark dashicons dashicons-book-alt" aria-hidden="true"></span>
 							<h1 class="fa-hero__title"><?php esc_html_e( 'Welcome to Flipset', 'flipset' ); ?></h1>
 						</div>
-						<p class="fa-hero__lede fw-hero__lede"><?php esc_html_e( 'Embed PDFs with a fast PDF viewer, 3D flipbook and document library. Searchable PDF text, accessible, no CDN. Works with Gutenberg, Elementor, Divi.', 'flipset' ); ?></p>
+						<p class="fa-hero__lede fw-hero__lede"><?php esc_html_e( 'Show your PDFs on your website as a page-turning book, or as a gallery your visitors can search. Works with the WordPress editor, Elementor, Divi and Beaver Builder.', 'flipset' ); ?></p>
 						<ul class="fw-facts" aria-label="<?php esc_attr_e( 'At a glance', 'flipset' ); ?>">
-							<li><?php esc_html_e( 'No CDN, no external requests, no cookies, no tracking', 'flipset' ); ?></li>
-							<li><?php esc_html_e( 'PDF text is searchable in WordPress search', 'flipset' ); ?></li>
-							<li><?php esc_html_e( 'Keyboard control and screen reader page announcements', 'flipset' ); ?></li>
+							<li><?php esc_html_e( 'Private: nothing is sent to other websites, no cookies, no tracking', 'flipset' ); ?></li>
+							<li><?php esc_html_e( 'Your site search can find words inside your PDFs', 'flipset' ); ?></li>
+							<li><?php esc_html_e( 'Works with the keyboard and with screen readers', 'flipset' ); ?></li>
 						</ul>
 						<div class="fw-hero__actions">
 							<?php
@@ -356,13 +356,12 @@ class Flipset_Welcome {
 						</div>
 					</div>
 					<div class="fw-modes">
-						<p class="fw-modes__title" id="fw-modes-title"><?php esc_html_e( 'Four views, one viewer', 'flipset' ); ?></p>
+						<p class="fw-modes__title" id="fw-modes-title"><?php esc_html_e( 'Four ways to read', 'flipset' ); ?></p>
 						<ul class="fw-modes__list" aria-labelledby="fw-modes-title">
 							<?php foreach ( $modes as $mode => $label ) : ?>
 								<li class="fw-mode fw-mode--<?php echo esc_attr( $mode ); ?>">
 									<span class="fw-mode__art" aria-hidden="true"><i></i><i></i><i></i></span>
 									<span class="fw-mode__label"><?php echo esc_html( $label ); ?></span>
-									<code class="fw-mode__code">view="<?php echo esc_html( $mode ); ?>"</code>
 								</li>
 							<?php endforeach; ?>
 						</ul>
@@ -426,16 +425,16 @@ class Flipset_Welcome {
 				<span class="fa-tile-icon"><span class="dashicons dashicons-shortcode" aria-hidden="true"></span></span>
 				<div class="fw-way__copy">
 					<h3 class="fw-way__title"><?php esc_html_e( 'Shortcode', 'flipset' ); ?></h3>
-					<p class="fw-way__text"><?php esc_html_e( 'Type it yourself, or build one in the Shortcode Builder with its live preview.', 'flipset' ); ?></p>
+					<p class="fw-way__text"><?php esc_html_e( 'Pick your PDF on the Embed a PDF screen, watch the live preview, then paste the short code into a page.', 'flipset' ); ?></p>
 					<code class="fw-way__code">[flipset file="https://example.com/document.pdf"]</code>
 				</div>
-				<a class="fa-btn fa-btn--secondary fa-btn--sm fw-way__action" href="<?php echo esc_url( $builder_url ); ?>"><?php esc_html_e( 'Open the Shortcode Builder', 'flipset' ); ?></a>
+				<a class="fa-btn fa-btn--secondary fa-btn--sm fw-way__action" href="<?php echo esc_url( $builder_url ); ?>"><?php esc_html_e( 'Open Embed a PDF', 'flipset' ); ?></a>
 			</li>
 			<li class="fw-way">
 				<span class="fa-tile-icon is-violet"><span class="dashicons dashicons-block-default" aria-hidden="true"></span></span>
 				<div class="fw-way__copy">
 					<h3 class="fw-way__title"><?php esc_html_e( 'Block', 'flipset' ); ?></h3>
-					<p class="fw-way__text"><?php esc_html_e( 'Insert the "Flipset Viewer" block and pick a PDF from the Media Library. The editor shows the first page.', 'flipset' ); ?></p>
+					<p class="fw-way__text"><?php esc_html_e( 'In the page editor, add the "Flipset Viewer" block and pick a PDF. The editor shows its first page.', 'flipset' ); ?></p>
 				</div>
 				<a class="fa-btn fa-btn--secondary fa-btn--sm fw-way__action" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=page' ) ); ?>"><?php esc_html_e( 'Add a new page', 'flipset' ); ?></a>
 			</li>
@@ -443,7 +442,7 @@ class Flipset_Welcome {
 				<span class="fa-tile-icon is-sky"><span class="dashicons dashicons-layout" aria-hidden="true"></span></span>
 				<div class="fw-way__copy">
 					<h3 class="fw-way__title"><?php esc_html_e( 'Page builder widget', 'flipset' ); ?></h3>
-					<p class="fw-way__text"><?php esc_html_e( 'Elementor, Divi and Beaver Builder each have a Flipset Viewer and a Flipset Library widget.', 'flipset' ); ?></p>
+					<p class="fw-way__text"><?php esc_html_e( 'Elementor, Divi and Beaver Builder each have a Flipset Viewer and a Flipset Gallery widget.', 'flipset' ); ?></p>
 				</div>
 				<?php self::external_link( self::link( 'builders' ), __( 'Page builder guide', 'flipset' ), 'fa-btn fa-btn--secondary fa-btn--sm fw-way__action' ); ?>
 			</li>
@@ -458,7 +457,7 @@ class Flipset_Welcome {
 							<span class="fw-state is-off"><?php esc_html_e( 'Turned off in Settings', 'flipset' ); ?></span>
 						<?php endif; ?>
 					</h3>
-					<p class="fw-way__text"><?php esc_html_e( 'Paste a direct .pdf link on its own line in a post or page.', 'flipset' ); ?></p>
+					<p class="fw-way__text"><?php esc_html_e( 'Paste a link to a PDF on a line of its own, in a post or page.', 'flipset' ); ?></p>
 				</div>
 				<?php if ( ! $autoembed_on ) : ?>
 					<a class="fa-btn fa-btn--secondary fa-btn--sm fw-way__action" href="<?php echo esc_url( $settings_url ); ?>"><?php esc_html_e( 'Open Settings', 'flipset' ); ?></a>
@@ -467,10 +466,10 @@ class Flipset_Welcome {
 			<li class="fw-way">
 				<span class="fa-tile-icon"><span class="dashicons dashicons-grid-view" aria-hidden="true"></span></span>
 				<div class="fw-way__copy">
-					<h3 class="fw-way__title"><?php esc_html_e( 'A gallery of all your PDFs', 'flipset' ); ?></h3>
+					<h3 class="fw-way__title"><?php esc_html_e( 'A gallery of your PDFs', 'flipset' ); ?></h3>
 					<p class="fw-way__text">
 						<?php
-						echo Flipset_Readme::inline_html( __( 'Add `[flipset_library]` to a page, or insert the Flipset Library block.', 'flipset' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside inline_html().
+						echo Flipset_Readme::inline_html( __( 'Open Document Gallery, choose your PDFs and create a page with one click.', 'flipset' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside inline_html().
 						?>
 					</p>
 				</div>

@@ -880,7 +880,7 @@ class Flipset_Admin {
 							<h1 class="fa-hero__title"><?php esc_html_e( 'Flipset', 'flipset' ); ?></h1>
 						</div>
 						<p class="fa-hero__lede">
-							<?php esc_html_e( 'Embed PDFs with a bundled viewer. No CDN, no account, no API keys.', 'flipset' ); ?>
+							<?php esc_html_e( 'Show your PDFs on your website. Nothing to sign up for, and nothing leaves your site.', 'flipset' ); ?>
 						</p>
 						<?php if ( ! $pretty ) : ?>
 							<span class="fa-chip fa-chip--warn"><?php esc_html_e( 'Plain permalinks — share links need Post name', 'flipset' ); ?></span>
@@ -2199,7 +2199,7 @@ class Flipset_Admin {
 							<div class="flipset-ctrl-pane is-active" id="flipset-pane-doc" role="tabpanel">
 								<div class="flipset-pane-body">
 									<div class="flipset-section-subhead">
-										<h3><?php esc_html_e( 'PDF Document Source', 'flipset' ); ?></h3>
+										<h3><?php esc_html_e( 'Choose the PDF', 'flipset' ); ?></h3>
 									</div>
 									<div class="flipset-file-actions">
 										<button type="button" class="button button-primary" id="flipset-builder-pick-pdf">
@@ -2211,7 +2211,7 @@ class Flipset_Admin {
 									</div>
 
 									<div class="flipset-form-row">
-										<label for="flipset-builder-file" class="flipset-label"><?php esc_html_e( 'PDF File URL:', 'flipset' ); ?></label>
+										<label for="flipset-builder-file" class="flipset-label"><?php esc_html_e( 'Or paste a PDF web address:', 'flipset' ); ?></label>
 										<input type="url" id="flipset-builder-file" class="regular-text code" value="<?php echo esc_url( $default_pdf ); ?>" placeholder="https://example.com/document.pdf" />
 									</div>
 
@@ -2232,11 +2232,11 @@ class Flipset_Admin {
 									<hr class="flipset-pane-divider" />
 
 									<div class="flipset-section-subhead">
-										<h3><?php esc_html_e( 'Appearance & Theme', 'flipset' ); ?></h3>
+										<h3><?php esc_html_e( 'Colors and title', 'flipset' ); ?></h3>
 									</div>
 
 									<div class="flipset-form-row">
-										<label class="flipset-label"><?php esc_html_e( 'Reading Theme:', 'flipset' ); ?></label>
+										<label class="flipset-label"><?php esc_html_e( 'Reader colors:', 'flipset' ); ?></label>
 										<div class="flipset-theme-pills">
 											<label class="flipset-theme-pill flipset-theme-pill-light">
 												<input type="radio" name="flipset_b_theme" value="light" <?php checked( $default_theme, 'light' ); ?> />
@@ -2277,7 +2277,7 @@ class Flipset_Admin {
 									</div>
 
 									<div class="flipset-form-row">
-										<label for="flipset-builder-title" class="flipset-label"><?php esc_html_e( 'Viewer Caption / Subtitle (Optional):', 'flipset' ); ?></label>
+										<label for="flipset-builder-title" class="flipset-label"><?php esc_html_e( 'Title shown above the PDF (optional):', 'flipset' ); ?></label>
 										<input type="text" id="flipset-builder-title" class="regular-text" value="<?php echo esc_attr( $default_title ); ?>" placeholder="<?php esc_attr_e( 'e.g. Official Edition', 'flipset' ); ?>" />
 									</div>
 
@@ -2300,7 +2300,7 @@ class Flipset_Admin {
 							<div class="flipset-ctrl-pane" id="flipset-pane-layout" role="tabpanel" style="display: none;">
 								<div class="flipset-pane-body">
 									<div class="flipset-section-subhead">
-										<h3><?php esc_html_e( 'Viewer Dimensions', 'flipset' ); ?></h3>
+										<h3><?php esc_html_e( 'Size', 'flipset' ); ?></h3>
 									</div>
 
 									<div class="flipset-grid-2">
@@ -2327,12 +2327,12 @@ class Flipset_Admin {
 									<hr class="flipset-pane-divider" />
 
 									<div class="flipset-section-subhead">
-										<h3><?php esc_html_e( 'Initial Page & Display Mode', 'flipset' ); ?></h3>
+										<h3><?php esc_html_e( 'First page and view', 'flipset' ); ?></h3>
 									</div>
 
 									<div class="flipset-grid-2">
 										<div class="flipset-form-row">
-											<label for="flipset-builder-page" class="flipset-label"><?php esc_html_e( 'Start Page:', 'flipset' ); ?></label>
+											<label for="flipset-builder-page" class="flipset-label"><?php esc_html_e( 'Open on page:', 'flipset' ); ?></label>
 											<input type="number" id="flipset-builder-page" class="small-text" min="1" value="<?php echo esc_attr( (string) $default_page ); ?>" />
 										</div>
 										<div class="flipset-form-row">
@@ -2372,7 +2372,7 @@ class Flipset_Admin {
 							<div class="flipset-ctrl-pane" id="flipset-pane-controls" role="tabpanel" style="display: none;">
 								<div class="flipset-pane-body">
 									<div class="flipset-section-subhead">
-										<h3><?php esc_html_e( 'Toolbar Buttons & Controls', 'flipset' ); ?></h3>
+										<h3><?php esc_html_e( 'Buttons visitors see', 'flipset' ); ?></h3>
 										<p class="description"><?php esc_html_e( 'Uncheck any button you want to hide from the viewer toolbar:', 'flipset' ); ?></p>
 									</div>
 
@@ -2404,7 +2404,7 @@ class Flipset_Admin {
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="shortcuts" data-attr="shortcuts" data-global="<?php echo ( ! isset( $settings['allow_shortcuts'] ) || ! empty( $settings['allow_shortcuts'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'shortcuts', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">⌨️ <?php esc_html_e( 'Shortcuts Guide (?)', 'flipset' ); ?></span>
+											<span class="flipset-switch-label">⌨️ <?php esc_html_e( 'Keyboard shortcuts (?)', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
@@ -2437,7 +2437,7 @@ class Flipset_Admin {
 									<hr class="flipset-pane-divider" />
 
 									<div class="flipset-section-subhead">
-										<h3><?php esc_html_e( 'Performance & Advanced', 'flipset' ); ?></h3>
+										<h3><?php esc_html_e( 'Speed and extras', 'flipset' ); ?></h3>
 									</div>
 
 									<div class="flipset-checkbox-group">
@@ -2571,7 +2571,7 @@ class Flipset_Admin {
 								<tr>
 									<th scope="col" class="column-id" style="width: 65px;"><?php esc_html_e( 'ID', 'flipset' ); ?></th>
 									<th scope="col" class="column-name"><?php esc_html_e( 'Embed Name / Title', 'flipset' ); ?></th>
-									<th scope="col" class="column-file"><?php esc_html_e( 'PDF Document Source', 'flipset' ); ?></th>
+									<th scope="col" class="column-file"><?php esc_html_e( 'Choose the PDF', 'flipset' ); ?></th>
 									<th scope="col" class="column-layout" style="width: 130px;"><?php esc_html_e( 'Layout & Theme', 'flipset' ); ?></th>
 									<th scope="col" class="column-shortcode" style="width: 190px;"><?php esc_html_e( 'Shortcode', 'flipset' ); ?></th>
 									<th scope="col" class="column-date" style="width: 110px;"><?php esc_html_e( 'Date', 'flipset' ); ?></th>
@@ -4078,7 +4078,7 @@ class Flipset_Admin {
 							<div class="fa-tile-icon is-indigo"><span class="dashicons dashicons-block-default"></span></div>
 							<h4><?php esc_html_e( 'Gutenberg Block Editor', 'flipset' ); ?></h4>
 						</div>
-						<p><?php esc_html_e( 'Search for "Flipset Viewer" or "Flipset Library" in the block inserter. Customize dimensions, starting page, view mode (including 3D FlipBook), and download toggles directly in the block sidebar.', 'flipset' ); ?></p>
+						<p><?php esc_html_e( 'Search for "Flipset Viewer" or "Flipset Gallery" in the block inserter. Customize dimensions, starting page, view mode (including 3D FlipBook), and download toggles directly in the block sidebar.', 'flipset' ); ?></p>
 					</div>
 					<div class="fa-tile fa-tile--col">
 						<div class="fa-tile__head">
@@ -4138,7 +4138,7 @@ class Flipset_Admin {
 			),
 			array(
 				'q'       => __( 'Shortcode or block - which should I use?', 'flipset' ),
-				'a'       => __( 'They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file="..."]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Library widgets that use the same renderer.', 'flipset' ),
+				'a'       => __( 'They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file="..."]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Gallery widgets that use the same renderer.', 'flipset' ),
 				'welcome' => true,
 			),
 			array(
@@ -4148,7 +4148,7 @@ class Flipset_Admin {
 			),
 			array(
 				'q'       => __( 'How do I show a gallery of all my PDFs?', 'flipset' ),
-				'a'       => __( 'Add `[flipset_library]` to a page, or insert the Flipset Library block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page.', 'flipset' ),
+				'a'       => __( 'Add `[flipset_library]` to a page, or insert the Flipset Gallery block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page.', 'flipset' ),
 				'welcome' => true,
 			),
 			array(
@@ -4218,54 +4218,54 @@ class Flipset_Admin {
 			array(
 				'icon'  => 'dashicons-book-alt',
 				'tint'  => 'is-indigo',
-				'title' => __( 'Reading Modes & 3D FlipBook Engine', 'flipset' ),
+				'title' => __( 'Ways to read a PDF', 'flipset' ),
 				'items' => array(
-					array( __( '16-Bone 3D FlipBook:', 'flipset' ), __( 'Ultra-realistic 3D curved page turning with natural paper inertia, dynamic specular lighting, center spine depth shadow, and stacked paper thickness.', 'flipset' ) ),
-					array( __( 'Web Audio Paper Sound:', 'flipset' ), __( 'Synthesized real-time page-turn audio feedback (no heavy external mp3 files required).', 'flipset' ) ),
-					array( __( 'Multiple Layout Modes:', 'flipset' ), __( 'Single Page, Two-Page Magazine Spread, Continuous Vertical Scroll, and 3D FlipBook.', 'flipset' ) ),
-					array( __( 'Glassmorphism Thumbnails Panel:', 'flipset' ), __( 'Slide-out thumbnail card preview strip with instant jump-to-page navigation.', 'flipset' ) ),
-					array( __( 'Touch & Mobile Gesture Engine:', 'flipset' ), __( 'Natural swipe-to-flip gestures and hardware-accelerated pinch-to-zoom.', 'flipset' ) ),
-					array( __( 'Reading Themes:', 'flipset' ), __( 'Instant Dark, Light, and Sepia eye-care reading themes.', 'flipset' ) ),
+					array( __( '3D flip book:', 'flipset' ), __( 'Pages turn like a real book, with a cover and a stack of pages that grows and shrinks as you read.', 'flipset' ) ),
+					array( __( 'Page-turn sound:', 'flipset' ), __( 'A soft paper sound when a page turns. It is made on the fly, so nothing extra is downloaded.', 'flipset' ) ),
+					array( __( 'Four ways to read:', 'flipset' ), __( 'One page at a time, two pages side by side, scrolling down, or the 3D flip book.', 'flipset' ) ),
+					array( __( 'Page thumbnails:', 'flipset' ), __( 'A strip of small pages. Click one to jump straight to it.', 'flipset' ) ),
+					array( __( 'Works on phones:', 'flipset' ), __( 'Swipe to turn a page and pinch to zoom.', 'flipset' ) ),
+					array( __( 'Reading colors:', 'flipset' ), __( 'Light, dark, sepia and high contrast, easy on the eyes.', 'flipset' ) ),
 				),
 			),
 			array(
 				'icon'  => 'dashicons-admin-customizer',
 				'tint'  => 'is-violet',
-				'title' => __( 'Embed a PDF & Saved Embeds', 'flipset' ),
+				'title' => __( 'Embed a PDF and save it', 'flipset' ),
 				'items' => array(
-					array( __( 'Clean ID Shortcodes [flipset id="1"]:', 'flipset' ), __( 'Encapsulates long attributes into a clean, easy-to-manage ID-based shortcode.', 'flipset' ) ),
-					array( __( 'Saved Embeds Manager:', 'flipset' ), __( 'Dedicated manager with instant search, 1-click copy, duplicate, and live editing.', 'flipset' ) ),
-					array( __( 'Live Interactive Preview:', 'flipset' ), __( 'Real-time responsive preview (Desktop, Tablet, Mobile) that updates instantly as you tweak settings.', 'flipset' ) ),
-					array( __( '1-Click Presets:', 'flipset' ), __( 'One-click configurations for 3D FlipBook, E-Book Reader, Corporate Report, Night Reader, and Speed Optimized.', 'flipset' ) ),
-					array( __( 'Developer Raw Code Toggle:', 'flipset' ), __( 'Switch between clean ID shortcodes, raw inline shortcodes, PHP snippets, and Gutenberg block code.', 'flipset' ) ),
+					array( __( 'Short shortcodes:', 'flipset' ), __( 'Save your choices once and use a short code like [flipset id="1"] anywhere.', 'flipset' ) ),
+					array( __( 'Saved embeds:', 'flipset' ), __( 'Find, copy, duplicate and change your saved embeds in one place.', 'flipset' ) ),
+					array( __( 'Live preview:', 'flipset' ), __( 'See the PDF on desktop, tablet and phone while you change the settings.', 'flipset' ) ),
+					array( __( 'One-click styles:', 'flipset' ), __( 'Start from a ready-made look: 3D flip book, e-book, report, night reader or fast loading.', 'flipset' ) ),
+					array( __( 'For developers:', 'flipset' ), __( 'Switch the code box to a long shortcode, a PHP snippet or block code.', 'flipset' ) ),
 				),
 			),
 			array(
 				'icon'  => 'dashicons-layout',
 				'tint'  => 'is-sky',
-				'title' => __( 'Page Builders & Document Gallery', 'flipset' ),
+				'title' => __( 'Pages and galleries', 'flipset' ),
 				'items' => array(
-					array( __( 'Gutenberg Native Block:', 'flipset' ), __( 'Flipset Viewer block with Media picker & live first-page preview.', 'flipset' ) ),
-					array( __( 'Auto oEmbed:', 'flipset' ), __( 'Simply paste any direct .pdf link on a new line to embed instantly.', 'flipset' ) ),
-					array( __( 'Page Builders Compatibility:', 'flipset' ), __( 'Native widgets for Elementor, Divi and Beaver Builder; the shortcode works everywhere else.', 'flipset' ) ),
-					array( __( 'Document Gallery:', 'flipset' ), __( '[flipset_library] shortcode for searchable PDF galleries.', 'flipset' ) ),
-					array( __( 'Library Sort & List Layout:', 'flipset' ), __( 'Optional sort menu and a grid or list layout with a visitor switch; cards show the page count of indexed PDFs.', 'flipset' ) ),
-					array( __( 'Custom Cover Images:', 'flipset' ), __( 'Pick your own cover for any PDF. It is used in the library, social cards and structured data.', 'flipset' ) ),
-					array( __( 'Library Privacy:', 'flipset' ), __( 'Hide any PDF from the library, list only the PDFs you choose with ids, or leave some out with exclude.', 'flipset' ) ),
-					array( __( 'Attachment Pages:', 'flipset' ), __( 'Automatic interactive reader on standard WordPress attachment pages.', 'flipset' ) ),
+					array( __( 'Block editor:', 'flipset' ), __( 'The Flipset Viewer block lets you pick a PDF and shows its first page right in the editor.', 'flipset' ) ),
+					array( __( 'Paste a link:', 'flipset' ), __( 'Paste a link to a PDF on a line of its own and it turns into a viewer.', 'flipset' ) ),
+					array( __( 'Elementor, Divi and Beaver Builder:', 'flipset' ), __( 'Ready-made widgets. The shortcode works everywhere else.', 'flipset' ) ),
+					array( __( 'Document Gallery:', 'flipset' ), __( 'A searchable grid of your PDFs. You choose which ones go in and how they open.', 'flipset' ) ),
+					array( __( 'Sort and list view:', 'flipset' ), __( 'Visitors can sort the gallery and switch between a grid and a list.', 'flipset' ) ),
+					array( __( 'Your own covers:', 'flipset' ), __( 'Choose any picture as the cover of a PDF. It is also used when the page is shared.', 'flipset' ) ),
+					array( __( 'Choose what is shown:', 'flipset' ), __( 'Hide a PDF from galleries, show only the PDFs you pick, or leave a few out.', 'flipset' ) ),
+					array( __( 'PDF attachment pages:', 'flipset' ), __( 'WordPress shows the viewer on the page it makes for each PDF.', 'flipset' ) ),
 				),
 			),
 			array(
 				'icon'  => 'dashicons-search',
 				'tint'  => 'is-green',
-				'title' => __( 'SEO, Search & Accessibility', 'flipset' ),
+				'title' => __( 'Search, sharing and accessibility', 'flipset' ),
 				'items' => array(
-					array( __( 'Site Search Indexing:', 'flipset' ), __( 'Extracts PDF text so WordPress search finds content inside documents.', 'flipset' ) ),
-					array( __( 'Schema.org JSON-LD:', 'flipset' ), __( 'Automatic DigitalDocument rich snippets for Google search results.', 'flipset' ) ),
-					array( __( 'Social Card Previews:', 'flipset' ), __( 'Open Graph & Twitter Cards cover preview generated from the PDF.', 'flipset' ) ),
-					array( __( 'Accessibility Diagnostics:', 'flipset' ), __( 'Detects untagged PDFs and tells you how to export an accessible one.', 'flipset' ) ),
-					array( __( 'Zero CDN Dependency:', 'flipset' ), __( 'Bundled locally hosted PDF.js, no third-party tracking or remote downtime.', 'flipset' ) ),
-					array( __( 'Safe PDF Handling:', 'flipset' ), __( 'PDF fonts cannot run generated code, and only http, https or site-relative PDF addresses are accepted.', 'flipset' ) ),
+					array( __( 'Search inside PDFs:', 'flipset' ), __( 'Your site search finds words inside your PDFs.', 'flipset' ) ),
+					array( __( 'Better Google results:', 'flipset' ), __( 'Search engines can understand that the page holds a document.', 'flipset' ) ),
+					array( __( 'Nice share previews:', 'flipset' ), __( 'When a page is shared, the first page of the PDF is the picture.', 'flipset' ) ),
+					array( __( 'Accessibility check:', 'flipset' ), __( 'Shows which PDFs blind visitors may find hard to follow, and how to fix them.', 'flipset' ) ),
+					array( __( 'Private by design:', 'flipset' ), __( 'Everything runs from your own website. Nothing is sent to other companies.', 'flipset' ) ),
+					array( __( 'Safe PDF handling:', 'flipset' ), __( 'PDF files cannot run code on your site, and only normal web addresses are accepted.', 'flipset' ) ),
 				),
 			),
 		);

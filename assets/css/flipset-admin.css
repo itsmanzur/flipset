@@ -1954,3 +1954,20 @@
 	margin-right: auto;
 	line-height: 1.5;
 }
+
+@media (max-width: 600px){
+	.fa-gallery__row{
+		flex-direction: column;
+		align-items: stretch;
+		gap: 6px;
+	}
+
+	.fa-gallery__label{
+		flex: 0 0 auto;
+	}
+
+	.fa-gallery__row select,
+	.fa-gallery__row input[type="number"]{
+		max-width: 100%;
+	}
+}

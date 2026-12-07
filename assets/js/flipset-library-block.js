@@ -1,5 +1,5 @@
 /**
- * Flipset Library block — editor registration (no build step).
+ * Flipset Gallery block — editor registration (no build step).
  *
  * Grid is server-rendered so the editor matches the front-end shortcode.
  */

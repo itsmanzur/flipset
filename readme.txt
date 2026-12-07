@@ -37,7 +37,7 @@ https://youtu.be/RGBoQxO4mUM
 2. Embed one PDF: `[flipset file="https://example.com/document.pdf"]`
 3. Open it as a 3D flipbook: `[flipset file="https://example.com/document.pdf" view="flip"]`
 4. Show every PDF in your Media Library: `[flipset_library]`
-5. Prefer clicks to code? Use the "Flipset Viewer" or "Flipset Library" block, or Flipset → Embed a PDF with its live preview.
+5. Prefer clicks to code? Use the "Flipset Viewer" or "Flipset Gallery" block, or Flipset → Embed a PDF with its live preview.
 
 **Common use cases**
 
@@ -79,7 +79,7 @@ https://youtu.be/RGBoQxO4mUM
 
 **Document library**
 
-* `[flipset_library]` shortcode and "Flipset Library" block: a grid or list of your Media Library PDFs with first-page thumbnails, search, an optional sort menu and pagination; a document opens in place.
+* `[flipset_library]` shortcode and "Flipset Gallery" block: a grid or list of your Media Library PDFs with first-page thumbnails, search, an optional sort menu and pagination; a document opens in place.
 * Choose what the library shows: hide any PDF with "Hide from gallery" in Flipset → My PDFs, list only the PDFs you pick (`ids`, or "Only these PDFs" in the block), or leave some out (`exclude`).
 * Flipset → My PDFs lists your PDFs with preview, search-index status and accessibility status, and copies shortcodes.
 * The Embed a PDF screen with live preview and one-click presets; save an embed once and reuse it as `[flipset id="1"]` or with the block.
@@ -221,11 +221,11 @@ Yes, in the free plugin. Add `view="flip"` to the shortcode, or choose "3D FlipB
 
 = Does Flipset work with Elementor, Divi and Beaver Builder? =
 
-Yes. Each has a Flipset Viewer widget and a Flipset Library widget that use the same renderer as the shortcode and block. See https://flipset.thereadscope.com/flipset-docs/page-builders/
+Yes. Each has a Flipset Viewer widget and a Flipset Gallery widget that use the same renderer as the shortcode and block. See https://flipset.thereadscope.com/flipset-docs/page-builders/
 
 = Shortcode or block - which should I use? =
 
-They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file="..."]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Library widgets that use the same renderer.
+They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file="..."]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Gallery widgets that use the same renderer.
 
 = Can I save an embed and reuse it? =
 
@@ -251,11 +251,11 @@ Partial downloads need the server to answer HTTP range requests. Apache, Nginx, 
 
 = Can I keep a PDF out of the library? =
 
-Yes. In Flipset → My PDFs, choose **Hide from gallery** under the file. It no longer appears in any library that lists every PDF, including its search. The file itself stays in your Media Library and can still be embedded on its own. To list only certain PDFs, use `[flipset_library ids="12,34"]` or "Only these PDFs" in the Flipset Library block; to leave a few out, use `exclude="56"`.
+Yes. In Flipset → My PDFs, choose **Hide from gallery** under the file. It no longer appears in any library that lists every PDF, including its search. The file itself stays in your Media Library and can still be embedded on its own. To list only certain PDFs, use `[flipset_library ids="12,34"]` or "Only these PDFs" in the Flipset Gallery block; to leave a few out, use `exclude="56"`.
 
 = How do I show a gallery of all my PDFs? =
 
-Add `[flipset_library]` to a page, or insert the Flipset Library block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page. Optional attributes: `columns`, `per_page`, `orderby` (`date`, `title` or `modified`), `order` (`ASC` or `DESC`), `search` (`true` or `false`), `sort_control` (`true` shows a Newest / Oldest / Title A–Z / Title Z–A menu; default `false`), `layout` (`grid` or `list`; default `grid`) and `layout_toggle` (`true` shows a grid / list switch; default `false`).
+Add `[flipset_library]` to a page, or insert the Flipset Gallery block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page. Optional attributes: `columns`, `per_page`, `orderby` (`date`, `title` or `modified`), `order` (`ASC` or `DESC`), `search` (`true` or `false`), `sort_control` (`true` shows a Newest / Oldest / Title A–Z / Title Z–A menu; default `false`), `layout` (`grid` or `list`; default `grid`) and `layout_toggle` (`true` shows a grid / list switch; default `false`).
 
 = How do library thumbnails get generated? =
 
