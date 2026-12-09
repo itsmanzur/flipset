@@ -1715,7 +1715,9 @@
 	transform: translateY(-1px);
 }
 
+/* Only for visitors without JavaScript. */
 .flipset-noscript {
+	display: none;
 	padding: 24px;
 	text-align: center;
 	background: #2c3338;
@@ -1727,6 +1729,12 @@
 	color: var(--flipset-accent-light, var(--flipset-accent, #72aee6));
 	font-weight: 600;
 	text-decoration: underline;
+}
+
+@media (scripting: none) {
+	.flipset-noscript {
+		display: block;
+	}
 }
 
 /* ==========================================================================

@@ -393,8 +393,11 @@ class Flipset_Viewer {
 
 		$file_src = self::match_page_scheme( (string) apply_filters( 'flipset/viewer_file_url', $atts['file'], $atts ) );
 
-		$noscript = sprintf(
-			'<noscript><div class="flipset-noscript"><p><a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a></p></div></noscript>',
+		// A plain element, shown by the stylesheet only when scripting is off: a <noscript> element makes
+		// wp_kses() drop everything after it, which broke pages with more than one viewer. A poster or a
+		// lightbox already has its own link to the PDF.
+		$noscript = ( $poster || $lightbox ) ? '' : sprintf(
+			'<div class="flipset-noscript"><p><a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a></p></div>',
 			esc_url( $file_src ),
 			sprintf(
 				/* translators: %s: document title or fallback */
@@ -937,13 +940,17 @@ class Flipset_Viewer {
 	}
 
 	/**
-	 * An aspect ratio such as "16:9" or "3/4", as CSS writes it. Anything else, and ratios
-	 * more extreme than 5 to 1 either way, give an empty string.
+	 * An aspect ratio such as "16:9" or "3/4", as CSS writes it, or "auto" to fit the shape of
+	 * the book once the PDF is open. Anything else, and ratios more extreme than 5 to 1 either
+	 * way, give an empty string.
 	 *
 	 * @param mixed $value Raw value.
-	 * @return string For example "16 / 9".
+	 * @return string For example "16 / 9", or "auto".
 	 */
 	public static function sanitize_ratio( $value ) {
+		if ( 'auto' === strtolower( trim( (string) $value ) ) ) {
+			return 'auto';
+		}
 		if ( ! preg_match( '#^\s*(\d{1,5}(?:\.\d{1,4})?)\s*[:/]\s*(\d{1,5}(?:\.\d{1,4})?)\s*$#', (string) $value, $m ) ) {
 			return '';
 		}
@@ -967,14 +974,14 @@ class Flipset_Viewer {
 	}
 
 	/**
-	 * The inline style that sizes the viewer. A ratio takes the place of the height.
+	 * The inline style that sizes the viewer. A ratio takes the place of the height; "auto" keeps the height until the script has measured the PDF.
 	 *
 	 * @param array $atts Attributes with sanitized height, ratio and max_height.
 	 * @return string
 	 */
 	public static function shell_style( $atts ) {
 		$ratio = (string) ( $atts['ratio'] ?? '' );
-		$style = '' !== $ratio ? 'aspect-ratio:' . $ratio . ';height:auto;' : 'height:' . ( $atts['height'] ?? '600px' ) . ';';
+		$style = ( '' !== $ratio && 'auto' !== $ratio ) ? 'aspect-ratio:' . $ratio . ';height:auto;' : 'height:' . ( $atts['height'] ?? '600px' ) . ';';
 		if ( '' !== (string) ( $atts['max_height'] ?? '' ) ) {
 			$style .= 'max-height:' . $atts['max_height'] . ';';
 		}
@@ -988,7 +995,11 @@ class Flipset_Viewer {
 	 * @return string Empty, or classes with a leading space.
 	 */
 	public static function size_classes( $atts ) {
-		return '' !== (string) ( $atts['ratio'] ?? '' ) ? ' has-ratio' : '';
+		$ratio = (string) ( $atts['ratio'] ?? '' );
+		if ( 'auto' === $ratio ) {
+			return ' is-fit-book'; // The script sizes the viewer to the first page.
+		}
+		return '' !== $ratio ? ' has-ratio' : '';
 	}
 
 	/**

@@ -10,6 +10,8 @@
 	var __ = i18n.__;
 	var registerBlockType = blocks.registerBlockType;
 	var InspectorControls = blockEditor.InspectorControls;
+	var useBlockProps = blockEditor.useBlockProps;
+	var useSelect = window.wp.data.useSelect;
 	var PanelBody = components.PanelBody;
 	var RangeControl = components.RangeControl;
 	var SelectControl = components.SelectControl;
@@ -148,20 +150,52 @@
 		);
 	}
 
+	// What the inserter shows when the block is hovered: a picture of three cards.
+	function previewPicture() {
+		var bar = function ( width ) {
+			return el( 'div', { style: { height: '7px', width: width, background: '#d5d8dc', borderRadius: '4px', marginTop: '7px' } } );
+		};
+		var card = function ( key ) {
+			return el(
+				'div',
+				{ key: key, style: { flex: '1', background: '#fff', border: '1px solid #e0e0e0', borderRadius: '8px', padding: '8px' } },
+				el( 'div', { style: { height: '78px', borderRadius: '5px', background: 'linear-gradient(135deg,#6366f1,#a855f7)' } } ),
+				bar( '80%' ),
+				bar( '50%' )
+			);
+		};
+		return el(
+			'div',
+			{ style: { padding: '16px', background: '#f6f7f7', borderRadius: '10px' } },
+			el( 'div', { style: { height: '22px', width: '45%', background: '#fff', border: '1px solid #e0e0e0', borderRadius: '11px', marginBottom: '12px' } } ),
+			el( 'div', { style: { display: 'flex', gap: '10px' } }, [ 'a', 'b', 'c' ].map( card ) )
+		);
+	}
+
 	registerBlockType( 'flipset/library', {
 		edit: function ( props ) {
+			var blockProps = useBlockProps();
+			// The inserter hover preview renders the block in a preview mode; show a picture there.
+			var previewMode = useSelect( function ( select ) {
+				var settings = select( 'core/block-editor' ).getSettings();
+				return !! ( settings && settings.__unstableIsPreviewMode );
+			}, [] );
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
 
+			if ( props.isPreview || previewMode ) {
+				return el( 'div', blockProps, previewPicture() );
+			}
+
 			return el(
-				element.Fragment,
-				null,
+				'div',
+				blockProps,
 				el(
 					InspectorControls,
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Library Settings', 'flipset' ), initialOpen: true },
+						{ title: __( 'Gallery settings', 'flipset' ), initialOpen: true },
 						el( RangeControl, {
 							label: __( 'Columns', 'flipset' ),
 							value: attributes.columns,

@@ -12,13 +12,22 @@
 	overflow: hidden;
 }
 
+.flipset-block-preview-stage {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+	padding: 16px;
+	min-height: 160px;
+	overflow: hidden;
+	background: #3c434a;
+}
+
 .flipset-block-preview-canvas {
 	display: block;
-	width: 100%;
-	height: auto;
-	max-height: 480px;
-	object-fit: contain;
-	background: #3c434a;
+	flex: none;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .flipset-block-editor-bar {

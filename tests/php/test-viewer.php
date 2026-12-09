@@ -832,6 +832,30 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringNotContainsString( 'max-height', $html );
 	}
 
+	public function test_fit_to_the_book_keeps_the_height_until_the_script_measures() {
+		$this->assertSame( 'auto', Flipset_Viewer::sanitize_ratio( ' Auto ' ) );
+
+		$html = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file'  => 'https://example.com/a.pdf',
+				'ratio' => 'auto',
+			)
+		);
+		$this->assertStringContainsString( 'is-fit-book', $html );
+		$this->assertStringContainsString( 'height:600px', $html );
+		$this->assertStringNotContainsString( 'aspect-ratio', $html );
+		$this->assertStringNotContainsString( 'has-ratio', $html );
+	}
+
+	public function test_the_no_script_link_does_not_use_a_noscript_element() {
+		// wp_kses() drops everything after a <noscript> element, which broke pages with two viewers.
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertStringNotContainsString( '<noscript', $html );
+		$this->assertStringContainsString( 'flipset-noscript', $html );
+		$this->assertStringContainsString( 'flipset-shortcuts-modal', $html );
+		$this->assertSame( substr_count( $html, '<div' ), substr_count( $html, '</div>' ) );
+	}
+
 	public function test_aligned_viewer_leaves_its_width_to_the_theme() {
 		$base = array( 'file' => 'https://example.com/a.pdf' );
 
