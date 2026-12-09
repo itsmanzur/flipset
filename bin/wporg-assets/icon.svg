@@ -2,23 +2,47 @@
 	<defs>
 		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
 			<stop offset="0" stop-color="#4f46e5"/>
-			<stop offset="1" stop-color="#7c3aed"/>
+			<stop offset=".55" stop-color="#7c3aed"/>
+			<stop offset="1" stop-color="#a855f7"/>
 		</linearGradient>
-		<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+		<radialGradient id="glow" cx=".25" cy=".15" r=".7">
+			<stop offset="0" stop-color="#fff" stop-opacity=".35"/>
 			<stop offset="1" stop-color="#fff" stop-opacity="0"/>
-		</linearGradient>
+		</radialGradient>
 		<linearGradient id="flap" x1="0" y1="0" x2="1" y2="1">
 			<stop offset="0" stop-color="#ffffff"/>
 			<stop offset="1" stop-color="#c7d2fe"/>
 		</linearGradient>
+		<linearGradient id="tag" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ff7a59"/>
+			<stop offset="1" stop-color="#f43f5e"/>
+		</linearGradient>
+		<linearGradient id="shR" x1="0" y1="0" x2="1" y2="0">
+			<stop offset="0" stop-color="#312e81" stop-opacity=".9"/>
+			<stop offset="1" stop-color="#312e81" stop-opacity="0"/>
+		</linearGradient>
+		<linearGradient id="shL" x1="1" y1="0" x2="0" y2="0">
+			<stop offset="0" stop-color="#312e81" stop-opacity=".7"/>
+			<stop offset="1" stop-color="#312e81" stop-opacity="0"/>
+		</linearGradient>
+		<filter id="drop" x="-20%" y="-20%" width="140%" height="160%">
+			<feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1e1b4b" flood-opacity=".45"/>
+		</filter>
 	</defs>
 	<rect width="256" height="256" rx="58" fill="url(#bg)"/>
-	<rect width="256" height="130" rx="58" fill="url(#shine)"/>
-	<!-- left page -->
-	<path d="M48 84Q90 66 128 92V196Q90 172 48 188Z" fill="#fff" opacity=".97"/>
-	<!-- right page, bottom corner turned up -->
-	<path d="M128 92Q166 66 208 84V150L178 182Q150 176 128 196Z" fill="#fff" opacity=".72"/>
-	<!-- the turned corner -->
-	<path d="M208 150L178 182L170 152.5Z" fill="url(#flap)"/>
+	<rect width="256" height="256" rx="58" fill="url(#glow)"/>
+	<g transform="translate(128 106) scale(.88) translate(-128 -131)">
+		<path d="M48 84Q90 66 128 92V196Q90 172 48 188Z" fill="#fff" opacity=".97"/>
+		<path d="M128 92Q166 66 208 84V150L178 182Q150 176 128 196Z" fill="#fff" opacity=".72"/>
+		<path d="M208 150L178 182L170 152.5Z" fill="url(#flap)"/>
+		<path d="M128 92V196" stroke="#4f46e5" stroke-opacity=".18" stroke-width="2"/>
+	</g>
+	<g filter="url(#drop)">
+		<rect x="118" y="154" width="108" height="56" rx="15" fill="url(#tag)" stroke="#fff" stroke-width="5"/>
+		<g fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M133 196V170H145a8 8 0 0 1 0 16H133"/>
+			<path d="M160 170V196H167a13 13 0 0 0 0-26H160"/>
+			<path d="M192 196V170H210M192 183H206"/>
+		</g>
+	</g>
 </svg>
