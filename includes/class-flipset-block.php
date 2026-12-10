@@ -94,7 +94,7 @@ class Flipset_Block {
 		wp_register_script(
 			'flipset-library-block-editor',
 			Flipset::asset_url( 'assets/js/flipset-library-block.js' ),
-			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-data', 'wp-components', 'wp-i18n', 'wp-server-side-render' ),
+			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-data', 'wp-core-data', 'wp-components', 'wp-i18n', 'wp-server-side-render' ),
 			FLIPSET_VERSION,
 			true
 		);

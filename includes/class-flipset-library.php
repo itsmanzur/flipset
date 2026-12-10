@@ -66,9 +66,11 @@ class Flipset_Library {
 		}
 
 		$atts = array();
-		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height' ) as $key ) {
+		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height', 'category', 'tag', 'filter' ) as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
-				$atts[ $key ] = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+				$value = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized on the next line.
+				// sanitize_text_field() would strip the %xx of a non-Latin term slug.
+				$atts[ $key ] = in_array( $key, array( 'category', 'tag' ), true ) ? implode( ',', Flipset_Terms::parse_slugs( $value ) ) : sanitize_text_field( $value );
 			}
 		}
 
@@ -195,8 +197,113 @@ class Flipset_Library {
 	}
 
 	/**
+	 * Query arguments that limit the list to categories and tags. A PDF must be in one of the
+	 * categories and carry one of the tags; the visitor's chosen category narrows that further.
+	 * A slug that does not exist matches nothing.
+	 *
+	 * @param string[] $categories Category slugs from the shortcode.
+	 * @param string[] $tags       Tag slugs from the shortcode.
+	 * @param string   $chosen     Category slug picked in the filter, or ''.
+	 * @return array WP_Query arguments.
+	 */
+	private function term_args( $categories, $tags, $chosen = '' ) {
+		$clauses = array();
+		foreach ( array(
+			array( Flipset_Terms::CATEGORY, $categories ),
+			array( Flipset_Terms::TAG, $tags ),
+			array( Flipset_Terms::CATEGORY, '' === $chosen ? array() : array( $chosen ) ),
+		) as $pair ) {
+			if ( ! empty( $pair[1] ) ) {
+				$clauses[] = array(
+					'taxonomy' => $pair[0],
+					'field'    => 'slug',
+					'terms'    => $pair[1],
+				);
+			}
+		}
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- only when the page asks for categories or tags.
+		return $clauses ? array( 'tax_query' => $clauses ) : array();
+	}
+
+	/**
+	 * Categories the filter offers: those carried by at least one PDF this library lists, so no
+	 * button leads to an empty page. With a category attribute, only those and their children.
+	 *
+	 * @param array    $selection  Query arguments from selection_args().
+	 * @param string[] $categories Category slugs from the shortcode.
+	 * @param string[] $tags       Tag slugs from the shortcode.
+	 * @return WP_Term[]
+	 */
+	private function filter_terms( $selection, $categories, $tags ) {
+		$pdfs = new WP_Query(
+			array_merge(
+				array(
+					'post_type'      => 'attachment',
+					'post_status'    => 'inherit',
+					'post_mime_type' => 'application/pdf',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+					'no_found_rows'  => true,
+				),
+				$selection,
+				$this->term_args( $categories, $tags )
+			)
+		);
+		if ( empty( $pdfs->posts ) ) {
+			return array();
+		}
+
+		$args = array( 'orderby' => 'name' );
+		if ( ! empty( $categories ) ) {
+			$allowed = array();
+			foreach ( $categories as $slug ) {
+				$term = get_term_by( 'slug', $slug, Flipset_Terms::CATEGORY );
+				if ( $term ) {
+					$allowed[] = $term->term_id;
+					$allowed   = array_merge( $allowed, (array) get_term_children( $term->term_id, Flipset_Terms::CATEGORY ) );
+				}
+			}
+			$args['include'] = $allowed ? $allowed : array( 0 );
+		}
+
+		$terms = wp_get_object_terms( $pdfs->posts, Flipset_Terms::CATEGORY, $args );
+		return is_wp_error( $terms ) ? array() : $terms;
+	}
+
+	/**
+	 * The category filter: plain links, so it also works without JavaScript.
+	 *
+	 * @param WP_Term[] $terms      Categories to offer.
+	 * @param string    $chosen     Selected slug, or '' for all.
+	 * @param string    $filter_var Query var holding the category.
+	 * @param string    $query_var  Query var holding the page number.
+	 * @return string HTML, or an empty string when there is nothing to filter by.
+	 */
+	private function render_filters( $terms, $chosen, $filter_var, $query_var ) {
+		if ( empty( $terms ) ) {
+			return '';
+		}
+
+		// A new filter starts on page 1.
+		$base  = remove_query_arg( array( $filter_var, $query_var ) );
+		$items = array( '' => __( 'All', 'flipset' ) );
+		foreach ( $terms as $term ) {
+			$items[ $term->slug ] = $term->name;
+		}
+
+		$html = '<nav class="flipset-library-filters" aria-label="' . esc_attr__( 'Filter by category', 'flipset' ) . '"><ul>';
+		foreach ( $items as $slug => $name ) {
+			$slug  = (string) $slug;
+			$url   = '' === $slug ? $base : add_query_arg( $filter_var, $slug, $base );
+			$html .= '<li><a class="flipset-library-chip" href="' . esc_url( $url ) . '"' . ( $slug === $chosen ? ' aria-current="true"' : '' ) . '>' . esc_html( $name ) . '</a></li>';
+		}
+		return $html . '</ul></nav>';
+	}
+
+	/**
 	 * [flipset_library columns="3" per_page="12" orderby="date" order="DESC" search="true"
-	 * sort_control="false" layout="grid" layout_toggle="false" ids="" exclude="" view="" theme="" height=""]
+	 * sort_control="false" layout="grid" layout_toggle="false" ids="" exclude="" category="" tag=""
+	 * filter="false" view="" theme="" height=""]
 	 *
 	 * @param array $atts Shortcode attributes.
 	 * @return string
@@ -214,6 +321,9 @@ class Flipset_Library {
 				'layout_toggle' => 'false',
 				'ids'           => '',
 				'exclude'       => '',
+				'category'      => '',
+				'tag'           => '',
+				'filter'        => 'false',
 				'view'          => '',
 				'theme'         => '',
 				'height'        => '',
@@ -237,6 +347,7 @@ class Flipset_Library {
 		$query_var   = 'flipset_page_' . $uid;
 		$search_var  = 'flipset_q_' . $uid;
 		$sort_var    = 'flipset_sort_' . $uid;
+		$filter_var  = 'flipset_cat_' . $uid;
 		$wrap_class  = 'flipset-library' . ( 'list' === $layout ? ' is-layout-list' : '' );
 		$paged       = 1;
 		if ( isset( $_GET[ $query_var ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public pagination query var.
@@ -263,6 +374,22 @@ class Flipset_Library {
 			);
 		}
 
+		$categories = Flipset_Terms::parse_slugs( $atts['category'] );
+		$tags       = Flipset_Terms::parse_slugs( $atts['tag'] );
+		$selection  = $this->selection_args( self::parse_ids( $atts['ids'] ), self::parse_ids( $atts['exclude'] ) );
+
+		// Visitor's category filter. Only a category the filter actually offers is applied.
+		$filter_terms = $this->att_flag( $atts['filter'] ?? 'false', false ) ? $this->filter_terms( $selection, $categories, $tags ) : array();
+		$chosen       = '';
+		if ( ! empty( $filter_terms ) && isset( $_GET[ $filter_var ] ) && is_scalar( $_GET[ $filter_var ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public filter query var.
+			$requested = sanitize_title( wp_unslash( (string) $_GET[ $filter_var ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_title() sanitizes.
+			foreach ( $filter_terms as $term ) {
+				if ( $term->slug === $requested ) {
+					$chosen = $term->slug;
+				}
+			}
+		}
+
 		$query = new WP_Query(
 			array_merge(
 				array(
@@ -277,12 +404,14 @@ class Flipset_Library {
 					'no_found_rows'          => false,
 					'flipset_content_search' => ( '' !== $search ),
 				),
-				$this->selection_args( self::parse_ids( $atts['ids'] ), self::parse_ids( $atts['exclude'] ) )
+				$selection,
+				$this->term_args( $categories, $tags, $chosen )
 			)
 		);
 
-		$head  = $sort_on ? $this->render_status( (int) $query->found_posts, $sort_key ) : '';
+		$head  = ( $sort_on || $filter_terms ) ? $this->render_status( (int) $query->found_posts, $sort_key ) : '';
 		$head .= $this->render_controls( $search_on, $search, $search_var, $query_var, $sort, $toggle_on, $layout );
+		$head .= $this->render_filters( $filter_terms, $chosen, $filter_var, $query_var );
 
 		if ( ! $query->have_posts() ) {
 			wp_enqueue_style(
@@ -291,8 +420,8 @@ class Flipset_Library {
 				array(),
 				FLIPSET_VERSION
 			);
-			if ( $sort_on && '' !== $search ) {
-				// A shared "no results" link: keep the sort menu working in place.
+			if ( ( $sort_on && '' !== $search ) || $filter_terms ) {
+				// A shared "no results" link: keep the sort menu and the filter working in place.
 				$this->enqueue_assets();
 			}
 			wp_reset_postdata();

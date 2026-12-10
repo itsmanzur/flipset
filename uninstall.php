@@ -37,6 +37,24 @@ if ( ! empty( $flipset_embed_ids ) ) {
 	}
 }
 
+// PDF categories and tags. The plugin is not loaded here, so register the taxonomies to delete their terms.
+foreach ( array( 'flipset_category', 'flipset_tag' ) as $flipset_taxonomy ) {
+	register_taxonomy( $flipset_taxonomy, 'attachment' );
+	$flipset_term_ids = get_terms(
+		array(
+			'taxonomy'   => $flipset_taxonomy,
+			'hide_empty' => false,
+			'fields'     => 'ids',
+		)
+	);
+	if ( is_array( $flipset_term_ids ) ) {
+		foreach ( $flipset_term_ids as $flipset_term_id ) {
+			wp_delete_term( $flipset_term_id, $flipset_taxonomy );
+		}
+	}
+}
+delete_option( 'flipset_category_children' );
+
 delete_post_meta_by_key( '_flipset_extracted_text' );
 delete_post_meta_by_key( '_flipset_extracted_pages' );
 delete_post_meta_by_key( '_flipset_text_indexed' );

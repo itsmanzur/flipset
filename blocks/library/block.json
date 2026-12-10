@@ -48,6 +48,14 @@
 			},
 			"default": []
 		},
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"filter": {
+			"type": "boolean",
+			"default": false
+		},
 		"view": {
 			"type": "string",
 			"default": ""

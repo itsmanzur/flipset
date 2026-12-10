@@ -477,6 +477,51 @@
 	margin: 0;
 }
 
+/* Category filter */
+.flipset-library .flipset-library-filters ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--flipset-space-1);
+	margin: 0 0 var(--flipset-space-2);
+	padding: 0;
+	list-style: none;
+}
+
+.flipset-library .flipset-library-filters li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.flipset-library .flipset-library-chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--flipset-target);
+	padding-inline: 14px;
+	border: 1px solid var(--flipset-border);
+	border-radius: 999px;
+	background: var(--flipset-surface);
+	color: inherit;
+	text-decoration: none;
+}
+
+.flipset-library .flipset-library-chip:hover {
+	border-color: var(--flipset-accent, #2271b1);
+	color: var(--flipset-accent, #2271b1);
+}
+
+.flipset-library .flipset-library-chip:focus-visible {
+	outline: 3px solid var(--flipset-accent, #2271b1);
+	outline-offset: 2px;
+}
+
+.flipset-library .flipset-library-chip[aria-current] {
+	border-color: var(--flipset-accent, #2271b1);
+	background: var(--flipset-accent, #2271b1);
+	color: #fff;
+	font-weight: 600;
+}
+
 /* Pagination */
 .flipset-library .flipset-library-pager {
 	margin-block-start: var(--flipset-space-3);

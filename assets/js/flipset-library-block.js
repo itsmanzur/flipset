@@ -112,6 +112,56 @@
 	}
 
 	/**
+	 * "Categories": list one PDF category, and let visitors filter by category.
+	 *
+	 * @param {Object}     attributes    Block attributes.
+	 * @param {Function}   setAttributes Attribute setter.
+	 * @param {Array|null} terms         PDF categories, or null while they load.
+	 * @return {Object} Element.
+	 */
+	function categoryPanel( attributes, setAttributes, terms ) {
+		var current = attributes.category || '';
+		var options = [ { label: __( 'All categories', 'flipset' ), value: '' } ];
+		( terms || [] ).forEach( function ( term ) {
+			options.push( { label: term.name, value: term.slug } );
+		} );
+		// A hand-written value (several slugs) must still show as the current choice.
+		if ( current && ! options.some( function ( option ) {
+			return option.value === current;
+		} ) ) {
+			options.push( { label: current, value: current } );
+		}
+
+		return el(
+			PanelBody,
+			{ title: __( 'Categories', 'flipset' ), initialOpen: !! ( current || attributes.filter ) },
+			terms && ! terms.length
+				? el(
+						'p',
+						{ className: 'components-base-control__help' },
+						__( 'No PDF categories yet. Add them under Media → PDF Categories, then give your PDFs a category.', 'flipset' )
+				  )
+				: null,
+			el( SelectControl, {
+				label: __( 'List only this category', 'flipset' ),
+				value: current,
+				options: options,
+				onChange: function ( value ) {
+					setAttributes( { category: value } );
+				},
+			} ),
+			el( ToggleControl, {
+				label: __( 'Show category filter', 'flipset' ),
+				help: __( 'Visitors can narrow the gallery to one category.', 'flipset' ),
+				checked: true === attributes.filter,
+				onChange: function ( value ) {
+					setAttributes( { filter: value } );
+				},
+			} )
+		);
+	}
+
+	/**
 	 * "When a document opens": the view, theme and height of the viewer a card opens.
 	 * Empty values follow the Flipset viewer settings.
 	 *
@@ -202,6 +252,9 @@
 			}, [] );
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
+			var terms = useSelect( function ( select ) {
+				return select( 'core' ).getEntityRecords( 'taxonomy', 'flipset_category', { per_page: 100 } );
+			}, [] );
 
 			if ( props.isPreview || previewMode ) {
 				return el( 'div', blockProps, previewPicture() );
@@ -291,6 +344,7 @@
 						} )
 					),
 					selectionPanel( attributes, setAttributes ),
+					categoryPanel( attributes, setAttributes, terms ),
 					openPanel( attributes, setAttributes )
 				),
 				el( ServerSideRender, {

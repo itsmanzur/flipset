@@ -431,4 +431,112 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->assertFalse( $this->call_private( 'att_flag', 'off', true ) );
 		$this->assertTrue( $this->call_private( 'att_flag', true, false ) );
 	}
+
+	/**
+	 * Put a new PDF in a category.
+	 *
+	 * @param string $title    Document title.
+	 * @param string $category Category name.
+	 * @param string $tag      Tag name, or an empty string.
+	 * @return int Attachment ID.
+	 */
+	private function create_categorised_pdf( $title, $category, $tag = '' ) {
+		$id   = $this->create_pdf_attachment( $title );
+		$term = term_exists( $category, Flipset_Terms::CATEGORY );
+		if ( ! $term ) {
+			$term = wp_insert_term( $category, Flipset_Terms::CATEGORY );
+		}
+		wp_set_object_terms( $id, array( (int) $term['term_id'] ), Flipset_Terms::CATEGORY );
+		if ( '' !== $tag ) {
+			wp_set_object_terms( $id, $tag, Flipset_Terms::TAG );
+		}
+		return $id;
+	}
+
+	public function test_category_attribute_limits_the_list() {
+		$this->create_categorised_pdf( 'Annual figures', 'Reports' );
+		$this->create_categorised_pdf( 'Lunch card', 'Menus' );
+		$this->create_pdf_attachment( 'Loose leaf' );
+
+		$html = Flipset::instance()->library->render_shortcode( array( 'category' => 'reports' ) );
+		$this->assertStringContainsString( 'Annual figures', $html );
+		$this->assertStringNotContainsString( 'Lunch card', $html );
+		$this->assertStringNotContainsString( 'Loose leaf', $html );
+
+		$html = Flipset::instance()->library->render_shortcode( array( 'category' => 'reports, menus' ) );
+		$this->assertStringContainsString( 'Annual figures', $html );
+		$this->assertStringContainsString( 'Lunch card', $html );
+		$this->assertStringNotContainsString( 'Loose leaf', $html );
+	}
+
+	public function test_unknown_category_lists_nothing() {
+		$this->create_categorised_pdf( 'Annual figures', 'Reports' );
+		$html = Flipset::instance()->library->render_shortcode( array( 'category' => 'no-such-category' ) );
+		$this->assertStringNotContainsString( 'Annual figures', $html );
+		$this->assertStringContainsString( 'No documents found', $html );
+	}
+
+	public function test_tag_attribute_limits_the_list() {
+		$this->create_categorised_pdf( 'Signed copy', 'Reports', 'signed' );
+		$this->create_categorised_pdf( 'Draft copy', 'Reports' );
+		$html = Flipset::instance()->library->render_shortcode( array( 'tag' => 'signed' ) );
+		$this->assertStringContainsString( 'Signed copy', $html );
+		$this->assertStringNotContainsString( 'Draft copy', $html );
+	}
+
+	public function test_filter_is_off_by_default() {
+		$this->create_categorised_pdf( 'Annual figures', 'Reports' );
+		$html = Flipset::instance()->library->render_shortcode( array() );
+		$this->assertStringNotContainsString( 'flipset-library-filters', $html );
+	}
+
+	public function test_filter_offers_only_categories_with_a_listed_pdf() {
+		$this->create_categorised_pdf( 'Annual figures', 'Reports' );
+		$hidden = $this->create_categorised_pdf( 'Secret card', 'Menus' );
+		Flipset_Library::set_hidden( $hidden, true );
+		wp_insert_term( 'Empty shelf', Flipset_Terms::CATEGORY );
+
+		$html = Flipset::instance()->library->render_shortcode( array( 'filter' => 'true' ) );
+		$this->assertElement( '//nav[contains(@class,"flipset-library-filters")]//a[@aria-current="true" and text()="All"]', $html );
+		$this->assertElement( '//a[@class="flipset-library-chip" and text()="Reports"]', $html );
+		$this->assertStringNotContainsString( 'Menus', $html );
+		$this->assertStringNotContainsString( 'Empty shelf', $html );
+	}
+
+	public function test_filter_query_var_narrows_the_list() {
+		$this->create_categorised_pdf( 'Annual figures', 'Reports' );
+		$this->create_categorised_pdf( 'Lunch card', 'Menus' );
+		$next = $this->next_library_uid();
+
+		$_GET[ 'flipset_cat_' . $next ] = 'menus';
+		$html = Flipset::instance()->library->render_shortcode( array( 'filter' => 'true' ) );
+		unset( $_GET[ 'flipset_cat_' . $next ] );
+
+		$this->assertStringContainsString( 'Lunch card', $html );
+		$this->assertStringNotContainsString( 'Annual figures', $html );
+		$this->assertElement( '//a[@aria-current="true" and text()="Menus"]', $html );
+	}
+
+	public function test_filter_cannot_widen_the_category_attribute() {
+		$this->create_categorised_pdf( 'Annual figures', 'Reports' );
+		$this->create_categorised_pdf( 'Lunch card', 'Menus' );
+		$next = $this->next_library_uid();
+
+		$_GET[ 'flipset_cat_' . $next ] = 'menus';
+		$html = Flipset::instance()->library->render_shortcode(
+			array(
+				'filter'   => 'true',
+				'category' => 'reports',
+			)
+		);
+		unset( $_GET[ 'flipset_cat_' . $next ] );
+
+		$this->assertStringContainsString( 'Annual figures', $html );
+		$this->assertStringNotContainsString( 'Lunch card', $html );
+	}
+
+	public function test_parse_slugs() {
+		$this->assertSame( array( 'reports', 'annual-reports' ), Flipset_Terms::parse_slugs( ' reports , Annual Reports,,reports' ) );
+		$this->assertSame( array(), Flipset_Terms::parse_slugs( null ) );
+	}
 }

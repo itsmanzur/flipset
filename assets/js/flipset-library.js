@@ -152,10 +152,13 @@
 		closeItem( item, true );
 	}
 
-	// focus: 'search' (a search was submitted), 'sort' (the sort menu was used) or false (paging).
+	// focus: 'search' (a search was submitted), 'sort' (the sort menu was used), 'filter' (a
+	// category was picked) or false (paging).
 	function focusAfterLoad( library, focus ) {
 		var target = null;
-		if ( 'sort' === focus ) {
+		if ( 'filter' === focus ) {
+			target = $( '.flipset-library-chip[aria-current]', library );
+		} else if ( 'sort' === focus ) {
 			target = $( '.flipset-library-sort-select', library );
 		} else if ( focus ) {
 			target = $( '.flipset-library-search input[type="search"]', library );
@@ -290,6 +293,17 @@
 			link.addEventListener( 'click', function ( e ) {
 				e.preventDefault();
 				fetchLibrary( library, link.href, false );
+			} );
+		} );
+
+		Array.prototype.forEach.call( library.querySelectorAll( '.flipset-library-chip' ), function ( chip ) {
+			chip.addEventListener( 'click', function ( e ) {
+				// Let a modified click open the filtered page in a new tab.
+				if ( e.ctrlKey || e.metaKey || e.shiftKey ) {
+					return;
+				}
+				e.preventDefault();
+				fetchLibrary( library, chip.href, 'filter' );
 			} );
 		} );
 

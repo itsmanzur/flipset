@@ -48,6 +48,7 @@ require_once FLIPSET_DIR . 'includes/class-flipset-seo.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-a11y.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-compat.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-builders.php';
+require_once FLIPSET_DIR . 'includes/class-flipset-terms.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-library.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-block.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-embeds.php';

@@ -187,6 +187,8 @@ Example: `[flipset file="https://example.com/catalogue.pdf" view="flip" theme="d
 * `search` – `true` (default) or `false` for the search field.
 * `sort_control` – `true` shows a Newest / Oldest / Title A–Z / Title Z–A menu (default `false`).
 * `layout` – `grid` (default) or `list`. `layout_toggle` – `true` shows a grid / list switch (default `false`).
+* `category`, `tag` – list only PDFs in these PDF categories or with these PDF tags, by slug, for example `category="reports"`. Separate several with commas. Add categories under Media → PDF Categories.
+* `filter` – `true` shows category buttons above the gallery (default `false`).
 * `ids` – list only these PDFs, by Media Library ID, for example `ids="12,34"`. Named PDFs are listed even when hidden. Leave empty to list every PDF that is not hidden.
 * `exclude` – leave these PDFs out, for example `exclude="56"`.
 * `view` – how a document opens: `page`, `spread`, `flip` (3D flip book) or `scroll`. `theme` – `light`, `dark`, `sepia`, `contrast` or `auto`. `height` – for example `650px`. Leave empty to follow the Flipset settings.
@@ -343,6 +345,7 @@ What the plugin stores on your site:
 * **PDF data** – post meta on your PDF attachments (extracted text, page count, indexed flag, accessibility flag, thumbnail ID) and a combined search index on posts and pages that embed a PDF.
 * **Thumbnails** – first-page PNG images generated in your browser and saved in the Media Library.
 * **Library visibility** – a `_flipset_library_hidden` flag on each PDF you hide from the library.
+* **PDF categories and tags** – the ones you create, stored as WordPress taxonomy terms (`flipset_category`, `flipset_tag`) and removed when you delete the plugin.
 * **Admin notice state** – one user meta value per administrator who dismisses the welcome notice or the library notice, a short-lived transient used for the redirect after activation, one option, `flipset_welcome_seen`, that records that the Welcome screen was shown so the redirect happens only once, one option, `flipset_review`, that records when the review question was last asked and whether it was turned down, and one option, `flipset_fresh_install`, that records that the plugin was installed new, so notices meant for people upgrading from an older version are skipped.
 
 In the visitor's own browser, Flipset uses `localStorage` (not cookies) to remember the last page read (`flipset:page:<file URL>`), the zoom level (`flipset:zoom:<file URL>`), the reading theme the visitor picked (`flipset_theme_choice`) and the chosen library layout, grid or list (`flipset-library-layout`). It also keeps one value in `sessionStorage` (`flipset-flip-tier`), how detailed a page turn the device can draw smoothly. These values never leave the browser, and the visitor can clear them at any time.

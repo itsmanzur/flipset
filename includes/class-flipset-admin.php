@@ -2837,6 +2837,32 @@ class Flipset_Admin {
 								</select>
 							</div>
 
+							<?php
+							$flipset_terms = get_terms(
+								array(
+									'taxonomy'   => Flipset_Terms::CATEGORY,
+									'hide_empty' => false,
+								)
+							);
+							?>
+							<?php if ( ! is_wp_error( $flipset_terms ) && ! empty( $flipset_terms ) ) : ?>
+								<div class="fa-gallery__row">
+									<label class="fa-gallery__label" for="flipset-gallery-category"><?php esc_html_e( 'Category', 'flipset' ); ?></label>
+									<select id="flipset-gallery-category" data-gallery-att="category" data-default="">
+										<option value=""><?php esc_html_e( 'All categories', 'flipset' ); ?></option>
+										<?php foreach ( $flipset_terms as $flipset_term ) : ?>
+											<option value="<?php echo esc_attr( $flipset_term->slug ); ?>"><?php echo esc_html( $flipset_term->name ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+								<div class="fa-gallery__row">
+									<span class="fa-gallery__label"><?php esc_html_e( 'Filter', 'flipset' ); ?></span>
+									<div class="fa-gallery__choices">
+										<label><input type="checkbox" id="flipset-gallery-catfilter" data-gallery-att="filter" data-default="false" /> <span><?php esc_html_e( 'Show category buttons to visitors', 'flipset' ); ?></span></label>
+									</div>
+								</div>
+							<?php endif; ?>
+
 							<details class="fa-gallery__more">
 								<summary><?php esc_html_e( 'More options', 'flipset' ); ?></summary>
 								<div class="fa-gallery__row">
@@ -3375,11 +3401,18 @@ class Flipset_Admin {
 										);
 										?>
 									</span>
+									<?php
+									$doc_terms = get_the_terms( $attachment->ID, Flipset_Terms::CATEGORY );
+									if ( is_array( $doc_terms ) ) :
+										?>
+										<span class="fa-doc__meta fa-doc__terms"><?php echo esc_html( implode( ', ', wp_list_pluck( $doc_terms, 'name' ) ) ); ?></span>
+									<?php endif; ?>
 									<span class="fa-status is-empty flipset-doc-hidden-badge" title="<?php esc_attr_e( 'Left out of galleries that show every PDF. You can still embed it on its own, or pick it by name in the Document Gallery.', 'flipset' ); ?>"<?php echo $lib_hidden ? '' : ' hidden'; ?>><?php esc_html_e( 'Hidden from galleries', 'flipset' ); ?></span>
 									<div class="fa-row-actions">
 										<button type="button" class="fa-link flipset-doc-create-test-btn" data-pdf-url="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Show on a page', 'flipset' ); ?></button>
 										<a class="fa-link" href="<?php echo esc_url( $open_url ); ?>"><?php esc_html_e( 'Customize', 'flipset' ); ?></a>
 										<?php if ( current_user_can( 'upload_files' ) ) : ?>
+											<a class="fa-link" href="<?php echo esc_url( $edit ); ?>"><?php esc_html_e( 'Categories', 'flipset' ); ?></a>
 											<button type="button" class="fa-link flipset-doc-cover-btn"><?php esc_html_e( 'Change cover', 'flipset' ); ?></button>
 											<button type="button" class="fa-link flipset-doc-cover-reset"<?php echo $has_cover ? '' : ' hidden'; ?>><?php esc_html_e( 'Reset cover', 'flipset' ); ?></button>
 											<button type="button" class="fa-link flipset-doc-library-toggle" aria-pressed="<?php echo $lib_hidden ? 'true' : 'false'; ?>"><?php echo $lib_hidden ? esc_html__( 'Show in gallery', 'flipset' ) : esc_html__( 'Hide from gallery', 'flipset' ); ?></button>
@@ -3958,6 +3991,30 @@ class Flipset_Admin {
 									<span class="flipset-default-pill">default: false</span>
 								</td>
 								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Show a sort menu (Newest, Oldest, Title A to Z, Title Z to A) that re-sorts the gallery in place and keeps the current search.', 'flipset' ); ?></p></td>
+							</tr>
+							<tr>
+								<td><code class="flipset-param-code">category</code></td>
+								<td>
+									<span class="flipset-type-pill">Slugs</span>
+									<span class="flipset-default-pill">default: ""</span>
+								</td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'List only PDFs in these PDF categories (and their subcategories). Separate several slugs with commas.', 'flipset' ); ?></p></td>
+							</tr>
+							<tr>
+								<td><code class="flipset-param-code">tag</code></td>
+								<td>
+									<span class="flipset-type-pill">Slugs</span>
+									<span class="flipset-default-pill">default: ""</span>
+								</td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'List only PDFs with one of these PDF tags. Separate several slugs with commas.', 'flipset' ); ?></p></td>
+							</tr>
+							<tr>
+								<td><code class="flipset-param-code">filter</code></td>
+								<td>
+									<span class="flipset-type-pill">Boolean</span>
+									<span class="flipset-default-pill">default: false</span>
+								</td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Show category buttons above the gallery so visitors can narrow it.', 'flipset' ); ?></p></td>
 							</tr>
 							<tr>
 								<td><code class="flipset-param-code">layout</code></td>

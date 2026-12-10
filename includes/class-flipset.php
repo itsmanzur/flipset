@@ -76,6 +76,13 @@ class Flipset {
 	public $library;
 
 	/**
+	 * PDF categories and tags.
+	 *
+	 * @var Flipset_Terms
+	 */
+	public $terms;
+
+	/**
 	 * Saved embeds.
 	 *
 	 * @var Flipset_Embeds
@@ -163,6 +170,7 @@ class Flipset {
 		$this->compat     = new Flipset_Compat();
 		$this->builders   = new Flipset_Builders();
 		$this->library    = new Flipset_Library();
+		$this->terms      = new Flipset_Terms();
 		$this->embeds     = new Flipset_Embeds();
 		$this->block      = new Flipset_Block();
 		$this->autoembed  = new Flipset_Autoembed();
@@ -185,6 +193,7 @@ class Flipset {
 		$this->a11y->init();
 		$this->compat->init();
 		$this->builders->init();
+		$this->terms->init();
 		$this->library->init();
 		$this->block->init();
 		$this->autoembed->init();
