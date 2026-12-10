@@ -82,7 +82,8 @@ jobs:
 
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }} / WP ${{ matrix.wp }})
-    runs-on: ubuntu-latest
+    # Pinned: the 26.04 image has no subversion and apt cannot find it.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
