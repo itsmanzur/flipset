@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "flipset/viewer",
 	"title": "Flipset Viewer",
-	"category": "media",
+	"category": "flipset",
 	"icon": "media-document",
 	"description": "Embed a PDF document with the Flipset viewer.",
 	"keywords": [ "pdf", "document", "viewer", "flipbook" ],

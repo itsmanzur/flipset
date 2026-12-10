@@ -26,6 +26,26 @@ class Flipset_Block {
 	 */
 	public function init() {
 		add_action( 'init', array( $this, 'register_block' ) );
+		add_filter( 'block_categories_all', array( $this, 'add_block_category' ) );
+	}
+
+	/**
+	 * Give the blocks their own "Flipset" group in the inserter, right after Media.
+	 *
+	 * @param array $categories Block categories.
+	 * @return array
+	 */
+	public function add_block_category( $categories ) {
+		$flipset  = array(
+			'slug'  => 'flipset',
+			'title' => 'Flipset',
+		);
+		$slugs    = wp_list_pluck( $categories, 'slug' );
+		$media_at = array_search( 'media', $slugs, true );
+		$position = false === $media_at ? count( $categories ) : $media_at + 1;
+
+		array_splice( $categories, $position, 0, array( $flipset ) );
+		return $categories;
 	}
 
 	/**

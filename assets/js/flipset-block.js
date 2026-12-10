@@ -28,6 +28,33 @@
 	var Button = components.Button;
 	var config = window.FlipsetBlock || {};
 
+	// Flipset's own block icons: violet with a coral accent, so they stand apart from core blocks.
+	function brandIcon( paths ) {
+		var children = paths.map( function ( path, index ) {
+			return el( 'path', { key: index, d: path[ 0 ], fill: path[ 1 ] } );
+		} );
+		return {
+			foreground: '#6d28d9',
+			src: el( 'svg', { viewBox: '0 0 24 24', width: 24, height: 24, xmlns: 'http://www.w3.org/2000/svg' }, children ),
+		};
+	}
+	var CORAL = '#f43f5e';
+
+	// A page with a folded corner, an open book, a pop-up window.
+	var viewerIcon = brandIcon( [
+		[ 'M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.8V9h5.2z' ],
+		[ 'M7 14h10v4H7z', CORAL ],
+	] );
+	var flipbookIcon = brandIcon( [
+		[ 'M2 5c3.5-1.4 6.6-1.1 9 .8v14.4c-2.4-1.600-5.500-1.800-9-.600z' ],
+		[ 'M22 5c-3.500-1.400-6.600-1.100-9 .800v14.400c2.400-1.600 5.500-1.800 9-.600z' ],
+		[ 'M16 4.300h3v7.2l-1.500-1.300-1.500 1.300z', CORAL ],
+	] );
+	var lightboxIcon = brandIcon( [
+		[ 'M4 4h8v2.500H5.500v12h12V12H20v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' ],
+		[ 'M14 3h7v7h-2.500V7.300l-6 6-1.800-1.800 6-6H14z', CORAL ],
+	] );
+
 	function heightToPx( value ) {
 		var n = parseInt( value, 10 );
 		return isNaN( n ) ? 600 : n;
@@ -156,7 +183,9 @@
 				}
 
 				pdfjs
-					.getDocument( { url: props.file, isEvalSupported: false } )
+					// The editor canvas is an iframe: fonts inside the PDF have to be loaded into that
+					// document, or its text is drawn as empty boxes.
+					.getDocument( { url: props.file, isEvalSupported: false, ownerDocument: canvas.ownerDocument } )
 					.promise.then( function ( pdf ) {
 						return Promise.all( [ pdf.getPage( 1 ), pdf.numPages > 1 ? pdf.getPage( 2 ) : null ] );
 					} )
@@ -209,6 +238,7 @@
 	}
 
 	registerBlockType( 'flipset/viewer', {
+		icon: viewerIcon,
 		edit: function ( props ) {
 			var blockProps = useBlockProps();
 			// The inserter hover preview renders the block in a preview mode; show a picture there.
@@ -582,7 +612,7 @@
 				name: 'viewer',
 				title: __( 'Flipset Viewer', 'flipset' ),
 				description: __( 'A PDF in the page, one page at a time.', 'flipset' ),
-				icon: 'media-document',
+				icon: viewerIcon,
 				isDefault: true,
 				attributes: {},
 				scope: [ 'inserter', 'block', 'transform' ],
@@ -594,7 +624,7 @@
 				name: 'flipbook',
 				title: __( 'Flipset Flipbook', 'flipset' ),
 				description: __( 'A PDF as a 3D book that turns its pages.', 'flipset' ),
-				icon: 'book-alt',
+				icon: flipbookIcon,
 				keywords: [ 'book', '3d', 'flip' ],
 				attributes: { view: 'flip' },
 				scope: [ 'inserter', 'block', 'transform' ],
@@ -606,7 +636,7 @@
 				name: 'lightbox-button',
 				title: __( 'Flipset Lightbox Button', 'flipset' ),
 				description: __( 'A button that opens the PDF in a pop-up.', 'flipset' ),
-				icon: 'external',
+				icon: lightboxIcon,
 				keywords: [ 'popup', 'modal', 'button' ],
 				attributes: { lightbox: 'button' },
 				scope: [ 'inserter', 'block', 'transform' ],

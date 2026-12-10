@@ -21,6 +21,25 @@
 	var MediaUploadCheck = blockEditor.MediaUploadCheck;
 	var ServerSideRender = serverSideRender;
 
+	// Flipset's own block icons: violet with a coral accent, so they stand apart from core blocks.
+	function brandIcon( paths ) {
+		var children = paths.map( function ( path, index ) {
+			return el( 'path', { key: index, d: path[ 0 ], fill: path[ 1 ] } );
+		} );
+		return {
+			foreground: '#6d28d9',
+			src: el( 'svg', { viewBox: '0 0 24 24', width: 24, height: 24, xmlns: 'http://www.w3.org/2000/svg' }, children ),
+		};
+	}
+	var CORAL = '#f43f5e';
+
+	var galleryIcon = brandIcon( [
+		[ 'M3 4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z' ],
+		[ 'M13 4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1z', CORAL ],
+		[ 'M3 14a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z' ],
+		[ 'M13 14a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1z' ],
+	] );
+
 	/**
 	 * "Only these PDFs": pick PDFs from the Media Library. An empty list means every PDF
 	 * that is not hidden in My PDFs.
@@ -173,6 +192,7 @@
 	}
 
 	registerBlockType( 'flipset/library', {
+		icon: galleryIcon,
 		edit: function ( props ) {
 			var blockProps = useBlockProps();
 			// The inserter hover preview renders the block in a preview mode; show a picture there.

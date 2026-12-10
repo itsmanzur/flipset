@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "flipset/library",
 	"title": "Flipset Gallery",
-	"category": "media",
+	"category": "flipset",
 	"icon": "grid-view",
 	"description": "A searchable grid of your PDFs, from the Media Library.",
 	"keywords": [ "pdf", "library", "gallery", "documents" ],
