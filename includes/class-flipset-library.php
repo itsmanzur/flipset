@@ -56,12 +56,12 @@ class Flipset_Library {
 	}
 
 	/**
-	 * AJAX: the library as the shortcode would print it, for the live preview on the Embed a PDF screen.
+	 * AJAX: the library as the shortcode would print it, for the live preview on the Document Gallery screen.
 	 */
 	public function ajax_preview() {
 		check_ajax_referer( 'flipset_admin', 'nonce' );
 
-		if ( ! current_user_can( 'upload_files' ) ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Forbidden.', 'flipset' ) ), 403 );
 		}
 
