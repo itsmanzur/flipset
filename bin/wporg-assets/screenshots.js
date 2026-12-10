@@ -15,6 +15,8 @@ const cookies = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', 'cookies.
 const pages = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', 'pages.json'), 'utf8'));
 const W = 1280;
 const H = 800;
+// A viewer has really drawn its page: a canvas is there and the loading outline is gone.
+const DRAWN = `document.querySelectorAll('.flipset-viewer canvas').length>0&&!/Loading document/.test(document.body.innerText)`;
 
 const steps = {
 	// Generate thumbnails, text index and the tagged-PDF flag in the browser, like a real visit would.
@@ -32,7 +34,7 @@ const steps = {
 	// 1. Front-end viewer, compact toolbar.
 	async 1(b) {
 		await b.viewport(W, H);
-		await b.goto(SITE + '/?page_id=' + pages.view, { until: `document.querySelectorAll('.flipset-viewer canvas').length>0`, wait: 2500 });
+		await b.goto(SITE + '/?page_id=' + pages.view, { until: DRAWN, wait: 2500 });
 		await b.eval(`window.scrollTo(0, document.querySelector('.flipset-wrap').getBoundingClientRect().top + scrollY - 120)`);
 		await sleep(600);
 		await b.shot(path.join(out, 'screenshot-1.png'));
@@ -43,7 +45,7 @@ const steps = {
 		await b.viewport(W, H);
 		// The single-threaded dev server can drop a request while the page loads; retry if the viewer shows an error.
 		for (let i = 0; i < 4; i++) {
-			await b.goto(SITE + '/?page_id=' + pages.flip, { until: `document.querySelectorAll('.flipset-viewer canvas').length>0`, wait: 4000 });
+			await b.goto(SITE + '/?page_id=' + pages.flip, { until: DRAWN, wait: 4000 });
 			await b.eval(`window.scrollTo(0, document.querySelector('.flipset-wrap').getBoundingClientRect().top + scrollY - 140)`);
 			await sleep(800);
 			if (!(await b.eval(`!!document.querySelector('.flipset-error')`))) { break; }
@@ -62,7 +64,7 @@ const steps = {
 	// 4. Shortcode Builder with live preview.
 	async 4(b) {
 		await b.viewport(W, H + 120);
-		await b.goto(SITE + '/wp-admin/admin.php?page=flipset-shortcode-builder', { wait: 4000 });
+		await b.goto(SITE + '/wp-admin/admin.php?page=flipset-shortcode-builder', { until: DRAWN, wait: 3000 });
 		await b.shot(path.join(out, 'screenshot-4.png'));
 	},
 
@@ -90,7 +92,7 @@ const steps = {
 	async 7(b) {
 		await b.viewport(W, H + 60);
 		await b.goto(SITE + '/wp-admin/post-new.php?post_type=page', { wait: 6000, until: `window.wp&&wp.data&&wp.data.select('core/block-editor')` });
-		await b.eval(`(function(){try{var d=document.querySelector('.editor-start-page-options__modal button[aria-label="Close"], .components-modal__header button[aria-label="Close"]');if(d){d.click();}wp.data.dispatch('core/preferences').set('core/edit-post','welcomeGuide',false);wp.data.dispatch('core/preferences').set('core/edit-post','fullscreenMode',false);}catch(e){}})()`);
+		await b.eval(`(function(){try{var d=document.querySelector('.editor-start-page-options__modal button[aria-label="Close"], .components-modal__header button[aria-label="Close"]');if(d){d.click();}wp.data.dispatch('core/preferences').set('core/edit-post','welcomeGuide',false);wp.data.dispatch('core/preferences').set('core/edit-post','fullscreenMode',false);wp.data.dispatch('core/preferences').set('core','fixedToolbar',true);}catch(e){}})()`);
 		await sleep(1500);
 		await b.eval(`(function(){
 			var cat = ${JSON.stringify(pages.catUrl)};
@@ -108,7 +110,7 @@ const steps = {
 
 	// 8. Front-end library grid.
 	async 8(b) {
-		await b.viewport(W, 935);
+		await b.viewport(W, 1020);
 		await b.goto(SITE + '/?page_id=' + pages.lib, { until: `document.querySelectorAll('.flipset-library-item').length>0`, wait: 2000 });
 		await b.eval(`window.scrollTo(0, document.querySelector('.flipset-library').getBoundingClientRect().top + scrollY - 200)`);
 		await sleep(600);

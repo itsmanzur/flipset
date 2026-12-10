@@ -16,7 +16,7 @@ const BROWSERS = [
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function launch(port = 9333) {
-	const exe = BROWSERS.find((p) => fs.existsSync(p));
+	const exe = process.env.BROWSER_PATH || BROWSERS.find((p) => fs.existsSync(p));
 	if (!exe) { throw new Error('No Edge/Chrome found'); }
 	const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'flipset-cdp-'));
 	const proc = spawn(exe, [
