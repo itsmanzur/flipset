@@ -310,6 +310,17 @@
 								setAttributes( { order: value } );
 							},
 						} ),
+						el( SelectControl, {
+							label: __( 'More documents', 'flipset' ),
+							value: 'load_more' === attributes.pagination ? 'load_more' : 'numbers',
+							options: [
+								{ label: __( 'Page numbers', 'flipset' ), value: 'numbers' },
+								{ label: __( '"Load more" button', 'flipset' ), value: 'load_more' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { pagination: value } );
+							},
+						} ),
 						el( ToggleControl, {
 							label: __( 'Show search', 'flipset' ),
 							checked: false !== attributes.search,

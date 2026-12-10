@@ -522,6 +522,45 @@
 	font-weight: 600;
 }
 
+/* Load more */
+.flipset-library .flipset-library-more {
+	margin-block-start: var(--flipset-space-3);
+	text-align: center;
+}
+
+.flipset-library .flipset-library-more:empty {
+	display: none;
+}
+
+.flipset-library .flipset-library-more-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--flipset-target);
+	padding-inline: 24px;
+	border: 1px solid var(--flipset-accent, #2271b1);
+	border-radius: 8px;
+	background: var(--flipset-accent, #2271b1);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.flipset-library .flipset-library-more-btn:hover {
+	filter: brightness(0.92);
+	color: #fff;
+}
+
+.flipset-library .flipset-library-more-btn:focus-visible {
+	outline: 3px solid var(--flipset-accent, #2271b1);
+	outline-offset: 2px;
+}
+
+.flipset-library .flipset-library-more-btn[aria-disabled="true"] {
+	opacity: 0.6;
+	cursor: progress;
+}
+
 /* Pagination */
 .flipset-library .flipset-library-pager {
 	margin-block-start: var(--flipset-space-3);

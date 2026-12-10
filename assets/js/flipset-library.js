@@ -222,27 +222,141 @@
 		}, 60 );
 	}
 
-	function fetchLibrary( library, targetUrl, focus ) {
-		library.classList.add( 'is-loading' );
-		library.setAttribute( 'aria-busy', 'true' );
-		window
-			.fetch( targetUrl, {
+	// Where the page is now, ignoring the #hash, so that going back can be told from a hash change.
+	function currentAddress() {
+		return window.location.pathname + window.location.search;
+	}
+	var address = currentAddress();
+	var pushed = false;
+
+	function fetchDocument( url ) {
+		return window
+			.fetch( url, {
 				headers: { 'X-Requested-With': 'XMLHttpRequest' },
 			} )
 			.then( function ( res ) {
 				return res.text();
 			} )
 			.then( function ( html ) {
-				var parser = new window.DOMParser();
-				var doc = parser.parseFromString( html, 'text/html' );
+				return new window.DOMParser().parseFromString( html, 'text/html' );
+			} );
+	}
+
+	// Documents of another page are numbered from 1 again, so their ids would repeat ours.
+	function renameIds( node, suffix ) {
+		var renamed = {};
+		Array.prototype.forEach.call( node.querySelectorAll( '[id]' ), function ( el ) {
+			renamed[ el.id ] = el.id + suffix;
+			el.id = renamed[ el.id ];
+		} );
+		[ 'aria-controls', 'aria-labelledby', 'aria-describedby', 'aria-owns', 'for', 'href', 'data-target' ].forEach( function ( name ) {
+			Array.prototype.forEach.call( node.querySelectorAll( '[' + name + ']' ), function ( el ) {
+				var value = el.getAttribute( name );
+				if ( 'href' === name ) {
+					if ( '#' === value.charAt( 0 ) && renamed[ value.slice( 1 ) ] ) {
+						el.setAttribute( name, '#' + renamed[ value.slice( 1 ) ] );
+					}
+					return;
+				}
+				el.setAttribute( name, value.split( ' ' ).map( function ( id ) {
+					return renamed[ id ] || id;
+				} ).join( ' ' ) );
+			} );
+		} );
+	}
+
+	var batch = 0;
+
+	// "Load more": add the next page's documents below the ones already there. The address stays,
+	// so Back leaves the page as it did before the button was pressed.
+	function loadMore( library, link ) {
+		if ( link.getAttribute( 'aria-disabled' ) ) {
+			return;
+		}
+		link.setAttribute( 'aria-disabled', 'true' );
+		library.setAttribute( 'aria-busy', 'true' );
+		fetchDocument( link.href )
+			.then( function ( doc ) {
+				var fresh = doc.getElementById( library.id );
+				var grid = $( '.flipset-library-grid', library );
+				var items = fresh ? fresh.querySelectorAll( '.flipset-library-item' ) : [];
+				var oldMore = $( '.flipset-library-more', library );
+				if ( ! grid || ! items.length || ! oldMore ) {
+					window.location.href = link.href;
+					return;
+				}
+
+				var first = null;
+				batch += 1;
+				Array.prototype.forEach.call( items, function ( item ) {
+					var node = document.importNode( item, true );
+					renameIds( node, '-more' + batch );
+					grid.appendChild( node );
+					var card = $( '.flipset-library-card', node );
+					if ( card ) {
+						card.addEventListener( 'click', onCardClick );
+						first = first || card;
+					}
+				} );
+
+				var message = '';
+				var freshMore = $( '.flipset-library-more', fresh );
+				if ( freshMore ) {
+					message = freshMore.getAttribute( 'data-loaded' ) || '';
+					var more = document.importNode( freshMore, true );
+					oldMore.parentNode.replaceChild( more, oldMore );
+					bindMore( library );
+				} else {
+					oldMore.parentNode.removeChild( oldMore );
+				}
+
+				// Keyboard and screen reader users carry on from the first new document.
+				if ( first ) {
+					first.focus();
+				}
+				var status = $( '.flipset-library-status', library );
+				if ( status ) {
+					status.textContent = message;
+				}
+				library.removeAttribute( 'aria-busy' );
+			} )
+			.catch( function () {
+				window.location.href = link.href;
+			} );
+	}
+
+	function bindMore( library ) {
+		var link = $( '.flipset-library-more-btn', library );
+		if ( ! link ) {
+			return;
+		}
+		link.addEventListener( 'click', function ( e ) {
+			if ( e.ctrlKey || e.metaKey || e.shiftKey ) {
+				return;
+			}
+			e.preventDefault();
+			loadMore( library, link );
+		} );
+	}
+
+	// restoring: the visitor went back or forward, so the address is right already and focus stays.
+	function fetchLibrary( library, targetUrl, focus, restoring ) {
+		library.classList.add( 'is-loading' );
+		library.setAttribute( 'aria-busy', 'true' );
+		fetchDocument( targetUrl )
+			.then( function ( doc ) {
 				var id = library.id;
 				var newLibrary = id ? doc.getElementById( id ) : doc.querySelector( '.flipset-library' );
 				if ( newLibrary ) {
 					replaceContent( library, newLibrary );
 					bindLibrary( library );
-					focusAfterLoad( library, focus );
-					if ( window.history && window.history.pushState ) {
-						window.history.pushState( null, '', targetUrl );
+					if ( ! restoring ) {
+						focusAfterLoad( library, focus );
+						if ( window.history && window.history.pushState ) {
+							window.history.pushState( null, '', targetUrl );
+							address = currentAddress();
+							pushed = true;
+						}
 					}
 				} else {
 					window.location.href = targetUrl;
@@ -307,6 +421,8 @@
 			} );
 		} );
 
+		bindMore( library );
+
 		// Search form (search on) or the sort-only form (search off): both submit the same way.
 		var form = library.querySelector( '.flipset-library-search, .flipset-library-sort' );
 		if ( form ) {
@@ -338,6 +454,18 @@
 	function init() {
 		Array.prototype.forEach.call( document.querySelectorAll( '.flipset-library' ), bindLibrary );
 	}
+
+	// Paging, searching and filtering change the address without reloading, so Back and Forward
+	// have to bring the matching documents with them.
+	window.addEventListener( 'popstate', function () {
+		if ( ! pushed || currentAddress() === address ) {
+			return;
+		}
+		address = currentAddress();
+		Array.prototype.forEach.call( document.querySelectorAll( '.flipset-library' ), function ( library ) {
+			fetchLibrary( library, window.location.href, false, true );
+		} );
+	} );
 
 	window.FlipsetLibrary = { init: init, bind: bindLibrary };
 

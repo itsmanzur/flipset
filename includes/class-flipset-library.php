@@ -66,7 +66,7 @@ class Flipset_Library {
 		}
 
 		$atts = array();
-		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height', 'category', 'tag', 'filter' ) as $key ) {
+		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height', 'category', 'tag', 'filter', 'pagination' ) as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
 				$value = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized on the next line.
 				// sanitize_text_field() would strip the %xx of a non-Latin term slug.
@@ -303,7 +303,7 @@ class Flipset_Library {
 	/**
 	 * [flipset_library columns="3" per_page="12" orderby="date" order="DESC" search="true"
 	 * sort_control="false" layout="grid" layout_toggle="false" ids="" exclude="" category="" tag=""
-	 * filter="false" view="" theme="" height=""]
+	 * filter="false" pagination="numbers" view="" theme="" height=""]
 	 *
 	 * @param array $atts Shortcode attributes.
 	 * @return string
@@ -324,6 +324,7 @@ class Flipset_Library {
 				'category'      => '',
 				'tag'           => '',
 				'filter'        => 'false',
+				'pagination'    => 'numbers',
 				'view'          => '',
 				'theme'         => '',
 				'height'        => '',
@@ -341,6 +342,7 @@ class Flipset_Library {
 		$layout    = $this->sanitize_layout( $atts['layout'] ?? 'grid' );
 		$toggle_on = $this->att_flag( $atts['layout_toggle'] ?? 'false', false );
 		$open_atts = $this->open_atts( $atts );
+		$load_more = is_scalar( $atts['pagination'] ) && 'load_more' === strtolower( trim( (string) $atts['pagination'] ) );
 
 		$uid         = ++self::$instance_n;
 		$instance_id = 'flipset-library-' . $uid;
@@ -409,7 +411,7 @@ class Flipset_Library {
 			)
 		);
 
-		$head  = ( $sort_on || $filter_terms ) ? $this->render_status( (int) $query->found_posts, $sort_key ) : '';
+		$head  = ( $sort_on || $filter_terms || $load_more ) ? $this->render_status( (int) $query->found_posts, $sort_key ) : '';
 		$head .= $this->render_controls( $search_on, $search, $search_var, $query_var, $sort, $toggle_on, $layout );
 		$head .= $this->render_filters( $filter_terms, $chosen, $filter_var, $query_var );
 
@@ -445,7 +447,12 @@ class Flipset_Library {
 					<?php echo wp_kses( $this->render_item( $attachment, $open_atts ), Flipset_Viewer::allowed_html() ); ?>
 				<?php endforeach; ?>
 			</ul>
-			<?php echo wp_kses( $this->render_pagination( $query, $paged, $query_var, $search_var, $search ), Flipset_Viewer::allowed_html() ); ?>
+				<?php
+				$pager = $load_more
+					? $this->render_load_more( $query, $paged, $query_var, $search_var, $search )
+					: $this->render_pagination( $query, $paged, $query_var, $search_var, $search );
+				echo wp_kses( $pager, Flipset_Viewer::allowed_html() );
+				?>
 		</div>
 		<?php
 		wp_reset_postdata();
@@ -743,6 +750,36 @@ class Flipset_Library {
 		}
 
 		return '<nav class="flipset-library-pager" aria-label="' . esc_attr__( 'Document library pages', 'flipset' ) . '">' . wp_kses_post( $links ) . '</nav>';
+	}
+
+	/**
+	 * The "Load more" button, an alternative to page numbers. It is a plain link to the next page,
+	 * so it works without JavaScript; flipset-library.js adds that page's documents below instead.
+	 * On the last page only the wrapper is printed, so the script can read its message.
+	 *
+	 * @param WP_Query $query      The library query.
+	 * @param int      $paged      Current page number.
+	 * @param string   $query_var  Query var holding the page number.
+	 * @param string   $search_var Query var holding the search term.
+	 * @param string   $search     Current search term.
+	 * @return string HTML, or an empty string when there is a single page.
+	 */
+	private function render_load_more( $query, $paged, $query_var, $search_var, $search ) {
+		if ( (int) $query->max_num_pages < 2 ) {
+			return '';
+		}
+
+		/* translators: %s: number of documents just added to the list. */
+		$message = sprintf( _n( '%s more document loaded.', '%s more documents loaded.', (int) $query->post_count, 'flipset' ), number_format_i18n( (int) $query->post_count ) );
+		$html    = '<div class="flipset-library-more" data-loaded="' . esc_attr( $message ) . '">';
+		if ( $paged < (int) $query->max_num_pages ) {
+			$args = array( $query_var => $paged + 1 );
+			if ( '' !== $search ) {
+				$args[ $search_var ] = rawurlencode( $search );
+			}
+			$html .= '<a class="flipset-library-more-btn" href="' . esc_url( add_query_arg( $args ) ) . '">' . esc_html__( 'Load more', 'flipset' ) . '</a>';
+		}
+		return $html . '</div>';
 	}
 
 	/**

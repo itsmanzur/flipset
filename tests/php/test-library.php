@@ -539,4 +539,45 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->assertSame( array( 'reports', 'annual-reports' ), Flipset_Terms::parse_slugs( ' reports , Annual Reports,,reports' ) );
 		$this->assertSame( array(), Flipset_Terms::parse_slugs( null ) );
 	}
+
+	public function test_page_numbers_are_the_default() {
+		$this->create_pdf_attachment( 'One' );
+		$this->create_pdf_attachment( 'Two' );
+		$html = Flipset::instance()->library->render_shortcode( array( 'per_page' => '1' ) );
+		$this->assertStringContainsString( 'flipset-library-pager', $html );
+		$this->assertStringNotContainsString( 'flipset-library-more', $html );
+	}
+
+	public function test_load_more_links_to_the_next_page() {
+		$this->create_pdf_attachment( 'One' );
+		$this->create_pdf_attachment( 'Two' );
+		$next = $this->next_library_uid();
+		$html = Flipset::instance()->library->render_shortcode(
+			array(
+				'per_page'   => '1',
+				'pagination' => 'load_more',
+			)
+		);
+		$this->assertStringNotContainsString( 'flipset-library-pager', $html );
+		$this->assertElement( '//a[@class="flipset-library-more-btn" and contains(@href,"flipset_page_' . $next . '=2")]', $html );
+		$this->assertStringContainsString( 'flipset-library-status', $html );
+	}
+
+	public function test_load_more_button_is_gone_on_the_last_page() {
+		$this->create_pdf_attachment( 'One' );
+		$this->create_pdf_attachment( 'Two' );
+		$next = $this->next_library_uid();
+
+		$_GET[ 'flipset_page_' . $next ] = '2';
+		$html = Flipset::instance()->library->render_shortcode(
+			array(
+				'per_page'   => '1',
+				'pagination' => 'load_more',
+			)
+		);
+		unset( $_GET[ 'flipset_page_' . $next ] );
+
+		$this->assertElement( '//div[@class="flipset-library-more" and @data-loaded="1 more document loaded."]', $html );
+		$this->assertStringNotContainsString( 'flipset-library-more-btn', $html );
+	}
 }

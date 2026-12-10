@@ -2870,6 +2870,13 @@ class Flipset_Admin {
 									<input type="number" id="flipset-gallery-per-page" min="1" max="48" value="12" data-gallery-att="per_page" data-default="12" />
 								</div>
 								<div class="fa-gallery__row">
+									<label class="fa-gallery__label" for="flipset-gallery-pagination"><?php esc_html_e( 'More PDFs', 'flipset' ); ?></label>
+									<select id="flipset-gallery-pagination" data-gallery-att="pagination" data-default="numbers">
+										<option value="numbers"><?php esc_html_e( 'Page numbers', 'flipset' ); ?></option>
+										<option value="load_more"><?php esc_html_e( '"Load more" button', 'flipset' ); ?></option>
+									</select>
+								</div>
+								<div class="fa-gallery__row">
 									<label class="fa-gallery__label" for="flipset-gallery-orderby"><?php esc_html_e( 'Sort by', 'flipset' ); ?></label>
 									<select id="flipset-gallery-orderby" data-gallery-att="orderby" data-default="date">
 										<option value="date"><?php esc_html_e( 'Date added', 'flipset' ); ?></option>
@@ -3991,6 +3998,14 @@ class Flipset_Admin {
 									<span class="flipset-default-pill">default: false</span>
 								</td>
 								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Show a sort menu (Newest, Oldest, Title A to Z, Title Z to A) that re-sorts the gallery in place and keeps the current search.', 'flipset' ); ?></p></td>
+							</tr>
+							<tr>
+								<td><code class="flipset-param-code">pagination</code></td>
+								<td>
+									<span class="flipset-type-pill">numbers | load_more</span>
+									<span class="flipset-default-pill">default: "numbers"</span>
+								</td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'How visitors reach more documents: page numbers, or a "Load more" button that adds them below.', 'flipset' ); ?></p></td>
 							</tr>
 							<tr>
 								<td><code class="flipset-param-code">category</code></td>
