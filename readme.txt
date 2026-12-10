@@ -2,9 +2,9 @@
 Contributors: itsmanzur
 Tags: pdf, pdf viewer, pdf embed, flipbook, document library
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,7 +165,7 @@ Add `[flipset file="https://example.com/document.pdf"]` to a post or page, inser
 * `view` – `page` (default), `scroll`, `spread` or `flip` (3D flipbook).
 * `page` – start page (default `1`). `title` – caption for the viewer, also used as its accessible name.
 * `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
-* `ratio` – a fixed shape such as `16:9`, `4:3` or `3:4` in place of `height`. `max_height` – the tallest the viewer may get, for example `80vh`. The viewer never gets shorter than 280px.
+* `ratio` – a fixed shape such as `16:9`, `4:3` or `3:4` in place of `height`, or `auto` to make the viewer as tall as the open pages. `max_height` – the tallest the viewer may get, for example `80vh`. The viewer never gets shorter than 280px.
 * `align` – `wide` or `full`, where your theme supports wide layouts. `sticky="true"` keeps the toolbar on screen while the page scrolls past a tall viewer.
 * `theme` – `light`, `dark`, `sepia`, `contrast` (white on black with yellow highlights), or `auto`, which shows the dark theme to visitors whose device asks for dark. Leave out to use the site setting.
 * `accent` – an accent colour for this viewer only, for example `accent="#b32d2e"`.
@@ -209,7 +209,7 @@ No. Rendering happens in the visitor's browser with the PDF.js library bundled i
 
 = How do I use the 3D flipbook? =
 
-Use `[flipset file="https://example.com/document.pdf" view="flip"]`, choose "3D FlipBook" in the View setting of the Flipset Viewer block, or switch the view from the More tools menu in the toolbar. On narrow screens (under 640 px) it shows a single page.
+Use `[flipset file="https://example.com/document.pdf" view="flip"]`, choose "3D flip book" under "How should it open?" in the Flipset Viewer block, or switch the view from the More tools menu in the toolbar. On narrow screens (under 640 px) it shows a single page.
 
 = Which keyboard shortcuts does the viewer have? =
 
@@ -217,7 +217,7 @@ Click the viewer (or Tab to it) and press `?` to see the list, or choose "Shortc
 
 = Can I make a PDF flipbook in WordPress? =
 
-Yes, in the free plugin. Add `view="flip"` to the shortcode, or choose "3D FlipBook" in the block's View setting. You get a page curl, a page-turn sound made in the browser and touch swipe. Narrow screens (under 640 px) show a single page.
+Yes, in the free plugin. Add `view="flip"` to the shortcode, or choose "3D flip book" under "How should it open?" in the block. You get a page curl, a page-turn sound made in the browser and touch swipe. Narrow screens (under 640 px) show a single page.
 
 = Does Flipset work with Elementor, Divi and Beaver Builder? =
 
@@ -366,6 +366,18 @@ Flipset is developed and maintained by itsmanzur.
 
 == Changelog ==
 
+= 1.3.1 =
+* New: Document Gallery is its own screen, in three steps: choose which PDFs, choose how it looks, then check a live preview and make a page or copy the shortcode. In My PDFs you can also tick PDFs and make a gallery from them.
+* New: choose how a gallery document opens (one page, two pages, 3D flip book or scroll), its reader colours and its height, with `view`, `theme` and `height` on `[flipset_library]`, in the block and in the Elementor, Divi and Beaver Builder widgets.
+* New: the Elementor, Divi and Beaver Builder gallery widgets can list only the PDFs you pick, or leave some out.
+* New: a "Fit to the book" shape (`ratio="auto"`) makes the viewer as tall as the open pages, so a wide PDF has no empty space above and below.
+* New: the blocks have their own Flipset group and coloured icons in the editor, show a picture when you point at them in the block list, and support margin, padding and an HTML anchor.
+* Improved: plainer wording on the admin screens and in the block settings. The menus are now Embed a PDF, Document Gallery and My PDFs, and the Flipset Library block is now called Flipset Gallery. Shortcodes, block names and page addresses are unchanged.
+* Improved: the editor preview follows the Shape, Height and View you choose, and shows two pages for the flip book and two-page views.
+* Fixed: with more than one viewer on a page, a later viewer could end up inside the first one, and the keyboard shortcuts and Share windows were missing.
+* Fixed: in the editor preview, text in some PDFs (for example Bengali) showed as empty boxes.
+* Fixed: on themes with a 640px content column, the flip book and two-page views showed a single page, even on a large screen.
+
 = 1.3.0 =
 * New: lightbox mode. `lightbox="button"`, `lightbox="cover"` or `lightbox="link"` (also in the block) opens the book in a full-screen dialog on click. The viewer's scripts load on the first click.
 * New: open the PDF links you already have in a lightbox. Switch it on under Flipset → Settings and choose the links by CSS selector or domain, or mark them `class="flipset-pdf-link"`. Ctrl-click and visitors without JavaScript still get the PDF.
@@ -460,6 +472,9 @@ Flipset is developed and maintained by itsmanzur.
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Fixes pages with more than one viewer. Adds a Document Gallery screen, gallery view settings, a "Fit to the book" shape and plainer wording. No settings change needed.
 
 = 1.3.0 =
 Lightbox, right-to-left books, auto-flip, page slider, new themes and a bottom toolbar on phones. Visitors who picked a reading theme need to pick it once more.

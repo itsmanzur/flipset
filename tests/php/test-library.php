@@ -147,7 +147,7 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->create_pdf_attachment( 'Plain' );
 		$html = Flipset::instance()->library->render_shortcode( array( 'sort_control' => 'true' ) );
 		$this->assertMatchesRegularExpression( '/<label[^>]*for="flipset_sort_\d+"[^>]*>Sort documents<\/label>/', $html );
-		$this->assertMatchesRegularExpression( '/<select id="flipset_sort_\d+" name="flipset_sort_\d+"/', $html );
+		$this->assertElement( '//select[starts-with(@id,"flipset_sort_") and starts-with(@name,"flipset_sort_")]', $html );
 		foreach ( array( 'Newest', 'Oldest', 'Title A–Z', 'Title Z–A' ) as $label ) {
 			$this->assertStringContainsString( '>' . $label . '</option>', $html );
 		}
@@ -204,7 +204,7 @@ class Test_Flipset_Library extends Flipset_TestCase {
 			);
 			unset( $_GET[ $var ] );
 			$this->assertSame( $order, $this->card_order( $html ), $sort );
-			$this->assertMatchesRegularExpression( '/<option value="' . preg_quote( $sort, '/' ) . '" selected="selected">/', $html, $sort );
+			$this->assertElement( '//option[@value="' . $sort . '" and @selected]', $html );
 		}
 	}
 
@@ -263,13 +263,13 @@ class Test_Flipset_Library extends Flipset_TestCase {
 			)
 		);
 		$this->assertStringContainsString( 'flipset-library is-layout-list', $html );
-		$this->assertMatchesRegularExpression( '/data-layout="list" aria-pressed="true"/', $html );
-		$this->assertMatchesRegularExpression( '/data-layout="grid" aria-pressed="false"/', $html );
+		$this->assertElement( '//*[@data-layout="list" and @aria-pressed="true"]', $html );
+		$this->assertElement( '//*[@data-layout="grid" and @aria-pressed="false"]', $html );
 		$this->assertStringContainsString( 'aria-label="Layout"', $html );
 
 		$grid = Flipset::instance()->library->render_shortcode( array( 'layout_toggle' => 'true' ) );
 		$this->assertStringNotContainsString( 'is-layout-list', $grid );
-		$this->assertMatchesRegularExpression( '/data-layout="grid" aria-pressed="true"/', $grid );
+		$this->assertElement( '//*[@data-layout="grid" and @aria-pressed="true"]', $grid );
 	}
 
 	public function test_page_count_label_is_singular_plural_or_missing() {
@@ -303,7 +303,7 @@ class Test_Flipset_Library extends Flipset_TestCase {
 	public function test_allowed_html_keeps_select_and_option() {
 		$html = wp_kses( '<select name="x"><option value="a" selected="selected">A</option></select>', Flipset_Viewer::allowed_html() );
 		$this->assertStringContainsString( '<select name="x">', $html );
-		$this->assertStringContainsString( '<option value="a" selected="selected">A</option>', $html );
+		$this->assertElement( '//select[@name="x"]/option[@value="a" and @selected and text()="A"]', $html );
 	}
 
 	public function test_hidden_pdf_is_left_out_of_full_library() {

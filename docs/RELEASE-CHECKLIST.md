@@ -1,11 +1,11 @@
-# Flipset 1.3.0 — manual release checklist
+# Flipset 1.3.1 — manual release checklist
 
 CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
 
 ## Version
 
-- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 1.3.0.
-- [ ] `readme.txt` has a `= 1.3.0 =` changelog entry and upgrade notice.
+- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 1.3.1.
+- [ ] `readme.txt` has a `= 1.3.1 =` changelog entry and upgrade notice.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
 
@@ -17,24 +17,31 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 ## Fresh install
 
 - [ ] Upload `flipset.zip` via Plugins → Add New → Upload and activate. The Welcome screen opens once.
-- [ ] One top-level **Flipset** menu: Dashboard, Shortcode Builder, Docs & Features, Settings, Welcome.
+- [ ] One top-level **Flipset** menu: Dashboard, Embed a PDF, Document Gallery, My PDFs, Settings, Welcome.
 - [ ] Upload a PDF, click **Embed**, paste the shortcode into a page. It renders on the front end.
 - [ ] No "Powered by Flipset" link under any viewer unless Settings → Credit link is ticked.
 
-## Upgrade from 1.2.0
+## Upgrade from 1.3.0
 
-- [ ] On a site with 1.2.0, saved embeds and settings, upload the 1.3.0 zip and choose **Replace current with uploaded**.
+- [ ] On a site with 1.3.0, saved embeds and settings, upload the 1.3.1 zip and choose **Replace current with uploaded**.
 - [ ] Settings, saved embeds, hidden-from-library flags and pages look as before.
 - [ ] No redirect to the Welcome screen and nothing new in `debug.log`.
-- [ ] No review question on the first day.
+- [ ] Pages with Flipset blocks open in the editor without a "block contains unexpected content" message.
 
 ## Embed flow (wp-admin)
 
-- [ ] Shortcode Builder: **Save Embed & Get Shortcode**, use `[flipset id="N"]`. Edit the embed; the front end updates. **Duplicate** and **Delete** work.
+- [ ] Embed a PDF: **Save this embed**, use `[flipset id="N"]`. Edit the embed; the front end updates. **Duplicate** and **Delete** work.
 - [ ] Block editor: insert **Flipset Viewer**, pick a PDF, preview shows page 1. Insert it with a saved embed.
 - [ ] A core File block with a PDF turns into Flipset Viewer from the block switcher. The Viewer, Flipbook and Lightbox Button variations insert.
 
-## New in 1.3.0 (front end)
+## New in 1.3.1
+
+- [ ] **Two or more viewers** on one page: each stands on its own; `?` opens the shortcuts and Share opens its window.
+- [ ] **Fit to the book** with a wide and a tall PDF, in page, spread and flip views, on a computer and a phone.
+- [ ] **Editor**: the blocks are under **Flipset** with coloured icons; the preview follows Shape, Height and View; a Bengali PDF shows its text.
+- [ ] **Document Gallery**: pick PDFs, set how they open, make the draft page and check it on the front end. The same settings work in an Elementor, Divi or Beaver Builder widget.
+
+## Viewer checks (from 1.3.0)
 
 - [ ] **Real phone** (iOS Safari and Android Chrome): toolbar at the bottom, hides while reading, a tap brings it back; pinch, double-tap, drag and swipe; page slider with a finger.
 - [ ] **Lightbox**: button, cover and link. Esc, close button and backdrop close it; the page behind does not scroll.
@@ -60,7 +67,7 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 
 ## Languages
 
-- [ ] Site Language = **বাংলা**: note which new 1.3.0 strings are still English until translate.wordpress.org has them.
+- [ ] Site Language = **বাংলা**: note which new 1.3.1 strings are still English until translate.wordpress.org has them.
 
 ## Uninstall (disposable site)
 
@@ -70,10 +77,10 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 
 - [ ] Plugin Check on the uploaded zip shows 0 errors.
 - [ ] `readme.txt` passes the WordPress.org readme validator.
-- [ ] SVN: `trunk/` matches the zip, `tags/1.3.0/` copied from it.
+- [ ] SVN: `trunk/` matches the zip, `tags/1.3.1/` copied from it.
 - [ ] SVN `assets/` matches `.wordpress-org/`, including `blueprints/blueprint.json`. Live Preview opens the demo.
-- [ ] The plugin page shows 1.3.0 and an update appears on a 1.2.0 site.
-- [ ] `git tag 1.3.0` on the released commit and push the tag.
+- [ ] The plugin page shows 1.3.1 and an update appears on a 1.3.0 site.
+- [ ] `git tag 1.3.1` on the released commit and push the tag.
 
 ## What Print should produce
 

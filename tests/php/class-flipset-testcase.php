@@ -46,4 +46,22 @@ abstract class Flipset_TestCase extends WP_UnitTestCase {
 		$this->assertNotWPError( $id );
 		return (int) $id;
 	}
+
+	/**
+	 * Assert that an element is in the markup. wp_kses() re-orders attributes from
+	 * WordPress 7.2, so tests must not depend on the order they are printed in.
+	 *
+	 * @param string $xpath XPath of the element.
+	 * @param string $html  Rendered markup.
+	 */
+	protected function assertElement( $xpath, $html ) {
+		$dom      = new DOMDocument();
+		$previous = libxml_use_internal_errors( true );
+		$dom->loadHTML( '<?xml encoding="utf-8"?><body>' . $html . '</body>' );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $previous );
+
+		$found = ( new DOMXPath( $dom ) )->query( $xpath );
+		$this->assertGreaterThan( 0, $found->length, 'Not found: ' . $xpath );
+	}
 }

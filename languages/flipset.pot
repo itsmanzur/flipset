@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library 1.3.0\n"
+"Project-Id-Version: Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flipset\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T03:48:16+00:00\n"
+"POT-Creation-Date: 2026-12-10T01:18:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flipset\n"
@@ -26,7 +26,6 @@ msgstr ""
 
 #. Description of the plugin
 #: flipset.php
-#: includes/class-flipset-welcome.php:335
 msgid "Embed PDFs with a fast PDF viewer, 3D flipbook and document library. Searchable PDF text, accessible, no CDN. Works with Gutenberg, Elementor, Divi."
 msgstr ""
 
@@ -43,7 +42,7 @@ msgstr ""
 #: includes/builders/class-flipset-beaver-library.php:23
 #: includes/builders/class-flipset-divi-library.php:45
 #: includes/builders/class-flipset-elementor-library.php:32
-msgid "Flipset Library"
+msgid "Flipset Gallery"
 msgstr ""
 
 #: includes/builders/class-flipset-beaver-library.php:24
@@ -52,10 +51,10 @@ msgstr ""
 
 #: includes/builders/class-flipset-beaver-library.php:25
 #: includes/builders/class-flipset-beaver-viewer.php:25
-#: includes/class-flipset-admin.php:83
-#: includes/class-flipset-admin.php:84
-#: includes/class-flipset-admin.php:840
-#: includes/class-flipset-admin.php:1768
+#: includes/class-flipset-admin.php:85
+#: includes/class-flipset-admin.php:86
+#: includes/class-flipset-admin.php:880
+#: includes/class-flipset-admin.php:1826
 #: includes/class-flipset-builders.php:66
 msgid "Flipset"
 msgstr ""
@@ -68,7 +67,7 @@ msgstr ""
 #: includes/builders/class-flipset-beaver-viewer.php:23
 #: includes/builders/class-flipset-divi-viewer.php:45
 #: includes/builders/class-flipset-elementor-viewer.php:32
-#: assets/js/flipset-block.js:466
+#: assets/js/flipset-block.js:613
 msgid "Flipset Viewer"
 msgstr ""
 
@@ -79,14 +78,15 @@ msgstr ""
 #: includes/builders/class-flipset-divi-library.php:49
 #: includes/builders/class-flipset-elementor-library.php:69
 #: includes/class-flipset-builders.php:222
-#: assets/js/flipset-library-block.js:166
+#: assets/js/flipset-library-block.js:278
 msgid "Grid"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-library.php:63
 #: includes/builders/class-flipset-elementor-library.php:76
+#: includes/class-flipset-admin.php:2807
 #: includes/class-flipset-builders.php:226
-#: assets/js/flipset-library-block.js:108
+#: assets/js/flipset-library-block.js:220
 msgid "Columns"
 msgstr ""
 
@@ -99,23 +99,24 @@ msgstr ""
 #: includes/builders/class-flipset-divi-library.php:85
 #: includes/builders/class-flipset-elementor-library.php:104
 #: includes/class-flipset-builders.php:244
-#: assets/js/flipset-library-block.js:126
+#: assets/js/flipset-library-block.js:238
 msgid "Order by"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-library.php:88
 #: includes/builders/class-flipset-elementor-library.php:108
-#: includes/class-flipset-admin.php:2519
+#: includes/class-flipset-admin.php:2577
 #: includes/class-flipset-builders.php:247
-#: assets/js/flipset-library-block.js:129
+#: assets/js/flipset-library-block.js:241
 msgid "Date"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-library.php:89
 #: includes/builders/class-flipset-elementor-library.php:109
+#: includes/class-flipset-admin.php:2850
 #: includes/class-flipset-builders.php:248
-#: assets/js/flipset-block.js:181
-#: assets/js/flipset-library-block.js:130
+#: assets/js/flipset-block.js:328
+#: assets/js/flipset-library-block.js:242
 msgid "Title"
 msgstr ""
 
@@ -127,22 +128,23 @@ msgstr ""
 
 #: includes/builders/class-flipset-divi-library.php:97
 #: includes/builders/class-flipset-elementor-library.php:118
+#: includes/class-flipset-admin.php:2855
 #: includes/class-flipset-builders.php:254
-#: assets/js/flipset-library-block.js:138
+#: assets/js/flipset-library-block.js:250
 msgid "Order"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-library.php:100
 #: includes/builders/class-flipset-elementor-library.php:122
 #: includes/class-flipset-builders.php:257
-#: assets/js/flipset-library-block.js:141
+#: assets/js/flipset-library-block.js:253
 msgid "Newest first"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-library.php:101
 #: includes/builders/class-flipset-elementor-library.php:123
 #: includes/class-flipset-builders.php:258
-#: assets/js/flipset-library-block.js:142
+#: assets/js/flipset-library-block.js:254
 msgid "Oldest first"
 msgstr ""
 
@@ -158,7 +160,7 @@ msgstr ""
 #: includes/builders/class-flipset-elementor-library.php:133
 #: includes/builders/class-flipset-elementor-viewer.php:134
 #: includes/builders/class-flipset-elementor-viewer.php:146
-#: includes/class-flipset-admin.php:2799
+#: includes/class-flipset-admin.php:3167
 #: includes/class-flipset-builders.php:184
 #: includes/class-flipset-builders.php:193
 #: includes/class-flipset-builders.php:266
@@ -171,26 +173,217 @@ msgstr ""
 #: includes/builders/class-flipset-elementor-library.php:134
 #: includes/builders/class-flipset-elementor-viewer.php:135
 #: includes/builders/class-flipset-elementor-viewer.php:147
-#: includes/class-flipset-admin.php:2799
-#: includes/class-flipset-admin.php:2800
+#: includes/class-flipset-admin.php:3167
+#: includes/class-flipset-admin.php:3168
 #: includes/class-flipset-builders.php:185
 #: includes/class-flipset-builders.php:194
 #: includes/class-flipset-builders.php:267
 msgid "Hide"
 msgstr ""
 
+#: includes/builders/class-flipset-divi-library.php:119
+#: includes/builders/class-flipset-elementor-library.php:152
+#: includes/class-flipset-builders.php:277
+#: assets/js/flipset-library-block.js:73
+msgid "Only these PDFs"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:122
+msgid "Media Library IDs, separated by commas, for example 12, 34. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs."
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:127
+#: includes/builders/class-flipset-elementor-library.php:164
+#: includes/class-flipset-builders.php:284
+msgid "Leave these out"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:130
+#: includes/builders/class-flipset-elementor-library.php:168
+#: includes/class-flipset-builders.php:287
+msgid "Media Library IDs of PDFs to skip, separated by commas."
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:135
+#: includes/builders/class-flipset-elementor-library.php:185
+#: includes/class-flipset-admin.php:968
+#: includes/class-flipset-admin.php:976
+#: includes/class-flipset-builders.php:296
+#: includes/class-flipset-viewer.php:767
+#: assets/js/flipset-library-block.js:127
+msgid "View"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:138
+#: includes/builders/class-flipset-divi-library.php:152
+#: includes/builders/class-flipset-divi-library.php:167
+#: includes/builders/class-flipset-elementor-library.php:189
+#: includes/builders/class-flipset-elementor-library.php:205
+#: includes/builders/class-flipset-elementor-library.php:222
+#: includes/class-flipset-admin.php:2821
+#: includes/class-flipset-admin.php:2831
+#: includes/class-flipset-admin.php:2864
+#: includes/class-flipset-builders.php:299
+#: includes/class-flipset-builders.php:311
+#: includes/class-flipset-builders.php:324
+#: assets/js/flipset-library-block.js:130
+#: assets/js/flipset-library-block.js:144
+#: assets/js/flipset-library-block.js:159
+msgid "Same as Flipset settings"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:139
+#: includes/builders/class-flipset-elementor-library.php:190
+#: includes/class-flipset-admin.php:2343
+#: includes/class-flipset-admin.php:2822
+#: includes/class-flipset-builders.php:300
+#: assets/js/flipset-block.js:348
+#: assets/js/flipset-library-block.js:131
+msgid "One page at a time"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:140
+#: includes/builders/class-flipset-elementor-library.php:191
+#: includes/class-flipset-admin.php:2351
+#: includes/class-flipset-admin.php:2823
+#: includes/class-flipset-builders.php:301
+#: assets/js/flipset-block.js:350
+#: assets/js/flipset-library-block.js:132
+msgid "Two pages side by side"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:141
+#: includes/builders/class-flipset-elementor-library.php:192
+#: includes/class-flipset-admin.php:2355
+#: includes/class-flipset-admin.php:2824
+#: includes/class-flipset-builders.php:302
+#: includes/class-flipset-welcome.php:323
+#: assets/js/flipset-block.js:351
+#: assets/js/flipset-library-block.js:133
+msgid "3D flip book"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:142
+#: includes/builders/class-flipset-elementor-library.php:193
+#: includes/class-flipset-admin.php:2825
+#: includes/class-flipset-builders.php:303
+#: includes/class-flipset-welcome.php:321
+#: assets/js/flipset-library-block.js:134
+msgid "Scroll"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:149
+#: includes/builders/class-flipset-elementor-library.php:201
+#: includes/class-flipset-admin.php:2829
+#: includes/class-flipset-builders.php:308
+#: assets/js/flipset-block.js:371
+msgid "Reader colors"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:153
+#: includes/builders/class-flipset-elementor-library.php:206
+#: includes/class-flipset-admin.php:1280
+#: includes/class-flipset-admin.php:1514
+#: includes/class-flipset-admin.php:2245
+#: includes/class-flipset-admin.php:2832
+#: includes/class-flipset-builders.php:312
+#: assets/js/flipset-block.js:376
+#: assets/js/flipset-block.js:408
+#: assets/js/flipset-library-block.js:145
+msgid "Light"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:154
+#: includes/builders/class-flipset-elementor-library.php:207
+#: includes/class-flipset-admin.php:1279
+#: includes/class-flipset-admin.php:2833
+#: includes/class-flipset-builders.php:313
+#: assets/js/flipset-block.js:377
+#: assets/js/flipset-block.js:407
+#: assets/js/flipset-library-block.js:146
+msgid "Dark"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:155
+#: includes/builders/class-flipset-elementor-library.php:208
+#: includes/class-flipset-admin.php:2834
+#: includes/class-flipset-builders.php:314
+#: assets/js/flipset-block.js:378
+#: assets/js/flipset-library-block.js:147
+msgid "Sepia"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:156
+#: includes/builders/class-flipset-elementor-library.php:209
+#: includes/class-flipset-admin.php:1517
+#: includes/class-flipset-admin.php:2266
+#: includes/class-flipset-admin.php:2835
+#: includes/class-flipset-builders.php:315
+#: assets/js/flipset-block.js:379
+#: assets/js/flipset-library-block.js:148
+msgid "High contrast"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:157
+#: includes/builders/class-flipset-elementor-library.php:210
+#: includes/class-flipset-admin.php:2836
+#: includes/class-flipset-builders.php:316
+#: assets/js/flipset-library-block.js:149
+msgid "Follow the visitor"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:164
+#: includes/builders/class-flipset-elementor-library.php:218
+#: includes/class-flipset-admin.php:2862
+#: includes/class-flipset-builders.php:321
+msgid "Reader height"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:168
+#: includes/builders/class-flipset-elementor-library.php:223
+#: includes/class-flipset-admin.php:2865
+#: includes/class-flipset-builders.php:325
+#: assets/js/flipset-library-block.js:160
+msgid "Short (500px)"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:169
+#: includes/builders/class-flipset-elementor-library.php:224
+#: includes/class-flipset-admin.php:2866
+#: includes/class-flipset-builders.php:326
+#: assets/js/flipset-library-block.js:161
+msgid "Medium (650px)"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:170
+#: includes/builders/class-flipset-elementor-library.php:225
+#: includes/class-flipset-admin.php:2867
+#: includes/class-flipset-builders.php:327
+#: assets/js/flipset-library-block.js:162
+msgid "Tall (800px)"
+msgstr ""
+
+#: includes/builders/class-flipset-divi-library.php:171
+#: includes/builders/class-flipset-elementor-library.php:226
+#: includes/class-flipset-admin.php:2868
+#: includes/class-flipset-builders.php:328
+#: assets/js/flipset-library-block.js:163
+msgid "Almost the whole screen"
+msgstr ""
+
 #: includes/builders/class-flipset-divi-viewer.php:51
 #: includes/builders/class-flipset-elementor-viewer.php:69
-#: includes/class-flipset-admin.php:2930
+#: includes/class-flipset-admin.php:3303
 #: includes/class-flipset-builders.php:141
 msgid "Document"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:52
 #: includes/builders/class-flipset-elementor-viewer.php:107
+#: includes/class-flipset-admin.php:2800
 #: includes/class-flipset-builders.php:167
-#: includes/class-flipset-library.php:518
-#: assets/js/flipset-library-block.js:163
+#: includes/class-flipset-library.php:547
+#: assets/js/flipset-library-block.js:275
 msgid "Layout"
 msgstr ""
 
@@ -224,78 +417,93 @@ msgstr ""
 #: includes/builders/class-flipset-divi-viewer.php:82
 #: includes/builders/class-flipset-elementor-viewer.php:95
 #: includes/class-flipset-builders.php:156
-#: assets/js/flipset-block.js:189
 msgid "Start page"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:89
 #: includes/builders/class-flipset-elementor-viewer.php:114
 #: includes/class-flipset-builders.php:171
-#: assets/js/flipset-block.js:125
+#: assets/js/flipset-block.js:271
 msgid "Width"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:96
 #: includes/builders/class-flipset-elementor-viewer.php:123
 #: includes/class-flipset-builders.php:176
+#: assets/js/flipset-block.js:302
+#: assets/js/flipset-library-block.js:156
 msgid "Height"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:103
 #: includes/builders/class-flipset-elementor-viewer.php:132
-#: includes/class-flipset-admin.php:392
-#: includes/class-flipset-admin.php:1256
+#: includes/class-flipset-admin.php:431
+#: includes/class-flipset-admin.php:1314
 #: includes/class-flipset-builders.php:181
 msgid "Download button"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:114
 #: includes/builders/class-flipset-elementor-viewer.php:144
-#: includes/class-flipset-admin.php:400
-#: includes/class-flipset-admin.php:1262
+#: includes/class-flipset-admin.php:439
+#: includes/class-flipset-admin.php:1320
 #: includes/class-flipset-builders.php:190
 msgid "Print button"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:125
 #: includes/builders/class-flipset-elementor-viewer.php:156
-#: includes/class-flipset-admin.php:424
-#: includes/class-flipset-admin.php:1233
+#: includes/class-flipset-admin.php:463
 #: includes/class-flipset-builders.php:199
-#: assets/js/flipset-block.js:312
 msgid "Poster mode"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:128
 #: includes/builders/class-flipset-elementor-viewer.php:160
 #: includes/class-flipset-builders.php:202
-#: assets/js/flipset-block.js:228
-#: assets/js/flipset-block.js:259
-#: assets/js/flipset-block.js:316
+#: assets/js/flipset-block.js:375
+#: assets/js/flipset-block.js:406
+#: assets/js/flipset-block.js:463
 msgid "Site default"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:129
 #: includes/builders/class-flipset-elementor-viewer.php:161
 #: includes/class-flipset-builders.php:203
-#: assets/js/flipset-block.js:317
+#: assets/js/flipset-block.js:464
 msgid "On"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:130
 #: includes/builders/class-flipset-elementor-viewer.php:162
-#: includes/class-flipset-admin.php:3012
-#: includes/class-flipset-admin.php:3026
+#: includes/class-flipset-admin.php:3396
+#: includes/class-flipset-admin.php:3410
 #: includes/class-flipset-builders.php:204
-#: assets/js/flipset-block.js:318
+#: assets/js/flipset-block.js:465
 msgid "Off"
 msgstr ""
 
 #: includes/builders/class-flipset-divi-viewer.php:133
 #: includes/builders/class-flipset-elementor-viewer.php:164
 #: includes/class-flipset-builders.php:206
-#: assets/js/flipset-block.js:313
 msgid "Show the cover and an Open button; the viewer loads only when a visitor clicks."
+msgstr ""
+
+#: includes/builders/class-flipset-elementor-library.php:145
+#: includes/class-flipset-builders.php:273
+#: assets/js/flipset-library-block.js:57
+msgid "Which PDFs"
+msgstr ""
+
+#: includes/builders/class-flipset-elementor-library.php:156
+#: includes/class-flipset-builders.php:280
+msgid "Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs."
+msgstr ""
+
+#: includes/builders/class-flipset-elementor-library.php:178
+#: includes/class-flipset-builders.php:292
+#: assets/js/flipset-library-block.js:125
+msgid "When a document opens"
 msgstr ""
 
 #: includes/builders/class-flipset-elementor-viewer.php:79
@@ -304,12 +512,14 @@ msgstr ""
 
 #: includes/class-flipset-a11y.php:89
 #: includes/class-flipset-a11y.php:104
-#: includes/class-flipset-admin.php:3921
-#: includes/class-flipset-admin.php:3942
-#: includes/class-flipset-admin.php:4010
-#: includes/class-flipset-admin.php:4056
-#: includes/class-flipset-library.php:92
-#: includes/class-flipset-library.php:103
+#: includes/class-flipset-admin.php:2919
+#: includes/class-flipset-admin.php:4329
+#: includes/class-flipset-admin.php:4350
+#: includes/class-flipset-admin.php:4418
+#: includes/class-flipset-admin.php:4469
+#: includes/class-flipset-library.php:65
+#: includes/class-flipset-library.php:113
+#: includes/class-flipset-library.php:124
 #: includes/class-flipset-review.php:212
 #: includes/class-flipset-seo.php:84
 #: includes/class-flipset-seo.php:99
@@ -325,2266 +535,2475 @@ msgid "PDF accessibility checks are turned off."
 msgstr ""
 
 #: includes/class-flipset-a11y.php:100
-#: includes/class-flipset-library.php:99
+#: includes/class-flipset-library.php:120
 #: includes/class-flipset-seo.php:95
 #: includes/class-flipset-thumbnails.php:124
 #: includes/class-flipset-thumbnails.php:260
 msgid "That file is not a PDF attachment."
 msgstr ""
 
-#: includes/class-flipset-admin.php:94
+#: includes/class-flipset-admin.php:96
 msgid "Flipset Dashboard"
 msgstr ""
 
-#: includes/class-flipset-admin.php:95
+#: includes/class-flipset-admin.php:97
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-flipset-admin.php:103
-msgid "Flipset Shortcode Builder"
+#: includes/class-flipset-admin.php:105
+#: includes/class-flipset-admin.php:106
+#: includes/class-flipset-admin.php:923
+#: includes/class-flipset-admin.php:2109
+#: includes/class-flipset-admin.php:2630
+#: includes/class-flipset-admin.php:3132
+#: includes/class-flipset-admin.php:3177
+msgid "Embed a PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:104
-#: includes/class-flipset-admin.php:883
-#: includes/class-flipset-admin.php:2086
-#: includes/class-flipset-admin.php:2809
-msgid "Shortcode Builder"
+#: includes/class-flipset-admin.php:114
+#: includes/class-flipset-admin.php:115
+#: includes/class-flipset-admin.php:924
+#: includes/class-flipset-admin.php:2678
+msgid "Document Gallery"
 msgstr ""
 
-#: includes/class-flipset-admin.php:112
-msgid "Flipset Docs & Features"
+#: includes/class-flipset-admin.php:123
+#: includes/class-flipset-admin.php:124
+#: includes/class-flipset-admin.php:910
+#: includes/class-flipset-admin.php:927
+#: includes/class-flipset-admin.php:3120
+msgid "My PDFs"
 msgstr ""
 
-#: includes/class-flipset-admin.php:113
-#: includes/class-flipset-admin.php:886
-#: includes/class-flipset-admin.php:2752
-msgid "Docs & Features"
-msgstr ""
-
-#: includes/class-flipset-admin.php:121
+#: includes/class-flipset-admin.php:132
 msgid "Flipset Settings"
 msgstr ""
 
-#: includes/class-flipset-admin.php:122
-#: includes/class-flipset-admin.php:1770
-#: includes/class-flipset-admin.php:1773
+#: includes/class-flipset-admin.php:133
+#: includes/class-flipset-admin.php:1828
+#: includes/class-flipset-admin.php:1831
 msgid "Settings"
 msgstr ""
 
-#: includes/class-flipset-admin.php:234
-#: includes/class-flipset-admin.php:3008
-msgid "Indexed"
+#: includes/class-flipset-admin.php:263
+#: includes/class-flipset-admin.php:3392
+msgid "Searchable"
 msgstr ""
 
-#: includes/class-flipset-admin.php:235
-#: includes/class-flipset-admin.php:3010
-msgid "No text"
+#: includes/class-flipset-admin.php:264
+#: includes/class-flipset-admin.php:3394
+msgid "Image only"
 msgstr ""
 
-#: includes/class-flipset-admin.php:236
-#: includes/class-flipset-admin.php:3019
-msgid "Tagged"
-msgstr ""
-
-#: includes/class-flipset-admin.php:237
-#: includes/class-flipset-admin.php:3024
-msgid "Untagged"
-msgstr ""
-
-#: includes/class-flipset-admin.php:238
-#: includes/class-flipset-admin.php:3023
-msgid "This PDF has no accessibility tags. Export it from Word, InDesign, or Acrobat as a tagged PDF so screen readers can follow headings and reading order."
-msgstr ""
-
-#: includes/class-flipset-admin.php:239
-#: includes/class-flipset-admin.php:3019
-msgid "Tagged PDF. Screen readers can follow its structure."
-msgstr ""
-
-#: includes/class-flipset-admin.php:240
-#: includes/class-flipset-admin.php:3008
-msgid "Text extracted. WordPress search can find words in this PDF."
-msgstr ""
-
-#: includes/class-flipset-admin.php:241
-#: includes/class-flipset-admin.php:3010
-msgid "No selectable text was found (a scanned image PDF), so it cannot be searched."
+#: includes/class-flipset-admin.php:265
+#: includes/class-flipset-admin.php:3403
+msgid "Good"
 msgstr ""
 
 #: includes/class-flipset-admin.php:266
-#: assets/js/flipset-block.js:420
-msgid "Select PDF"
+#: includes/class-flipset-admin.php:3256
+#: includes/class-flipset-admin.php:3408
+msgid "Can improve"
 msgstr ""
 
 #: includes/class-flipset-admin.php:267
-msgid "Use this PDF"
+#: includes/class-flipset-admin.php:3407
+msgid "Blind visitors may find this PDF hard to follow. To improve it, save the PDF again from Word, InDesign or Acrobat with the \"tagged PDF\" option on."
 msgstr ""
 
 #: includes/class-flipset-admin.php:268
-msgid "Copied!"
+#: includes/class-flipset-admin.php:3403
+msgid "Good. Screen readers can follow this PDF."
 msgstr ""
 
 #: includes/class-flipset-admin.php:269
-msgid "Shortcode copied"
+#: includes/class-flipset-admin.php:3392
+msgid "Done. The search on your site can find words inside this PDF."
 msgstr ""
 
 #: includes/class-flipset-admin.php:270
+#: includes/class-flipset-admin.php:3394
+msgid "This PDF is a picture of pages, with no text to search."
+msgstr ""
+
+#: includes/class-flipset-admin.php:295
+#: assets/js/flipset-block.js:567
+msgid "Select PDF"
+msgstr ""
+
+#: includes/class-flipset-admin.php:296
+msgid "Use this PDF"
+msgstr ""
+
+#: includes/class-flipset-admin.php:297
+msgid "Copied!"
+msgstr ""
+
+#: includes/class-flipset-admin.php:298
+msgid "Shortcode copied"
+msgstr ""
+
+#: includes/class-flipset-admin.php:299
 msgid "Code snippet copied to clipboard"
 msgstr ""
 
-#: includes/class-flipset-admin.php:271
+#: includes/class-flipset-admin.php:300
 msgid "Dismissed"
 msgstr ""
 
 #. translators: 1: completed steps, 2: total steps.
-#: includes/class-flipset-admin.php:273
-#: includes/class-flipset-admin.php:948
+#: includes/class-flipset-admin.php:302
+#: includes/class-flipset-admin.php:1006
 #, php-format
 msgid "%1$s of %2$s steps complete"
 msgstr ""
 
-#: includes/class-flipset-admin.php:274
-#: includes/class-flipset-admin.php:945
+#: includes/class-flipset-admin.php:303
+#: includes/class-flipset-admin.php:1003
 msgid "You are set. New documents go in Documents or the Media Library."
 msgstr ""
 
-#: includes/class-flipset-admin.php:275
-#: includes/class-flipset-admin.php:1051
+#: includes/class-flipset-admin.php:304
+#: includes/class-flipset-admin.php:1109
 msgid "Drop a PDF to embed it"
 msgstr ""
 
-#: includes/class-flipset-admin.php:276
+#: includes/class-flipset-admin.php:305
 msgid "Uploading…"
 msgstr ""
 
-#: includes/class-flipset-admin.php:277
+#: includes/class-flipset-admin.php:306
 msgid "Creating page…"
 msgstr ""
 
-#: includes/class-flipset-admin.php:278
+#: includes/class-flipset-admin.php:307
 msgid "Test page ready"
 msgstr ""
 
-#: includes/class-flipset-admin.php:279
+#: includes/class-flipset-admin.php:308
 msgid "Could not create the test page."
 msgstr ""
 
-#: includes/class-flipset-admin.php:280
-#: includes/class-flipset-admin.php:1107
-#: includes/class-flipset-admin.php:3034
-#: includes/class-flipset-admin.php:3138
+#: includes/class-flipset-admin.php:309
+#: includes/class-flipset-admin.php:1165
+#: includes/class-flipset-admin.php:2897
+#: includes/class-flipset-admin.php:3418
+#: includes/class-flipset-admin.php:3522
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/class-flipset-admin.php:281
+#: includes/class-flipset-admin.php:310
 msgid "Please drop a PDF file."
 msgstr ""
 
-#: includes/class-flipset-admin.php:282
+#: includes/class-flipset-admin.php:311
 msgid "Upload failed. Try the Media Library."
 msgstr ""
 
-#: includes/class-flipset-admin.php:283
+#: includes/class-flipset-admin.php:312
 msgid "Preset applied"
 msgstr ""
 
-#: includes/class-flipset-admin.php:284
-#: includes/class-flipset-admin.php:1662
-#: includes/class-flipset-admin.php:1667
+#: includes/class-flipset-admin.php:313
+#: includes/class-flipset-admin.php:1720
+#: includes/class-flipset-admin.php:1725
 #: includes/class-flipset-embeds.php:263
 msgid "Please select a PDF file."
 msgstr ""
 
-#: includes/class-flipset-admin.php:285
-#: includes/class-flipset-admin.php:2448
+#: includes/class-flipset-admin.php:314
+#: includes/class-flipset-admin.php:2504
 msgid "Select or upload a PDF above to see live interactive preview."
 msgstr ""
 
-#: includes/class-flipset-admin.php:286
+#: includes/class-flipset-admin.php:315
 msgid "Saving…"
 msgstr ""
 
-#: includes/class-flipset-admin.php:287
-#: includes/class-flipset-admin.php:2471
-msgid "Update Embed & Copy"
+#: includes/class-flipset-admin.php:316
+#: includes/class-flipset-admin.php:2527
+msgid "Update this embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:288
+#: includes/class-flipset-admin.php:317
 msgid "✓ Saved! Copied"
 msgstr ""
 
 #. translators: %s: shortcode that was copied.
-#: includes/class-flipset-admin.php:290
+#: includes/class-flipset-admin.php:319
 #, php-format
 msgid "Saved! %s copied to clipboard."
 msgstr ""
 
-#: includes/class-flipset-admin.php:291
+#: includes/class-flipset-admin.php:320
 #: includes/class-flipset-embeds.php:173
 msgid "Could not save embed."
 msgstr ""
 
-#: includes/class-flipset-admin.php:292
+#: includes/class-flipset-admin.php:321
 msgid "Could not create test page."
 msgstr ""
 
 #. translators: %s: text that was copied.
-#: includes/class-flipset-admin.php:294
+#: includes/class-flipset-admin.php:323
 #, php-format
 msgid "Copied: %s"
 msgstr ""
 
-#: includes/class-flipset-admin.php:295
+#: includes/class-flipset-admin.php:324
 #: includes/class-flipset-embeds.php:348
 msgid "Embed duplicated successfully."
 msgstr ""
 
-#: includes/class-flipset-admin.php:296
+#: includes/class-flipset-admin.php:325
 msgid "Could not duplicate embed."
 msgstr ""
 
 #. translators: %s: embed ID.
-#: includes/class-flipset-admin.php:298
+#: includes/class-flipset-admin.php:327
 #, php-format
 msgid "Are you sure you want to delete this embed? Any shortcode using id=\"%s\" will no longer work."
 msgstr ""
 
-#: includes/class-flipset-admin.php:299
+#: includes/class-flipset-admin.php:328
 #: includes/class-flipset-embeds.php:326
 msgid "Embed deleted."
 msgstr ""
 
-#: includes/class-flipset-admin.php:300
+#: includes/class-flipset-admin.php:329
 #: includes/class-flipset-embeds.php:323
 msgid "Could not delete embed."
 msgstr ""
 
-#: includes/class-flipset-admin.php:301
+#: includes/class-flipset-admin.php:330
 msgid "Choose a cover image"
 msgstr ""
 
-#: includes/class-flipset-admin.php:302
+#: includes/class-flipset-admin.php:331
 msgid "Use as cover"
 msgstr ""
 
-#: includes/class-flipset-admin.php:303
+#: includes/class-flipset-admin.php:332
 msgid "Cover updated"
 msgstr ""
 
-#: includes/class-flipset-admin.php:304
+#: includes/class-flipset-admin.php:333
 msgid "Cover reset to the first page"
 msgstr ""
 
-#: includes/class-flipset-admin.php:305
+#: includes/class-flipset-admin.php:334
 msgid "Could not change the cover."
 msgstr ""
 
-#: includes/class-flipset-admin.php:306
-#: includes/class-flipset-admin.php:3000
-msgid "Hide from library"
+#: includes/class-flipset-admin.php:335
+#: includes/class-flipset-admin.php:3385
+msgid "Hide from gallery"
 msgstr ""
 
-#: includes/class-flipset-admin.php:307
-#: includes/class-flipset-admin.php:3000
-msgid "Show in library"
+#: includes/class-flipset-admin.php:336
+#: includes/class-flipset-admin.php:3385
+msgid "Show in gallery"
 msgstr ""
 
-#: includes/class-flipset-admin.php:308
+#: includes/class-flipset-admin.php:337
 msgid "Hidden from the library"
 msgstr ""
 
-#: includes/class-flipset-admin.php:309
+#: includes/class-flipset-admin.php:338
 msgid "Shown in the library again"
 msgstr ""
 
-#: includes/class-flipset-admin.php:310
+#: includes/class-flipset-admin.php:339
 msgid "Could not change the library setting."
 msgstr ""
 
+#: includes/class-flipset-admin.php:340
+#: includes/class-flipset-admin.php:375
+msgid "Could not load the preview."
+msgstr ""
+
+#: includes/class-flipset-admin.php:341
+msgid "Tick at least one PDF to see the gallery."
+msgstr ""
+
+#. translators: %s: number of PDFs ticked.
+#: includes/class-flipset-admin.php:343
+#: includes/class-flipset-admin.php:349
+#, php-format
+msgid "%s selected"
+msgstr ""
+
+#: includes/class-flipset-admin.php:344
+msgid "A draft page was created."
+msgstr ""
+
+#: includes/class-flipset-admin.php:345
+msgid "Edit the page"
+msgstr ""
+
+#: includes/class-flipset-admin.php:346
+msgid "Preview it"
+msgstr ""
+
+#: includes/class-flipset-admin.php:347
+#: includes/class-flipset-admin.php:2938
+msgid "Could not create the page."
+msgstr ""
+
 #. translators: 1: number of switches turned on, 2: number of switches in the section.
-#: includes/class-flipset-admin.php:333
+#: includes/class-flipset-admin.php:372
 #, php-format
 msgid "%1$s/%2$s on"
 msgstr ""
 
-#: includes/class-flipset-admin.php:334
+#: includes/class-flipset-admin.php:373
 msgid "Settings saved"
 msgstr ""
 
-#: includes/class-flipset-admin.php:335
+#: includes/class-flipset-admin.php:374
 msgid "Reset this section to the default values? Nothing is saved until you click Save changes."
 msgstr ""
 
-#: includes/class-flipset-admin.php:336
-msgid "Could not load the preview."
-msgstr ""
-
 #. translators: %s: configured viewer height, for example 600px.
-#: includes/class-flipset-admin.php:338
-#: includes/class-flipset-admin.php:1902
+#: includes/class-flipset-admin.php:377
+#: includes/class-flipset-admin.php:1960
 #, php-format
 msgid "Height %s · scaled to fit"
 msgstr ""
 
-#: includes/class-flipset-admin.php:339
+#: includes/class-flipset-admin.php:378
 msgid "Loading preview…"
 msgstr ""
 
-#: includes/class-flipset-admin.php:369
+#: includes/class-flipset-admin.php:408
 msgid "Viewer Defaults"
 msgstr ""
 
-#: includes/class-flipset-admin.php:376
-#: includes/class-flipset-admin.php:1194
+#: includes/class-flipset-admin.php:415
+#: includes/class-flipset-admin.php:1252
 msgid "Default width"
 msgstr ""
 
-#: includes/class-flipset-admin.php:384
-#: includes/class-flipset-admin.php:1200
+#: includes/class-flipset-admin.php:423
+#: includes/class-flipset-admin.php:1258
 msgid "Default height"
 msgstr ""
 
-#: includes/class-flipset-admin.php:408
-#: includes/class-flipset-admin.php:1206
+#: includes/class-flipset-admin.php:447
+#: includes/class-flipset-admin.php:1264
 msgid "Default theme"
 msgstr ""
 
-#: includes/class-flipset-admin.php:416
-#: includes/class-flipset-admin.php:1228
+#: includes/class-flipset-admin.php:455
 msgid "Lazy loading"
 msgstr ""
 
-#: includes/class-flipset-admin.php:432
-#: includes/class-flipset-admin.php:1268
-#: includes/class-flipset-admin.php:1833
+#: includes/class-flipset-admin.php:471
+#: includes/class-flipset-admin.php:1326
+#: includes/class-flipset-admin.php:1891
 msgid "Credit link"
 msgstr ""
 
-#: includes/class-flipset-admin.php:440
+#: includes/class-flipset-admin.php:479
 msgid "Toolbar Controls"
 msgstr ""
 
-#: includes/class-flipset-admin.php:447
-#: includes/class-flipset-admin.php:1273
+#: includes/class-flipset-admin.php:486
+#: includes/class-flipset-admin.php:1331
 msgid "Search in document"
 msgstr ""
 
-#: includes/class-flipset-admin.php:455
-#: includes/class-flipset-admin.php:1280
+#: includes/class-flipset-admin.php:494
+#: includes/class-flipset-admin.php:1338
 msgid "Theme switcher"
 msgstr ""
 
-#: includes/class-flipset-admin.php:463
-#: includes/class-flipset-admin.php:1287
+#: includes/class-flipset-admin.php:502
+#: includes/class-flipset-admin.php:1345
 msgid "Share button"
 msgstr ""
 
-#: includes/class-flipset-admin.php:471
-#: includes/class-flipset-admin.php:1294
+#: includes/class-flipset-admin.php:510
+#: includes/class-flipset-admin.php:1352
 msgid "Keyboard shortcuts guide"
 msgstr ""
 
-#: includes/class-flipset-admin.php:479
-#: includes/class-flipset-admin.php:1301
+#: includes/class-flipset-admin.php:518
+#: includes/class-flipset-admin.php:1359
 msgid "Full screen button"
 msgstr ""
 
-#: includes/class-flipset-admin.php:487
-#: includes/class-flipset-admin.php:1308
+#: includes/class-flipset-admin.php:526
+#: includes/class-flipset-admin.php:1366
 msgid "Presentation button"
 msgstr ""
 
-#: includes/class-flipset-admin.php:495
+#: includes/class-flipset-admin.php:534
 msgid "Search and sharing"
 msgstr ""
 
-#: includes/class-flipset-admin.php:502
-#: includes/class-flipset-admin.php:1315
+#: includes/class-flipset-admin.php:541
+#: includes/class-flipset-admin.php:3304
 msgid "Site search"
 msgstr ""
 
-#: includes/class-flipset-admin.php:510
-#: includes/class-flipset-admin.php:1325
+#: includes/class-flipset-admin.php:549
+#: includes/class-flipset-admin.php:1383
 msgid "Social preview"
 msgstr ""
 
-#: includes/class-flipset-admin.php:518
-#: includes/class-flipset-admin.php:1320
+#: includes/class-flipset-admin.php:557
 msgid "Accessibility tags"
 msgstr ""
 
-#: includes/class-flipset-admin.php:526
-#: includes/class-flipset-admin.php:1330
+#: includes/class-flipset-admin.php:565
 msgid "Direct PDF auto-embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:534
-#: includes/class-flipset-admin.php:1335
+#: includes/class-flipset-admin.php:573
 msgid "Attachment pages"
 msgstr ""
 
-#: includes/class-flipset-admin.php:650
-#: includes/class-flipset-admin.php:1847
+#: includes/class-flipset-admin.php:689
+#: includes/class-flipset-admin.php:1905
 msgid "Enable or disable specific buttons across all embedded PDF viewers. Individual embeds can also customize controls via the \"hide\" attribute."
 msgstr ""
 
-#: includes/class-flipset-admin.php:790
-#: includes/class-flipset-admin.php:1869
+#: includes/class-flipset-admin.php:829
+#: includes/class-flipset-admin.php:1927
 msgid "Make embedded PDFs findable in WordPress search and nicer when a page is shared."
 msgstr ""
 
-#: includes/class-flipset-admin.php:843
-msgid "Embed PDFs with a bundled viewer. No CDN, no account, no API keys."
+#: includes/class-flipset-admin.php:883
+msgid "Show your PDFs on your website. Nothing to sign up for, and nothing leaves your site."
 msgstr ""
 
-#: includes/class-flipset-admin.php:846
+#: includes/class-flipset-admin.php:886
 msgid "Plain permalinks — share links need Post name"
 msgstr ""
 
-#: includes/class-flipset-admin.php:866
+#: includes/class-flipset-admin.php:906
 msgid "New Embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:870
-#: includes/class-flipset-admin.php:2869
-msgid "Documents"
-msgstr ""
-
-#: includes/class-flipset-admin.php:877
+#: includes/class-flipset-admin.php:917
 msgid "Quick actions:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:880
-#: includes/class-flipset-admin.php:1942
-#: includes/class-flipset-admin.php:2760
-#: includes/class-flipset-admin.php:3080
+#: includes/class-flipset-admin.php:920
+#: includes/class-flipset-admin.php:2000
+#: includes/class-flipset-admin.php:2690
+#: includes/class-flipset-admin.php:3128
+#: includes/class-flipset-admin.php:3464
 msgid "Upload PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:884
-#: includes/class-flipset-admin.php:916
+#: includes/class-flipset-admin.php:925
+#: includes/class-flipset-admin.php:974
 msgid "Saved Embeds"
 msgstr ""
 
-#: includes/class-flipset-admin.php:885
-#: assets/js/flipset-block.js:120
+#: includes/class-flipset-admin.php:926
 msgid "Viewer Settings"
 msgstr ""
 
-#: includes/class-flipset-admin.php:894
-msgid "Pick a cover on the right — or drop a PDF — then copy the shortcode."
+#: includes/class-flipset-admin.php:936
+msgid "Show one PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:897
-msgid "Dismiss this notice."
+#: includes/class-flipset-admin.php:937
+msgid "Pick a PDF, choose how it looks, then put it on a page."
 msgstr ""
 
-#: includes/class-flipset-admin.php:908
-msgid "PDFs"
+#: includes/class-flipset-admin.php:943
+msgid "Show many PDFs"
 msgstr ""
 
-#: includes/class-flipset-admin.php:910
-#: includes/class-flipset-admin.php:918
-#: includes/class-flipset-viewer.php:764
-#: assets/js/flipset-block.js:198
-msgid "View"
+#: includes/class-flipset-admin.php:944
+msgid "A searchable grid of covers. You choose which PDFs go in."
 msgstr ""
 
-#: includes/class-flipset-admin.php:924
-msgid "Pages using Flipset"
-msgstr ""
-
-#: includes/class-flipset-admin.php:931
-msgid "Setup"
-msgstr ""
-
-#: includes/class-flipset-admin.php:941
-msgid "Get started"
+#: includes/class-flipset-admin.php:952
+msgid "New here? Click \"Show one PDF\" and follow the steps. It takes about a minute."
 msgstr ""
 
 #: includes/class-flipset-admin.php:955
+msgid "Dismiss this notice."
+msgstr ""
+
+#: includes/class-flipset-admin.php:966
+msgid "PDFs"
+msgstr ""
+
+#: includes/class-flipset-admin.php:982
+msgid "Pages using Flipset"
+msgstr ""
+
+#: includes/class-flipset-admin.php:989
+msgid "Setup"
+msgstr ""
+
+#: includes/class-flipset-admin.php:999
+msgid "Get started"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1013
 msgid "Setup progress"
 msgstr ""
 
-#: includes/class-flipset-admin.php:960
+#: includes/class-flipset-admin.php:1018
 msgid "You're all set"
 msgstr ""
 
-#: includes/class-flipset-admin.php:961
-#: includes/class-flipset-admin.php:962
+#: includes/class-flipset-admin.php:1019
+#: includes/class-flipset-admin.php:1020
 msgid "Show steps"
 msgstr ""
 
-#: includes/class-flipset-admin.php:961
+#: includes/class-flipset-admin.php:1019
 msgid "Hide steps"
 msgstr ""
 
-#: includes/class-flipset-admin.php:970
-#: includes/class-flipset-library.php:602
+#: includes/class-flipset-admin.php:1028
+#: includes/class-flipset-library.php:631
 msgid "Upload a PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:971
+#: includes/class-flipset-admin.php:1029
 msgid "Add a file, or drop one on the stage."
 msgstr ""
 
-#: includes/class-flipset-admin.php:974
+#: includes/class-flipset-admin.php:1032
 msgid "Upload"
 msgstr ""
 
-#: includes/class-flipset-admin.php:980
+#: includes/class-flipset-admin.php:1038
 msgid "Copy a shortcode"
 msgstr ""
 
-#: includes/class-flipset-admin.php:981
+#: includes/class-flipset-admin.php:1039
 msgid "Click the code on the stage to copy."
 msgstr ""
 
-#: includes/class-flipset-admin.php:984
+#: includes/class-flipset-admin.php:1042
 msgid "Show stage"
 msgstr ""
 
-#: includes/class-flipset-admin.php:990
+#: includes/class-flipset-admin.php:1048
 msgid "Put it on a page"
 msgstr ""
 
-#: includes/class-flipset-admin.php:991
+#: includes/class-flipset-admin.php:1049
 msgid "Publish a test page, or use the viewer block."
 msgstr ""
 
-#: includes/class-flipset-admin.php:994
+#: includes/class-flipset-admin.php:1052
 msgid "Create page"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1005
+#: includes/class-flipset-admin.php:1063
 msgid "Embed a document"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1006
+#: includes/class-flipset-admin.php:1064
 msgid "Drop a PDF, pick a cover, or browse the library."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1009
-#: includes/class-flipset-admin.php:2996
-msgid "Open in Builder"
+#: includes/class-flipset-admin.php:1067
+#: includes/class-flipset-admin.php:3381
+msgid "Customize"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1028
+#: includes/class-flipset-admin.php:1086
 msgid "No document selected"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1029
-#: includes/class-flipset-admin.php:2459
-#: includes/class-flipset-admin.php:2518
-#: includes/class-flipset-admin.php:2933
-#: includes/class-flipset-welcome.php:428
+#: includes/class-flipset-admin.php:1087
+#: includes/class-flipset-admin.php:2515
+#: includes/class-flipset-admin.php:2576
+#: includes/class-flipset-admin.php:3306
+#: includes/class-flipset-welcome.php:427
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1030
+#: includes/class-flipset-admin.php:1088
 msgid "Click to copy"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1039
-#: includes/class-flipset-admin.php:2474
-#: includes/class-flipset-admin.php:3472
-#: includes/class-flipset-admin.php:3486
-#: includes/class-flipset-admin.php:3500
-#: includes/class-flipset-admin.php:3623
-#: includes/class-flipset-viewer.php:847
+#: includes/class-flipset-admin.php:1097
+#: includes/class-flipset-admin.php:2530
+#: includes/class-flipset-admin.php:3856
+#: includes/class-flipset-admin.php:3870
+#: includes/class-flipset-admin.php:3884
+#: includes/class-flipset-admin.php:4031
+#: includes/class-flipset-viewer.php:850
 msgid "Copy"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1044
-#: includes/class-flipset-admin.php:2995
-msgid "Create test page"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1046
-msgid "Browse Media Library"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1056
-msgid "Recent"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1084
-#: includes/class-flipset-admin.php:1711
-msgid "Viewer defaults"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1094
-msgid "Recent saved embeds"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1097
-msgid "View all"
+#: includes/class-flipset-admin.php:1102
+#: includes/class-flipset-admin.php:3380
+msgid "Show on a page"
 msgstr ""
 
 #: includes/class-flipset-admin.php:1104
+msgid "Browse Media Library"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1114
+msgid "Recent"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1142
+#: includes/class-flipset-admin.php:1769
+msgid "Viewer defaults"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1152
+msgid "Recent saved embeds"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1155
+msgid "View all"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1162
 msgid "Untitled embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1113
-#: includes/class-flipset-admin.php:2553
+#: includes/class-flipset-admin.php:1171
+#: includes/class-flipset-admin.php:2611
 msgid "Edit"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1121
-#: includes/class-flipset-admin.php:2569
+#: includes/class-flipset-admin.php:1179
+#: includes/class-flipset-admin.php:2627
 msgid "No saved embeds yet"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1122
-#: includes/class-flipset-welcome.php:239
+#: includes/class-flipset-admin.php:1180
 msgid "Create your first embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1195
+#: includes/class-flipset-admin.php:1253
 msgid "Width of every viewer. Use a number with a unit, for example 100% or 800px."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1201
+#: includes/class-flipset-admin.php:1259
 msgid "Height of the reading area, for example 600px or 80vh."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1207
+#: includes/class-flipset-admin.php:1265
 msgid "Default reader color scheme for visitors. Auto follows their light or dark preference."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1211
-#: assets/js/flipset-block.js:241
+#: includes/class-flipset-admin.php:1269
 msgid "Accent colour"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1212
+#: includes/class-flipset-admin.php:1270
 msgid "Colour of buttons, the progress bar, the page slider and focus outlines. Leave it empty for the default blue."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1217
-#: assets/js/flipset-block.js:256
+#: includes/class-flipset-admin.php:1275
 msgid "Toolbar style"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1218
+#: includes/class-flipset-admin.php:1276
 msgid "Look of the toolbar and its panels."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1221
-#: assets/js/flipset-block.js:230
-#: assets/js/flipset-block.js:260
-msgid "Dark"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1222
-#: includes/class-flipset-admin.php:1456
-#: includes/class-flipset-admin.php:2196
-#: assets/js/flipset-block.js:229
-#: assets/js/flipset-block.js:261
-msgid "Light"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1223
-#: assets/js/flipset-block.js:262
+#: includes/class-flipset-admin.php:1281
+#: assets/js/flipset-block.js:409
 msgid "Glass"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1229
-msgid "Only load PDF documents when they scroll into the visitor viewport (faster initial page load)."
+#: includes/class-flipset-admin.php:1286
+msgid "Load PDFs as visitors scroll"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1234
-msgid "Show the cover and an Open button. The PDF viewer (about 1.5 MB of scripts) and the PDF itself load only when a visitor clicks."
+#: includes/class-flipset-admin.php:1287
+msgid "A PDF loads only when the visitor scrolls to it, so the page opens faster."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1239
-msgid "Open PDF links in a lightbox"
+#: includes/class-flipset-admin.php:1291
+#: includes/class-flipset-admin.php:2458
+#: assets/js/flipset-block.js:459
+msgid "Show a cover first"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1240
-msgid "Turn links to PDFs that are already in your pages into links that open the viewer in a lightbox. Nothing changes unless a rule below matches, or a link has the class flipset-pdf-link."
+#: includes/class-flipset-admin.php:1292
+msgid "Shows the cover with an Open button. The PDF loads only when a visitor clicks, so the page stays light."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1244
-msgid "Only links that match this CSS selector"
+#: includes/class-flipset-admin.php:1297
+msgid "Open PDF links in a pop-up"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1245
-msgid "For example .entry-content a, or a.brochure. A link must also point at a .pdf file."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1250
-msgid "Links to these domains"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1251
-msgid "Comma separated host names, for example files.example.com. A domain also covers its subdomains. A PDF on another domain needs that server to allow cross-origin requests."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1257
-msgid "Show the download button on the viewer toolbar."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1263
-msgid "Show the print button on the viewer toolbar."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1269
-msgid "Show a small “Powered by Flipset” link under each viewer. Off by default. Turn it on to support the plugin."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1274
-msgid "Show the search/find input on the toolbar."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1281
-msgid "Show the Dark / Light / Sepia theme toggle button."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1288
-msgid "Show the share and copy page link button."
-msgstr ""
-
-#: includes/class-flipset-admin.php:1295
-msgid "Show the keyboard shortcuts guide button (?) and enable keyboard navigation."
+#: includes/class-flipset-admin.php:1298
+msgid "Links to PDFs that are already in your pages open the PDF in a pop-up on the same page. Nothing changes until a rule below matches, or a link has the class flipset-pdf-link."
 msgstr ""
 
 #: includes/class-flipset-admin.php:1302
-msgid "Show the full screen toggle button."
+msgid "Only links inside this part of the page (advanced)"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1303
+msgid "Leave empty unless you know CSS. For example .entry-content a. A link must also point at a .pdf file."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1308
+msgid "Links to these domains"
 msgstr ""
 
 #: includes/class-flipset-admin.php:1309
-msgid "Show the distraction-free presentation mode button."
+msgid "Separate with commas, for example files.example.com. Subdomains are included. A PDF on another website only opens if that website allows it."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1316
-msgid "Include text from embedded PDFs in WordPress site search (and in the document library search). Visit Flipset → Documents to extract text."
+#: includes/class-flipset-admin.php:1315
+msgid "Show the download button on the viewer toolbar."
 msgstr ""
 
 #: includes/class-flipset-admin.php:1321
-msgid "Warn on Flipset → Documents when a PDF is not tagged. Tagged PDFs include structure (headings, reading order) that screen readers can follow."
+msgid "Show the print button on the viewer toolbar."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1326
-msgid "Use the PDF first-page thumbnail as the Open Graph / Twitter image when a post or page embeds Flipset and no SEO plugin already set an image."
+#: includes/class-flipset-admin.php:1327
+msgid "Show a small “Powered by Flipset” link under each viewer. Off by default. Turn it on to support the plugin."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1331
-msgid "Automatically convert standalone .pdf URLs pasted on their own line into an interactive Flipset viewer."
+#: includes/class-flipset-admin.php:1332
+msgid "Show the search/find input on the toolbar."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1336
-msgid "Automatically display the interactive Flipset PDF viewer on standard WordPress PDF attachment pages."
+#: includes/class-flipset-admin.php:1339
+msgid "Show the Dark / Light / Sepia theme toggle button."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1396
+#: includes/class-flipset-admin.php:1346
+msgid "Show the share and copy page link button."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1353
+msgid "Show the keyboard shortcuts guide button (?) and enable keyboard navigation."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1360
+msgid "Show the full screen toggle button."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1367
+msgid "Show the distraction-free presentation mode button."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1373
+msgid "Make PDF text searchable"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1374
+msgid "Lets the search on your site find words inside your PDFs, and powers the gallery search. Open My PDFs once so Flipset can read each PDF."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1378
+msgid "Check PDFs for screen readers"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1379
+msgid "In My PDFs, mark a PDF \"Can improve\" when blind visitors may find it hard to follow."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1384
+msgid "When someone shares a page that shows a Flipset PDF, use the first page of the PDF as the picture, unless an SEO plugin already set one."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1388
+msgid "Show pasted PDF links as a viewer"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1389
+msgid "A link to a PDF, pasted on a line of its own in a post or page, turns into a Flipset viewer."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1393
+msgid "PDF attachment pages"
+msgstr ""
+
+#: includes/class-flipset-admin.php:1394
+msgid "Show the Flipset viewer on the page WordPress makes for each PDF."
+msgstr ""
+
+#: includes/class-flipset-admin.php:1454
 msgid "Pick a colour"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1399
-#: includes/class-flipset-admin.php:1443
+#: includes/class-flipset-admin.php:1457
+#: includes/class-flipset-admin.php:1501
 msgid "Quick values"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1403
+#: includes/class-flipset-admin.php:1461
 msgid "Default"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1448
+#: includes/class-flipset-admin.php:1506
 msgid "Use a number with a unit, e.g. 600px"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1457
-#: includes/class-flipset-admin.php:2203
+#: includes/class-flipset-admin.php:1515
+#: includes/class-flipset-admin.php:2252
 msgid "Dark Mode"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1458
-#: includes/class-flipset-admin.php:2210
+#: includes/class-flipset-admin.php:1516
+#: includes/class-flipset-admin.php:2259
 msgid "Sepia (Warm)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1459
-#: includes/class-flipset-admin.php:2217
-#: assets/js/flipset-block.js:232
-msgid "High contrast"
-msgstr ""
-
-#: includes/class-flipset-admin.php:1460
-#: includes/class-flipset-admin.php:2224
-#: assets/js/flipset-block.js:233
+#: includes/class-flipset-admin.php:1518
+#: includes/class-flipset-admin.php:2273
+#: assets/js/flipset-block.js:380
 msgid "Auto"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1516
-msgid "Override per embed with"
+#: includes/class-flipset-admin.php:1574
+msgid "Shortcode option for a single embed:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1657
+#: includes/class-flipset-admin.php:1715
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1716
-#: includes/class-flipset-admin.php:2327
-#: includes/class-flipset-admin.php:2337
-#: includes/class-flipset-admin.php:2357
-#: includes/class-flipset-admin.php:2367
+#: includes/class-flipset-admin.php:1774
+#: includes/class-flipset-admin.php:2383
+#: includes/class-flipset-admin.php:2393
+#: includes/class-flipset-admin.php:2413
+#: includes/class-flipset-admin.php:2423
 msgid "Toolbar"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1721
+#: includes/class-flipset-admin.php:1779
 msgid "Search & sharing"
 msgstr ""
 
 #. translators: 1: number of indexed PDFs, 2: total PDFs.
-#: includes/class-flipset-admin.php:1733
+#: includes/class-flipset-admin.php:1791
 #, php-format
-msgid "%1$s of %2$s PDFs indexed"
+msgid "%1$s of %2$s PDFs are searchable"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1739
-#: includes/class-flipset-admin.php:1752
-msgid "Manage in Documents →"
+#: includes/class-flipset-admin.php:1797
+#: includes/class-flipset-admin.php:1810
+msgid "Open My PDFs →"
 msgstr ""
 
 #. translators: 1: number of tagged PDFs, 2: number of checked PDFs.
-#: includes/class-flipset-admin.php:1746
+#: includes/class-flipset-admin.php:1804
 #, php-format
-msgid "%1$s of %2$s checked PDFs are tagged"
+msgid "%1$s of %2$s checked PDFs are good for screen readers"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1767
+#: includes/class-flipset-admin.php:1825
 msgid "Breadcrumb"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1774
+#: includes/class-flipset-admin.php:1832
 msgid "Site-wide defaults for every Flipset viewer. Individual embeds and saved shortcodes can still override them."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1777
+#: includes/class-flipset-admin.php:1835
 msgid "Unsaved changes"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1780
-#: includes/class-flipset-admin.php:1954
+#: includes/class-flipset-admin.php:1838
+#: includes/class-flipset-admin.php:2012
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1786
+#: includes/class-flipset-admin.php:1844
 msgid "Settings sections"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1810
+#: includes/class-flipset-admin.php:1868
+#: includes/class-flipset-admin.php:2303
 msgid "Size"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1814
+#: includes/class-flipset-admin.php:1872
 msgid "Reader"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1821
+#: includes/class-flipset-admin.php:1879
 msgid "Links to PDFs"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1826
+#: includes/class-flipset-admin.php:1884
 msgid "Toolbar actions"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1840
-#: includes/class-flipset-admin.php:1862
-#: includes/class-flipset-admin.php:1883
+#: includes/class-flipset-admin.php:1898
+#: includes/class-flipset-admin.php:1920
+#: includes/class-flipset-admin.php:1941
 msgid "Reset to defaults"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1849
+#: includes/class-flipset-admin.php:1907
 msgid "Enable all"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1850
+#: includes/class-flipset-admin.php:1908
 msgid "Disable all"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1871
-#: includes/class-flipset-admin.php:2879
-#: includes/class-flipset-admin.php:2931
-#: includes/class-flipset-library.php:482
+#: includes/class-flipset-admin.php:1929
+#: includes/class-flipset-admin.php:2815
+#: includes/class-flipset-admin.php:3247
+#: includes/class-flipset-library.php:511
 msgid "Search"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1875
+#: includes/class-flipset-admin.php:1933
 msgid "Sharing"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1878
+#: includes/class-flipset-admin.php:1936
 msgid "Auto-embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1894
+#: includes/class-flipset-admin.php:1952
 msgid "Live preview"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1908
+#: includes/class-flipset-admin.php:1966
 msgid "Preview size"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1909
-#: includes/class-flipset-admin.php:1910
-#: includes/class-flipset-admin.php:2427
+#: includes/class-flipset-admin.php:1967
+#: includes/class-flipset-admin.php:1968
+#: includes/class-flipset-admin.php:2483
 msgid "Desktop View (100%)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1912
-#: includes/class-flipset-admin.php:1913
-#: includes/class-flipset-admin.php:2430
+#: includes/class-flipset-admin.php:1970
+#: includes/class-flipset-admin.php:1971
+#: includes/class-flipset-admin.php:2486
 msgid "Tablet View (768px)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1915
-#: includes/class-flipset-admin.php:1916
-#: includes/class-flipset-admin.php:2433
+#: includes/class-flipset-admin.php:1973
+#: includes/class-flipset-admin.php:1974
+#: includes/class-flipset-admin.php:2489
 msgid "Mobile View (375px)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1920
+#: includes/class-flipset-admin.php:1978
 msgid "Show preview"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1920
+#: includes/class-flipset-admin.php:1978
 msgid "Hide preview"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1925
+#: includes/class-flipset-admin.php:1983
 msgid "Preview PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1937
+#: includes/class-flipset-admin.php:1995
 msgid "Unsaved changes are previewed here only."
 msgstr ""
 
-#: includes/class-flipset-admin.php:1941
+#: includes/class-flipset-admin.php:1999
 msgid "Upload a PDF to preview"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1950
+#: includes/class-flipset-admin.php:2008
 msgid "You have unsaved changes"
 msgstr ""
 
-#: includes/class-flipset-admin.php:1952
+#: includes/class-flipset-admin.php:2010
 msgid "Discard"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2051
-msgid "Shortcode Builder & Live Preview"
+#: includes/class-flipset-admin.php:2112
+msgid "Pick a PDF, choose how it looks and watch the live preview, then save to get a short shortcode like [flipset id=\"1\"]. To show many PDFs at once, use Document Gallery."
 msgstr ""
 
-#: includes/class-flipset-admin.php:2054
-msgid "Visually configure your PDF embed with real-time preview, then save to generate a clean shortcode like [flipset id=\"1\"]."
-msgstr ""
-
-#: includes/class-flipset-admin.php:2058
-#: includes/class-flipset-admin.php:3831
+#: includes/class-flipset-admin.php:2116
 msgid "1-Click Presets:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2060
+#: includes/class-flipset-admin.php:2118
 msgid "3D realistic FlipBook with Web Audio page turn sound"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2061
-#: includes/class-flipset-admin.php:2299
-#: includes/class-flipset-viewer.php:1322
-#: assets/js/flipset-block.js:204
+#: includes/class-flipset-admin.php:2119
+#: includes/class-flipset-viewer.php:1333
 msgid "3D FlipBook"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2063
+#: includes/class-flipset-admin.php:2121
 msgid "Sepia theme, continuous scroll, search enabled"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2064
+#: includes/class-flipset-admin.php:2122
 msgid "E-Book Reader"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2066
+#: includes/class-flipset-admin.php:2124
 msgid "Clean white theme, presentation and download enabled"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2067
+#: includes/class-flipset-admin.php:2125
 msgid "Corporate Report"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2069
+#: includes/class-flipset-admin.php:2127
 msgid "Dark theme, fullscreen and zoom enabled"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2070
+#: includes/class-flipset-admin.php:2128
 msgid "Night Reader"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2072
+#: includes/class-flipset-admin.php:2130
 msgid "Download and print hidden, pan and zoom allowed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2073
+#: includes/class-flipset-admin.php:2131
 msgid "View Only (Protected)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2075
+#: includes/class-flipset-admin.php:2133
 msgid "Lazy loaded, compact toolbar, faster initial load"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2076
+#: includes/class-flipset-admin.php:2134
 msgid "Speed Optimized"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2090
-#: includes/class-flipset-admin.php:2499
+#: includes/class-flipset-admin.php:2144
+msgid "New embed"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2148
+#: includes/class-flipset-admin.php:2557
 msgid "My Saved Embeds"
 msgstr ""
 
 #. translators: 1: Embed name, 2: Embed ID
-#: includes/class-flipset-admin.php:2103
+#: includes/class-flipset-admin.php:2161
 #, php-format
 msgid "Editing Saved Embed: %1$s (ID: #%2$d)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2111
+#: includes/class-flipset-admin.php:2169
 msgid "+ Create New Embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2127
+#: includes/class-flipset-admin.php:2185
 msgid "1. Document & Style"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2131
+#: includes/class-flipset-admin.php:2189
 msgid "2. Size & Layout"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2135
+#: includes/class-flipset-admin.php:2193
 msgid "3. Toolbar & Advanced"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2144
-msgid "Embed Name / Title:"
+#: includes/class-flipset-admin.php:2202
+#: includes/class-flipset-admin.php:2574
+msgid "Choose the PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2145
-msgid "e.g. Annual Company Report 2026"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2147
-msgid "Name for your internal reference in the Saved Embeds manager."
-msgstr ""
-
-#: includes/class-flipset-admin.php:2153
-#: includes/class-flipset-admin.php:2516
-msgid "PDF Document Source"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2157
+#: includes/class-flipset-admin.php:2206
 msgid "Choose from Media Library"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2160
+#: includes/class-flipset-admin.php:2209
 msgid "Upload New PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2165
-msgid "PDF File URL:"
+#: includes/class-flipset-admin.php:2214
+msgid "Or paste a PDF web address:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2171
+#: includes/class-flipset-admin.php:2220
 msgid "Or select a recent PDF:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2186
-msgid "Appearance & Theme"
+#: includes/class-flipset-admin.php:2235
+msgid "Colors and title"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2190
-msgid "Reading Theme:"
+#: includes/class-flipset-admin.php:2239
+msgid "Reader colors:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2231
-msgid "Viewer Caption / Subtitle (Optional):"
+#: includes/class-flipset-admin.php:2280
+msgid "Title shown above the PDF (optional):"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2232
+#: includes/class-flipset-admin.php:2281
 msgid "e.g. Official Edition"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2238
+#: includes/class-flipset-admin.php:2285
+msgid "Name for this embed (optional):"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2286
+msgid "e.g. Annual report 2026"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2288
+msgid "Only you see this name. It fills in by itself when you pick a PDF, so you can find the embed later in My Saved Embeds."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2294
 msgid "Next: Size & Layout →"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2247
-msgid "Viewer Dimensions"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2252
+#: includes/class-flipset-admin.php:2308
 msgid "Width:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2261
+#: includes/class-flipset-admin.php:2317
 msgid "Height:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2274
-msgid "Initial Page & Display Mode"
+#: includes/class-flipset-admin.php:2330
+msgid "First page and view"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2279
-msgid "Start Page:"
+#: includes/class-flipset-admin.php:2335
+msgid "Open on page:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2283
-msgid "Initial View Layout:"
+#: includes/class-flipset-admin.php:2339
+#: assets/js/flipset-block.js:345
+msgid "How should it open?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2287
-msgid "Single Page"
+#: includes/class-flipset-admin.php:2347
+#: assets/js/flipset-block.js:349
+msgid "Scroll down"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2291
-msgid "Continuous Scroll"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2295
-msgid "Two-Page Spread"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2307
-#: includes/class-flipset-admin.php:2408
+#: includes/class-flipset-admin.php:2363
+#: includes/class-flipset-admin.php:2464
 msgid "← Back"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2310
+#: includes/class-flipset-admin.php:2366
 msgid "Next: Toolbar & Advanced →"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2319
-msgid "Toolbar Buttons & Controls"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2320
-msgid "Uncheck any button you want to hide from the viewer toolbar:"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2326
-#: includes/class-flipset-viewer.php:665
-msgid "Download"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2331
-msgid "Print"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2332
-#: includes/class-flipset-admin.php:2342
-#: includes/class-flipset-admin.php:2347
-#: includes/class-flipset-admin.php:2352
-#: includes/class-flipset-admin.php:2362
-#: includes/class-flipset-admin.php:2372
-#: includes/class-flipset-admin.php:2377
-msgid "⋮ Menu"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2336
-msgid "Text Search (Ctrl+F)"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2341
-msgid "Theme Switcher"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2346
-msgid "Share & Page Link"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2351
-msgid "Shortcuts Guide (?)"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2356
-msgid "Full Screen"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2361
-#: includes/class-flipset-viewer.php:730
-msgid "Presentation Mode"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2366
-msgid "Zoom In / Out"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2371
-msgid "Rotate Document"
+#: includes/class-flipset-admin.php:2375
+msgid "Buttons visitors see"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2376
+msgid "Uncheck any button you want to hide from the viewer toolbar:"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2382
+#: includes/class-flipset-viewer.php:668
+msgid "Download"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2387
+msgid "Print"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2388
+#: includes/class-flipset-admin.php:2398
+#: includes/class-flipset-admin.php:2403
+#: includes/class-flipset-admin.php:2408
+#: includes/class-flipset-admin.php:2418
+#: includes/class-flipset-admin.php:2428
+#: includes/class-flipset-admin.php:2433
+msgid "⋮ Menu"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2392
+msgid "Text Search (Ctrl+F)"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2397
+msgid "Theme Switcher"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2402
+msgid "Share & Page Link"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2407
+msgid "Keyboard shortcuts (?)"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2412
+msgid "Full Screen"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2417
+#: includes/class-flipset-viewer.php:733
+msgid "Presentation Mode"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2422
+msgid "Zoom In / Out"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2427
+msgid "Rotate Document"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2432
 msgid "Hand / Pan Tool"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2384
-msgid "Performance & Advanced"
+#: includes/class-flipset-admin.php:2440
+msgid "Speed and extras"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2390
-msgid "Lazy Loading (loading=\"lazy\")"
+#: includes/class-flipset-admin.php:2446
+msgid "Load the PDF only when it is seen"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2390
-msgid "Only load PDF when scrolled into viewport."
+#: includes/class-flipset-admin.php:2446
+msgid "The page opens faster."
 msgstr ""
 
-#: includes/class-flipset-admin.php:2394
-msgid "Sync Browser URL Hash (hash=\"true\")"
+#: includes/class-flipset-admin.php:2450
+msgid "Link to the page being read"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2394
-msgid "Update #page=N in address bar for easy bookmarking."
+#: includes/class-flipset-admin.php:2450
+msgid "The web address changes as pages turn, so a visitor can bookmark or share one page."
 msgstr ""
 
-#: includes/class-flipset-admin.php:2398
-msgid "Remember Last Read Page (resume=\"true\")"
+#: includes/class-flipset-admin.php:2454
+#: assets/js/flipset-block.js:472
+msgid "Remember where the visitor stopped"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2398
-msgid "Auto-resume where visitor left off."
+#: includes/class-flipset-admin.php:2454
+msgid "The PDF opens on the page they were last reading."
 msgstr ""
 
-#: includes/class-flipset-admin.php:2402
-msgid "Poster Mode (poster=\"true\")"
+#: includes/class-flipset-admin.php:2458
+msgid "Shows the cover with an Open button. The PDF loads only on click. This preview always shows the PDF."
 msgstr ""
 
-#: includes/class-flipset-admin.php:2402
-msgid "Show the cover and an Open button; the viewer loads only on click. The preview here always shows the viewer."
-msgstr ""
-
-#: includes/class-flipset-admin.php:2424
+#: includes/class-flipset-admin.php:2480
 msgid "Real-Time Live Preview"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2460
-msgid "PHP Snippet"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2461
-msgid "Block Code"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2471
-msgid "Save Embed & Get Shortcode"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2473
-msgid "Copy code to clipboard"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2477
-msgid "Create Test Page"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2484
-msgid "Developer: Show full inline shortcode"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2502
-msgid "Search embeds…"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2504
-msgid "Create New Embed"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2514
-msgid "ID"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2515
-msgid "Embed Name / Title"
+#: includes/class-flipset-admin.php:2516
+msgid "For theme developers"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2517
-msgid "Layout & Theme"
+msgid "For the block editor"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2520
-msgid "Actions"
+#: includes/class-flipset-admin.php:2527
+msgid "Save this embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2545
-msgid "Click to copy shortcode"
+#: includes/class-flipset-admin.php:2529
+msgid "Copy code to clipboard"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2555
-msgid "Duplicate this embed"
+#: includes/class-flipset-admin.php:2533
+msgid "Show it on a new page"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2556
-msgid "Duplicate"
+#: includes/class-flipset-admin.php:2537
+msgid "Easiest: click \"Show it on a new page\" to see it live. To use it on your own page, click Copy and paste it into the page editor."
 msgstr ""
 
-#: includes/class-flipset-admin.php:2558
-msgid "Delete this embed"
+#: includes/class-flipset-admin.php:2542
+msgid "Show the long version of the shortcode (for developers)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2559
-msgid "Delete"
+#: includes/class-flipset-admin.php:2560
+msgid "Search embeds…"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2570
-msgid "Create your first PDF embed in the Shortcode Builder and click \"Save Embed & Get Shortcode\" to generate a shortcode like [flipset id=\"1\"]."
+#: includes/class-flipset-admin.php:2562
+msgid "Create New Embed"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2572
-#: includes/class-flipset-admin.php:2764
-msgid "Open Shortcode Builder"
+msgid "ID"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2739
-msgid "Every PDF in your Media Library, ready to embed. No duplicate storage."
+#: includes/class-flipset-admin.php:2573
+msgid "Embed Name / Title"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2740
-msgid "Shortcodes, blocks, deep links and page builders, all in one reference."
+#: includes/class-flipset-admin.php:2575
+msgid "Layout & Theme"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2741
-msgid "Everything Flipset can do. Fast, local and accessible."
+#: includes/class-flipset-admin.php:2578
+msgid "Actions"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2771
-msgid "Docs & Features sections"
+#: includes/class-flipset-admin.php:2603
+msgid "Click to copy shortcode"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2774
-msgid "Documents Library"
+#: includes/class-flipset-admin.php:2613
+msgid "Duplicate this embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2779
-msgid "User Guide"
+#: includes/class-flipset-admin.php:2614
+msgid "Duplicate"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2783
-msgid "All Features"
+#: includes/class-flipset-admin.php:2616
+msgid "Delete this embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2797
-msgid "4 ways to embed your documents"
+#: includes/class-flipset-admin.php:2617
+msgid "Delete"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2810
-msgid "Use the visual Shortcode Builder to configure 3D FlipBook, theme, and toolbar to generate clean [flipset id=\"1\"] shortcodes."
+#: includes/class-flipset-admin.php:2628
+msgid "Pick a PDF on the Embed a PDF screen and click \"Save this embed\". You get a short shortcode like [flipset id=\"1\"]."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2680
+msgid "Show many PDFs on one page, as a grid visitors can search and open."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2688
+msgid "Upload a PDF first"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2689
+msgid "A gallery lists the PDFs in your Media Library. Add at least one to build a gallery."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2700
+#: includes/class-flipset-admin.php:2705
+msgid "Which PDFs?"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2709
+msgid "All my PDFs"
+msgstr ""
+
+#. translators: %s: number of PDFs in the Media Library.
+#: includes/class-flipset-admin.php:2714
+#, php-format
+msgid "%s PDF now. New uploads show up by themselves. PDFs hidden in My PDFs stay out."
+msgid_plural "%s PDFs now. New uploads show up by themselves. PDFs hidden in My PDFs stay out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-flipset-admin.php:2724
+msgid "Only the PDFs I pick"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2725
+msgid "Tick the ones to show. Nothing else will be listed."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2732
+msgid "Find a PDF"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2733
+msgid "Find a PDF…"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2734
+msgid "Tick all"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2735
+msgid "Untick all"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2769
+msgid "Hidden from galleries that list every PDF. It shows here because you picked it."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2769
+msgid "Hidden"
+msgstr ""
+
+#. translators: %d: number of PDFs listed.
+#: includes/class-flipset-admin.php:2781
+#, php-format
+msgid "Showing the newest %d PDFs."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2795
+msgid "How should it look?"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2802
+msgid "Grid of covers"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2803
+#: assets/js/flipset-library-block.js:279
+msgid "List"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2816
-msgid "Direct Shortcode Copy"
+msgid "Show a search box"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2817
-msgid "Click \"Copy\" on any row below to quickly copy [flipset file=\"...\"] and paste it into classic editor, pages, or widgets."
-msgstr ""
-
-#: includes/class-flipset-admin.php:2823
-msgid "1-Click Test Page"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2824
-msgid "Hover over any document title below and click \"Create test page\" to publish and preview instantly in a new tab."
-msgstr ""
-
-#: includes/class-flipset-admin.php:2830
-msgid "Gutenberg & oEmbed"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2831
-msgid "Insert the \"Flipset Viewer\" block, or simply paste any direct .pdf link on a new line to auto-embed."
-msgstr ""
-
-#: includes/class-flipset-admin.php:2839
-msgid "Opening this screen automatically generates first-page preview thumbnails, indexes PDF text for site search, and checks accessibility tags."
+#: includes/class-flipset-admin.php:2819
+msgid "When a PDF opens"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2841
-msgid "Full Documentation & Cheatsheet"
+msgid "More options"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2846
-msgid "Generating thumbnails, indexing PDF text, and checking accessibility tags…"
+#: includes/class-flipset-admin.php:2843
+msgid "PDFs per page"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2847
+msgid "Sort by"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2849
+msgid "Date added"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2851
+msgid "Last changed"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2857
+msgid "Newest or Z–A first"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2858
+msgid "Oldest or A–Z first"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2872
+msgid "Visitors can"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2874
+msgid "Change the sort order"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2875
+msgid "Switch between grid and list"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2887
+msgid "Preview and use it"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2888
+msgid "Opening a document works here. Search, sorting and page links work on the page itself."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2896
+msgid "Create a page with this gallery"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2900
+msgid "Shortcode, to paste into any page"
+msgstr ""
+
+#: includes/class-flipset-admin.php:2925
+msgid "That is not a gallery shortcode."
+msgstr ""
+
+#: includes/class-flipset-admin.php:2932
+msgid "Document gallery"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3107
+msgid "Every PDF in your Media Library, ready to embed. No duplicate storage."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3108
+msgid "Shortcodes, blocks, deep links and page builders, all in one reference."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3109
+msgid "Everything Flipset can do. Fast, local and accessible."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3139
+msgid "My PDFs sections"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3142
+msgid "PDF list"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3147
+msgid "User Guide"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3151
+msgid "All Features"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3165
+msgid "4 ways to embed your documents"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3178
+msgid "Open Embed a PDF to choose the look (3D flip book, colors, buttons), then copy the short code it gives you."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3184
+msgid "Copy and paste"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3185
+msgid "Click the copy button on any PDF below, then paste it into a page, a post or a widget."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3191
+msgid "See it live"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3192
+msgid "Under any PDF below, click \"Show on a page\" to see it live in a new tab."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3198
+msgid "Block or pasted link"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3199
+msgid "In the page editor, add the \"Flipset Viewer\" block, or paste a link to a PDF on a line of its own."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3207
+msgid "When you open this screen, Flipset makes a cover picture for each PDF, makes its text searchable on your site, and checks it for screen readers. This can take a moment."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3209
+msgid "Open the User Guide"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3214
+msgid "Getting your PDFs ready: covers, search and screen-reader checks. Please keep this page open."
 msgstr ""
 
 #. translators: %s: number of untagged PDFs on this page.
-#: includes/class-flipset-admin.php:2855
+#: includes/class-flipset-admin.php:3223
 #, php-format
 msgid "%s PDF on this page is not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat."
 msgid_plural "%s PDFs on this page are not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-flipset-admin.php:2876
-#: includes/class-flipset-library.php:474
+#: includes/class-flipset-admin.php:3237
+msgid "Documents"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3244
+#: includes/class-flipset-library.php:503
 msgid "Search documents"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2878
-#: includes/class-flipset-library.php:480
+#: includes/class-flipset-admin.php:3246
+#: includes/class-flipset-library.php:509
 msgid "Search documents…"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2882
+#: includes/class-flipset-admin.php:3250
 msgid "Filter by status"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2885
+#: includes/class-flipset-admin.php:3253
 msgid "All"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2886
+#: includes/class-flipset-admin.php:3254
 msgid "Ready"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2887
-#: includes/class-flipset-admin.php:3014
-#: includes/class-flipset-admin.php:3028
-msgid "Pending"
-msgstr ""
-
-#: includes/class-flipset-admin.php:2888
-msgid "Needs attention"
+#: includes/class-flipset-admin.php:3255
+msgid "Getting ready"
 msgstr ""
 
 #. translators: %s: number of PDFs
-#: includes/class-flipset-admin.php:2916
+#: includes/class-flipset-admin.php:3284
 #, php-format
 msgid "%s document"
 msgid_plural "%s documents"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-flipset-admin.php:2929
+#: includes/class-flipset-admin.php:3295
+msgid "Make a gallery from these"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3301
+msgid "Select"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3302
 msgid "Preview"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2932
+#: includes/class-flipset-admin.php:3305
 msgid "Accessibility"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2993
-msgid "Not listed in document libraries that show every PDF. It can still be embedded on its own or listed with ids."
+#. translators: %s: PDF title.
+#: includes/class-flipset-admin.php:3342
+#, php-format
+msgid "Select %s"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2993
-msgid "Hidden from library"
+#. translators: %s: Media Library ID of the PDF, as used in ids="12,34".
+#: includes/class-flipset-admin.php:3373
+#, php-format
+msgid "ID %s"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2998
+#: includes/class-flipset-admin.php:3374
+msgid "Media Library ID. Use it in ids=\"…\" or exclude=\"…\" of [flipset_library]."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3378
+msgid "Left out of galleries that show every PDF. You can still embed it on its own, or pick it by name in the Document Gallery."
+msgstr ""
+
+#: includes/class-flipset-admin.php:3378
+msgid "Hidden from galleries"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3383
 msgid "Change cover"
 msgstr ""
 
-#: includes/class-flipset-admin.php:2999
+#: includes/class-flipset-admin.php:3384
 msgid "Reset cover"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3002
-msgid "View in Media"
-msgstr ""
-
-#: includes/class-flipset-admin.php:3003
+#: includes/class-flipset-admin.php:3387
 msgid "Open file"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3012
+#: includes/class-flipset-admin.php:3396
 msgid "PDF text indexing is turned off in Settings."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3014
-msgid "Waiting for text extraction. Keep this screen open."
+#: includes/class-flipset-admin.php:3398
+msgid "Getting this PDF ready for search. Please keep this page open."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3026
+#: includes/class-flipset-admin.php:3398
+#: includes/class-flipset-admin.php:3412
+msgid "Checking…"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3410
 msgid "Accessibility checks are turned off in Settings."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3028
-msgid "Waiting for the accessibility check. Keep this screen open."
+#: includes/class-flipset-admin.php:3412
+msgid "Checking this PDF for screen readers. Please keep this page open."
 msgstr ""
 
 #. translators: %s: the search term.
-#: includes/class-flipset-admin.php:3071
+#: includes/class-flipset-admin.php:3455
 #, php-format
 msgid "No documents match \"%s\""
 msgstr ""
 
-#: includes/class-flipset-admin.php:3074
+#: includes/class-flipset-admin.php:3458
 msgid "Clear search"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3076
+#: includes/class-flipset-admin.php:3460
 msgid "No documents in this status."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3077
+#: includes/class-flipset-admin.php:3461
 msgid "Show all documents"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3079
+#: includes/class-flipset-admin.php:3463
 msgid "No PDFs yet"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3104
+#: includes/class-flipset-admin.php:3488
 msgid "Flipset User Guide & Complete Reference"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3105
+#: includes/class-flipset-admin.php:3489
 msgid "Learn how to easily embed PDFs, customize 3D FlipBook view modes, use shortcodes, integrate with page builders, and optimize for SEO and speed."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3110
+#: includes/class-flipset-admin.php:3494
 msgid "Guide sections"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3111
+#: includes/class-flipset-admin.php:3495
 msgid "Quick Start"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3112
+#: includes/class-flipset-admin.php:3496
 msgid "[flipset] API"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3113
+#: includes/class-flipset-admin.php:3497
 msgid "[flipset_library]"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3114
+#: includes/class-flipset-admin.php:3498
 msgid "Deep Linking"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3115
+#: includes/class-flipset-admin.php:3499
 msgid "Page Builders"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3116
+#: includes/class-flipset-admin.php:3500
 msgid "FAQs & Tips"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3126
+#: includes/class-flipset-admin.php:3510
 msgid "1. Quick Start: 3 Easy Ways to Embed"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3127
+#: includes/class-flipset-admin.php:3511
 msgid "Choose whichever workflow fits your editing style."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3134
+#: includes/class-flipset-admin.php:3518
 msgid "Shortcode (Anywhere)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3135
-msgid "Copy [flipset file=\"...\"] from the Documents Library tab and paste it into any post, page, widget, or template."
+#: includes/class-flipset-admin.php:3519
+msgid "Copy [flipset file=\"...\"] from My PDFs and paste it into any post, page, widget, or template."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3147
+#: includes/class-flipset-admin.php:3531
 msgid "Gutenberg Native Block"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3148
+#: includes/class-flipset-admin.php:3532
 msgid "In the Block Editor, insert the \"Flipset Viewer\" block. Pick any PDF from your Media Library with instant live rendering."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3151
+#: includes/class-flipset-admin.php:3535
 msgid "Visual Editor Block"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3158
+#: includes/class-flipset-admin.php:3542
 msgid "Auto oEmbed (Paste URL)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3159
+#: includes/class-flipset-admin.php:3543
 msgid "Simply paste a direct .pdf link on a new line in your editor. WordPress automatically transforms it into an interactive reader."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3162
+#: includes/class-flipset-admin.php:3546
 msgid "Zero Shortcode Required"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3176
+#: includes/class-flipset-admin.php:3560
 msgid "2. [flipset] Shortcode Parameters & Attributes"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3177
+#: includes/class-flipset-admin.php:3561
 msgid "Customize every aspect of your PDF viewer with these parameters:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3185
-#: includes/class-flipset-admin.php:3524
+#: includes/class-flipset-admin.php:3569
+#: includes/class-flipset-admin.php:3908
 msgid "Attribute"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3186
+#: includes/class-flipset-admin.php:3570
 msgid "Type & Default"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3187
+#: includes/class-flipset-admin.php:3571
 msgid "Description & Options"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3188
+#: includes/class-flipset-admin.php:3572
 msgid "Example"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3196
+#: includes/class-flipset-admin.php:3580
 msgid "Recommended"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3201
+#: includes/class-flipset-admin.php:3585
 msgid "Saved Embed ID"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3204
+#: includes/class-flipset-admin.php:3588
 msgid "Clean Saved Embed Shortcode:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3204
-msgid "Encapsulates all PDF settings, dimensions, themes, 3D flipbook mode, and toolbar options generated from the Shortcode Builder into a clean, short code."
+#: includes/class-flipset-admin.php:3588
+msgid "Encapsulates all PDF settings, dimensions, themes, 3D flipbook mode, and toolbar options made on the Embed a PDF screen into a clean, short code."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3217
+#: includes/class-flipset-admin.php:3601
 msgid "Required unless id is set"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3224
+#: includes/class-flipset-admin.php:3608
 msgid "Direct http or https URL to your PDF (local Media Library or CORS-enabled remote host). Other address types such as javascript: or data: are refused."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3237
-#: includes/class-flipset-admin.php:3264
-#: includes/class-flipset-admin.php:3285
-#: includes/class-flipset-admin.php:3306
-#: includes/class-flipset-admin.php:3327
-#: includes/class-flipset-admin.php:3348
-#: includes/class-flipset-admin.php:3369
-#: includes/class-flipset-admin.php:3390
-#: includes/class-flipset-admin.php:3410
-#: includes/class-flipset-admin.php:3433
+#: includes/class-flipset-admin.php:3621
+#: includes/class-flipset-admin.php:3648
+#: includes/class-flipset-admin.php:3669
+#: includes/class-flipset-admin.php:3690
+#: includes/class-flipset-admin.php:3711
+#: includes/class-flipset-admin.php:3732
+#: includes/class-flipset-admin.php:3753
+#: includes/class-flipset-admin.php:3774
+#: includes/class-flipset-admin.php:3794
+#: includes/class-flipset-admin.php:3817
 msgid "Optional"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3245
+#: includes/class-flipset-admin.php:3629
 msgid "Reading Layout Mode:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3247
+#: includes/class-flipset-admin.php:3631
 msgid "3D realistic FlipBook with Web Audio page turn sound."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3248
+#: includes/class-flipset-admin.php:3632
 msgid "Continuous vertical scrolling feed."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3249
+#: includes/class-flipset-admin.php:3633
 msgid "Two-page magazine book spread."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3250
+#: includes/class-flipset-admin.php:3634
 msgid "Standard single page reader."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3272
+#: includes/class-flipset-admin.php:3656
 msgid "Viewer container width. Supports percentage (%), pixels (px), or viewport width (vw)."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3293
+#: includes/class-flipset-admin.php:3677
 msgid "Viewer container height. Supports pixels (px), viewport height (vh), or em/rem."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3314
+#: includes/class-flipset-admin.php:3698
 msgid "Initial starting page number when the document opens."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3335
+#: includes/class-flipset-admin.php:3719
 msgid "Show or hide the direct PDF download button in the toolbar."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3356
+#: includes/class-flipset-admin.php:3740
 msgid "Show or hide the print button in the toolbar."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3377
+#: includes/class-flipset-admin.php:3761
 msgid "Enable or disable the in-document text search (Find) toolbar tool."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3397
+#: includes/class-flipset-admin.php:3781
 msgid "Optional caption heading displayed directly above the viewer frame."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3417
+#: includes/class-flipset-admin.php:3801
 msgid "Hide specific toolbar buttons (comma-separated):"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3440
+#: includes/class-flipset-admin.php:3824
 msgid "Show the cover and an Open button instead of the viewer. The viewer scripts and the PDF load only when a visitor clicks. Leave it out to use the Settings default."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3458
+#: includes/class-flipset-admin.php:3842
 msgid "Ready-to-Use Copy Presets"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3459
+#: includes/class-flipset-admin.php:3843
 msgid "Click the copy button on any preset to copy the full shortcode:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3465
+#: includes/class-flipset-admin.php:3849
 msgid "3D FlipBook Mode"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3466
+#: includes/class-flipset-admin.php:3850
 msgid "Realistic Sound & Perspective"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3479
+#: includes/class-flipset-admin.php:3863
 msgid "Vertical Continuous Scroll"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3480
+#: includes/class-flipset-admin.php:3864
 msgid "Ideal for Long Reports & Ebooks"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3493
+#: includes/class-flipset-admin.php:3877
 msgid "Read-Only Presentation"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3494
+#: includes/class-flipset-admin.php:3878
 msgid "No Direct Download or Printing"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3515
+#: includes/class-flipset-admin.php:3899
 msgid "3. [flipset_library] Document Gallery Shortcode"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3516
+#: includes/class-flipset-admin.php:3900
 msgid "Display all your Media Library PDFs in a responsive, searchable grid gallery with lightbox reading modal:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3525
+#: includes/class-flipset-admin.php:3909
 msgid "Values / Default"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3526
+#: includes/class-flipset-admin.php:3910
 msgid "Description & Behavior"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3536
+#: includes/class-flipset-admin.php:3920
 msgid "Number of document grid columns on desktop viewports (automatically reflows on mobile)."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3544
+#: includes/class-flipset-admin.php:3928
 msgid "How many PDF cards to display per page before showing pagination controls."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3552
+#: includes/class-flipset-admin.php:3936
 msgid "Sorting order for the gallery catalog items."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3560
+#: includes/class-flipset-admin.php:3944
 msgid "Show real-time instant search input box above the document gallery."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3568
+#: includes/class-flipset-admin.php:3952
 msgid "Direction of the sort set by orderby: newest first (DESC) or oldest first (ASC)."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3576
+#: includes/class-flipset-admin.php:3960
 msgid "Show a sort menu (Newest, Oldest, Title A to Z, Title Z to A) that re-sorts the gallery in place and keeps the current search."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3584
+#: includes/class-flipset-admin.php:3968
 msgid "Show documents as a card grid or as a compact list."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3592
+#: includes/class-flipset-admin.php:3976
 msgid "Let visitors switch between grid and list. Their choice is remembered in their own browser only."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3600
+#: includes/class-flipset-admin.php:3984
 msgid "List only these PDFs, by Media Library ID, for example ids=\"12,34\". Hidden PDFs are listed when you name them here. Empty lists every PDF that is not hidden."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3608
-msgid "Leave these PDFs out, by Media Library ID, for example exclude=\"56\". To hide a PDF from every library, use \"Hide from library\" under it on the Documents tab."
+#: includes/class-flipset-admin.php:3992
+msgid "Leave these PDFs out, by Media Library ID, for example exclude=\"56\". To hide a PDF from every gallery, use \"Hide from gallery\" under it in My PDFs."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3616
+#: includes/class-flipset-admin.php:4000
+msgid "How a document opens: page (one page), spread (two pages), flip (3D flip book) or scroll. Empty follows your Flipset settings."
+msgstr ""
+
+#: includes/class-flipset-admin.php:4008
+msgid "Reader colors of an opened document: light, dark, sepia, contrast or auto. Empty follows your Flipset settings."
+msgstr ""
+
+#: includes/class-flipset-admin.php:4016
+msgid "Height of an opened document, for example 650px or 85vh. Empty follows your Flipset settings."
+msgstr ""
+
+#: includes/class-flipset-admin.php:4024
 msgid "Interactive Gallery Preset"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3617
+#: includes/class-flipset-admin.php:4025
 msgid "Searchable 4-column document directory"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3636
+#: includes/class-flipset-admin.php:4044
 msgid "4. Deep Linking & URL Hashes (#page=X)"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3637
+#: includes/class-flipset-admin.php:4045
 msgid "Send visitors directly to any specific page inside an embedded document by appending hash anchors:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3645
+#: includes/class-flipset-admin.php:4053
 msgid "Loads the handbook page and automatically jumps directly to page 14 with smooth animation."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3651
+#: includes/class-flipset-admin.php:4059
 msgid "Alternative namespaced syntax to avoid conflicting with other on-page anchors or sliders."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3663
+#: includes/class-flipset-admin.php:4071
 msgid "5. Page Builders & Compatibility"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3664
+#: includes/class-flipset-admin.php:4072
 msgid "Native visual blocks and widgets bundled for your favorite WordPress builders:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3671
+#: includes/class-flipset-admin.php:4079
 msgid "Gutenberg Block Editor"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3673
-msgid "Search for \"Flipset Viewer\" or \"Flipset Library\" in the block inserter. Customize dimensions, starting page, view mode (including 3D FlipBook), and download toggles directly in the block sidebar."
+#: includes/class-flipset-admin.php:4081
+msgid "Search for \"Flipset Viewer\" or \"Flipset Gallery\" in the block inserter. Customize dimensions, starting page, view mode (including 3D FlipBook), and download toggles directly in the block sidebar."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3678
+#: includes/class-flipset-admin.php:4086
 msgid "Elementor Page Builder"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3680
+#: includes/class-flipset-admin.php:4088
 msgid "Find \"Flipset PDF Viewer\" and \"Flipset PDF Library\" widgets in the Elementor panel. Full visual styling controls with zero extra setup."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3685
+#: includes/class-flipset-admin.php:4093
 msgid "Divi & Beaver Builder"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3687
+#: includes/class-flipset-admin.php:4095
 msgid "Native Divi modules and Beaver Builder modules are bundled right in Flipset. Select your PDF directly inside their builder interfaces."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3692
+#: includes/class-flipset-admin.php:4100
 msgid "WPML & Polylang Multi-Language"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3694
+#: includes/class-flipset-admin.php:4102
 msgid "When you translate Media Library PDFs, Flipset automatically swaps the document URL for the active visitor language on that page."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3706
+#: includes/class-flipset-admin.php:4114
 msgid "6. Troubleshooting & Best Practices"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3707
+#: includes/class-flipset-admin.php:4115
 msgid "Answers to frequent configuration questions and hosting best practices:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3727
+#: includes/class-flipset-admin.php:4135
 msgid "How do I embed a PDF in WordPress?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3728
+#: includes/class-flipset-admin.php:4136
 msgid "Add `[flipset file=\"https://example.com/document.pdf\"]` to a post or page, insert the \"Flipset Viewer\" block and pick a PDF from the Media Library, or paste a direct `.pdf` link on its own line."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3732
+#: includes/class-flipset-admin.php:4140
 msgid "Shortcode or block - which should I use?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3733
-msgid "They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file=\"...\"]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Library widgets that use the same renderer."
+#: includes/class-flipset-admin.php:4141
+msgid "They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file=\"...\"]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Gallery widgets that use the same renderer."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3737
+#: includes/class-flipset-admin.php:4145
 msgid "Can I save an embed and reuse it?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3738
-msgid "Yes. Build it in Flipset → Shortcode Builder, save it, and use `[flipset id=\"1\"]` or the block's saved-embed ID. Edit the saved embed later and every page that uses it updates."
+#: includes/class-flipset-admin.php:4146
+msgid "Yes. Build it in Flipset → Embed a PDF, save it, and use `[flipset id=\"1\"]` or the block's saved-embed ID. Edit the saved embed later and every page that uses it updates."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3742
+#: includes/class-flipset-admin.php:4150
 msgid "How do I show a gallery of all my PDFs?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3743
-msgid "Add `[flipset_library]` to a page, or insert the Flipset Library block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page."
+#: includes/class-flipset-admin.php:4151
+msgid "Add `[flipset_library]` to a page, or insert the Flipset Gallery block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3747
+#: includes/class-flipset-admin.php:4155
 msgid "Does this send my documents to a third-party server?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3748
+#: includes/class-flipset-admin.php:4156
 msgid "No. Rendering happens in the visitor's browser with the PDF.js library bundled in this plugin. Share links open outside sites only when a visitor clicks them."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3752
+#: includes/class-flipset-admin.php:4160
 msgid "How do I resolve CORS (Cross-Origin) errors when loading remote PDFs?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3753
+#: includes/class-flipset-admin.php:4161
 msgid "Browsers block scripts from reading PDFs hosted on other domains unless that remote server allows CORS. The easiest fix is uploading the PDF directly to your WordPress Media Library. If you must use a remote host, configure the header Access-Control-Allow-Origin: * on that remote server."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3757
+#: includes/class-flipset-admin.php:4165
 msgid "Why are PDF.js scripts excluded from cache plugins?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3758
+#: includes/class-flipset-admin.php:4166
 msgid "PDF.js requires its worker script (pdf.worker.min.js) to load in an isolated worker thread. Combining, deferring, or minifying it with other theme JS breaks web worker loading. Flipset automatically sets data-no-optimize rules for WP Rocket, LiteSpeed Cache, Autoptimize, and W3 Total Cache."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3762
+#: includes/class-flipset-admin.php:4170
 msgid "How do thumbnail generation and search indexing work?"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3763
-msgid "The first time an admin visits the Documents Library tab, the browser renders page 1 of each PDF and saves a high-quality cover thumbnail in your Media Library, while simultaneously extracting text so visitors can search for PDF contents using WordPress site search."
+#: includes/class-flipset-admin.php:4171
+msgid "The first time an admin opens My PDFs, the browser renders page 1 of each PDF and saves a high-quality cover thumbnail in your Media Library, while simultaneously extracting text so visitors can search for PDF contents using WordPress site search."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3813
-msgid "Reading Modes & 3D FlipBook Engine"
+#: includes/class-flipset-admin.php:4221
+msgid "Ways to read a PDF"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3815
-msgid "16-Bone 3D FlipBook:"
+#: includes/class-flipset-admin.php:4223
+msgid "3D flip book:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3815
-msgid "Ultra-realistic 3D curved page turning with natural paper inertia, dynamic specular lighting, center spine depth shadow, and stacked paper thickness."
+#: includes/class-flipset-admin.php:4223
+msgid "Pages turn like a real book, with a cover and a stack of pages that grows and shrinks as you read."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3816
-msgid "Web Audio Paper Sound:"
+#: includes/class-flipset-admin.php:4224
+msgid "Page-turn sound:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3816
-msgid "Synthesized real-time page-turn audio feedback (no heavy external mp3 files required)."
+#: includes/class-flipset-admin.php:4224
+msgid "A soft paper sound when a page turns. It is made on the fly, so nothing extra is downloaded."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3817
-msgid "Multiple Layout Modes:"
+#: includes/class-flipset-admin.php:4225
+msgid "Four ways to read:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3817
-msgid "Single Page, Two-Page Magazine Spread, Continuous Vertical Scroll, and 3D FlipBook."
+#: includes/class-flipset-admin.php:4225
+msgid "One page at a time, two pages side by side, scrolling down, or the 3D flip book."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3818
-msgid "Glassmorphism Thumbnails Panel:"
+#: includes/class-flipset-admin.php:4226
+msgid "Page thumbnails:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3818
-msgid "Slide-out thumbnail card preview strip with instant jump-to-page navigation."
+#: includes/class-flipset-admin.php:4226
+msgid "A strip of small pages. Click one to jump straight to it."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3819
-msgid "Touch & Mobile Gesture Engine:"
+#: includes/class-flipset-admin.php:4227
+msgid "Works on phones:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3819
-msgid "Natural swipe-to-flip gestures and hardware-accelerated pinch-to-zoom."
+#: includes/class-flipset-admin.php:4227
+msgid "Swipe to turn a page and pinch to zoom."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3820
-msgid "Reading Themes:"
+#: includes/class-flipset-admin.php:4228
+msgid "Reading colors:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3820
-msgid "Instant Dark, Light, and Sepia eye-care reading themes."
+#: includes/class-flipset-admin.php:4228
+msgid "Light, dark, sepia and high contrast, easy on the eyes."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3826
-msgid "Shortcode Builder & Saved Embeds"
+#: includes/class-flipset-admin.php:4234
+msgid "Embed a PDF and save it"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3828
-msgid "Clean ID Shortcodes [flipset id=\"1\"]:"
+#: includes/class-flipset-admin.php:4236
+msgid "Short shortcodes:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3828
-msgid "Encapsulates long attributes into a clean, easy-to-manage ID-based shortcode."
+#: includes/class-flipset-admin.php:4236
+msgid "Save your choices once and use a short code like [flipset id=\"1\"] anywhere."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3829
-msgid "Saved Embeds Manager:"
+#: includes/class-flipset-admin.php:4237
+msgid "Saved embeds:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3829
-msgid "Dedicated manager with instant search, 1-click copy, duplicate, and live editing."
+#: includes/class-flipset-admin.php:4237
+msgid "Find, copy, duplicate and change your saved embeds in one place."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3830
-msgid "Live Interactive Preview:"
+#: includes/class-flipset-admin.php:4238
+msgid "Live preview:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3830
-msgid "Real-time responsive preview (Desktop, Tablet, Mobile) that updates instantly as you tweak settings."
+#: includes/class-flipset-admin.php:4238
+msgid "See the PDF on desktop, tablet and phone while you change the settings."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3831
-msgid "One-click configurations for 3D FlipBook, E-Book Reader, Corporate Report, Night Reader, and Speed Optimized."
+#: includes/class-flipset-admin.php:4239
+msgid "One-click styles:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3832
-msgid "Developer Raw Code Toggle:"
+#: includes/class-flipset-admin.php:4239
+msgid "Start from a ready-made look: 3D flip book, e-book, report, night reader or fast loading."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3832
-msgid "Switch between clean ID shortcodes, raw inline shortcodes, PHP snippets, and Gutenberg block code."
+#: includes/class-flipset-admin.php:4240
+msgid "For developers:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3838
-msgid "Page Builders & Documents Library"
+#: includes/class-flipset-admin.php:4240
+msgid "Switch the code box to a long shortcode, a PHP snippet or block code."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3840
-msgid "Gutenberg Native Block:"
+#: includes/class-flipset-admin.php:4246
+msgid "Pages and galleries"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3840
-msgid "Flipset Viewer block with Media picker & live first-page preview."
+#: includes/class-flipset-admin.php:4248
+msgid "Block editor:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3841
-msgid "Auto oEmbed:"
+#: includes/class-flipset-admin.php:4248
+msgid "The Flipset Viewer block lets you pick a PDF and shows its first page right in the editor."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3841
-msgid "Simply paste any direct .pdf link on a new line to embed instantly."
+#: includes/class-flipset-admin.php:4249
+msgid "Paste a link:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3842
-msgid "Page Builders Compatibility:"
+#: includes/class-flipset-admin.php:4249
+msgid "Paste a link to a PDF on a line of its own and it turns into a viewer."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3842
-msgid "Native widgets for Elementor, Divi and Beaver Builder; the shortcode works everywhere else."
+#: includes/class-flipset-admin.php:4250
+msgid "Elementor, Divi and Beaver Builder:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3843
-msgid "Documents Library Grid:"
+#: includes/class-flipset-admin.php:4250
+msgid "Ready-made widgets. The shortcode works everywhere else."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3843
-msgid "[flipset_library] shortcode for searchable PDF galleries."
+#: includes/class-flipset-admin.php:4251
+msgid "Document Gallery:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3844
-msgid "Library Sort & List Layout:"
+#: includes/class-flipset-admin.php:4251
+msgid "A searchable grid of your PDFs. You choose which ones go in and how they open."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3844
-msgid "Optional sort menu and a grid or list layout with a visitor switch; cards show the page count of indexed PDFs."
+#: includes/class-flipset-admin.php:4252
+msgid "Sort and list view:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3845
-msgid "Custom Cover Images:"
+#: includes/class-flipset-admin.php:4252
+msgid "Visitors can sort the gallery and switch between a grid and a list."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3845
-msgid "Pick your own cover for any PDF. It is used in the library, social cards and structured data."
+#: includes/class-flipset-admin.php:4253
+msgid "Your own covers:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3846
-msgid "Library Privacy:"
+#: includes/class-flipset-admin.php:4253
+msgid "Choose any picture as the cover of a PDF. It is also used when the page is shared."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3846
-msgid "Hide any PDF from the library, list only the PDFs you choose with ids, or leave some out with exclude."
+#: includes/class-flipset-admin.php:4254
+msgid "Choose what is shown:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3847
-msgid "Attachment Pages:"
+#: includes/class-flipset-admin.php:4254
+msgid "Hide a PDF from galleries, show only the PDFs you pick, or leave a few out."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3847
-msgid "Automatic interactive reader on standard WordPress attachment pages."
+#: includes/class-flipset-admin.php:4255
+msgid "PDF attachment pages:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3853
-msgid "SEO, Search & Accessibility"
+#: includes/class-flipset-admin.php:4255
+msgid "WordPress shows the viewer on the page it makes for each PDF."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3855
-msgid "Site Search Indexing:"
+#: includes/class-flipset-admin.php:4261
+msgid "Search, sharing and accessibility"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3855
-msgid "Extracts PDF text so WordPress search finds content inside documents."
+#: includes/class-flipset-admin.php:4263
+msgid "Search inside PDFs:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3856
-msgid "Schema.org JSON-LD:"
+#: includes/class-flipset-admin.php:4263
+msgid "Your site search finds words inside your PDFs."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3856
-msgid "Automatic DigitalDocument rich snippets for Google search results."
+#: includes/class-flipset-admin.php:4264
+msgid "Better Google results:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3857
-msgid "Social Card Previews:"
+#: includes/class-flipset-admin.php:4264
+msgid "Search engines can understand that the page holds a document."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3857
-msgid "Open Graph & Twitter Cards cover preview generated from the PDF."
+#: includes/class-flipset-admin.php:4265
+msgid "Nice share previews:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3858
-msgid "Accessibility Diagnostics:"
+#: includes/class-flipset-admin.php:4265
+msgid "When a page is shared, the first page of the PDF is the picture."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3858
-msgid "Detects untagged PDFs and tells you how to export an accessible one."
+#: includes/class-flipset-admin.php:4266
+msgid "Accessibility check:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3859
-msgid "Zero CDN Dependency:"
+#: includes/class-flipset-admin.php:4266
+msgid "Shows which PDFs blind visitors may find hard to follow, and how to fix them."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3859
-msgid "Bundled locally hosted PDF.js, no third-party tracking or remote downtime."
+#: includes/class-flipset-admin.php:4267
+msgid "Private by design:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3860
-msgid "Safe PDF Handling:"
+#: includes/class-flipset-admin.php:4267
+msgid "Everything runs from your own website. Nothing is sent to other companies."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3860
-msgid "PDF fonts cannot run generated code, and only http, https or site-relative PDF addresses are accepted."
+#: includes/class-flipset-admin.php:4268
+msgid "Safe PDF handling:"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3877
+#: includes/class-flipset-admin.php:4268
+msgid "PDF files cannot run code on your site, and only normal web addresses are accepted."
+msgstr ""
+
+#: includes/class-flipset-admin.php:4285
 msgid "Everything Flipset Can Do"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3878
+#: includes/class-flipset-admin.php:4286
 msgid "A fast, accessible and locally rendered PDF reading experience with no external dependencies, plus builder widgets and SEO integration."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3882
+#: includes/class-flipset-admin.php:4290
 msgid "reading modes"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3884
+#: includes/class-flipset-admin.php:4292
 msgid "external requests"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3896
+#: includes/class-flipset-admin.php:4304
 msgid "Free"
 msgstr ""
 
-#: includes/class-flipset-admin.php:3947
+#: includes/class-flipset-admin.php:4355
 msgid "Select a PDF first."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3954
+#: includes/class-flipset-admin.php:4362
 msgid "Only PDFs from the Media Library can be used here."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3958
+#: includes/class-flipset-admin.php:4366
 msgid "That file is not a PDF."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3975
+#: includes/class-flipset-admin.php:4383
 msgid "Could not update the test page."
 msgstr ""
 
-#: includes/class-flipset-admin.php:3983
+#: includes/class-flipset-admin.php:4391
 msgid "Flipset Test"
 msgstr ""
 
-#: includes/class-flipset-admin.php:4037
-msgid "The document library lists every PDF in your Media Library."
+#: includes/class-flipset-admin.php:4449
+msgid "Good to know: a Flipset gallery shows every PDF in your Media Library, unless you choose which ones."
 msgstr ""
 
-#: includes/class-flipset-admin.php:4038
-msgid "This is how [flipset_library] and the Flipset Library block have always worked. To keep a file out, choose \"Hide from library\" under it in Docs & Features. To list only certain PDFs, use ids, for example [flipset_library ids=\"12,34\"], or \"Only these PDFs\" in the block."
+#: includes/class-flipset-admin.php:4453
+msgid "Choose which PDFs"
 msgstr ""
 
-#: includes/class-flipset-admin.php:4041
-msgid "Review my PDFs"
-msgstr ""
-
-#: includes/class-flipset-admin.php:4042
+#: includes/class-flipset-admin.php:4455
 msgid "Got it"
 msgstr ""
 
-#: includes/class-flipset-block.php:112
+#: includes/class-flipset-block.php:132
 msgid "Flipset Documents"
 msgstr ""
 
-#: includes/class-flipset-block.php:119
+#: includes/class-flipset-block.php:139
 msgid "Whitepaper / Lead Magnet"
 msgstr ""
 
-#: includes/class-flipset-block.php:120
+#: includes/class-flipset-block.php:140
 msgid "Two-column document showcase with title, summary, and PDF viewer."
 msgstr ""
 
-#: includes/class-flipset-block.php:125
+#: includes/class-flipset-block.php:145
 msgid "Free Research Report"
 msgstr ""
 
-#: includes/class-flipset-block.php:129
+#: includes/class-flipset-block.php:149
 msgid "Explore key insights, comprehensive findings, and actionable recommendations in our latest publication."
 msgstr ""
 
-#: includes/class-flipset-block.php:134
+#: includes/class-flipset-block.php:154
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-flipset-block.php:149
+#: includes/class-flipset-block.php:169
 msgid "Academic / Research Document"
 msgstr ""
 
-#: includes/class-flipset-block.php:150
+#: includes/class-flipset-block.php:170
 msgid "Formal document layout with metadata, abstract callout, and full-width PDF viewer."
 msgstr ""
 
-#: includes/class-flipset-block.php:154
+#: includes/class-flipset-block.php:174
 msgid "Document Title & Research Paper"
 msgstr ""
 
-#: includes/class-flipset-block.php:158
+#: includes/class-flipset-block.php:178
 msgid "Published by Author / Institution — Last Updated: 2026"
 msgstr ""
 
-#: includes/class-flipset-block.php:162
+#: includes/class-flipset-block.php:182
 msgid "Abstract:"
 msgstr ""
 
-#: includes/class-flipset-block.php:162
+#: includes/class-flipset-block.php:182
 msgid "This publication examines core methodologies, experimental data, and concluding outcomes."
 msgstr ""
 
-#: includes/class-flipset-block.php:173
+#: includes/class-flipset-block.php:193
 msgid "Annual Report / Catalog Hero"
 msgstr ""
 
-#: includes/class-flipset-block.php:174
+#: includes/class-flipset-block.php:194
 msgid "Wide annual report showcase with key metrics and wide-format PDF reader."
 msgstr ""
 
-#: includes/class-flipset-block.php:178
+#: includes/class-flipset-block.php:198
 msgid "Annual Report & Highlights"
 msgstr ""
 
-#: includes/class-flipset-block.php:182
+#: includes/class-flipset-block.php:202
 msgid "Browse through our full annual review, financial statistics, and milestones."
 msgstr ""
 
 #: includes/class-flipset-builders.php:138
-#: includes/class-flipset-library.php:383
+#: includes/class-flipset-library.php:412
 msgid "PDF"
 msgstr ""
 
@@ -2593,7 +3012,7 @@ msgid "PDF URL"
 msgstr ""
 
 #: includes/class-flipset-builders.php:147
-msgid "Paste a Media Library PDF URL, or copy one from Flipset → Documents."
+msgid "Paste a Media Library PDF URL, or copy one from Flipset → My PDFs."
 msgstr ""
 
 #: includes/class-flipset-builders.php:219
@@ -2641,20 +3060,20 @@ msgstr ""
 msgid "Embed saved successfully!"
 msgstr ""
 
-#: includes/class-flipset-library.php:486
+#: includes/class-flipset-library.php:515
 msgid "Sort documents"
 msgstr ""
 
-#: includes/class-flipset-library.php:509
+#: includes/class-flipset-library.php:538
 msgid "Grid view"
 msgstr ""
 
-#: includes/class-flipset-library.php:513
+#: includes/class-flipset-library.php:542
 msgid "List view"
 msgstr ""
 
 #. translators: %s: number of documents.
-#: includes/class-flipset-library.php:539
+#: includes/class-flipset-library.php:568
 #, php-format
 msgid "%s document found."
 msgid_plural "%s documents found."
@@ -2662,56 +3081,56 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: name of the selected sort order, for example "Newest".
-#: includes/class-flipset-library.php:544
+#: includes/class-flipset-library.php:573
 #, php-format
 msgid "Sorted by %s."
 msgstr ""
 
-#: includes/class-flipset-library.php:578
+#: includes/class-flipset-library.php:607
 msgid "Previous"
 msgstr ""
 
-#: includes/class-flipset-library.php:579
+#: includes/class-flipset-library.php:608
 msgid "Next"
 msgstr ""
 
-#: includes/class-flipset-library.php:587
+#: includes/class-flipset-library.php:616
 msgid "Document library pages"
 msgstr ""
 
-#: includes/class-flipset-library.php:598
+#: includes/class-flipset-library.php:627
 msgid "No documents matched that search."
 msgstr ""
 
-#: includes/class-flipset-library.php:599
+#: includes/class-flipset-library.php:628
 msgid "No documents found."
 msgstr ""
 
 #. translators: %s: number of pages in the PDF.
-#: includes/class-flipset-library.php:697
+#: includes/class-flipset-library.php:751
 #, php-format
 msgid "%s page"
 msgid_plural "%s pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-flipset-library.php:709
+#: includes/class-flipset-library.php:763
 msgid "Newest"
 msgstr ""
 
-#: includes/class-flipset-library.php:714
+#: includes/class-flipset-library.php:768
 msgid "Oldest"
 msgstr ""
 
-#: includes/class-flipset-library.php:719
+#: includes/class-flipset-library.php:773
 msgid "Title A–Z"
 msgstr ""
 
-#: includes/class-flipset-library.php:724
+#: includes/class-flipset-library.php:778
 msgid "Title Z–A"
 msgstr ""
 
-#: includes/class-flipset-library.php:742
+#: includes/class-flipset-library.php:796
 msgid "Default order"
 msgstr ""
 
@@ -2756,7 +3175,7 @@ msgid "Activate"
 msgstr ""
 
 #: includes/class-flipset-readscope-plugins.php:232
-#: includes/class-flipset-welcome.php:601
+#: includes/class-flipset-welcome.php:600
 msgid "Installed"
 msgstr ""
 
@@ -2849,420 +3268,416 @@ msgid "Powered by Flipset"
 msgstr ""
 
 #. translators: %s: document title or fallback
-#: includes/class-flipset-viewer.php:401
+#: includes/class-flipset-viewer.php:404
 #, php-format
 msgid "Open document: %s (PDF)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:422
-#: includes/class-flipset-viewer.php:608
+#: includes/class-flipset-viewer.php:425
+#: includes/class-flipset-viewer.php:611
 msgid "PDF viewer"
 msgstr ""
 
 #. translators: %s: document title.
-#: includes/class-flipset-viewer.php:543
+#: includes/class-flipset-viewer.php:546
 #, php-format
 msgid "Open document: %s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:546
-#: includes/class-flipset-viewer.php:1475
+#: includes/class-flipset-viewer.php:549
+#: includes/class-flipset-viewer.php:1486
 msgid "Open document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:610
-#: includes/class-flipset-viewer.php:1309
+#: includes/class-flipset-viewer.php:613
+#: includes/class-flipset-viewer.php:1320
 msgid "Table of contents"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:613
-#: includes/class-flipset-viewer.php:1310
-#: includes/class-flipset-viewer.php:1312
+#: includes/class-flipset-viewer.php:616
+#: includes/class-flipset-viewer.php:1321
+#: includes/class-flipset-viewer.php:1323
 msgid "Page thumbnails"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:619
+#: includes/class-flipset-viewer.php:622
 msgid "Previous page (←)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:619
-#: includes/class-flipset-viewer.php:758
+#: includes/class-flipset-viewer.php:622
+#: includes/class-flipset-viewer.php:761
 msgid "Previous page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:623
-#: includes/class-flipset-welcome.php:320
+#: includes/class-flipset-viewer.php:626
 msgid "Page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:627
+#: includes/class-flipset-viewer.php:630
 msgid "Next page (→)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:627
-#: includes/class-flipset-viewer.php:757
+#: includes/class-flipset-viewer.php:630
+#: includes/class-flipset-viewer.php:760
 msgid "Next page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:634
+#: includes/class-flipset-viewer.php:637
 msgid "Zoom out (-)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:634
+#: includes/class-flipset-viewer.php:637
 msgid "Zoom out"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:638
+#: includes/class-flipset-viewer.php:641
 msgid "Zoom in (+)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:638
+#: includes/class-flipset-viewer.php:641
 msgid "Zoom in"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:643
+#: includes/class-flipset-viewer.php:646
 msgid "Fit page (0)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:643
-#: includes/class-flipset-viewer.php:1314
+#: includes/class-flipset-viewer.php:646
+#: includes/class-flipset-viewer.php:1325
 msgid "Fit page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:652
+#: includes/class-flipset-viewer.php:655
 msgid "Find"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:652
-#: includes/class-flipset-viewer.php:777
+#: includes/class-flipset-viewer.php:655
+#: includes/class-flipset-viewer.php:780
 msgid "Find in document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:655
+#: includes/class-flipset-viewer.php:658
 msgid "Previous match"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:658
+#: includes/class-flipset-viewer.php:661
 msgid "Next match"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:670
+#: includes/class-flipset-viewer.php:673
 msgid "Full screen (F)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:670
-#: includes/class-flipset-viewer.php:770
+#: includes/class-flipset-viewer.php:673
+#: includes/class-flipset-viewer.php:773
 msgid "Full screen"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:675
-#: includes/class-flipset-viewer.php:1325
+#: includes/class-flipset-viewer.php:678
+#: includes/class-flipset-viewer.php:1336
 msgid "More tools"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:682
-#: includes/class-flipset-viewer.php:768
+#: includes/class-flipset-viewer.php:685
+#: includes/class-flipset-viewer.php:771
 msgid "Rotate"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:688
+#: includes/class-flipset-viewer.php:691
 msgid "View Mode"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:694
+#: includes/class-flipset-viewer.php:697
 msgid "Hand Tool"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:700
+#: includes/class-flipset-viewer.php:703
 msgid "Switch Theme"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:706
-#: includes/class-flipset-viewer.php:838
+#: includes/class-flipset-viewer.php:709
+#: includes/class-flipset-viewer.php:841
 msgid "Share Document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:712
+#: includes/class-flipset-viewer.php:715
 msgid "Shortcuts Guide"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:718
+#: includes/class-flipset-viewer.php:721
 msgid "Print Document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:724
+#: includes/class-flipset-viewer.php:727
 msgid "Auto-flip slideshow"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:737
+#: includes/class-flipset-viewer.php:740
 msgid "Keyboard: arrows or Page Up and Page Down change page, plus and minus zoom, R rotates, Home and End jump to first or last page, Ctrl or Command F finds text, D toggles reading theme, ? opens shortcuts guide."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:755
+#: includes/class-flipset-viewer.php:758
 msgid "Turn pages"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:759
+#: includes/class-flipset-viewer.php:762
 msgid "First / last page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:760
+#: includes/class-flipset-viewer.php:763
 msgid "Next / previous in presentation"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:766
+#: includes/class-flipset-viewer.php:769
 msgid "Zoom in / out"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:767
+#: includes/class-flipset-viewer.php:770
 msgid "Fit page / fit width"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:769
+#: includes/class-flipset-viewer.php:772
 msgid "Reading theme (light, dark, sepia, high contrast)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:771
+#: includes/class-flipset-viewer.php:774
 msgid "Presentation mode"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:775
+#: includes/class-flipset-viewer.php:778
 msgid "Tools"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:778
+#: includes/class-flipset-viewer.php:781
 msgid "Hand (drag to pan)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:779
+#: includes/class-flipset-viewer.php:782
 msgid "Play or pause the auto-flip slideshow"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:780
+#: includes/class-flipset-viewer.php:783
 msgid "This guide"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:781
+#: includes/class-flipset-viewer.php:784
 msgid "Close a panel or clear the search"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:802
+#: includes/class-flipset-viewer.php:805
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:803
-#: includes/class-flipset-viewer.php:839
-#: includes/class-flipset-viewer.php:1491
+#: includes/class-flipset-viewer.php:806
+#: includes/class-flipset-viewer.php:842
+#: includes/class-flipset-viewer.php:1502
 msgid "Close"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:834
+#: includes/class-flipset-viewer.php:837
 msgid "Share document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:851
+#: includes/class-flipset-viewer.php:854
 msgid "Link to current page (page "
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1295
-#: includes/class-flipset-viewer.php:1490
-#: includes/class-flipset-viewer.php:1927
+#: includes/class-flipset-viewer.php:1306
+#: includes/class-flipset-viewer.php:1501
+#: includes/class-flipset-viewer.php:1938
 msgid "Loading document…"
 msgstr ""
 
 #. translators: %s: percent loaded.
-#: includes/class-flipset-viewer.php:1297
+#: includes/class-flipset-viewer.php:1308
 #, php-format
 msgid "Loading %s…"
 msgstr ""
 
 #. translators: 1: amount downloaded, 2: file size, for example "1.2 MB of 3.4 MB".
-#: includes/class-flipset-viewer.php:1299
+#: includes/class-flipset-viewer.php:1310
 #, php-format
 msgctxt "download progress"
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1300
+#: includes/class-flipset-viewer.php:1311
 msgid "Still loading… this file is large or the connection is slow."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1301
+#: includes/class-flipset-viewer.php:1312
 msgid "This document could not be loaded."
 msgstr ""
 
 #. translators: 1: current page number, 2: total pages.
-#: includes/class-flipset-viewer.php:1303
+#: includes/class-flipset-viewer.php:1314
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1304
+#: includes/class-flipset-viewer.php:1315
 msgid "Go to page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1305
+#: includes/class-flipset-viewer.php:1316
 msgid "This document is password-protected."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1306
+#: includes/class-flipset-viewer.php:1317
 msgid "Incorrect password."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1307
+#: includes/class-flipset-viewer.php:1318
 msgid "Unlock"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1308
+#: includes/class-flipset-viewer.php:1319
 msgid "Password"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1311
+#: includes/class-flipset-viewer.php:1322
 msgid "Document outline"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1313
+#: includes/class-flipset-viewer.php:1324
 msgid "Close panel"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1315
+#: includes/class-flipset-viewer.php:1326
 msgid "Fit width"
 msgstr ""
 
 #. translators: 1: current match, 2: total matches.
-#: includes/class-flipset-viewer.php:1317
+#: includes/class-flipset-viewer.php:1328
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1318
+#: includes/class-flipset-viewer.php:1329
 msgid "No matches"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1319
-#: assets/js/flipset-block.js:201
+#: includes/class-flipset-viewer.php:1330
 msgid "Single page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1320
-#: assets/js/flipset-block.js:202
+#: includes/class-flipset-viewer.php:1331
 msgid "Continuous scroll"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1321
-#: assets/js/flipset-block.js:203
+#: includes/class-flipset-viewer.php:1332
 msgid "Two-page spread"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1323
+#: includes/class-flipset-viewer.php:1334
 msgid "Hand tool"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1324
+#: includes/class-flipset-viewer.php:1335
 msgid "Text select"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1326
+#: includes/class-flipset-viewer.php:1337
 msgid "Presentation"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1327
+#: includes/class-flipset-viewer.php:1338
 msgid "Slideshow playing"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1328
+#: includes/class-flipset-viewer.php:1339
 msgid "Slideshow paused"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1329
+#: includes/class-flipset-viewer.php:1340
 msgid "Slideshow finished"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1330
+#: includes/class-flipset-viewer.php:1341
 msgid "Link copied!"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1331
+#: includes/class-flipset-viewer.php:1342
 msgid "Click to load document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1332
+#: includes/class-flipset-viewer.php:1343
 msgid "Try again"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1333
+#: includes/class-flipset-viewer.php:1344
 msgid "This PDF was not found"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1334
+#: includes/class-flipset-viewer.php:1345
 msgid "The file may have been moved or deleted. Try again, or let the site owner know."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1335
+#: includes/class-flipset-viewer.php:1346
 msgid "This file is not a readable PDF"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1336
+#: includes/class-flipset-viewer.php:1347
 msgid "It may be damaged, or only part of it was uploaded."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1337
+#: includes/class-flipset-viewer.php:1348
 msgid "You do not have access to this PDF"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1338
+#: includes/class-flipset-viewer.php:1349
 msgid "The server refused the request. You may need to sign in first."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1339
+#: includes/class-flipset-viewer.php:1350
 msgid "The server had a problem"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1340
+#: includes/class-flipset-viewer.php:1351
 msgid "This is usually short-lived. Try again in a moment."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1341
+#: includes/class-flipset-viewer.php:1352
 msgid "Could not reach the file"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1342
+#: includes/class-flipset-viewer.php:1353
 msgid "Check your connection and try again."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1343
+#: includes/class-flipset-viewer.php:1354
 msgid "Try again, or open the PDF directly."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1344
+#: includes/class-flipset-viewer.php:1355
 msgid "This page could not be shown"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1345
+#: includes/class-flipset-viewer.php:1356
 msgid "The page did not draw. Try again, or open the PDF directly."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1346
+#: includes/class-flipset-viewer.php:1357
 msgid "Unable to load document (Cross-Origin Restriction)"
 msgstr ""
 
 #. translators: %s: remote host name
-#: includes/class-flipset-viewer.php:1348
+#: includes/class-flipset-viewer.php:1359
 #, php-format
 msgid "This PDF is hosted on an external domain (%s) which restricts cross-origin access (CORS)."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1349
+#: includes/class-flipset-viewer.php:1360
 msgid "Open / Download PDF directly"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1350
+#: includes/class-flipset-viewer.php:1361
 msgid "Site Admin: To enable direct embedding, configure Access-Control-Allow-Origin headers on the host server or upload the PDF to your WordPress Media Library."
 msgstr ""
 
 #. translators: %s: document title.
-#: includes/class-flipset-viewer.php:1489
-#: includes/class-flipset-viewer.php:1573
+#: includes/class-flipset-viewer.php:1500
+#: includes/class-flipset-viewer.php:1584
 #, php-format
 msgid "Document: %s"
 msgstr ""
@@ -3285,7 +3700,7 @@ msgid "Add a PDF"
 msgstr ""
 
 #: includes/class-flipset-welcome.php:164
-msgid "Add a PDF your way"
+msgid "Ways to add a PDF"
 msgstr ""
 
 #: includes/class-flipset-welcome.php:165
@@ -3344,6 +3759,10 @@ msgstr ""
 msgid "Free plugins by the same team on WordPress.org."
 msgstr ""
 
+#: includes/class-flipset-welcome.php:239
+msgid "Add your first PDF"
+msgstr ""
+
 #: includes/class-flipset-welcome.php:245
 msgid "Documentation"
 msgstr ""
@@ -3356,16 +3775,16 @@ msgstr ""
 msgid "Video on YouTube"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:321
-msgid "Scroll"
+#: includes/class-flipset-welcome.php:320
+msgid "One page"
 msgstr ""
 
 #: includes/class-flipset-welcome.php:322
-msgid "Spread"
+msgid "Two pages"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:323
-msgid "3D flipbook"
+#: includes/class-flipset-welcome.php:335
+msgid "Show your PDFs on your website as a page-turning book, or as a gallery your visitors can search. Works with the WordPress editor, Elementor, Divi and Beaver Builder."
 msgstr ""
 
 #: includes/class-flipset-welcome.php:336
@@ -3373,445 +3792,445 @@ msgid "At a glance"
 msgstr ""
 
 #: includes/class-flipset-welcome.php:337
-msgid "No CDN, no external requests, no cookies, no tracking"
+msgid "Private: nothing is sent to other websites, no cookies, no tracking"
 msgstr ""
 
 #: includes/class-flipset-welcome.php:338
-msgid "PDF text is searchable in WordPress search"
+msgid "Your site search can find words inside your PDFs"
 msgstr ""
 
 #: includes/class-flipset-welcome.php:339
-msgid "Keyboard control and screen reader page announcements"
+msgid "Works with the keyboard and with screen readers"
 msgstr ""
 
 #: includes/class-flipset-welcome.php:359
-msgid "Four views, one viewer"
+msgid "Four ways to read"
 msgstr ""
 
 #. translators: %s: version number.
-#: includes/class-flipset-welcome.php:376
+#: includes/class-flipset-welcome.php:375
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:380
+#: includes/class-flipset-welcome.php:379
 msgid "On this page"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:386
+#: includes/class-flipset-welcome.php:385
 msgid "Go to the dashboard"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:429
-msgid "Type it yourself, or build one in the Shortcode Builder with its live preview."
+#: includes/class-flipset-welcome.php:428
+msgid "Pick your PDF on the Embed a PDF screen, watch the live preview, then paste the short code into a page."
 msgstr ""
 
-#: includes/class-flipset-welcome.php:432
-msgid "Open the Shortcode Builder"
+#: includes/class-flipset-welcome.php:431
+msgid "Open Embed a PDF"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:437
+#: includes/class-flipset-welcome.php:436
 msgid "Block"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:438
-msgid "Insert the \"Flipset Viewer\" block and pick a PDF from the Media Library. The editor shows the first page."
+#: includes/class-flipset-welcome.php:437
+msgid "In the page editor, add the \"Flipset Viewer\" block and pick a PDF. The editor shows its first page."
 msgstr ""
 
-#: includes/class-flipset-welcome.php:440
+#: includes/class-flipset-welcome.php:439
 msgid "Add a new page"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:445
+#: includes/class-flipset-welcome.php:444
 msgid "Page builder widget"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:446
-msgid "Elementor, Divi and Beaver Builder each have a Flipset Viewer and a Flipset Library widget."
+#: includes/class-flipset-welcome.php:445
+msgid "Elementor, Divi and Beaver Builder each have a Flipset Viewer and a Flipset Gallery widget."
 msgstr ""
 
-#: includes/class-flipset-welcome.php:448
+#: includes/class-flipset-welcome.php:447
 msgid "Page builder guide"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:454
+#: includes/class-flipset-welcome.php:453
 msgid "Paste a link"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:456
+#: includes/class-flipset-welcome.php:455
 msgid "On for this site"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:458
+#: includes/class-flipset-welcome.php:457
 msgid "Turned off in Settings"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:461
-msgid "Paste a direct .pdf link on its own line in a post or page."
+#: includes/class-flipset-welcome.php:460
+msgid "Paste a link to a PDF on a line of its own, in a post or page."
 msgstr ""
 
-#: includes/class-flipset-welcome.php:464
+#: includes/class-flipset-welcome.php:463
 msgid "Open Settings"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:470
-msgid "A gallery of all your PDFs"
+#: includes/class-flipset-welcome.php:469
+msgid "A gallery of your PDFs"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:473
-msgid "Add `[flipset_library]` to a page, or insert the Flipset Library block."
+#: includes/class-flipset-welcome.php:472
+msgid "Open Document Gallery, choose your PDFs and create a page with one click."
 msgstr ""
 
-#: includes/class-flipset-welcome.php:506
+#: includes/class-flipset-welcome.php:505
 msgid "See every feature"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:524
+#: includes/class-flipset-welcome.php:523
 msgid "More in the user guide"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:526
+#: includes/class-flipset-welcome.php:525
 msgid "Online documentation"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:536
+#: includes/class-flipset-welcome.php:535
 msgid "Support forum"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:537
+#: includes/class-flipset-welcome.php:536
 msgid "Report a bug or ask for a feature"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:538
+#: includes/class-flipset-welcome.php:537
 msgid "Report a security problem privately"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:539
+#: includes/class-flipset-welcome.php:538
 msgid "Leave a review on WordPress.org"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:564
+#: includes/class-flipset-welcome.php:563
 msgid "New"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:565
+#: includes/class-flipset-welcome.php:564
 msgid "Improved"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:566
+#: includes/class-flipset-welcome.php:565
 msgid "Fixed"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:567
+#: includes/class-flipset-welcome.php:566
 msgid "Security"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:568
+#: includes/class-flipset-welcome.php:567
 msgid "For developers"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:569
+#: includes/class-flipset-welcome.php:568
 msgid "Changes"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:582
+#: includes/class-flipset-welcome.php:581
 msgid "No changelog found."
 msgstr ""
 
-#: includes/class-flipset-welcome.php:603
+#: includes/class-flipset-welcome.php:602
 msgid "In development"
 msgstr ""
 
 #. translators: 1: number of changes, 2: change group name such as "New" or "Fixed".
-#: includes/class-flipset-welcome.php:610
+#: includes/class-flipset-welcome.php:609
 #, php-format
 msgid "%1$d %2$s"
 msgstr ""
 
-#: includes/class-flipset-welcome.php:644
+#: includes/class-flipset-welcome.php:643
 msgid "Full changelog on WordPress.org"
 msgstr ""
 
+#: assets/js/flipset-block.js:266
+msgid "PDF settings"
+msgstr ""
+
 #. translators: %d: saved embed ID number.
-#: assets/js/flipset-block.js:122
+#: assets/js/flipset-block.js:268
 #, js-format
-msgid "Using saved embed #%d. Attributes below override saved defaults."
+msgid "Using saved embed #%d. Anything you change below replaces that saved setting."
 msgstr ""
 
-#: assets/js/flipset-block.js:126
-msgid "CSS width, for example 100% or 720px."
+#: assets/js/flipset-block.js:272
+msgid "For example 100% or 720px."
 msgstr ""
 
-#: assets/js/flipset-block.js:133
+#: assets/js/flipset-block.js:279
 msgid "Shape"
 msgstr ""
 
-#: assets/js/flipset-block.js:134
-msgid "A fixed shape keeps the viewer in proportion on every screen. It never gets shorter than 280px."
+#: assets/js/flipset-block.js:280
+msgid "A fixed shape keeps the PDF in proportion on every screen. \"Fit to the book\" makes the viewer exactly as tall as the open pages, with no empty space."
 msgstr ""
 
-#: assets/js/flipset-block.js:137
+#: assets/js/flipset-block.js:283
 msgid "Fixed height"
 msgstr ""
 
-#: assets/js/flipset-block.js:138
-msgid "Widescreen 16:9"
-msgstr ""
-
-#: assets/js/flipset-block.js:139
-msgid "Landscape 4:3"
-msgstr ""
-
-#: assets/js/flipset-block.js:140
-msgid "Square 1:1"
-msgstr ""
-
-#: assets/js/flipset-block.js:141
-msgid "Portrait 3:4"
-msgstr ""
-
-#: assets/js/flipset-block.js:142
-msgid "A4 page"
-msgstr ""
-
-#: assets/js/flipset-block.js:155
-msgid "Height (px)"
-msgstr ""
-
-#: assets/js/flipset-block.js:165
-msgid "Maximum height"
-msgstr ""
-
-#: assets/js/flipset-block.js:166
-msgid "Optional, for example 80vh or 900px."
-msgstr ""
-
-#: assets/js/flipset-block.js:173
-msgid "Sticky toolbar"
-msgstr ""
-
-#: assets/js/flipset-block.js:174
-msgid "Keeps the toolbar on screen while the page scrolls past a tall viewer."
-msgstr ""
-
-#: assets/js/flipset-block.js:182
-msgid "Optional caption above the viewer."
-msgstr ""
-
-#: assets/js/flipset-block.js:211
-msgid "Reading direction"
-msgstr ""
-
-#: assets/js/flipset-block.js:212
-msgid "Right to left puts the first page on the right and turns pages the other way, for Arabic, Hebrew, Persian and Urdu books. Automatic follows the PDF."
-msgstr ""
-
-#: assets/js/flipset-block.js:215
-msgid "Automatic (follow the PDF)"
-msgstr ""
-
-#: assets/js/flipset-block.js:216
-msgid "Left to right"
-msgstr ""
-
-#: assets/js/flipset-block.js:217
-msgid "Right to left"
-msgstr ""
-
-#: assets/js/flipset-block.js:224
-msgid "Reading theme"
-msgstr ""
-
-#: assets/js/flipset-block.js:225
-msgid "Auto follows the light or dark preference of the visitor."
-msgstr ""
-
-#: assets/js/flipset-block.js:231
-msgid "Sepia"
-msgstr ""
-
-#: assets/js/flipset-block.js:241
-msgid "For this viewer only. Clear it to use the site colour."
-msgstr ""
-
-#: assets/js/flipset-block.js:244
-msgid "Blue"
-msgstr ""
-
-#: assets/js/flipset-block.js:245
-msgid "Green"
-msgstr ""
-
-#: assets/js/flipset-block.js:246
-msgid "Red"
-msgstr ""
-
-#: assets/js/flipset-block.js:247
-msgid "Purple"
-msgstr ""
-
-#: assets/js/flipset-block.js:269
-msgid "Show the book"
-msgstr ""
-
-#: assets/js/flipset-block.js:270
-msgid "In the page, or in a lightbox that a visitor opens from a button, the cover or a text link."
-msgstr ""
-
-#: assets/js/flipset-block.js:273
-msgid "In the page"
-msgstr ""
-
-#: assets/js/flipset-block.js:274
-msgid "In a lightbox, from a button"
-msgstr ""
-
-#: assets/js/flipset-block.js:275
-msgid "In a lightbox, from the cover"
-msgstr ""
-
-#: assets/js/flipset-block.js:276
-msgid "In a lightbox, from a text link"
-msgstr ""
-
 #: assets/js/flipset-block.js:284
-msgid "Button or link text"
+msgid "Fit to the book"
 msgstr ""
 
 #: assets/js/flipset-block.js:285
+msgid "Widescreen 16:9"
+msgstr ""
+
+#: assets/js/flipset-block.js:286
+msgid "Landscape 4:3"
+msgstr ""
+
+#: assets/js/flipset-block.js:287
+msgid "Square 1:1"
+msgstr ""
+
+#: assets/js/flipset-block.js:288
+msgid "Portrait 3:4"
+msgstr ""
+
+#: assets/js/flipset-block.js:289
+msgid "A4 page"
+msgstr ""
+
+#: assets/js/flipset-block.js:312
+msgid "Maximum height"
+msgstr ""
+
+#: assets/js/flipset-block.js:313
+msgid "Optional. For example 900px, or 80vh for 80% of the screen height."
+msgstr ""
+
+#: assets/js/flipset-block.js:320
+msgid "Keep the buttons in view"
+msgstr ""
+
+#: assets/js/flipset-block.js:321
+msgid "The buttons stay on screen while visitors scroll past a tall PDF."
+msgstr ""
+
+#: assets/js/flipset-block.js:329
+msgid "Shown above the PDF (optional)."
+msgstr ""
+
+#: assets/js/flipset-block.js:336
+msgid "Open on page"
+msgstr ""
+
+#: assets/js/flipset-block.js:358
+msgid "Reading direction"
+msgstr ""
+
+#: assets/js/flipset-block.js:359
+msgid "Right to left is for Arabic, Hebrew, Persian and Urdu books: the first page is on the right. Automatic follows the PDF."
+msgstr ""
+
+#: assets/js/flipset-block.js:362
+msgid "Automatic (follow the PDF)"
+msgstr ""
+
+#: assets/js/flipset-block.js:363
+msgid "Left to right"
+msgstr ""
+
+#: assets/js/flipset-block.js:364
+msgid "Right to left"
+msgstr ""
+
+#: assets/js/flipset-block.js:372
+msgid "Auto follows whether the visitor prefers light or dark."
+msgstr ""
+
+#: assets/js/flipset-block.js:388
+msgid "Accent color"
+msgstr ""
+
+#: assets/js/flipset-block.js:388
+msgid "For this PDF only. Clear it to use the site color."
+msgstr ""
+
+#: assets/js/flipset-block.js:391
+msgid "Blue"
+msgstr ""
+
+#: assets/js/flipset-block.js:392
+msgid "Green"
+msgstr ""
+
+#: assets/js/flipset-block.js:393
+msgid "Red"
+msgstr ""
+
+#: assets/js/flipset-block.js:394
+msgid "Purple"
+msgstr ""
+
+#: assets/js/flipset-block.js:403
+msgid "Button bar style"
+msgstr ""
+
+#: assets/js/flipset-block.js:416
+msgid "Where to show it"
+msgstr ""
+
+#: assets/js/flipset-block.js:417
+msgid "In the page, or in a pop-up that a visitor opens from a button, the cover or a text link."
+msgstr ""
+
+#: assets/js/flipset-block.js:420
+msgid "In the page"
+msgstr ""
+
+#: assets/js/flipset-block.js:421
+msgid "In a pop-up, from a button"
+msgstr ""
+
+#: assets/js/flipset-block.js:422
+msgid "In a pop-up, from the cover"
+msgstr ""
+
+#: assets/js/flipset-block.js:423
+msgid "In a pop-up, from a text link"
+msgstr ""
+
+#: assets/js/flipset-block.js:431
+msgid "Button or link text"
+msgstr ""
+
+#: assets/js/flipset-block.js:432
 msgid "Leave empty for \"Open document\", or the title for a text link."
 msgstr ""
 
-#: assets/js/flipset-block.js:293
-msgid "Auto-flip every (seconds)"
+#: assets/js/flipset-block.js:440
+msgid "Turn pages by itself every (seconds)"
 msgstr ""
 
-#: assets/js/flipset-block.js:294
-msgid "0 keeps the slideshow off. A visitor who asks for reduced motion has to press play."
+#: assets/js/flipset-block.js:441
+msgid "0 keeps it off. A visitor who asks their device for less motion has to press play."
 msgstr ""
 
-#: assets/js/flipset-block.js:304
+#: assets/js/flipset-block.js:451
 msgid "Start over after the last page"
 msgstr ""
 
-#: assets/js/flipset-block.js:325
-msgid "Remember last page on this device"
+#: assets/js/flipset-block.js:460
+msgid "Shows the cover with an Open button. The PDF loads only when a visitor clicks."
 msgstr ""
 
-#: assets/js/flipset-block.js:332
-msgid "Show download"
+#: assets/js/flipset-block.js:479
+msgid "Show a download button"
 msgstr ""
 
-#: assets/js/flipset-block.js:339
-msgid "Show print"
+#: assets/js/flipset-block.js:486
+msgid "Show a print button"
 msgstr ""
 
 #. translators: %d: saved embed ID number.
-#: assets/js/flipset-block.js:381
+#: assets/js/flipset-block.js:528
 #, js-format
 msgid "Saved embed #%d"
 msgstr ""
 
-#: assets/js/flipset-block.js:389
-msgid "Configured in Flipset → Embed Builder. The front end will display the full interactive viewer."
+#: assets/js/flipset-block.js:536
+msgid "Set up in Flipset → Embed a PDF. Visitors will see the full viewer."
 msgstr ""
 
-#: assets/js/flipset-block.js:419
+#: assets/js/flipset-block.js:566
 msgid "Replace PDF"
 msgstr ""
 
-#: assets/js/flipset-block.js:438
-msgid "Select a PDF to preview the first page here. Visitors will see the full Flipset viewer."
+#: assets/js/flipset-block.js:585
+msgid "Select a PDF to see its first page here. Visitors will see the full viewer."
 msgstr ""
 
-#: assets/js/flipset-block.js:467
+#: assets/js/flipset-block.js:614
 msgid "A PDF in the page, one page at a time."
 msgstr ""
 
-#: assets/js/flipset-block.js:478
+#: assets/js/flipset-block.js:625
 msgid "Flipset Flipbook"
 msgstr ""
 
-#: assets/js/flipset-block.js:479
+#: assets/js/flipset-block.js:626
 msgid "A PDF as a 3D book that turns its pages."
 msgstr ""
 
-#: assets/js/flipset-block.js:490
+#: assets/js/flipset-block.js:637
 msgid "Flipset Lightbox Button"
 msgstr ""
 
-#: assets/js/flipset-block.js:491
-msgid "A button that opens the PDF in a lightbox."
-msgstr ""
-
-#: assets/js/flipset-library-block.js:36
-msgid "Which PDFs"
+#: assets/js/flipset-block.js:638
+msgid "A button that opens the PDF in a pop-up."
 msgstr ""
 
 #. translators: %d: number of PDFs picked for the library.
-#: assets/js/flipset-library-block.js:43
+#: assets/js/flipset-library-block.js:64
 #, js-format
 msgid "Only %d PDF is listed."
 msgid_plural "Only %d PDFs are listed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/flipset-library-block.js:46
-msgid "Every PDF in the Media Library is listed, except the ones hidden in Flipset → Docs & Features."
+#: assets/js/flipset-library-block.js:67
+msgid "Every PDF in the Media Library is listed, except the ones hidden in Flipset → My PDFs."
 msgstr ""
 
-#: assets/js/flipset-library-block.js:52
-msgid "Only these PDFs"
-msgstr ""
-
-#: assets/js/flipset-library-block.js:71
+#: assets/js/flipset-library-block.js:92
 msgid "Change PDFs"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:71
+#: assets/js/flipset-library-block.js:92
 msgid "Only these PDFs…"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:87
+#: assets/js/flipset-library-block.js:108
 msgid "List every PDF"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:106
-msgid "Library Settings"
+#: assets/js/flipset-library-block.js:141
+msgid "Theme"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:117
+#: assets/js/flipset-library-block.js:218
+msgid "Gallery settings"
+msgstr ""
+
+#: assets/js/flipset-library-block.js:229
 msgid "Documents per page"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:131
+#: assets/js/flipset-library-block.js:243
 msgid "Last modified"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:149
+#: assets/js/flipset-library-block.js:261
 msgid "Show search"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:156
+#: assets/js/flipset-library-block.js:268
 msgid "Show sort menu"
 msgstr ""
 
-#: assets/js/flipset-library-block.js:167
-msgid "List"
-msgstr ""
-
-#: assets/js/flipset-library-block.js:174
+#: assets/js/flipset-library-block.js:286
 msgid "Show grid / list switch"
 msgstr ""
 
 #: blocks/library/block.json
 msgctxt "block title"
-msgid "Flipset Library"
+msgid "Flipset Gallery"
 msgstr ""
 
 #: blocks/library/block.json
 msgctxt "block description"
-msgid "A browsable grid of PDFs from the Media Library."
+msgid "A searchable grid of your PDFs, from the Media Library."
 msgstr ""
 
 #: blocks/library/block.json

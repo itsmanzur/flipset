@@ -692,7 +692,9 @@
 		}
 
 		function isNarrow() {
-			return container.clientWidth > 0 && container.clientWidth < 640;
+			// The viewer's own border does not count: in a 640px content column it is not a phone.
+			var border = shell ? shell.offsetWidth - shell.clientWidth : 0;
+			return container.clientWidth > 0 && container.clientWidth + border < 640;
 		}
 
 		// Shape "Fit to the book": once the first page is measured, the viewer is as tall as the

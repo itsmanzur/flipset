@@ -153,9 +153,9 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 				'label'    => 'Read it',
 			)
 		);
-		$this->assertMatchesRegularExpression( '/<a class="flipset-lightbox-open flipset-lightbox-button" href="https:\/\/example\.com\/a\.pdf" aria-haspopup="dialog" aria-controls="flipset-lightbox-\d+">Read it<\/a>/', $html );
-		$this->assertMatchesRegularExpression( '/<div id="flipset-lightbox-\d+" class="flipset-lightbox"[^>]*\bhidden\b[^>]*role="dialog"[^>]*aria-modal="true"/', $html );
-		$this->assertStringContainsString( 'data-flipset-defer="1" data-flipset-lightbox="1"', $html );
+		$this->assertElement( '//a[@class="flipset-lightbox-open flipset-lightbox-button" and @href="https://example.com/a.pdf" and @aria-haspopup="dialog" and starts-with(@aria-controls,"flipset-lightbox-") and text()="Read it"]', $html );
+		$this->assertElement( '//div[starts-with(@id,"flipset-lightbox-") and @class="flipset-lightbox" and @hidden and @role="dialog" and @aria-modal="true"]', $html );
+		$this->assertElement( '//*[@data-flipset-defer="1" and @data-flipset-lightbox="1"]', $html );
 		$this->assertStringContainsString( 'flipset-lightbox-close', $html );
 	}
 
@@ -543,7 +543,7 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( 'has-poster', $html );
 		$this->assertStringContainsString( 'data-flipset-defer="1"', $html );
 		$this->assertStringContainsString( 'data-flipset-poster="1"', $html );
-		$this->assertMatchesRegularExpression( '#<a class="flipset-poster-open" href="' . preg_quote( esc_url( $url ), '#' ) . '"#', $html );
+		$this->assertElement( '//a[@class="flipset-poster-open" and @href="' . $url . '"]', $html );
 		$this->assertStringContainsString( 'aria-label="Open document: Spring Catalogue"', $html );
 		$this->assertStringContainsString( 'flipset-poster-title">Spring Catalogue<', $html );
 		$this->assertStringContainsString( 'flipset-poster-icon', $html );
