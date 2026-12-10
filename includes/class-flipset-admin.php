@@ -300,7 +300,7 @@ class Flipset_Admin {
 					'dismissed'       => __( 'Dismissed', 'flipset' ),
 					/* translators: 1: completed steps, 2: total steps. */
 					'stepsComplete'   => __( '%1$s of %2$s steps complete', 'flipset' ),
-					'setupDone'       => __( 'You are set. New documents go in Documents or the Media Library.', 'flipset' ),
+					'setupDone'       => __( 'You are set. New PDFs go in My PDFs or the Media Library.', 'flipset' ),
 					'dropHint'        => __( 'Drop a PDF to embed it', 'flipset' ),
 					'uploading'       => __( 'Uploading…', 'flipset' ),
 					'creating'        => __( 'Creating page…', 'flipset' ),
@@ -1000,7 +1000,7 @@ class Flipset_Admin {
 							<p class="fa-card__sub" id="flipset-setup-status">
 								<?php
 								if ( $setup_done ) {
-									esc_html_e( 'You are set. New documents go in Documents or the Media Library.', 'flipset' );
+									esc_html_e( 'You are set. New PDFs go in My PDFs or the Media Library.', 'flipset' );
 								} else {
 									/* translators: 1: completed steps, 2: total steps. */
 									echo esc_html( sprintf( __( '%1$s of %2$s steps complete', 'flipset' ), (string) $done, (string) $total_steps ) );
