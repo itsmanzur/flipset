@@ -51,8 +51,9 @@
 		return text.replace( /.pdf$/i, '' ).toLowerCase() === base.toLowerCase() ? '' : text;
 	}
 
-	// The editor shows the first page in a stage that follows the Shape, Height and View settings,
-	// so it is sized the way the viewer on the page will be.
+	// The editor shows the first page (the first two for the flip book and two-page views) in a
+	// stage that follows the Shape, Height and View settings, so it is sized the way the viewer on
+	// the page will be.
 	var TOOLBAR_HEIGHT = 50; // The Replace PDF bar above the stage stands in for the viewer toolbar.
 	var STAGE_PADDING = 16;
 
@@ -71,22 +72,46 @@
 	function PdfFirstPage( props ) {
 		var stageRef = useRef( null );
 		var canvasRef = useRef( null );
+		var secondRef = useRef( null );
 
 		useEffect(
 			function () {
 				var stage = stageRef.current;
 				var canvas = canvasRef.current;
+				var second = secondRef.current;
 				var pdfjs = ( window.Flipset && window.Flipset.pdfjsLib ) || window.pdfjsLib;
-				if ( ! props.file || ! stage || ! canvas || ! pdfjs ) {
+				if ( ! props.file || ! stage || ! canvas || ! second || ! pdfjs ) {
 					return undefined;
 				}
 
 				var cancelled = false;
 				var page = null;
-				var task = null;
+				var nextPage = null;
+				var tasks = [];
 				var observer = null;
 				var lastWidth = 0;
 				pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
+
+				function paint( source, target, scale ) {
+					var ratio = window.devicePixelRatio || 1;
+					var viewport = source.getViewport( { scale: scale * ratio } );
+					target.width = Math.floor( viewport.width );
+					target.height = Math.floor( viewport.height );
+					target.style.width = Math.floor( viewport.width / ratio ) + 'px';
+					target.style.height = Math.floor( viewport.height / ratio ) + 'px';
+					var task = source.render( { canvasContext: target.getContext( '2d' ), viewport: viewport } );
+					task.promise.catch( function () {
+						return undefined;
+					} );
+					tasks.push( task );
+				}
+
+				function stopPainting() {
+					tasks.forEach( function ( task ) {
+						task.cancel();
+					} );
+					tasks = [];
+				}
 
 				function draw() {
 					var width = stage.clientWidth;
@@ -121,28 +146,23 @@
 					var scale = scrolling
 						? boxW / base.width
 						: Math.min( ( boxW - gap ) / across / base.width, boxH / base.height );
-					var ratio = window.devicePixelRatio || 1;
-					var viewport = page.getViewport( { scale: scale * ratio } );
-					canvas.width = Math.floor( viewport.width );
-					canvas.height = Math.floor( viewport.height );
-					canvas.style.width = Math.floor( viewport.width / ratio ) + 'px';
-					canvas.style.height = Math.floor( viewport.height / ratio ) + 'px';
-					if ( task ) {
-						task.cancel();
+					stopPainting();
+					paint( page, canvas, scale );
+					var pair = 2 === across && !! nextPage;
+					second.style.display = pair ? 'block' : 'none';
+					if ( pair ) {
+						paint( nextPage, second, scale );
 					}
-					task = page.render( { canvasContext: canvas.getContext( '2d' ), viewport: viewport } );
-					task.promise.catch( function () {
-						return undefined;
-					} );
 				}
 
 				pdfjs
 					.getDocument( { url: props.file, isEvalSupported: false } )
 					.promise.then( function ( pdf ) {
-						return pdf.getPage( 1 );
+						return Promise.all( [ pdf.getPage( 1 ), pdf.numPages > 1 ? pdf.getPage( 2 ) : null ] );
 					} )
-					.then( function ( first ) {
-						page = first;
+					.then( function ( pages ) {
+						page = pages[ 0 ];
+						nextPage = pages[ 1 ];
 						draw();
 						if ( typeof window.ResizeObserver === 'function' ) {
 							observer = new window.ResizeObserver( function () {
@@ -162,9 +182,7 @@
 					if ( observer ) {
 						observer.disconnect();
 					}
-					if ( task ) {
-						task.cancel();
-					}
+					stopPainting();
 				};
 			},
 			[ props.file, props.ratio, props.height, props.max_height, props.view ]
@@ -173,7 +191,8 @@
 		return el(
 			'div',
 			{ ref: stageRef, className: 'flipset-block-preview-stage', 'aria-hidden': 'true' },
-			el( 'canvas', { ref: canvasRef, className: 'flipset-block-preview-canvas' } )
+			el( 'canvas', { ref: canvasRef, className: 'flipset-block-preview-canvas' } ),
+			el( 'canvas', { ref: secondRef, className: 'flipset-block-preview-canvas', style: { display: 'none' } } )
 		);
 	}
 

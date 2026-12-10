@@ -14,6 +14,7 @@
 
 .flipset-block-preview-stage {
 	display: flex;
+	gap: 2px;
 	justify-content: center;
 	align-items: center;
 	box-sizing: border-box;
