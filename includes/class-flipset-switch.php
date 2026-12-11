@@ -281,8 +281,30 @@ class Flipset_Switch {
 		if ( 'embedpress/embedpress' === $name && ! $this->is_pdf( $url ) ) {
 			return null;
 		}
-		$style = $this->text( $a, 'viewerStyle' );
-		$mode  = $this->text( $a, 'displayMode' );
+		if ( ! empty( $a['lockContent'] ) || ! empty( $a['scheduleEmbed'] ) ) {
+			return $this->locked();
+		}
+		return $this->embedpress(
+			$url,
+			array(
+				'width'    => $this->text( $a, 'width' ),
+				'height'   => $this->text( $a, 'height' ),
+				'style'    => $this->text( $a, 'viewerStyle' ),
+				'mode'     => $this->text( $a, 'displayMode' ),
+				'label'    => $this->text( $a, 'triggerText' ),
+				'download' => isset( $a['download'] ) && ! $a['download'] ? 'false' : '',
+			)
+		);
+	}
+
+	/**
+	 * EmbedPress settings, read the same way from its blocks and shortcodes.
+	 *
+	 * @param string $url PDF address.
+	 * @param array  $s   Keys width, height, style, mode, label, download; all text.
+	 * @return array
+	 */
+	private function embedpress( $url, $s ) {
 		$modes = array(
 			'lightbox' => 'cover',
 			'button'   => 'button',
@@ -292,14 +314,23 @@ class Flipset_Switch {
 		return $this->result(
 			$url,
 			array(
-				'width'    => $this->size( $this->text( $a, 'width' ) ),
-				'height'   => $this->size( $this->text( $a, 'height' ) ),
-				'view'     => false !== strpos( $style, 'flip' ) ? 'flip' : null,
-				'download' => isset( $a['download'] ) && ! $a['download'] ? false : null,
-				'lightbox' => isset( $modes[ $mode ] ) ? $modes[ $mode ] : null,
-				'label'    => $this->text( $a, 'triggerText' ),
+				'width'    => $this->size( $s['width'] ),
+				'height'   => $this->size( $s['height'] ),
+				'view'     => false !== strpos( $s['style'], 'flip' ) ? 'flip' : null,
+				'download' => 'false' === $s['download'] ? false : null,
+				'lightbox' => isset( $modes[ $s['mode'] ] ) ? $modes[ $s['mode'] ] : null,
+				'label'    => isset( $modes[ $s['mode'] ] ) ? $s['label'] : '',
 			)
 		);
+	}
+
+	/**
+	 * Result for a PDF the other plugin does not show to everyone.
+	 *
+	 * @return array
+	 */
+	private function locked() {
+		return array( 'note' => __( 'This PDF is locked or scheduled in EmbedPress. Switching would show it to everyone, so replace it by hand.', 'flipset' ) );
 	}
 
 	/**
@@ -345,12 +376,18 @@ class Flipset_Switch {
 		if ( 'embedpress' === $tag && ! $this->is_pdf( $url ) ) {
 			return null;
 		}
-		return $this->result(
+		if ( in_array( strtolower( $this->text( $a, 'protection_content' ) ), array( 'true', 'yes', '1' ), true ) ) {
+			return $this->locked();
+		}
+		return $this->embedpress(
 			$url,
 			array(
-				'width'  => $this->size( $this->text( $a, 'width' ) ),
-				'height' => $this->size( $this->text( $a, 'height' ) ),
-				'view'   => false !== strpos( $this->text( $a, 'viewer_style' ), 'flip' ) ? 'flip' : null,
+				'width'    => $this->text( $a, 'width' ),
+				'height'   => $this->text( $a, 'height' ),
+				'style'    => $this->text( $a, 'viewer_style' ),
+				'mode'     => $this->text( $a, 'display_mode' ),
+				'label'    => $this->text( $a, 'trigger_text' ),
+				'download' => $this->text( $a, 'download' ),
 			)
 		);
 	}
@@ -389,12 +426,16 @@ class Flipset_Switch {
 		if ( '' !== $this->text( $a, 'books' ) ) {
 			return array( 'note' => __( 'This shows several books at once. Replace it with a Flipset gallery by hand.', 'flipset' ) );
 		}
+		$id   = (int) $this->text( $a, 'id' );
+		$post = $id ? get_post( $id ) : null;
+		$post = $post && 'dflip' === $post->post_type ? $post : null;
+		if ( 'hidden' === $this->text( $a, 'type' ) || ( $post && ( 'publish' !== $post->post_status || '' !== $post->post_password ) ) ) {
+			return array( 'note' => __( 'DearFlip does not show this book to visitors (hidden, draft, private or password protected). Switching would make the PDF public, so replace it by hand.', 'flipset' ) );
+		}
 		$url  = $this->text( $a, 'source' );
-		$book = array();
+		$book = $post ? get_post_meta( $id, '_dflip_data', true ) : array();
+		$book = is_array( $book ) ? $book : array();
 		if ( '' === $url ) {
-			$id   = (int) $this->text( $a, 'id' );
-			$book = $id ? get_post_meta( $id, '_dflip_data', true ) : array();
-			$book = is_array( $book ) ? $book : array();
 			if ( 'image' === $this->text( $book, 'source_type' ) ) {
 				return array( 'note' => __( 'This book is made of images, not a PDF file. Upload it as a PDF, then add it with Flipset.', 'flipset' ) );
 			}
@@ -424,22 +465,31 @@ class Flipset_Switch {
 	 * @return array
 	 */
 	private function real3d( $a ) {
-		$url = $this->text( $a, 'pdf' );
-		if ( '' === $url && (int) $this->text( $a, 'id' ) > 0 ) {
-			$book = get_option( 'real3dflipbook_' . (int) $this->text( $a, 'id' ) );
-			$url  = is_array( $book ) ? $this->text( $book, 'pdfUrl' ) : '';
-			if ( '' === $url && is_array( $book ) && ! empty( $book['pages'] ) ) {
+		if ( 'all' === $this->text( $a, 'id' ) || '' !== $this->text( $a, 'category' ) || '' !== $this->text( $a, 'author' ) ) {
+			return array( 'note' => __( 'This shows several books at once. Replace it with a Flipset gallery by hand.', 'flipset' ) );
+		}
+		$id   = (int) $this->text( $a, 'id' );
+		$book = $id > 0 ? get_option( 'real3dflipbook_' . $id ) : array();
+		$book = is_array( $book ) ? $book : array();
+		$url  = $this->text( $a, 'pdf' );
+		if ( '' === $url ) {
+			$url = $this->text( $book, 'pdfUrl' );
+			if ( '' === $url && ! empty( $book['pages'] ) ) {
 				return array( 'note' => __( 'This book is made of images, not a PDF file. Upload it as a PDF, then add it with Flipset.', 'flipset' ) );
 			}
 		}
-		$lightbox = 'lightbox' === $this->text( $a, 'mode' );
+		// A saved book can open in a lightbox without the shortcode saying so.
+		$mode     = $this->text( $a, 'mode' );
+		$lightbox = 'lightbox' === ( '' !== $mode ? $mode : $this->text( $book, 'mode' ) );
+		$label    = $this->text( $a, 'lightboxtext' );
+		$label    = '' !== $label ? $label : $this->text( $book, 'lightboxText' );
 		return $this->result(
 			$url,
 			array(
 				'view'     => 'flip',
 				'page'     => (int) $this->text( $a, 'startpage' ) > 1 ? (int) $this->text( $a, 'startpage' ) : null,
-				'lightbox' => $lightbox ? ( '' !== $this->text( $a, 'lightboxtext' ) ? 'button' : 'cover' ) : null,
-				'label'    => $lightbox ? $this->text( $a, 'lightboxtext' ) : '',
+				'lightbox' => $lightbox ? ( '' !== $label ? 'button' : 'cover' ) : null,
+				'label'    => $lightbox ? $label : '',
 			)
 		);
 	}

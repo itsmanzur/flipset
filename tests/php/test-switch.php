@@ -45,9 +45,9 @@ class Test_Flipset_Switch extends Flipset_TestCase {
 	}
 
 	public function test_reads_saved_books_and_reports_image_books() {
-		$pdf = self::factory()->post->create();
+		$pdf = self::factory()->post->create( array( 'post_type' => 'dflip' ) );
 		update_post_meta( $pdf, '_dflip_data', array( 'source_type' => 'pdf', 'pdf_source' => 'https://example.com/book.pdf' ) );
-		$images = self::factory()->post->create();
+		$images = self::factory()->post->create( array( 'post_type' => 'dflip' ) );
 		update_post_meta( $images, '_dflip_data', array( 'source_type' => 'image' ) );
 		update_option( 'real3dflipbook_7', array( 'pdfUrl' => 'https://example.com/real.pdf' ) );
 
@@ -64,6 +64,47 @@ class Test_Flipset_Switch extends Flipset_TestCase {
 
 		$this->assertStringContainsString( 'lightbox="button"', $item['replacement'] );
 		$this->assertStringContainsString( 'label="Read it"', $item['replacement'] );
+	}
+
+	public function test_books_hidden_from_visitors_are_not_made_public() {
+		$cases = array(
+			array( 'post_status' => 'draft' ),
+			array( 'post_status' => 'private' ),
+			array( 'post_password' => 'secret' ),
+		);
+		foreach ( $cases as $case ) {
+			$book = self::factory()->post->create( array( 'post_type' => 'dflip' ) + $case );
+			update_post_meta( $book, '_dflip_data', array( 'source_type' => 'pdf', 'pdf_source' => 'https://example.com/a.pdf' ) );
+
+			$this->assertSame( '', $this->only( '[dflip id="' . $book . '"]' )['replacement'] );
+		}
+		$this->assertSame( '', $this->only( '[dflip source="https://example.com/a.pdf" type="hidden"]' )['replacement'] );
+	}
+
+	public function test_locked_embedpress_pdfs_are_not_made_public() {
+		$cases = array(
+			'<!-- wp:embedpress/embedpress-pdf {"href":"https://example.com/a.pdf","lockContent":true} /-->',
+			'<!-- wp:embedpress/embedpress-pdf {"href":"https://example.com/a.pdf","scheduleEmbed":true} /-->',
+			'[embedpress_pdf protection_content="true" protection_password="x"]https://example.com/a.pdf[/embedpress_pdf]',
+		);
+		foreach ( $cases as $content ) {
+			$item = $this->only( $content );
+			$this->assertSame( '', $item['replacement'], $content );
+			$this->assertNotSame( '', $item['note'], $content );
+		}
+	}
+
+	public function test_keeps_how_the_viewer_opens() {
+		update_option( 'real3dflipbook_8', array( 'pdfUrl' => 'https://example.com/a.pdf', 'mode' => 'lightbox' ) );
+
+		$this->assertStringContainsString( 'lightbox="cover"', $this->only( '[real3dflipbook id="8"]' )['replacement'] );
+		$this->assertStringNotContainsString( 'lightbox', $this->only( '[real3dflipbook id="8" mode="normal"]' )['replacement'] );
+		$this->assertSame( '', $this->only( '[real3dflipbook id="all"]' )['replacement'] );
+
+		$item = $this->only( '[embedpress_pdf display_mode="button" trigger_text="Open" download="false"]https://example.com/a.pdf[/embedpress_pdf]' );
+		$this->assertStringContainsString( 'lightbox="button"', $item['replacement'] );
+		$this->assertStringContainsString( 'label="Open"', $item['replacement'] );
+		$this->assertStringContainsString( 'download="false"', $item['replacement'] );
 	}
 
 	public function test_blocks_become_flipset_blocks() {
