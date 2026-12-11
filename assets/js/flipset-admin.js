@@ -1806,12 +1806,98 @@
 			return;
 		}
 
-		function refresh() {
-			var ids = $$( '.flipset-doc-pick' ).filter( function ( box ) {
+		var all = $( '#flipset-doc-pick-all' );
+		var action = $( '#flipset-bulk-action' );
+		var category = $( '#flipset-bulk-category' );
+		var name = $( '#flipset-bulk-name' );
+		var apply = $( '#flipset-bulk-apply' );
+		var busy = false;
+
+		function picked() {
+			return $$( '.flipset-doc-pick' ).filter( function ( box ) {
 				return box.checked;
 			} ).map( function ( box ) {
 				return box.value;
 			} );
+		}
+
+		// The action sent to the server and its value, or null while something is still missing.
+		function wanted() {
+			var what = action ? action.value : '';
+			if ( 'hide' === what || 'show' === what ) {
+				return { what: what, value: '' };
+			}
+			if ( 'tag_add' === what || 'tag_remove' === what ) {
+				return name.value.trim() ? { what: what, value: name.value } : null;
+			}
+			if ( 'category_add' === what && 'new' === category.value ) {
+				return name.value.trim() ? { what: 'category_new', value: name.value } : null;
+			}
+			if ( 'category_add' === what || 'category_remove' === what ) {
+				return category.value && 'new' !== category.value ? { what: what, value: category.value } : null;
+			}
+			return null;
+		}
+
+		function fields() {
+			if ( ! action ) {
+				return;
+			}
+			var what = action.value;
+			var isCategory = 0 === what.indexOf( 'category_' );
+			var isTag = 0 === what.indexOf( 'tag_' );
+			category.hidden = ! isCategory;
+			var create = category.querySelector( 'option[value="new"]' );
+			if ( create ) {
+				create.hidden = create.disabled = 'category_remove' === what;
+				if ( create.disabled && 'new' === category.value ) {
+					category.value = '';
+				}
+			}
+			var isNew = 'category_add' === what && 'new' === category.value;
+			name.hidden = ! ( isTag || isNew );
+			name.placeholder = name.getAttribute( isNew ? 'data-new-label' : 'data-tag-label' );
+			name.setAttribute( 'aria-label', name.placeholder );
+			apply.disabled = busy || ! wanted();
+		}
+
+		function updateRows( rows ) {
+			Object.keys( rows ).forEach( function ( id ) {
+				var row = $( 'tr[data-pdf-id="' + id + '"]' );
+				if ( ! row ) {
+					return;
+				}
+				var data = rows[ id ];
+				var terms = row.querySelector( '.fa-doc__terms' );
+				if ( ! terms ) {
+					terms = document.createElement( 'span' );
+					terms.className = 'fa-doc__meta fa-doc__terms';
+					var meta = row.querySelector( '.fa-doc__meta' );
+					meta.parentNode.insertBefore( terms, meta.nextSibling );
+				}
+				terms.textContent = data.categories;
+				terms.hidden = ! data.categories;
+
+				row.setAttribute( 'data-library-hidden', data.hidden ? '1' : '0' );
+				var badge = row.querySelector( '.flipset-doc-hidden-badge' );
+				if ( badge ) {
+					badge.hidden = ! data.hidden;
+				}
+				var toggle = row.querySelector( '.flipset-doc-library-toggle' );
+				if ( toggle ) {
+					toggle.setAttribute( 'aria-pressed', data.hidden ? 'true' : 'false' );
+					toggle.textContent = data.hidden ? t( 'showLibrary', 'Show in gallery' ) : t( 'hideLibrary', 'Hide from gallery' );
+				}
+			} );
+		}
+
+		function refresh() {
+			var ids = picked();
+			if ( all ) {
+				var total = $$( '.flipset-doc-pick' ).length;
+				all.checked = total > 0 && ids.length === total;
+				all.indeterminate = ids.length > 0 && ids.length < total;
+			}
 			bar.hidden = 0 === ids.length;
 			count.textContent = t( 'docsPicked', '%s selected' ).replace( '%s', String( ids.length ) );
 			go.href = ( bar.getAttribute( 'data-gallery-url' ) || '' ) + '&ids=' + ids.join( ',' );
@@ -1820,6 +1906,53 @@
 		$$( '.flipset-doc-pick' ).forEach( function ( box ) {
 			box.addEventListener( 'change', refresh );
 		} );
+		if ( all ) {
+			all.addEventListener( 'change', function () {
+				$$( '.flipset-doc-pick' ).forEach( function ( box ) {
+					box.checked = all.checked;
+				} );
+				refresh();
+			} );
+		}
+		if ( action && category && name && apply ) {
+			action.addEventListener( 'change', fields );
+			category.addEventListener( 'change', fields );
+			name.addEventListener( 'input', fields );
+			apply.addEventListener( 'click', function () {
+				var request = wanted();
+				var ids = picked();
+				if ( busy || ! request || ! ids.length ) {
+					return;
+				}
+				busy = true;
+				apply.disabled = true;
+				toast( t( 'bulkWorking', 'Applying…' ) );
+				post(
+					'flipset_bulk_pdfs',
+					{ ids: ids.join( ',' ), what: request.what, value: request.value },
+					function ( data ) {
+						busy = false;
+						updateRows( data.rows || {} );
+						if ( data.category && ! category.querySelector( 'option[value="' + data.category.id + '"]' ) ) {
+							var option = new window.Option( data.category.name, String( data.category.id ) );
+							category.insertBefore( option, category.querySelector( 'option[value="new"]' ) );
+						}
+						if ( data.category ) {
+							category.value = String( data.category.id );
+							name.value = '';
+						}
+						fields();
+						toast( data.message );
+					},
+					function ( data ) {
+						busy = false;
+						fields();
+						toast( ( data && data.message ) || t( 'bulkFailed', 'Could not apply the change.' ) );
+					}
+				);
+			} );
+			fields();
+		}
 		refresh();
 	}
 

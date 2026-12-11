@@ -332,6 +332,8 @@ class Flipset_Admin {
 					'coverSaved'      => __( 'Cover updated', 'flipset' ),
 					'coverReset'      => __( 'Cover reset to the first page', 'flipset' ),
 					'coverFailed'     => __( 'Could not change the cover.', 'flipset' ),
+					'bulkWorking'     => __( 'Applying…', 'flipset' ),
+					'bulkFailed'      => __( 'Could not apply the change.', 'flipset' ),
 					'hideLibrary'     => __( 'Hide from gallery', 'flipset' ),
 					'showLibrary'     => __( 'Show in gallery', 'flipset' ),
 					'libraryHidden'   => __( 'Hidden from the library', 'flipset' ),
@@ -3018,6 +3020,50 @@ class Flipset_Admin {
 	}
 
 	/**
+	 * Bulk action controls shown on My PDFs while PDFs are ticked.
+	 *
+	 * @return void
+	 */
+	private function render_bulk_controls() {
+		if ( ! current_user_can( 'upload_files' ) ) {
+			return;
+		}
+		$taxonomy   = get_taxonomy( Flipset_Terms::CATEGORY );
+		$can_create = $taxonomy && current_user_can( $taxonomy->cap->manage_terms );
+		$categories = get_terms(
+			array(
+				'taxonomy'   => Flipset_Terms::CATEGORY,
+				'hide_empty' => false,
+			)
+		);
+		?>
+		<span class="fa-bulk" id="flipset-bulk">
+			<label class="screen-reader-text" for="flipset-bulk-action"><?php esc_html_e( 'Bulk action', 'flipset' ); ?></label>
+			<select id="flipset-bulk-action">
+				<option value=""><?php esc_html_e( 'Bulk actions', 'flipset' ); ?></option>
+				<option value="category_add"><?php esc_html_e( 'Add to category', 'flipset' ); ?></option>
+				<option value="category_remove"><?php esc_html_e( 'Remove from category', 'flipset' ); ?></option>
+				<option value="tag_add"><?php esc_html_e( 'Add tags', 'flipset' ); ?></option>
+				<option value="tag_remove"><?php esc_html_e( 'Remove tags', 'flipset' ); ?></option>
+				<option value="hide"><?php esc_html_e( 'Hide from galleries', 'flipset' ); ?></option>
+				<option value="show"><?php esc_html_e( 'Show in galleries', 'flipset' ); ?></option>
+			</select>
+			<select id="flipset-bulk-category" aria-label="<?php esc_attr_e( 'Category', 'flipset' ); ?>" hidden>
+				<option value=""><?php esc_html_e( 'Choose a category', 'flipset' ); ?></option>
+				<?php foreach ( is_array( $categories ) ? $categories : array() as $category ) : ?>
+					<option value="<?php echo esc_attr( (string) $category->term_id ); ?>"><?php echo esc_html( str_repeat( '— ', count( get_ancestors( $category->term_id, Flipset_Terms::CATEGORY, 'taxonomy' ) ) ) . $category->name ); ?></option>
+				<?php endforeach; ?>
+				<?php if ( $can_create ) : ?>
+					<option value="new"><?php esc_html_e( 'New category…', 'flipset' ); ?></option>
+				<?php endif; ?>
+			</select>
+			<input type="text" id="flipset-bulk-name" data-new-label="<?php esc_attr_e( 'New category name', 'flipset' ); ?>" data-tag-label="<?php esc_attr_e( 'Tags, separated by commas', 'flipset' ); ?>" hidden />
+			<button type="button" class="fa-btn fa-btn--secondary fa-btn--sm" id="flipset-bulk-apply" disabled><?php esc_html_e( 'Apply', 'flipset' ); ?></button>
+		</span>
+		<?php
+	}
+
+	/**
 	 * Render the My PDFs screen.
 	 */
 	public function render_documents_page() {
@@ -3338,13 +3384,14 @@ class Flipset_Admin {
 				<?php if ( $query && $query->have_posts() ) : ?>
 				<div class="fa-docs-pickbar" id="flipset-docs-pickbar" data-gallery-url="<?php echo esc_url( $gallery_url ); ?>" hidden>
 					<span id="flipset-docs-pickcount" aria-live="polite"></span>
+					<?php $this->render_bulk_controls(); ?>
 					<a class="fa-btn fa-btn--primary fa-btn--sm" id="flipset-docs-pickgo" href="<?php echo esc_url( $gallery_url ); ?>"><?php esc_html_e( 'Make a gallery from these', 'flipset' ); ?></a>
 				</div>
 				<div class="fa-table-wrap">
 				<table class="flipset-docs-table fa-table">
 					<thead>
 						<tr>
-							<th scope="col" class="fa-col-pick"><span class="screen-reader-text"><?php esc_html_e( 'Select', 'flipset' ); ?></span></th>
+							<th scope="col" class="fa-col-pick"><input type="checkbox" id="flipset-doc-pick-all" aria-label="<?php esc_attr_e( 'Select all PDFs on this page', 'flipset' ); ?>" /></th>
 							<th scope="col" class="flipset-docs-thumb-col"><?php esc_html_e( 'Preview', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Document', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Site search', 'flipset' ); ?></th>

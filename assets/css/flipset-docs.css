@@ -993,3 +993,28 @@
 .fa-docs-pickbar[hidden] {
 	display: none;
 }
+
+.fa-docs-pickbar {
+	flex-wrap: wrap;
+}
+
+.fa-bulk {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.fa-bulk select,
+.fa-bulk input[type="text"] {
+	min-height: 32px;
+	max-width: 220px;
+}
+
+.fa-bulk [hidden] {
+	display: none;
+}
+
+.fa-docs-pickbar #flipset-docs-pickgo {
+	margin-inline-start: auto;
+}

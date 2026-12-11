@@ -82,6 +82,7 @@ https://youtu.be/RGBoQxO4mUM
 * `[flipset_library]` shortcode and "Flipset Gallery" block: a grid or list of your Media Library PDFs with first-page thumbnails, search, an optional sort menu and pagination; a document opens in place.
 * Choose what the library shows: hide any PDF with "Hide from gallery" in Flipset → My PDFs, list only the PDFs you pick (`ids`, or "Only these PDFs" in the block), or leave some out (`exclude`).
 * Flipset → My PDFs lists your PDFs with preview, search-index status and accessibility status, and copies shortcodes.
+* Tick several PDFs in My PDFs to add or remove a category or tags, or to hide them from galleries or show them again, in one go.
 * The Embed a PDF screen with live preview and one-click presets; save an embed once and reuse it as `[flipset id="1"]` or with the block.
 
 **SEO and search**

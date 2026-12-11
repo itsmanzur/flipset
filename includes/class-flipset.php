@@ -90,6 +90,13 @@ class Flipset {
 	public $rest;
 
 	/**
+	 * Bulk actions on My PDFs.
+	 *
+	 * @var Flipset_Bulk
+	 */
+	public $bulk;
+
+	/**
 	 * Saved embeds.
 	 *
 	 * @var Flipset_Embeds
@@ -179,6 +186,7 @@ class Flipset {
 		$this->library    = new Flipset_Library();
 		$this->terms      = new Flipset_Terms();
 		$this->rest       = new Flipset_REST();
+		$this->bulk       = new Flipset_Bulk();
 		$this->embeds     = new Flipset_Embeds();
 		$this->block      = new Flipset_Block();
 		$this->autoembed  = new Flipset_Autoembed();
@@ -204,6 +212,7 @@ class Flipset {
 		$this->terms->init();
 		$this->library->init();
 		$this->rest->init();
+		$this->bulk->init();
 		$this->block->init();
 		$this->autoembed->init();
 

@@ -32,6 +32,7 @@ class Flipset_REST {
 		add_action( 'clean_post_cache', array( $this, 'flush' ) );
 		add_action( 'clean_term_cache', array( $this, 'flush' ) );
 		add_action( 'set_object_terms', array( $this, 'flush' ) );
+		add_action( 'deleted_term_relationships', array( $this, 'flush' ) );
 		add_action( 'added_post_meta', array( $this, 'flush_on_meta' ), 10, 3 );
 		add_action( 'updated_post_meta', array( $this, 'flush_on_meta' ), 10, 3 );
 		add_action( 'deleted_post_meta', array( $this, 'flush_on_meta' ), 10, 3 );
