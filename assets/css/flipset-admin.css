@@ -1971,3 +1971,58 @@
 		max-width: 100%;
 	}
 }
+
+/* Saved embeds: tags and the places each one is used. */
+.flipset-embed-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 6px;
+}
+
+.flipset-embed-tag {
+	cursor: pointer;
+	padding: 1px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	background: #fff;
+	color: #3c434a;
+	font-size: 11px;
+	line-height: 1.8;
+}
+
+.flipset-embed-tag:hover,
+.flipset-embed-tag:focus-visible {
+	border-color: #4f46e5;
+	color: #4f46e5;
+}
+
+.flipset-embed-used summary {
+	cursor: pointer;
+}
+
+.flipset-embed-used ul {
+	margin: 6px 0 0;
+}
+
+.flipset-embed-used li {
+	margin: 0 0 4px;
+}
+
+.flipset-embed-unused {
+	color: #646970;
+}
+
+.flipset-embed-places {
+	display: block;
+	margin-top: 6px;
+	font-weight: 400;
+}
+
+.flipset-embeds-table .column-file .flipset-file-name {
+	display: block;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

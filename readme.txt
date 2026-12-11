@@ -83,6 +83,7 @@ https://youtu.be/RGBoQxO4mUM
 * Choose what the library shows: hide any PDF with "Hide from gallery" in Flipset → My PDFs, list only the PDFs you pick (`ids`, or "Only these PDFs" in the block), or leave some out (`exclude`).
 * Flipset → My PDFs lists your PDFs with preview, search-index status and accessibility status, and copies shortcodes.
 * Tick several PDFs in My PDFs to add or remove a category or tags, or to hide them from galleries or show them again, in one go.
+* Saved embeds have private tags and a search box, and each one lists the pages, posts and widgets that use it before you delete it.
 * The Embed a PDF screen with live preview and one-click presets; save an embed once and reuse it as `[flipset id="1"]` or with the block.
 
 **SEO and search**

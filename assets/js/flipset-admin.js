@@ -894,6 +894,7 @@
 		var nameInput = $( '#flipset-builder-name' );
 		var idInput = $( '#flipset-builder-id' );
 		var titleInput = $( '#flipset-builder-title' );
+		var tagsInput = $( '#flipset-builder-tags' );
 		var widthInput = $( '#flipset-builder-width' );
 		var heightInput = $( '#flipset-builder-height' );
 		var pageInput = $( '#flipset-builder-page' );
@@ -1424,6 +1425,7 @@
 				var payload = {
 					embed_id: curId,
 					name: nameVal,
+					tags: tagsInput ? tagsInput.value.trim() : '',
 					file: file,
 					title: titleInput ? titleInput.value.trim() : '',
 					width: widthInput ? widthInput.value.trim() : '100%',
@@ -1517,11 +1519,23 @@
 			searchInput.addEventListener( 'input', function () {
 				var term = searchInput.value.toLowerCase().trim();
 				$$( '#flipset-embeds-tbody tr' ).forEach( function ( tr ) {
-					var text = tr.getAttribute( 'data-search-text' ) || '';
+					var text = ( tr.getAttribute( 'data-search-text' ) || '' ).toLowerCase();
 					tr.style.display = ( ! term || text.indexOf( term ) !== -1 ) ? '' : 'none';
 				} );
 			} );
 		}
+
+		// A tag in the list searches for itself; a second click shows everything again.
+		$$( '.flipset-embed-tag' ).forEach( function ( chip ) {
+			chip.addEventListener( 'click', function () {
+				if ( ! searchInput ) {
+					return;
+				}
+				var tag = chip.getAttribute( 'data-tag' ) || '';
+				searchInput.value = searchInput.value === tag ? '' : tag;
+				searchInput.dispatchEvent( new window.Event( 'input' ) );
+			} );
+		} );
 
 		$$( '.flipset-shortcode-chip' ).forEach( function ( chip ) {
 			chip.addEventListener( 'click', function ( e ) {
@@ -1563,7 +1577,11 @@
 				if ( ! embId ) {
 					return;
 				}
-				if ( ! window.confirm( t( 'confirmDelete', 'Are you sure you want to delete this embed? Any shortcode using id="%s" will no longer work.' ).replace( '%s', embId ) ) ) {
+				var used = parseInt( btn.getAttribute( 'data-used' ), 10 ) || 0;
+				var question = used
+					? t( 'confirmDeleteUsed', 'Embed %1$s is used in %2$s places. They will stop showing the PDF. Delete it anyway?' ).replace( '%1$s', embId ).replace( '%2$s', String( used ) )
+					: t( 'confirmDelete', 'Are you sure you want to delete this embed? Any shortcode using id="%s" will no longer work.' ).replace( '%s', embId );
+				if ( ! window.confirm( question ) ) {
 					return;
 				}
 				btn.disabled = true;

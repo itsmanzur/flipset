@@ -20,12 +20,23 @@ class Flipset_Embeds {
 
 	const POST_TYPE = 'flipset_embed';
 	const META_KEY  = '_flipset_embed_config';
+	const TAGS_KEY  = '_flipset_embed_tags';
+
+	/** Cached list of the places each embed is used. */
+	const USAGE_TRANSIENT = 'flipset_embed_usage';
+
+	/** Widget settings that can hold a shortcode or a block. */
+	const WIDGET_OPTIONS = array( 'widget_block', 'widget_text', 'widget_custom_html' );
 
 	/**
 	 * Register the post type and, in the admin, the AJAX handlers.
 	 */
 	public function init() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
+		add_action( 'clean_post_cache', array( __CLASS__, 'flush_usage' ) );
+		foreach ( self::WIDGET_OPTIONS as $option ) {
+			add_action( 'update_option_' . $option, array( __CLASS__, 'flush_usage' ) );
+		}
 
 		if ( is_admin() ) {
 			add_action( 'wp_ajax_flipset_save_embed', array( $this, 'ajax_save_embed' ) );
@@ -86,6 +97,7 @@ class Flipset_Embeds {
 
 		$config['id']   = $id;
 		$config['name'] = $post->post_title;
+		$config['tags'] = self::sanitize_tags( get_post_meta( $id, self::TAGS_KEY, true ) );
 
 		return $config;
 	}
@@ -125,6 +137,7 @@ class Flipset_Embeds {
 				'shortcode' => '[flipset id="' . $p->ID . '"]',
 				'date'      => get_the_date( 'M j, Y', $p ),
 				'date_raw'  => $p->post_date,
+				'tags'      => self::sanitize_tags( get_post_meta( $p->ID, self::TAGS_KEY, true ) ),
 			);
 		}
 
@@ -204,6 +217,11 @@ class Flipset_Embeds {
 
 		update_post_meta( $post_id, self::META_KEY, $config );
 
+		// Left alone when the caller does not send tags.
+		if ( isset( $data['tags'] ) ) {
+			update_post_meta( $post_id, self::TAGS_KEY, self::sanitize_tags( $data['tags'] ) );
+		}
+
 		return $post_id;
 	}
 
@@ -247,6 +265,128 @@ class Flipset_Embeds {
 	}
 
 	/**
+	 * Clean a list of tags: an array, or text separated by commas.
+	 *
+	 * @param mixed $value Raw tags.
+	 * @return string[] At most ten tags, without empty or repeated ones.
+	 */
+	public static function sanitize_tags( $value ) {
+		$parts = is_array( $value ) ? $value : explode( ',', is_scalar( $value ) ? (string) $value : '' );
+		$tags  = array();
+		foreach ( $parts as $part ) {
+			$tag = is_scalar( $part ) ? trim( sanitize_text_field( (string) $part ) ) : '';
+			if ( '' !== $tag ) {
+				$tags[ strtolower( $tag ) ] = $tag;
+			}
+		}
+		return array_slice( array_values( $tags ), 0, 10 );
+	}
+
+	/**
+	 * Saved embed IDs that a piece of content shows, by shortcode or by block.
+	 *
+	 * @param string $content Post content, builder data or widget text.
+	 * @return int[] Unique IDs.
+	 */
+	public static function ids_in( $content ) {
+		$content = (string) $content;
+		$ids     = array();
+
+		// Builder data is JSON, so the quotes around the number may be escaped.
+		if ( preg_match_all( '/\[flipset\s[^\]]*?(?<![\w-])id\s*=\s*[\\\\"\']*(\d+)/', $content, $found ) ) {
+			$ids = $found[1];
+		}
+		if ( preg_match_all( '/<!--\s+wp:flipset\/viewer\s+(\{.*?\})\s*\/?-->/s', $content, $blocks ) ) {
+			foreach ( $blocks[1] as $json ) {
+				$attributes = json_decode( $json, true );
+				if ( ! empty( $attributes['id'] ) ) {
+					$ids[] = $attributes['id'];
+				}
+			}
+		}
+
+		return array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+	}
+
+	/**
+	 * Where saved embeds are used: posts, pages, templates, page builder data and widgets.
+	 * PHP template files are not read.
+	 *
+	 * @return array Embed ID => { posts: int[], widgets: int }.
+	 */
+	public static function usage() {
+		$cached = get_transient( self::USAGE_TRANSIENT );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+
+		global $wpdb;
+		$shortcode = '%' . $wpdb->esc_like( '[flipset ' ) . '%';
+		$block     = '%' . $wpdb->esc_like( 'wp:flipset/viewer' ) . '%';
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- LIKE across content is not available via WP_Query; the result is cached below.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT ID, post_content AS content FROM {$wpdb->posts} WHERE post_status IN ('publish','future','draft','pending','private') AND post_type NOT IN ('revision','flipset_embed') AND (post_content LIKE %s OR post_content LIKE %s) ORDER BY ID DESC LIMIT 1000",
+				$shortcode,
+				$block
+			)
+		);
+		$meta = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT p.ID, m.meta_value AS content FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key IN ('_elementor_data','_fl_builder_data') AND p.post_type <> 'revision' AND p.post_status IN ('publish','future','draft','pending','private') AND m.meta_value LIKE %s ORDER BY p.ID DESC LIMIT 500",
+				$shortcode
+			)
+		);
+		// phpcs:enable
+
+		$usage = array();
+		foreach ( array_merge( (array) $rows, (array) $meta ) as $row ) {
+			foreach ( self::ids_in( $row->content ) as $id ) {
+				if ( ! isset( $usage[ $id ] ) ) {
+					$usage[ $id ] = array(
+						'posts'   => array(),
+						'widgets' => 0,
+					);
+				}
+				if ( ! in_array( (int) $row->ID, $usage[ $id ]['posts'], true ) ) {
+					$usage[ $id ]['posts'][] = (int) $row->ID;
+				}
+			}
+		}
+
+		foreach ( self::WIDGET_OPTIONS as $option ) {
+			foreach ( (array) get_option( $option, array() ) as $widget ) {
+				if ( ! is_array( $widget ) ) {
+					continue;
+				}
+				foreach ( self::ids_in( implode( "\n", array_filter( $widget, 'is_string' ) ) ) as $id ) {
+					if ( ! isset( $usage[ $id ] ) ) {
+						$usage[ $id ] = array(
+							'posts'   => array(),
+							'widgets' => 0,
+						);
+					}
+					++$usage[ $id ]['widgets'];
+				}
+			}
+		}
+
+		set_transient( self::USAGE_TRANSIENT, $usage, 5 * MINUTE_IN_SECONDS );
+
+		return $usage;
+	}
+
+	/**
+	 * Forget the cached usage list.
+	 *
+	 * @return void
+	 */
+	public static function flush_usage() {
+		delete_transient( self::USAGE_TRANSIENT );
+	}
+
+	/**
 	 * AJAX handler: Save embed.
 	 */
 	public function ajax_save_embed() {
@@ -265,6 +405,7 @@ class Flipset_Embeds {
 
 		$data = array(
 			'name'         => isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '',
+			'tags'         => isset( $_POST['tags'] ) ? sanitize_text_field( wp_unslash( $_POST['tags'] ) ) : null,
 			'file'         => $file,
 			'title'        => isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '',
 			'width'        => isset( $_POST['width'] ) ? sanitize_text_field( wp_unslash( $_POST['width'] ) ) : '100%',

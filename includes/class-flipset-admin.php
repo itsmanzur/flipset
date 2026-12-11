@@ -325,6 +325,8 @@ class Flipset_Admin {
 					'duplicateFailed' => __( 'Could not duplicate embed.', 'flipset' ),
 					/* translators: %s: embed ID. */
 					'confirmDelete'   => __( 'Are you sure you want to delete this embed? Any shortcode using id="%s" will no longer work.', 'flipset' ),
+					/* translators: 1: embed ID, 2: number of places that show it. */
+					'confirmDeleteUsed' => __( 'Embed %1$s is used in %2$s places. They will stop showing the PDF. Delete it anyway?', 'flipset' ),
 					'embedDeleted'    => __( 'Embed deleted.', 'flipset' ),
 					'deleteFailed'    => __( 'Could not delete embed.', 'flipset' ),
 					'selectCover'     => __( 'Choose a cover image', 'flipset' ),
@@ -2031,7 +2033,8 @@ class Flipset_Admin {
 
 		$editing_id    = isset( $_GET['embed_id'] ) ? absint( wp_unslash( $_GET['embed_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$editing_embed = $editing_id ? Flipset_Embeds::get( $editing_id ) : null;
-		$saved_embeds  = Flipset_Embeds::get_all();
+		$saved_embeds  = Flipset_Embeds::get_all( array( 'posts_per_page' => 500 ) );
+		$embed_usage   = empty( $saved_embeds ) ? array() : Flipset_Embeds::usage();
 
 		$settings    = get_option( self::OPTION_NAME, array() );
 		$recent_pdfs = $this->get_recent_pdfs( 8 );
@@ -2040,6 +2043,7 @@ class Flipset_Admin {
 			$default_pdf    = $editing_embed['file'] ?? '';
 			$default_title  = $editing_embed['title'] ?? '';
 			$default_name   = $editing_embed['name'] ?? '';
+			$default_tags   = implode( ', ', $editing_embed['tags'] ?? array() );
 			$default_width  = $editing_embed['width'] ?? '100%';
 			$default_height = $editing_embed['height'] ?? '520px';
 			$default_theme  = $editing_embed['theme'] ?? 'light';
@@ -2066,6 +2070,7 @@ class Flipset_Admin {
 				}
 			}
 			$default_name   = '';
+			$default_tags   = '';
 			$default_width  = '100%';
 			$default_height = '520px';
 			$default_theme  = $settings['default_theme'] ?? 'light';
@@ -2288,6 +2293,12 @@ class Flipset_Admin {
 										<input type="text" id="flipset-builder-name" class="regular-text" value="<?php echo esc_attr( $default_name ); ?>" placeholder="<?php esc_attr_e( 'e.g. Annual report 2026', 'flipset' ); ?>" />
 										<input type="hidden" id="flipset-builder-id" value="<?php echo esc_attr( (string) $editing_id ); ?>" />
 										<p class="description"><?php esc_html_e( 'Only you see this name. It fills in by itself when you pick a PDF, so you can find the embed later in My Saved Embeds.', 'flipset' ); ?></p>
+									</div>
+
+									<div class="flipset-form-row">
+										<label for="flipset-builder-tags" class="flipset-label"><?php esc_html_e( 'Tags (optional):', 'flipset' ); ?></label>
+										<input type="text" id="flipset-builder-tags" class="regular-text" value="<?php echo esc_attr( $default_tags ); ?>" placeholder="<?php esc_attr_e( 'e.g. reports, 2026', 'flipset' ); ?>" />
+										<p class="description"><?php esc_html_e( 'Only you see tags. Separate them with commas, and use them to find embeds in My Saved Embeds.', 'flipset' ); ?></p>
 									</div>
 								</div>
 								<div class="flipset-pane-footer">
@@ -2582,7 +2593,14 @@ class Flipset_Admin {
 							</thead>
 							<tbody id="flipset-embeds-tbody">
 								<?php foreach ( $saved_embeds as $emb ) : ?>
-								<tr data-embed-id="<?php echo esc_attr( (string) $emb['id'] ); ?>" data-search-text="<?php echo esc_attr( strtolower( $emb['name'] . ' ' . $emb['title'] . ' ' . wp_basename( $emb['file'] ) ) ); ?>">
+								<tr data-embed-id="<?php echo esc_attr( (string) $emb['id'] ); ?>" data-search-text="<?php echo esc_attr( strtolower( $emb['name'] . ' ' . $emb['title'] . ' ' . wp_basename( $emb['file'] ) . ' ' . implode( ' ', $emb['tags'] ) ) ); ?>">
+									<?php
+									$used       = $embed_usage[ $emb['id'] ] ?? array(
+										'posts'   => array(),
+										'widgets' => 0,
+									);
+									$used_count = count( $used['posts'] ) + $used['widgets'];
+									?>
 									<td class="column-id"><strong>#<?php echo esc_html( (string) $emb['id'] ); ?></strong></td>
 									<td class="column-name">
 										<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::BUILDER_SLUG . '&embed_id=' . $emb['id'] ) ); ?>" class="row-title">
@@ -2591,6 +2609,46 @@ class Flipset_Admin {
 										<?php if ( ! empty( $emb['title'] ) && $emb['title'] !== $emb['name'] ) : ?>
 											<span class="flipset-sub-title">(<?php echo esc_html( $emb['title'] ); ?>)</span>
 										<?php endif; ?>
+										<?php if ( $emb['tags'] ) : ?>
+											<span class="flipset-embed-tags">
+												<?php foreach ( $emb['tags'] as $emb_tag ) : ?>
+													<button type="button" class="flipset-embed-tag" data-tag="<?php echo esc_attr( $emb_tag ); ?>"><?php echo esc_html( $emb_tag ); ?></button>
+												<?php endforeach; ?>
+											</span>
+										<?php endif; ?>
+										<span class="flipset-embed-places">
+										<?php if ( $used_count ) : ?>
+											<details class="flipset-embed-used">
+												<summary>
+													<?php
+													/* translators: %s: number of places that show this embed. */
+													echo esc_html( sprintf( _n( 'Used in %s place', 'Used in %s places', $used_count, 'flipset' ), number_format_i18n( $used_count ) ) );
+													?>
+												</summary>
+												<ul>
+													<?php foreach ( $used['posts'] as $used_id ) : ?>
+														<?php
+														$used_title = get_the_title( $used_id );
+														$used_title = '' === $used_title ? '#' . $used_id : $used_title;
+														$used_link  = get_edit_post_link( $used_id );
+														?>
+														<li>
+															<?php if ( $used_link ) : ?>
+																<a href="<?php echo esc_url( $used_link ); ?>"><?php echo esc_html( $used_title ); ?></a>
+															<?php else : ?>
+																<?php echo esc_html( $used_title ); ?>
+															<?php endif; ?>
+														</li>
+													<?php endforeach; ?>
+													<?php if ( $used['widgets'] ) : ?>
+														<li><a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Widgets', 'flipset' ); ?></a></li>
+													<?php endif; ?>
+												</ul>
+											</details>
+										<?php else : ?>
+											<span class="flipset-embed-unused" title="<?php esc_attr_e( 'Looked in posts, pages, templates, widgets, Elementor and Beaver Builder. Theme PHP files are not checked.', 'flipset' ); ?>"><?php esc_html_e( 'No use found', 'flipset' ); ?></span>
+										<?php endif; ?>
+										</span>
 									</td>
 									<td class="column-file">
 										<span class="flipset-file-name" title="<?php echo esc_attr( $emb['file'] ); ?>">
@@ -2615,7 +2673,7 @@ class Flipset_Admin {
 										<button type="button" class="button button-small flipset-embed-duplicate-btn" data-id="<?php echo esc_attr( (string) $emb['id'] ); ?>" title="<?php esc_attr_e( 'Duplicate this embed', 'flipset' ); ?>">
 											<?php esc_html_e( 'Duplicate', 'flipset' ); ?>
 										</button>
-										<button type="button" class="button button-small flipset-embed-delete-btn" data-id="<?php echo esc_attr( (string) $emb['id'] ); ?>" title="<?php esc_attr_e( 'Delete this embed', 'flipset' ); ?>" style="color:#b32d2e;">
+										<button type="button" class="button button-small flipset-embed-delete-btn" data-id="<?php echo esc_attr( (string) $emb['id'] ); ?>" data-used="<?php echo esc_attr( (string) $used_count ); ?>" title="<?php esc_attr_e( 'Delete this embed', 'flipset' ); ?>" style="color:#b32d2e;">
 											<?php esc_html_e( 'Delete', 'flipset' ); ?>
 										</button>
 									</td>
