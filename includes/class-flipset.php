@@ -111,6 +111,13 @@ class Flipset {
 	public $setup;
 
 	/**
+	 * Switch from other PDF plugins.
+	 *
+	 * @var Flipset_Switch
+	 */
+	public $switcher;
+
+	/**
 	 * Saved embeds.
 	 *
 	 * @var Flipset_Embeds
@@ -203,6 +210,7 @@ class Flipset {
 		$this->bulk       = new Flipset_Bulk();
 		$this->transfer   = new Flipset_Transfer();
 		$this->setup      = new Flipset_Setup();
+		$this->switcher   = new Flipset_Switch();
 		$this->embeds     = new Flipset_Embeds();
 		$this->block      = new Flipset_Block();
 		$this->autoembed  = new Flipset_Autoembed();
@@ -231,6 +239,7 @@ class Flipset {
 		$this->bulk->init();
 		$this->transfer->init();
 		$this->setup->init();
+		$this->switcher->init();
 		$this->block->init();
 		$this->autoembed->init();
 

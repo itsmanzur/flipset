@@ -86,6 +86,7 @@ https://youtu.be/RGBoQxO4mUM
 * Saved embeds have private tags and a search box, and each one lists the pages, posts and widgets that use it before you delete it.
 * Search the Settings screen, and export the settings to a file to import them on another site.
 * The viewer block shows a live preview of your colors, buttons and size in the editor, with its settings in clear groups. Ready-made patterns include Brochure, Menu and Annual report.
+* Switch to Flipset: find PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook or PDF.js Viewer, preview each change, convert the pages you pick, and undo if you want. The other plugin is not touched.
 * The Welcome screen walks you through your first PDF: pick one (or try the bundled sample), choose how it reads, and get a draft page.
 * The Embed a PDF screen with live preview and one-click presets; save an embed once and reuse it as `[flipset id="1"]` or with the block.
 
