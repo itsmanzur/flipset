@@ -66,7 +66,7 @@ class Flipset_Library {
 		}
 
 		$atts = array();
-		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height', 'category', 'tag', 'filter', 'pagination' ) as $key ) {
+		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height', 'category', 'tag', 'filter', 'pagination', 'snippets' ) as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
 				$value = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized on the next line.
 				// sanitize_text_field() would strip the %xx of a non-Latin term slug.
@@ -303,7 +303,7 @@ class Flipset_Library {
 	/**
 	 * [flipset_library columns="3" per_page="12" orderby="date" order="DESC" search="true"
 	 * sort_control="false" layout="grid" layout_toggle="false" ids="" exclude="" category="" tag=""
-	 * filter="false" pagination="numbers" view="" theme="" height=""]
+	 * filter="false" pagination="numbers" snippets="true" view="" theme="" height=""]
 	 *
 	 * @param array $atts Shortcode attributes.
 	 * @return string
@@ -325,6 +325,7 @@ class Flipset_Library {
 				'tag'           => '',
 				'filter'        => 'false',
 				'pagination'    => 'numbers',
+				'snippets'      => 'true',
 				'view'          => '',
 				'theme'         => '',
 				'height'        => '',
@@ -392,6 +393,9 @@ class Flipset_Library {
 			}
 		}
 
+		// Words to show in context under each result, when the visitor searched.
+		$terms = $this->att_flag( $atts['snippets'] ?? 'true', true ) ? $this->search_terms( $search ) : array();
+
 		$query = new WP_Query(
 			array_merge(
 				array(
@@ -444,7 +448,7 @@ class Flipset_Library {
 			<?php echo wp_kses( $head, Flipset_Viewer::allowed_html() ); ?>
 			<ul class="flipset-library-grid" role="list" style="--flipset-cols: <?php echo esc_attr( (string) $columns ); ?>;">
 				<?php foreach ( $query->posts as $attachment ) : ?>
-					<?php echo wp_kses( $this->render_item( $attachment, $open_atts ), Flipset_Viewer::allowed_html() ); ?>
+					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms ), Flipset_Viewer::allowed_html() ); ?>
 				<?php endforeach; ?>
 			</ul>
 				<?php
@@ -464,9 +468,10 @@ class Flipset_Library {
 	 *
 	 * @param WP_Post $attachment PDF attachment.
 	 * @param array   $open_atts  How the viewer opens: any of view, theme and height (see open_atts()).
+	 * @param array   $terms      Searched words to show in context, or an empty array.
 	 * @return string HTML, or an empty string when the file has no URL.
 	 */
-	private function render_item( $attachment, $open_atts = array() ) {
+	private function render_item( $attachment, $open_atts = array(), $terms = array() ) {
 		$id  = (int) $attachment->ID;
 		$url = wp_get_attachment_url( $id );
 		if ( ! $url ) {
@@ -499,7 +504,8 @@ class Flipset_Library {
 			$image = '<span class="flipset-library-placeholder" aria-hidden="true">' . $this->placeholder_icon() . '</span>';
 		}
 
-		$meta = $this->item_meta( $id );
+		$meta    = $this->item_meta( $id );
+		$snippet = $this->search_snippet( $id, $terms );
 
 		$viewer = Flipset::instance()->viewer->render_shortcode(
 			array_merge(
@@ -525,6 +531,9 @@ class Flipset_Library {
 					<?php if ( '' !== $meta ) : ?>
 						<span class="flipset-library-meta"><?php echo esc_html( $meta ); ?></span>
 					<?php endif; ?>
+					<?php if ( '' !== $snippet ) : ?>
+						<span class="flipset-library-snippet"><?php echo wp_kses( $snippet, array( 'mark' => array() ) ); ?></span>
+					<?php endif; ?>
 				</span>
 			</button>
 			<div id="<?php echo esc_attr( $embed_id ); ?>" class="flipset-library-embed" hidden>
@@ -533,6 +542,106 @@ class Flipset_Library {
 		</li>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * The words of a search, longest first so that a longer match wins when they overlap.
+	 * Excluded words (-word) are left out.
+	 *
+	 * @param string $search Search text.
+	 * @return string[]
+	 */
+	private function search_terms( $search ) {
+		$words = preg_split( '/[\s"+,]+/u', $search, -1, PREG_SPLIT_NO_EMPTY );
+		if ( ! $words ) {
+			return array();
+		}
+		$words = array_filter(
+			$words,
+			function ( $word ) {
+				return '-' !== $word[0] && strlen( $word ) <= 100;
+			}
+		);
+		$words = array_slice( array_unique( $words ), 0, 10 );
+		if ( count( $words ) > 1 ) {
+			$words[] = trim( $search, " \t\n\r\"" );
+		}
+		usort(
+			$words,
+			function ( $a, $b ) {
+				return strlen( $b ) - strlen( $a );
+			}
+		);
+		return $words;
+	}
+
+	/**
+	 * A short piece of the PDF's text around the first searched word, with the words marked.
+	 * Empty when the words are only in the title, or the PDF's text was never read.
+	 *
+	 * @param int      $id    PDF attachment ID.
+	 * @param string[] $terms Words from search_terms().
+	 * @return string Escaped HTML containing only <mark> tags.
+	 */
+	private function search_snippet( $id, $terms ) {
+		if ( empty( $terms ) ) {
+			return '';
+		}
+		$text = Flipset_SEO::get_extracted_text( $id );
+		if ( '' === $text ) {
+			return '';
+		}
+
+		$pattern = '/(' . implode(
+			'|',
+			array_map(
+				function ( $term ) {
+					return preg_quote( $term, '/' );
+				},
+				$terms
+			)
+		) . ')/iu';
+		if ( ! preg_match( $pattern, $text, $found, PREG_OFFSET_CAPTURE ) ) {
+			return '';
+		}
+		$word  = $found[0][0];
+		$start = (int) $found[0][1];
+
+		// Byte offsets: take generous slices, drop any half character, then count characters.
+		$from   = max( 0, $start - 400 );
+		$before = (string) preg_replace( '/^[\x80-\xBF]+/', '', substr( $text, $from, $start - $from ) );
+		$rest   = substr( $text, $start + strlen( $word ), 600 );
+		$rest   = (string) preg_replace( '/[\xC0-\xFF][\x80-\xBF]*$/', '', $rest );
+		$before = (string) preg_replace( '/\s+/u', ' ', $before );
+		$rest   = (string) preg_replace( '/\s+/u', ' ', $rest );
+
+		$lead = $before;
+		if ( preg_match( '/.{60}$/u', $before, $cut ) && strlen( $cut[0] ) < strlen( $before ) ) {
+			$lead = '… ' . preg_replace( '/^\S*\s/u', '', $cut[0] );
+		}
+		$tail = $rest;
+		if ( preg_match( '/^.{90}/u', $rest, $cut ) && strlen( $cut[0] ) < strlen( $rest ) ) {
+			$tail = preg_replace( '/\s\S*$/u', '', $cut[0] ) . ' …';
+		}
+
+		$parts = preg_split( $pattern, trim( $lead . $word . $tail ), -1, PREG_SPLIT_DELIM_CAPTURE );
+		$html  = '';
+		foreach ( (array) $parts as $index => $part ) {
+			// Odd parts are the captured search words.
+			$html .= ( $index % 2 ) ? '<mark>' . esc_html( $part ) . '</mark>' : esc_html( $part );
+		}
+
+		/**
+		 * Filter: flipset/library_snippet
+		 *
+		 * The text shown under a gallery search result. Return an empty string to show none.
+		 * Only <mark> tags are kept.
+		 *
+		 * @param string $html  Escaped snippet with the searched words in <mark>.
+		 * @param int    $id    PDF attachment ID.
+		 * @param array  $terms Searched words.
+		 */
+		return (string) apply_filters( 'flipset/library_snippet', $html, $id, $terms );
 	}
 
 	/**

@@ -60,6 +60,10 @@
 			"type": "string",
 			"default": "numbers"
 		},
+		"snippets": {
+			"type": "boolean",
+			"default": true
+		},
 		"view": {
 			"type": "string",
 			"default": ""

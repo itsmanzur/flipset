@@ -328,6 +328,15 @@
 								setAttributes( { search: value } );
 							},
 						} ),
+						false !== attributes.search
+							? el( ToggleControl, {
+									label: __( 'Show matching text in results', 'flipset' ),
+									checked: false !== attributes.snippets,
+									onChange: function ( value ) {
+										setAttributes( { snippets: value } );
+									},
+							  } )
+							: null,
 						el( ToggleControl, {
 							label: __( 'Show sort menu', 'flipset' ),
 							checked: true === attributes.sort_control,

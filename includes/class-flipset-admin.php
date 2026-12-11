@@ -2814,6 +2814,7 @@ class Flipset_Admin {
 							<div class="fa-gallery__row">
 								<span class="fa-gallery__label"><?php esc_html_e( 'Search', 'flipset' ); ?></span>
 								<label class="fa-gallery__check"><input type="checkbox" id="flipset-gallery-search" data-gallery-att="search" data-default="true" checked /> <?php esc_html_e( 'Show a search box', 'flipset' ); ?></label>
+								<label class="fa-gallery__check"><input type="checkbox" id="flipset-gallery-snippets" data-gallery-att="snippets" data-default="true" checked /> <?php esc_html_e( 'Show matching text in results', 'flipset' ); ?></label>
 							</div>
 							<div class="fa-gallery__row">
 								<label class="fa-gallery__label" for="flipset-gallery-view"><?php esc_html_e( 'When a PDF opens', 'flipset' ); ?></label>
@@ -3998,6 +3999,14 @@ class Flipset_Admin {
 									<span class="flipset-default-pill">default: false</span>
 								</td>
 								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Show a sort menu (Newest, Oldest, Title A to Z, Title Z to A) that re-sorts the gallery in place and keeps the current search.', 'flipset' ); ?></p></td>
+							</tr>
+							<tr>
+								<td><code class="flipset-param-code">snippets</code></td>
+								<td>
+									<span class="flipset-type-pill">Boolean</span>
+									<span class="flipset-default-pill">default: true</span>
+								</td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'In search results, show the matching text from each PDF under its title.', 'flipset' ); ?></p></td>
 							</tr>
 							<tr>
 								<td><code class="flipset-param-code">pagination</code></td>

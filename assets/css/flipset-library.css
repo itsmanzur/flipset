@@ -522,6 +522,23 @@
 	font-weight: 600;
 }
 
+/* Matching text under a search result */
+.flipset-library .flipset-library-snippet {
+	display: block;
+	margin-block-start: 6px;
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	color: var(--flipset-muted);
+	overflow-wrap: anywhere;
+}
+
+.flipset-library .flipset-library-snippet mark {
+	background: #fde68a;
+	color: #1d2327;
+	padding: 0 2px;
+	border-radius: 2px;
+}
+
 /* Load more */
 .flipset-library .flipset-library-more {
 	margin-block-start: var(--flipset-space-3);

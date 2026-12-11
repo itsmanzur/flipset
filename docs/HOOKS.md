@@ -594,6 +594,23 @@ Default `80000`. Return a positive integer.
 
 ---
 
+## `flipset/library_snippet`
+
+**Type:** filter
+**Fired from:** `Flipset_Library::search_snippet()` in `includes/class-flipset-library.php`
+
+The matching text shown under a `[flipset_library]` search result. Return an empty string to show none. Only `<mark>` tags are kept.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$html` | `string` | Escaped snippet, searched words in `<mark>` |
+| `$id` | `int` | PDF attachment ID |
+| `$terms` | `string[]` | Searched words |
+
+---
+
 ## Naming
 
 Every **live** `apply_filters()` / `do_action()` in this plugin uses slash-style names (`flipset/…`). There is no live underscore-style `flipset_*` hook.

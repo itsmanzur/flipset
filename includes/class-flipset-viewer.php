@@ -1104,6 +1104,7 @@ class Flipset_Viewer {
 			'h3'       => array(),
 			'h4'       => array(),
 			'strong'   => array(),
+			'mark'     => array(),
 			'kbd'      => array(),
 			'noscript' => array(),
 			'figure'   => array(),

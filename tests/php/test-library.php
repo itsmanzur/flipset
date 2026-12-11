@@ -580,4 +580,56 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->assertElement( '//div[@class="flipset-library-more" and @data-loaded="1 more document loaded."]', $html );
 		$this->assertStringNotContainsString( 'flipset-library-more-btn', $html );
 	}
+
+	/**
+	 * Render the library as if the visitor had searched.
+	 *
+	 * @param string $search Search text.
+	 * @param array  $atts   Shortcode attributes.
+	 * @return string
+	 */
+	private function render_search( $search, $atts = array() ) {
+		$next = $this->next_library_uid();
+
+		$_GET[ 'flipset_q_' . $next ] = $search;
+		$html = Flipset::instance()->library->render_shortcode( $atts );
+		unset( $_GET[ 'flipset_q_' . $next ] );
+		return $html;
+	}
+
+	public function test_search_result_shows_the_matching_text() {
+		$id = $this->create_pdf_attachment( 'Handbook' );
+		update_post_meta( $id, Flipset_SEO::META_TEXT, str_repeat( 'Opening words about the office. ', 10 ) . 'The Warranty lasts two years <b>only</b>. ' . str_repeat( 'Closing words. ', 20 ) );
+
+		$html = $this->render_search( 'warranty' );
+		$this->assertElement( '//span[@class="flipset-library-snippet"]/mark[text()="Warranty"]', $html );
+		$this->assertStringContainsString( '… ', $html );
+		$this->assertStringNotContainsString( '<b>', $html );
+	}
+
+	public function test_snippet_handles_non_latin_text() {
+		$id = $this->create_pdf_attachment( 'Bangla' );
+		update_post_meta( $id, Flipset_SEO::META_TEXT, str_repeat( 'আমাদের অফিসের কথা। ', 30 ) . 'ওয়ারেন্টি দুই বছর। ' . str_repeat( 'শেষের কথা। ', 30 ) );
+
+		$html = $this->render_search( 'ওয়ারেন্টি' );
+		$this->assertElement( '//span[@class="flipset-library-snippet"]/mark[text()="ওয়ারেন্টি"]', $html );
+	}
+
+	public function test_snippets_can_be_turned_off() {
+		$id = $this->create_pdf_attachment( 'Handbook' );
+		update_post_meta( $id, Flipset_SEO::META_TEXT, 'The warranty lasts two years.' );
+
+		$html = $this->render_search( 'warranty', array( 'snippets' => 'false' ) );
+		$this->assertStringContainsString( 'Handbook', $html );
+		$this->assertStringNotContainsString( 'flipset-library-snippet', $html );
+	}
+
+	public function test_title_only_match_has_no_snippet() {
+		$id = $this->create_pdf_attachment( 'Warranty card' );
+		update_post_meta( $id, Flipset_SEO::META_TEXT, 'Nothing to see.' );
+
+		$html = $this->render_search( 'warranty' );
+		$this->assertStringContainsString( 'Warranty card', $html );
+		$this->assertStringNotContainsString( 'flipset-library-snippet', $html );
+	}
 }
