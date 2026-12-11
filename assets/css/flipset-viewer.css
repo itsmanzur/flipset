@@ -2312,9 +2312,12 @@
 /* ===================================================================
    Lightbox: the viewer in a dialog, opened from a button, cover or link
    ========================================================================== */
+/*
+ * A block with no max-width of its own, so a block theme (or any theme that
+ * centres its content column) can place the opener with the rest of the text.
+ */
 .flipset-lightbox-wrap {
-	display: inline-block;
-	max-width: 100%;
+	display: block;
 }
 
 .flipset-lightbox-button {
@@ -2343,7 +2346,8 @@
 }
 
 .flipset-lightbox-cover {
-	display: flex;
+	display: inline-flex;
+	vertical-align: top;
 	flex-direction: column;
 	align-items: center;
 	gap: 10px;
