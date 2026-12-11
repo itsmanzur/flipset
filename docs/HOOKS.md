@@ -611,6 +611,22 @@ The matching text shown under a `[flipset_library]` search result. Return an emp
 
 ---
 
+## `flipset/cover_webp`
+
+**Type:** filter
+**Fired from:** `Flipset_Thumbnails::generate_metadata()` in `includes/class-flipset-thumbnails.php`
+
+Where the server can write WebP, a generated PDF cover is shown as WebP. The PNG original is kept and used for social cards. Return `false` to keep PNG only.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$webp` | `bool` | Default `true` |
+| `$attach_id` | `int` | Cover attachment ID |
+
+---
+
 ## Naming
 
 Every **live** `apply_filters()` / `do_action()` in this plugin uses slash-style names (`flipset/…`). There is no live underscore-style `flipset_*` hook.

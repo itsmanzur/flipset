@@ -83,7 +83,7 @@
 	}
 
 	function renderFirstPage( page ) {
-		var targetW = 400;
+		var targetW = 600;
 		var base = page.getViewport( { scale: 1 } );
 		var scale = targetW / base.width;
 		var viewport = page.getViewport( { scale: scale } );

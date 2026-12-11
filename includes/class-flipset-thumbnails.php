@@ -54,7 +54,13 @@ class Flipset_Thumbnails {
 			return '';
 		}
 
-		$url = wp_get_attachment_image_url( $thumb_id, $size );
+		// Social cards and schema ask for the big image: give them the PNG a generated cover started
+		// as, because WordPress makes the full size WebP too and not every network reads that.
+		if ( in_array( $size, array( 'large', 'full' ), true ) && self::get_generated_id( $pdf_attachment_id ) === $thumb_id ) {
+			$url = wp_get_original_image_url( $thumb_id );
+		} else {
+			$url = wp_get_attachment_image_url( $thumb_id, $size );
+		}
 		return $url ? $url : '';
 	}
 
@@ -223,7 +229,7 @@ class Flipset_Thumbnails {
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/image.php';
-		$metadata = wp_generate_attachment_metadata( $attach_id, $upload['file'] );
+		$metadata = self::generate_metadata( $attach_id, $upload['file'] );
 		wp_update_attachment_metadata( $attach_id, $metadata );
 
 		if ( $old_id && (int) $old_id !== (int) $attach_id ) {
@@ -241,6 +247,51 @@ class Flipset_Thumbnails {
 				'url' => $url ? $url : (string) $upload['url'],
 			)
 		);
+	}
+
+	/**
+	 * Sizes for a generated cover. It gets one extra size that fits a gallery card, and where
+	 * the server can write WebP the copies shown on the site are WebP. The PNG original is
+	 * kept, and get_thumbnail_url() hands it to social cards.
+	 *
+	 * @param int    $attach_id Cover attachment ID.
+	 * @param string $file      Cover file path.
+	 * @return array Attachment metadata.
+	 */
+	public static function generate_metadata( $attach_id, $file ) {
+		$add_size = function ( $sizes ) {
+			$sizes['flipset-card'] = array(
+				'width'  => 400,
+				'height' => 1200,
+				'crop'   => false,
+			);
+			return $sizes;
+		};
+		$as_webp  = function ( $formats ) {
+			$formats['image/png'] = 'image/webp';
+			return $formats;
+		};
+
+		/**
+		 * Filter: flipset/cover_webp
+		 *
+		 * Return false to keep a generated cover as PNG only.
+		 *
+		 * @param bool $webp      Whether to write WebP copies.
+		 * @param int  $attach_id Cover attachment ID.
+		 */
+		$webp = apply_filters( 'flipset/cover_webp', true, $attach_id )
+			&& wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) );
+
+		add_filter( 'intermediate_image_sizes_advanced', $add_size );
+		if ( $webp ) {
+			add_filter( 'image_editor_output_format', $as_webp );
+		}
+		$metadata = wp_generate_attachment_metadata( $attach_id, $file );
+		remove_filter( 'intermediate_image_sizes_advanced', $add_size );
+		remove_filter( 'image_editor_output_format', $as_webp );
+
+		return $metadata;
 	}
 
 	/**

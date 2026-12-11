@@ -522,6 +522,13 @@
 	font-weight: 600;
 }
 
+/* How many documents a search or category choice found */
+.flipset-library .flipset-library-count {
+	margin: 0 0 var(--flipset-space-2);
+	font-size: 0.875rem;
+	color: var(--flipset-muted);
+}
+
 /* The PDF's own description */
 .flipset-library .flipset-library-description {
 	display: -webkit-box;

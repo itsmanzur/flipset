@@ -359,6 +359,7 @@ class Flipset_Library {
 			$wrap_class .= ' is-card-' . $card_style;
 		}
 		$described = $this->att_flag( $atts['description'] ?? 'false', false );
+		$cover_sizes = $this->cover_sizes( $columns, $layout, $toggle_on );
 		$paged       = 1;
 		if ( isset( $_GET[ $query_var ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public pagination query var.
 			$paged = max( 1, absint( wp_unslash( $_GET[ $query_var ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public pagination query var.
@@ -422,9 +423,18 @@ class Flipset_Library {
 			)
 		);
 
-		$head  = ( $sort_on || $filter_terms || $load_more ) ? $this->render_status( (int) $query->found_posts, $sort_key ) : '';
+		// Anything that changes the list without a reload has to be able to say what changed.
+		$pages = (int) $query->max_num_pages;
+		$head  = ( $search_on || $sort_on || $filter_terms || $pages > 1 )
+			? $this->render_status( (int) $query->found_posts, $sort_key, $load_more ? 0 : $pages, $paged )
+			: '';
 		$head .= $this->render_controls( $search_on, $search, $search_var, $query_var, $sort, $toggle_on, $layout );
 		$head .= $this->render_filters( $filter_terms, $chosen, $filter_var, $query_var );
+		if ( $query->have_posts() && ( '' !== $search || '' !== $chosen ) ) {
+			/* translators: %s: number of documents. */
+			$count = sprintf( _n( '%s document found.', '%s documents found.', (int) $query->found_posts, 'flipset' ), number_format_i18n( (int) $query->found_posts ) );
+			$head .= '<p class="flipset-library-count">' . esc_html( $count ) . '</p>';
+		}
 
 		if ( ! $query->have_posts() ) {
 			wp_enqueue_style(
@@ -455,7 +465,7 @@ class Flipset_Library {
 			<?php echo wp_kses( $head, Flipset_Viewer::allowed_html() ); ?>
 			<ul class="flipset-library-grid" role="list" style="--flipset-cols: <?php echo esc_attr( (string) $columns ); ?>;">
 				<?php foreach ( $query->posts as $attachment ) : ?>
-					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms, $described ), Flipset_Viewer::allowed_html() ); ?>
+					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms, $described, $cover_sizes ), Flipset_Viewer::allowed_html() ); ?>
 				<?php endforeach; ?>
 			</ul>
 				<?php
@@ -477,9 +487,10 @@ class Flipset_Library {
 	 * @param array   $open_atts  How the viewer opens: any of view, theme and height (see open_atts()).
 	 * @param array   $terms      Searched words to show in context, or an empty array.
 	 * @param bool    $described  Whether to show the PDF's own description.
+	 * @param string  $cover_sizes The cover's sizes attribute, from cover_sizes().
 	 * @return string HTML, or an empty string when the file has no URL.
 	 */
-	private function render_item( $attachment, $open_atts = array(), $terms = array(), $described = false ) {
+	private function render_item( $attachment, $open_atts = array(), $terms = array(), $described = false, $cover_sizes = '' ) {
 		$id  = (int) $attachment->ID;
 		$url = wp_get_attachment_url( $id );
 		if ( ! $url ) {
@@ -505,6 +516,8 @@ class Flipset_Library {
 					'decoding' => 'async',
 					// Decorative: the title is printed right next to it inside the same button.
 					'alt'      => '',
+					// How wide the cover is drawn, so the browser picks a sharp enough copy.
+					'sizes'    => $cover_sizes,
 				)
 			);
 		}
@@ -555,6 +568,24 @@ class Flipset_Library {
 		</li>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * The cover's sizes attribute. WordPress's own default assumes the 212px "medium" copy,
+	 * which looks soft on a wider card.
+	 *
+	 * @param int    $columns   Grid columns.
+	 * @param string $layout    Starting layout, grid or list.
+	 * @param bool   $toggle_on Whether the visitor can switch layouts.
+	 * @return string
+	 */
+	private function cover_sizes( $columns, $layout, $toggle_on ) {
+		if ( 'list' === $layout && ! $toggle_on ) {
+			return '72px';
+		}
+		$columns = max( 1, (int) $columns );
+		$phone   = 1 === $columns ? 100 : 50;
+		return sprintf( '(max-width: 480px) 100vw, (max-width: 768px) %1$dvw, %2$dpx', $phone, (int) ceil( 1000 / $columns ) );
 	}
 
 	/**
@@ -835,9 +866,11 @@ class Flipset_Library {
 	 *
 	 * @param int    $found    Number of documents matching the query.
 	 * @param string $sort_key Selected sort key, or an empty string for the default order.
+	 * @param int    $pages    Number of pages, or 0 when pages are not numbered.
+	 * @param int    $paged    Current page number.
 	 * @return string HTML.
 	 */
-	private function render_status( $found, $sort_key ) {
+	private function render_status( $found, $sort_key, $pages = 0, $paged = 1 ) {
 		/* translators: %s: number of documents. */
 		$message = sprintf( _n( '%s document found.', '%s documents found.', $found, 'flipset' ), number_format_i18n( $found ) );
 
@@ -845,6 +878,11 @@ class Flipset_Library {
 		if ( isset( $choices[ $sort_key ] ) ) {
 			/* translators: %s: name of the selected sort order, for example "Newest". */
 			$message .= ' ' . sprintf( __( 'Sorted by %s.', 'flipset' ), $choices[ $sort_key ]['label'] );
+		}
+
+		if ( $pages > 1 ) {
+			/* translators: 1: current page number, 2: number of pages. */
+			$message .= ' ' . sprintf( __( 'Page %1$s of %2$s.', 'flipset' ), number_format_i18n( $paged ), number_format_i18n( $pages ) );
 		}
 
 		return '<p class="flipset-library-status screen-reader-text" role="status" aria-live="polite" data-status="' . esc_attr( $message ) . '"></p>';

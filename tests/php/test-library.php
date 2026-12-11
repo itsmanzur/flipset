@@ -125,7 +125,9 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->assertStringNotContainsString( '<select', $html );
 		$this->assertStringNotContainsString( 'flipset-library-sort', $html );
 		$this->assertStringNotContainsString( 'flipset-library-layout', $html );
-		$this->assertStringNotContainsString( 'flipset-library-status', $html );
+		// Always there with a search box, so an in-place search can be announced.
+		$this->assertStringContainsString( 'flipset-library-status', $html );
+		$this->assertStringNotContainsString( 'flipset-library-count', $html );
 		$this->assertStringNotContainsString( 'is-layout-list', $html );
 	}
 
@@ -694,5 +696,51 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$html = $this->render_search( 'warranty', array( 'description' => 'true' ) );
 		$this->assertStringContainsString( 'flipset-library-snippet', $html );
 		$this->assertStringNotContainsString( 'General description.', $html );
+	}
+
+	public function test_search_shows_how_many_documents_were_found() {
+		$this->create_pdf_attachment( 'Warranty one' );
+		$this->create_pdf_attachment( 'Warranty two' );
+
+		$html = $this->render_search( 'warranty' );
+		$this->assertElement( '//p[@class="flipset-library-count" and text()="2 documents found."]', $html );
+	}
+
+	public function test_status_names_the_page() {
+		$this->create_pdf_attachment( 'One' );
+		$this->create_pdf_attachment( 'Two' );
+		$html = Flipset::instance()->library->render_shortcode( array( 'per_page' => '1' ) );
+		$this->assertElement( '//p[@data-status="2 documents found. Page 1 of 2."]', $html );
+	}
+
+	public function test_cover_sizes_follow_the_columns() {
+		$pdf_id = $this->create_pdf_attachment( 'One' );
+		$file   = wp_upload_dir()['path'] . '/flipset-unit-cover.png';
+		$canvas = imagecreatetruecolor( 600, 800 );
+		imagepng( $canvas, $file );
+		$cover = wp_insert_attachment(
+			array(
+				'post_mime_type' => 'image/png',
+				'post_title'     => 'Cover',
+				'post_status'    => 'inherit',
+			),
+			$file,
+			$pdf_id
+		);
+		wp_update_attachment_metadata( $cover, Flipset_Thumbnails::generate_metadata( $cover, $file ) );
+		update_post_meta( $pdf_id, Flipset_Thumbnails::META_KEY, $cover );
+
+		$meta = wp_get_attachment_metadata( $cover );
+		$this->assertSame( 400, $meta['sizes']['flipset-card']['width'] );
+		if ( wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+			$this->assertSame( 'image/webp', $meta['sizes']['flipset-card']['mime-type'] );
+		}
+		$this->assertFalse( has_filter( 'image_editor_output_format' ) );
+
+		$html = Flipset::instance()->library->render_shortcode( array( 'columns' => '2' ) );
+		$this->assertStringContainsString( '(max-width: 480px) 100vw, (max-width: 768px) 50vw, 500px', $html );
+		$this->assertStringContainsString( ' 400w', $html );
+		// Social cards get the PNG.
+		$this->assertStringEndsWith( '.png', Flipset_Thumbnails::get_thumbnail_url( $pdf_id, 'large' ) );
 	}
 }
