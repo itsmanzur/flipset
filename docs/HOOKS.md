@@ -627,6 +627,44 @@ Where the server can write WebP, a generated PDF cover is shown as WebP. The PNG
 
 ---
 
+## `flipset/rest_library`
+
+**Type:** filter
+**Fired from:** `Flipset_REST::register_routes()` in `includes/class-flipset-rest.php`
+
+Return `true` to publish `GET /wp-json/flipset/v1/library`, a read-only JSON list of the site's PDFs. Off by default.
+
+```php
+add_filter( 'flipset/rest_library', '__return_true' );
+```
+
+| Query parameter | Default | Meaning |
+|-----------------|---------|---------|
+| `page` | `1` | Page number |
+| `per_page` | `12` | 1 to 48 |
+| `search` | empty | Title and PDF text, up to 100 characters |
+| `category`, `tag` | empty | Slugs, several separated by commas |
+| `orderby` | `date` | `date`, `title` or `modified` |
+| `order` | `desc` | `asc` or `desc` |
+
+Each item has `id`, `title`, `url`, `thumbnail`, `pages`, `size`, `description`, `date`, `modified`, `categories` and `tags`. Totals are in the `X-WP-Total` and `X-WP-TotalPages` headers. PDFs hidden in My PDFs, or attached to a private, unpublished or password-protected post, are not listed. Anonymous, unsearched pages are cached for up to an hour and refreshed when content changes.
+
+---
+
+## `flipset/rest_library_item`
+
+**Type:** filter
+**Fired from:** `Flipset_Library::public_item()` in `includes/class-flipset-library.php`
+
+One PDF in the REST response. Anything added here is public.
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$item` | `array` | The item |
+| `$id` | `int` | PDF attachment ID |
+
+---
+
 ## Naming
 
 Every **live** `apply_filters()` / `do_action()` in this plugin uses slash-style names (`flipset/…`). There is no live underscore-style `flipset_*` hook.

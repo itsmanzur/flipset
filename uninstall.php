@@ -13,6 +13,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 delete_option( 'flipset_settings' );
 delete_option( 'flipset_welcome_seen' );
 delete_option( 'flipset_review' );
+delete_option( 'flipset_rest_stamp' );
 delete_option( 'flipset_fresh_install' );
 delete_transient( 'flipset_activation_redirect' );
 

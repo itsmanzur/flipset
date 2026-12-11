@@ -571,6 +571,144 @@ class Flipset_Library {
 	}
 
 	/**
+	 * Size of the PDF file in bytes, or 0 when it cannot be told.
+	 *
+	 * @param int $id PDF attachment ID.
+	 * @return int
+	 */
+	private function file_size( $id ) {
+		$bytes = 0;
+		$data  = wp_get_attachment_metadata( $id );
+		if ( is_array( $data ) && ! empty( $data['filesize'] ) ) {
+			$bytes = absint( $data['filesize'] );
+		}
+		if ( ! $bytes ) {
+			$path = get_attached_file( $id );
+			if ( $path && file_exists( $path ) ) {
+				$bytes = absint( filesize( $path ) );
+			}
+		}
+		return $bytes;
+	}
+
+	/**
+	 * One page of PDFs for the REST endpoint: only what an anonymous visitor may see.
+	 * PDFs hidden in My PDFs, or attached to a private, unpublished or password-protected
+	 * post, are left out.
+	 *
+	 * @param array $args page, per_page, search, category (slugs), tag (slugs), orderby, order.
+	 * @return array { items: array, total: int, pages: int }
+	 */
+	public function public_page( $args ) {
+		add_filter( 'posts_where', array( $this, 'where_parent_is_public' ), 10, 2 );
+		$query = new WP_Query(
+			array_merge(
+				array(
+					'post_type'              => 'attachment',
+					'post_status'            => 'inherit',
+					'post_mime_type'         => 'application/pdf',
+					'posts_per_page'         => $args['per_page'],
+					'paged'                  => $args['page'],
+					'orderby'                => $args['orderby'],
+					'order'                  => $args['order'],
+					's'                      => $args['search'],
+					'no_found_rows'          => false,
+					'flipset_content_search' => ( '' !== $args['search'] ),
+					'flipset_public_only'    => true,
+				),
+				$this->selection_args( array(), array() ),
+				$this->term_args( $args['category'], $args['tag'] )
+			)
+		);
+		remove_filter( 'posts_where', array( $this, 'where_parent_is_public' ), 10 );
+
+		$items = array();
+		foreach ( $query->posts as $attachment ) {
+			$item = $this->public_item( $attachment );
+			if ( $item ) {
+				$items[] = $item;
+			}
+		}
+
+		return array(
+			'items' => $items,
+			'total' => (int) $query->found_posts,
+			'pages' => (int) $query->max_num_pages,
+		);
+	}
+
+	/**
+	 * Keep only PDFs that are unattached or attached to a public post without a password.
+	 *
+	 * @param string   $where SQL WHERE clause.
+	 * @param WP_Query $query Query.
+	 * @return string
+	 */
+	public function where_parent_is_public( $where, $query ) {
+		global $wpdb;
+		if ( ! $query->get( 'flipset_public_only' ) ) {
+			return $where;
+		}
+		$statuses = array_values( get_post_stati( array( 'public' => true ) ) );
+		$marks    = implode( ', ', array_fill( 0, count( $statuses ), '%s' ) );
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table names and a list of placeholders only.
+		return $where . $wpdb->prepare( " AND ( {$wpdb->posts}.post_parent = 0 OR EXISTS ( SELECT 1 FROM {$wpdb->posts} AS flipset_parent WHERE flipset_parent.ID = {$wpdb->posts}.post_parent AND flipset_parent.post_password = '' AND flipset_parent.post_status IN ( $marks ) ) )", $statuses );
+	}
+
+	/**
+	 * One PDF as the REST endpoint describes it.
+	 *
+	 * @param WP_Post $attachment PDF attachment.
+	 * @return array|null Null when the file has no address.
+	 */
+	private function public_item( $attachment ) {
+		$id  = (int) $attachment->ID;
+		$url = wp_get_attachment_url( $id );
+		if ( ! $url ) {
+			return null;
+		}
+		$plain = function ( $text ) {
+			return html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' );
+		};
+
+		$item = array(
+			'id'          => $id,
+			'title'       => $plain( get_the_title( $attachment ) ),
+			'url'         => $url,
+			'thumbnail'   => Flipset_Thumbnails::get_thumbnail_url( $id, 'medium' ),
+			'pages'       => absint( get_post_meta( $id, Flipset_SEO::META_PAGES, true ) ),
+			'size'        => $this->file_size( $id ),
+			'description' => $plain( $this->item_description( $attachment ) ),
+			'date'        => get_post_time( DATE_ATOM, true, $attachment ),
+			'modified'    => get_post_modified_time( DATE_ATOM, true, $attachment ),
+		);
+		foreach ( array(
+			'categories' => Flipset_Terms::CATEGORY,
+			'tags'       => Flipset_Terms::TAG,
+		) as $field => $taxonomy ) {
+			$terms          = get_the_terms( $id, $taxonomy );
+			$item[ $field ] = array();
+			foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+				$item[ $field ][] = array(
+					'slug' => $term->slug,
+					'name' => $plain( $term->name ),
+				);
+			}
+		}
+
+		/**
+		 * Filter: flipset/rest_library_item
+		 *
+		 * One PDF in the REST response. Whatever is added here is public.
+		 *
+		 * @param array $item Item.
+		 * @param int   $id   PDF attachment ID.
+		 */
+		return (array) apply_filters( 'flipset/rest_library_item', $item, $id );
+	}
+
+	/**
 	 * The cover's sizes attribute. WordPress's own default assumes the 212px "medium" copy,
 	 * which looks soft on a wider card.
 	 *
@@ -721,17 +859,7 @@ class Flipset_Library {
 			$parts[] = $pages;
 		}
 
-		$bytes = 0;
-		$data  = wp_get_attachment_metadata( $id );
-		if ( is_array( $data ) && ! empty( $data['filesize'] ) ) {
-			$bytes = absint( $data['filesize'] );
-		}
-		if ( ! $bytes ) {
-			$path = get_attached_file( $id );
-			if ( $path && file_exists( $path ) ) {
-				$bytes = absint( filesize( $path ) );
-			}
-		}
+		$bytes = $this->file_size( $id );
 		if ( $bytes ) {
 			$parts[] = size_format( $bytes, 1 );
 		}

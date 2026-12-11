@@ -50,6 +50,7 @@ require_once FLIPSET_DIR . 'includes/class-flipset-compat.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-builders.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-terms.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-library.php';
+require_once FLIPSET_DIR . 'includes/class-flipset-rest.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-block.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-embeds.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-autoembed.php';

@@ -83,6 +83,13 @@ class Flipset {
 	public $terms;
 
 	/**
+	 * Read-only REST endpoint for the library.
+	 *
+	 * @var Flipset_REST
+	 */
+	public $rest;
+
+	/**
 	 * Saved embeds.
 	 *
 	 * @var Flipset_Embeds
@@ -171,6 +178,7 @@ class Flipset {
 		$this->builders   = new Flipset_Builders();
 		$this->library    = new Flipset_Library();
 		$this->terms      = new Flipset_Terms();
+		$this->rest       = new Flipset_REST();
 		$this->embeds     = new Flipset_Embeds();
 		$this->block      = new Flipset_Block();
 		$this->autoembed  = new Flipset_Autoembed();
@@ -195,6 +203,7 @@ class Flipset {
 		$this->builders->init();
 		$this->terms->init();
 		$this->library->init();
+		$this->rest->init();
 		$this->block->init();
 		$this->autoembed->init();
 
