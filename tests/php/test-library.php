@@ -632,4 +632,67 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->assertStringContainsString( 'Warranty card', $html );
 		$this->assertStringNotContainsString( 'flipset-library-snippet', $html );
 	}
+
+	public function test_card_style_adds_a_class_only_for_known_styles() {
+		$this->create_pdf_attachment( 'One' );
+		$library = Flipset::instance()->library;
+
+		$this->assertStringContainsString( 'flipset-library is-card-overlay', $library->render_shortcode( array( 'card' => 'overlay' ) ) );
+		$this->assertStringContainsString( 'flipset-library is-card-minimal', $library->render_shortcode( array( 'card' => 'Minimal' ) ) );
+		$this->assertStringNotContainsString( 'is-card-', $library->render_shortcode( array() ) );
+		$this->assertStringNotContainsString( 'is-card-', $library->render_shortcode( array( 'card' => '"><script>' ) ) );
+	}
+
+	public function test_description_is_off_by_default() {
+		$id = $this->create_pdf_attachment( 'Handbook' );
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_content' => 'Everything new staff need.',
+			)
+		);
+		$html = Flipset::instance()->library->render_shortcode( array() );
+		$this->assertStringNotContainsString( 'flipset-library-description', $html );
+	}
+
+	public function test_description_is_short_plain_text() {
+		$id = $this->create_pdf_attachment( 'Handbook' );
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_content' => '<strong>Everything</strong> new staff need. ' . str_repeat( 'More words here. ', 20 ),
+			)
+		);
+		$html = Flipset::instance()->library->render_shortcode( array( 'description' => 'true' ) );
+		$this->assertElement( '//span[@class="flipset-library-description" and starts-with(.,"Everything new staff need.")]', $html );
+		$this->assertStringContainsString( '…', $html );
+		$this->assertStringNotContainsString( '<strong>', $html );
+	}
+
+	public function test_description_falls_back_to_the_caption() {
+		$id = $this->create_pdf_attachment( 'Handbook' );
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_excerpt' => 'The short caption.',
+			)
+		);
+		$html = Flipset::instance()->library->render_shortcode( array( 'description' => 'true' ) );
+		$this->assertElement( '//span[@class="flipset-library-description" and text()="The short caption."]', $html );
+	}
+
+	public function test_search_snippet_replaces_the_description() {
+		$id = $this->create_pdf_attachment( 'Handbook' );
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_content' => 'General description.',
+			)
+		);
+		update_post_meta( $id, Flipset_SEO::META_TEXT, 'The warranty lasts two years.' );
+
+		$html = $this->render_search( 'warranty', array( 'description' => 'true' ) );
+		$this->assertStringContainsString( 'flipset-library-snippet', $html );
+		$this->assertStringNotContainsString( 'General description.', $html );
+	}
 }

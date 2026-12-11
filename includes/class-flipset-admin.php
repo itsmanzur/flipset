@@ -2804,6 +2804,18 @@ class Flipset_Admin {
 								</div>
 							</div>
 							<div class="fa-gallery__row">
+								<label class="fa-gallery__label" for="flipset-gallery-card"><?php esc_html_e( 'Card style', 'flipset' ); ?></label>
+								<select id="flipset-gallery-card" data-gallery-att="card" data-default="boxed">
+									<option value="boxed"><?php esc_html_e( 'Boxed', 'flipset' ); ?></option>
+									<option value="minimal"><?php esc_html_e( 'Cover only, text below', 'flipset' ); ?></option>
+									<option value="overlay"><?php esc_html_e( 'Text over the cover', 'flipset' ); ?></option>
+								</select>
+							</div>
+							<div class="fa-gallery__row">
+								<span class="fa-gallery__label"><?php esc_html_e( 'Description', 'flipset' ); ?></span>
+								<label class="fa-gallery__check"><input type="checkbox" id="flipset-gallery-description" data-gallery-att="description" data-default="false" /> <?php esc_html_e( 'Show each PDF\'s description', 'flipset' ); ?></label>
+							</div>
+							<div class="fa-gallery__row">
 								<label class="fa-gallery__label" for="flipset-gallery-columns"><?php esc_html_e( 'Columns', 'flipset' ); ?></label>
 								<select id="flipset-gallery-columns" data-gallery-att="columns" data-default="3">
 									<?php for ( $flipset_c = 1; $flipset_c <= 6; $flipset_c++ ) : ?>
@@ -3999,6 +4011,22 @@ class Flipset_Admin {
 									<span class="flipset-default-pill">default: false</span>
 								</td>
 								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Show a sort menu (Newest, Oldest, Title A to Z, Title Z to A) that re-sorts the gallery in place and keeps the current search.', 'flipset' ); ?></p></td>
+							</tr>
+							<tr>
+								<td><code class="flipset-param-code">card</code></td>
+								<td>
+									<span class="flipset-type-pill">boxed | minimal | overlay</span>
+									<span class="flipset-default-pill">default: "boxed"</span>
+								</td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'How each card looks: boxed, cover with the text below it, or text over the cover.', 'flipset' ); ?></p></td>
+							</tr>
+							<tr>
+								<td><code class="flipset-param-code">description</code></td>
+								<td>
+									<span class="flipset-type-pill">Boolean</span>
+									<span class="flipset-default-pill">default: false</span>
+								</td>
+								<td><p class="flipset-tbl-desc"><?php esc_html_e( 'Show each PDF\'s Description or Caption from the Media Library on its card.', 'flipset' ); ?></p></td>
 							</tr>
 							<tr>
 								<td><code class="flipset-param-code">snippets</code></td>

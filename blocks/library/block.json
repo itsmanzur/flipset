@@ -33,6 +33,14 @@
 			"type": "boolean",
 			"default": false
 		},
+		"card": {
+			"type": "string",
+			"default": "boxed"
+		},
+		"description": {
+			"type": "boolean",
+			"default": false
+		},
 		"layout": {
 			"type": "string",
 			"default": "grid"

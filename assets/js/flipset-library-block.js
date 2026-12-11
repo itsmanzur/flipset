@@ -355,6 +355,26 @@
 								setAttributes( { layout: value } );
 							},
 						} ),
+						el( SelectControl, {
+							label: __( 'Card style', 'flipset' ),
+							value: attributes.card || 'boxed',
+							options: [
+								{ label: __( 'Boxed', 'flipset' ), value: 'boxed' },
+								{ label: __( 'Cover only, text below', 'flipset' ), value: 'minimal' },
+								{ label: __( 'Text over the cover', 'flipset' ), value: 'overlay' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { card: value } );
+							},
+						} ),
+						el( ToggleControl, {
+							label: __( 'Show each PDF\'s description', 'flipset' ),
+							help: __( 'Taken from the Description or Caption in the Media Library.', 'flipset' ),
+							checked: true === attributes.description,
+							onChange: function ( value ) {
+								setAttributes( { description: value } );
+							},
+						} ),
 						el( ToggleControl, {
 							label: __( 'Show grid / list switch', 'flipset' ),
 							checked: true === attributes.layout_toggle,

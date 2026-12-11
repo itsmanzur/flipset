@@ -66,7 +66,7 @@ class Flipset_Library {
 		}
 
 		$atts = array();
-		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height', 'category', 'tag', 'filter', 'pagination', 'snippets' ) as $key ) {
+		foreach ( array( 'ids', 'exclude', 'columns', 'per_page', 'orderby', 'order', 'search', 'sort_control', 'layout', 'layout_toggle', 'view', 'theme', 'height', 'category', 'tag', 'filter', 'pagination', 'snippets', 'card', 'description' ) as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
 				$value = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized on the next line.
 				// sanitize_text_field() would strip the %xx of a non-Latin term slug.
@@ -303,7 +303,7 @@ class Flipset_Library {
 	/**
 	 * [flipset_library columns="3" per_page="12" orderby="date" order="DESC" search="true"
 	 * sort_control="false" layout="grid" layout_toggle="false" ids="" exclude="" category="" tag=""
-	 * filter="false" pagination="numbers" snippets="true" view="" theme="" height=""]
+	 * filter="false" pagination="numbers" snippets="true" card="boxed" description="false" view="" theme="" height=""]
 	 *
 	 * @param array $atts Shortcode attributes.
 	 * @return string
@@ -326,6 +326,8 @@ class Flipset_Library {
 				'filter'        => 'false',
 				'pagination'    => 'numbers',
 				'snippets'      => 'true',
+				'card'          => 'boxed',
+				'description'   => 'false',
 				'view'          => '',
 				'theme'         => '',
 				'height'        => '',
@@ -352,6 +354,11 @@ class Flipset_Library {
 		$sort_var    = 'flipset_sort_' . $uid;
 		$filter_var  = 'flipset_cat_' . $uid;
 		$wrap_class  = 'flipset-library' . ( 'list' === $layout ? ' is-layout-list' : '' );
+		$card_style  = is_scalar( $atts['card'] ) ? strtolower( trim( (string) $atts['card'] ) ) : '';
+		if ( in_array( $card_style, array( 'minimal', 'overlay' ), true ) ) {
+			$wrap_class .= ' is-card-' . $card_style;
+		}
+		$described = $this->att_flag( $atts['description'] ?? 'false', false );
 		$paged       = 1;
 		if ( isset( $_GET[ $query_var ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public pagination query var.
 			$paged = max( 1, absint( wp_unslash( $_GET[ $query_var ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public pagination query var.
@@ -448,7 +455,7 @@ class Flipset_Library {
 			<?php echo wp_kses( $head, Flipset_Viewer::allowed_html() ); ?>
 			<ul class="flipset-library-grid" role="list" style="--flipset-cols: <?php echo esc_attr( (string) $columns ); ?>;">
 				<?php foreach ( $query->posts as $attachment ) : ?>
-					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms ), Flipset_Viewer::allowed_html() ); ?>
+					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms, $described ), Flipset_Viewer::allowed_html() ); ?>
 				<?php endforeach; ?>
 			</ul>
 				<?php
@@ -469,9 +476,10 @@ class Flipset_Library {
 	 * @param WP_Post $attachment PDF attachment.
 	 * @param array   $open_atts  How the viewer opens: any of view, theme and height (see open_atts()).
 	 * @param array   $terms      Searched words to show in context, or an empty array.
+	 * @param bool    $described  Whether to show the PDF's own description.
 	 * @return string HTML, or an empty string when the file has no URL.
 	 */
-	private function render_item( $attachment, $open_atts = array(), $terms = array() ) {
+	private function render_item( $attachment, $open_atts = array(), $terms = array(), $described = false ) {
 		$id  = (int) $attachment->ID;
 		$url = wp_get_attachment_url( $id );
 		if ( ! $url ) {
@@ -506,6 +514,8 @@ class Flipset_Library {
 
 		$meta    = $this->item_meta( $id );
 		$snippet = $this->search_snippet( $id, $terms );
+		// A search result shows where the words were found instead of the general description.
+		$description = ( $described && '' === $snippet ) ? $this->item_description( $attachment ) : '';
 
 		$viewer = Flipset::instance()->viewer->render_shortcode(
 			array_merge(
@@ -531,6 +541,9 @@ class Flipset_Library {
 					<?php if ( '' !== $meta ) : ?>
 						<span class="flipset-library-meta"><?php echo esc_html( $meta ); ?></span>
 					<?php endif; ?>
+					<?php if ( '' !== $description ) : ?>
+						<span class="flipset-library-description"><?php echo esc_html( $description ); ?></span>
+					<?php endif; ?>
 					<?php if ( '' !== $snippet ) : ?>
 						<span class="flipset-library-snippet"><?php echo wp_kses( $snippet, array( 'mark' => array() ) ); ?></span>
 					<?php endif; ?>
@@ -542,6 +555,22 @@ class Flipset_Library {
 		</li>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * The PDF's description from the Media Library, or its caption, as one short plain line.
+	 *
+	 * @param WP_Post $attachment PDF attachment.
+	 * @return string
+	 */
+	private function item_description( $attachment ) {
+		foreach ( array( $attachment->post_content, $attachment->post_excerpt ) as $text ) {
+			$text = trim( wp_strip_all_tags( strip_shortcodes( (string) $text ) ) );
+			if ( '' !== $text ) {
+				return wp_trim_words( $text, 20, '…' );
+			}
+		}
+		return '';
 	}
 
 	/**

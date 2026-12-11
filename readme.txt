@@ -191,6 +191,8 @@ Example: `[flipset file="https://example.com/catalogue.pdf" view="flip" theme="d
 * `filter` – `true` shows category buttons above the gallery (default `false`).
 * `pagination` – `numbers` (default) or `load_more`, a button that adds the next documents below.
 * `snippets` – search results show the matching text from each PDF (default `true`).
+* `card` – `boxed` (default), `minimal` (cover with the text below) or `overlay` (text over the cover, grid only).
+* `description` – `true` shows each PDF's Description or Caption from the Media Library (default `false`).
 * `ids` – list only these PDFs, by Media Library ID, for example `ids="12,34"`. Named PDFs are listed even when hidden. Leave empty to list every PDF that is not hidden.
 * `exclude` – leave these PDFs out, for example `exclude="56"`.
 * `view` – how a document opens: `page`, `spread`, `flip` (3D flip book) or `scroll`. `theme` – `light`, `dark`, `sepia`, `contrast` or `auto`. `height` – for example `650px`. Leave empty to follow the Flipset settings.

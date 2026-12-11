@@ -522,6 +522,86 @@
 	font-weight: 600;
 }
 
+/* The PDF's own description */
+.flipset-library .flipset-library-description {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	margin-block-start: 6px;
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	color: var(--flipset-muted);
+}
+
+/* Card style "minimal": the cover is the card, the text sits on the page under it. */
+.flipset-library.is-card-minimal .flipset-library-item:not(.is-open) .flipset-library-card,
+.flipset-library.is-card-minimal .flipset-library-item:not(.is-open) .flipset-library-card:hover {
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	overflow: visible;
+}
+
+.flipset-library.is-card-minimal .flipset-library-item:not(.is-open) .flipset-library-thumb {
+	border: 1px solid var(--flipset-border);
+	border-radius: var(--flipset-radius);
+	box-shadow: var(--flipset-shadow);
+}
+
+.flipset-library.is-card-minimal .flipset-library-item:not(.is-open) .flipset-library-card:hover .flipset-library-thumb {
+	border-color: var(--flipset-accent, #2271b1);
+	box-shadow: var(--flipset-shadow-lift);
+}
+
+.flipset-library.is-card-minimal .flipset-library-item:not(.is-open) .flipset-library-body {
+	padding-inline: 2px;
+}
+
+/* Card style "overlay" (grid only): the text lies over the bottom of the cover. */
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-card {
+	position: relative;
+}
+
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-body {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	max-height: 100%;
+	overflow: hidden;
+	padding-block-start: 40px;
+	background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.86) 40px, rgba(0, 0, 0, 0.95));
+	color: #fff;
+}
+
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-meta,
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-description,
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-snippet {
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-description,
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-snippet {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-snippet mark {
+	color: #1d2327;
+}
+
+@media (forced-colors: active) {
+	.flipset-library.is-card-overlay:not(.is-layout-list) .flipset-library-item:not(.is-open) .flipset-library-body {
+		background: Canvas;
+		color: CanvasText;
+	}
+}
+
 /* Matching text under a search result */
 .flipset-library .flipset-library-snippet {
 	display: block;
