@@ -105,6 +105,52 @@
 			return parts.join( '&' );
 		}
 
+		/* ---- Search ----------------------------------------------------- */
+		var findBox = $( '.fa-settings-find', root );
+		var search = $( '#fa-settings-search' );
+		var none = $( '.fa-settings-find__none', root );
+
+		// While something is typed, every section shows the settings that match it.
+		function applySearch() {
+			var term = search ? search.value.trim().toLowerCase() : '';
+			var total = 0;
+			panels.forEach( function ( panel ) {
+				var shown = 0;
+				$$( '.fa-field, .fa-toggle-tile, .fa-credit', panel ).forEach( function ( item ) {
+					var names = $$( 'input, select', item ).map( function ( input ) {
+						return input.name;
+					} ).join( ' ' );
+					var hit = ! term || ( item.textContent + ' ' + names ).toLowerCase().indexOf( term ) !== -1;
+					item.hidden = ! hit;
+					if ( hit ) {
+						shown++;
+					}
+				} );
+				$$( '.fa-subhead', panel ).forEach( function ( head ) {
+					var next = head.nextElementSibling;
+					var any = false;
+					while ( next && ! next.classList.contains( 'fa-subhead' ) ) {
+						any = any || ! next.hidden;
+						next = next.nextElementSibling;
+					}
+					head.hidden = !! term && ! any;
+				} );
+				$$( '.fa-panel__intro, .fa-panel__foot', panel ).forEach( function ( el ) {
+					el.hidden = !! term;
+				} );
+				panel.hidden = term ? ! shown : panel.getAttribute( 'data-fa-panel' ) !== activeTab;
+				total += shown;
+			} );
+			if ( none ) {
+				none.hidden = ! term || total > 0;
+			}
+		}
+
+		if ( findBox && search ) {
+			findBox.hidden = false;
+			search.addEventListener( 'input', applySearch );
+		}
+
 		/* ---- Tabs ------------------------------------------------------ */
 		function selectTab( slug, moveFocus ) {
 			var found = tabs.some( function ( t ) {
@@ -123,9 +169,11 @@
 					tab.focus();
 				}
 			} );
-			panels.forEach( function ( panel ) {
-				panel.hidden = panel.getAttribute( 'data-fa-panel' ) !== slug;
-			} );
+			// Choosing a section ends a search.
+			if ( search ) {
+				search.value = '';
+			}
+			applySearch();
 			try {
 				window.sessionStorage.setItem( 'flipset_settings_tab', slug );
 			} catch ( e ) {
@@ -538,6 +586,15 @@
 		}
 
 		/* ---- Change + submit + unload ----------------------------------- */
+		var importForm = $( '#fa-import-form' );
+		if ( importForm ) {
+			importForm.addEventListener( 'submit', function ( e ) {
+				if ( ! window.confirm( i18n.confirmImport || 'Replace the current settings with the ones in this file?' ) ) {
+					e.preventDefault();
+				}
+			} );
+		}
+
 		form.addEventListener( 'input', refreshAll );
 		form.addEventListener( 'change', refreshAll );
 

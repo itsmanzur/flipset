@@ -376,6 +376,7 @@ class Flipset_Admin {
 						'countOn'      => __( '%1$s/%2$s on', 'flipset' ),
 						'saved'        => __( 'Settings saved', 'flipset' ),
 						'confirmReset' => __( 'Reset this section to the default values? Nothing is saved until you click Save changes.', 'flipset' ),
+						'confirmImport' => __( 'Replace the current settings with the ones in this file?', 'flipset' ),
 						'previewFail'  => __( 'Could not load the preview.', 'flipset' ),
 						/* translators: %s: configured viewer height, for example 600px. */
 						'heightChip'   => __( 'Height %s · scaled to fit', 'flipset' ),
@@ -1820,6 +1821,7 @@ class Flipset_Admin {
 		<div class="wrap flipset-admin flipset-settings-wrap">
 			<hr class="wp-header-end" />
 			<?php settings_errors(); ?>
+			<?php Flipset::instance()->transfer->render_notice(); ?>
 
 			<div class="fa-hero">
 				<div class="fa-hero__top">
@@ -1843,6 +1845,12 @@ class Flipset_Admin {
 						</button>
 					</div>
 				</div>
+			</div>
+
+			<div class="fa-settings-find" hidden>
+				<label class="screen-reader-text" for="fa-settings-search"><?php esc_html_e( 'Search settings', 'flipset' ); ?></label>
+				<input type="search" id="fa-settings-search" placeholder="<?php esc_attr_e( 'Search settings…', 'flipset' ); ?>" autocomplete="off" />
+				<p class="fa-settings-find__none" role="status" hidden><?php esc_html_e( 'No settings match your search.', 'flipset' ); ?></p>
 			</div>
 
 			<div class="fa-segmented fa-settings-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Settings sections', 'flipset' ); ?>" hidden>
@@ -2007,6 +2015,8 @@ class Flipset_Admin {
 					</div>
 				</aside>
 			</div>
+
+			<?php Flipset::instance()->transfer->render_card(); ?>
 
 			<div class="fa-savebar" id="fa-savebar" hidden>
 				<span class="fa-savebar__text"><span class="dashicons dashicons-warning" aria-hidden="true"></span><?php esc_html_e( 'You have unsaved changes', 'flipset' ); ?></span>

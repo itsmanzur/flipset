@@ -618,3 +618,39 @@
 .fa-toggle-tile.is-on .fa-field__hint {
 	color: #475569;
 }
+
+/* Search above the section tabs. */
+.fa-settings-find {
+	margin: 0 0 12px;
+}
+
+.fa-settings-find input[type="search"] {
+	width: 100%;
+	max-width: 320px;
+	min-height: 36px;
+}
+
+.fa-settings-find__none {
+	margin: 8px 0 0;
+}
+
+/* Export and import. */
+.fa-transfer {
+	margin-top: 24px;
+}
+
+.fa-transfer__body {
+	padding: 0 20px 20px;
+}
+
+.fa-transfer__row,
+.fa-transfer__import {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.fa-transfer__row {
+	justify-content: space-between;
+}
