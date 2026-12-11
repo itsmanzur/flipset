@@ -104,6 +104,13 @@ class Flipset {
 	public $transfer;
 
 	/**
+	 * Setup wizard on the Welcome screen.
+	 *
+	 * @var Flipset_Setup
+	 */
+	public $setup;
+
+	/**
 	 * Saved embeds.
 	 *
 	 * @var Flipset_Embeds
@@ -195,6 +202,7 @@ class Flipset {
 		$this->rest       = new Flipset_REST();
 		$this->bulk       = new Flipset_Bulk();
 		$this->transfer   = new Flipset_Transfer();
+		$this->setup      = new Flipset_Setup();
 		$this->embeds     = new Flipset_Embeds();
 		$this->block      = new Flipset_Block();
 		$this->autoembed  = new Flipset_Autoembed();
@@ -222,6 +230,7 @@ class Flipset {
 		$this->rest->init();
 		$this->bulk->init();
 		$this->transfer->init();
+		$this->setup->init();
 		$this->block->init();
 		$this->autoembed->init();
 

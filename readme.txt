@@ -85,6 +85,7 @@ https://youtu.be/RGBoQxO4mUM
 * Tick several PDFs in My PDFs to add or remove a category or tags, or to hide them from galleries or show them again, in one go.
 * Saved embeds have private tags and a search box, and each one lists the pages, posts and widgets that use it before you delete it.
 * Search the Settings screen, and export the settings to a file to import them on another site.
+* The Welcome screen walks you through your first PDF: pick one (or try the bundled sample), choose how it reads, and get a draft page.
 * The Embed a PDF screen with live preview and one-click presets; save an embed once and reuse it as `[flipset id="1"]` or with the block.
 
 **SEO and search**

@@ -237,7 +237,7 @@ class Flipset_Welcome {
 		$actions = array(
 			array(
 				'label' => __( 'Add your first PDF', 'flipset' ),
-				'url'   => admin_url( 'admin.php?page=' . Flipset_Admin::BUILDER_SLUG ),
+				'url'   => '#fw-setup',
 				'style' => 'primary',
 				'icon'  => 'plus-alt2',
 			),
