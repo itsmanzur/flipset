@@ -10,6 +10,7 @@
 	var el = element.createElement;
 	var useEffect = element.useEffect;
 	var useRef = element.useRef;
+	var useState = element.useState;
 	var __ = i18n.__;
 	var sprintf = i18n.sprintf || function ( fmt, arg ) { return fmt.replace( '%d', arg ); };
 	var registerBlockType = blocks.registerBlockType;
@@ -78,11 +79,12 @@
 		return text.replace( /.pdf$/i, '' ).toLowerCase() === base.toLowerCase() ? '' : text;
 	}
 
-	// The editor shows the first page (the first two for the flip book and two-page views) in a
-	// stage that follows the Shape, Height and View settings, so it is sized the way the viewer on
-	// the page will be.
-	var TOOLBAR_HEIGHT = 50; // The Replace PDF bar above the stage stands in for the viewer toolbar.
+	// A live picture of the viewer in the editor. It follows every setting that changes how the
+	// block looks; the first page is drawn with PDF.js, the buttons are only drawn, not working.
+	var TOOLBAR_HEIGHT = 50;
 	var STAGE_PADDING = 16;
+	var COVER_HEIGHT = 240;
+	var defaults = config.defaults || {};
 
 	function parseLimit( value ) {
 		var text = String( value || '' ).trim();
@@ -96,18 +98,83 @@
 		return /px$|^[\d.]+$/i.test( text ) ? n : 0;
 	}
 
-	function PdfFirstPage( props ) {
+	// Only a plain CSS length is applied to the preview; anything else keeps the full width.
+	function cssWidth( value ) {
+		var text = String( value || '' ).trim();
+		if ( /^\d+(\.\d+)?$/.test( text ) ) {
+			return text + 'px';
+		}
+		return /^\d+(\.\d+)?(px|%|em|rem|vw)$/i.test( text ) ? text : '100%';
+	}
+
+	// White or dark text, whichever reads better on the accent colour.
+	function textOn( hex ) {
+		var match = String( hex ).match( /^#([0-9a-f]{3}|[0-9a-f]{6})$/i );
+		if ( ! match ) {
+			return '#fff';
+		}
+		var digits = 3 === match[ 1 ].length ? match[ 1 ].replace( /./g, '$&$&' ) : match[ 1 ];
+		var light = [ 0, 2, 4 ].reduce( function ( sum, at, index ) {
+			return sum + ( parseInt( digits.substr( at, 2 ), 16 ) / 255 ) * [ 0.299, 0.587, 0.114 ][ index ];
+		}, 0 );
+		return light > 0.62 ? '#1d2327' : '#fff';
+	}
+
+	function icon( name ) {
+		return el( 'span', { key: name, className: 'dashicons dashicons-' + name } );
+	}
+
+	function ViewerPreview( props ) {
+		var attributes = props.attributes;
+		var file = attributes.file;
+		var view = attributes.view || 'page';
+		var mode = attributes.lightbox || '';
+		var rootRef = useRef( null );
 		var stageRef = useRef( null );
 		var canvasRef = useRef( null );
 		var secondRef = useRef( null );
+		var loaded = useState( null );
+		var pdf = loaded[ 0 ];
+		var setPdf = loaded[ 1 ];
+		var total = pdf ? pdf.numPages : 0;
+		var first = Math.max( 1, parseInt( attributes.page, 10 ) || 1 );
+		if ( total ) {
+			first = Math.min( first, total );
+		}
+
+		useEffect(
+			function () {
+				var pdfjs = ( window.Flipset && window.Flipset.pdfjsLib ) || window.pdfjsLib;
+				setPdf( null );
+				if ( ! file || ! pdfjs || ! rootRef.current ) {
+					return undefined;
+				}
+				var cancelled = false;
+				pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
+				// The editor canvas is an iframe: fonts inside the PDF have to be loaded into that
+				// document, or its text is drawn as empty boxes.
+				var loading = pdfjs.getDocument( { url: file, isEvalSupported: false, ownerDocument: rootRef.current.ownerDocument } );
+				loading.promise.then( function ( doc ) {
+					if ( ! cancelled ) {
+						setPdf( doc );
+					}
+				} ).catch( function () {
+					return undefined;
+				} );
+				return function () {
+					cancelled = true;
+					loading.destroy();
+				};
+			},
+			[ file ]
+		);
 
 		useEffect(
 			function () {
 				var stage = stageRef.current;
 				var canvas = canvasRef.current;
 				var second = secondRef.current;
-				var pdfjs = ( window.Flipset && window.Flipset.pdfjsLib ) || window.pdfjsLib;
-				if ( ! props.file || ! stage || ! canvas || ! second || ! pdfjs ) {
+				if ( ! pdf || ! stage || ! canvas || ! second ) {
 					return undefined;
 				}
 
@@ -117,7 +184,9 @@
 				var tasks = [];
 				var observer = null;
 				var lastWidth = 0;
-				pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
+				// A flip book opens on a cover of its own, and a pop-up cover is a single page.
+				var cover = 'cover' === mode;
+				var across = ! cover && ( 'spread' === view || 'flip' === view ) ? 2 : 1;
 
 				function paint( source, target, scale ) {
 					var ratio = window.devicePixelRatio || 1;
@@ -147,20 +216,21 @@
 					}
 					lastWidth = width;
 					var base = page.getViewport( { scale: 1 } );
-					var scrolling = 'scroll' === props.view;
-					var across = 'spread' === props.view || 'flip' === props.view ? 2 : 1;
+					var scrolling = ! cover && 'scroll' === view;
 					var gap = 2 === across ? 16 : 0;
-					var shape = String( props.ratio || '' ).match( /^\s*([\d.]+)\s*[:/]\s*([\d.]+)\s*$/ );
+					var shape = String( attributes.ratio || '' ).match( /^\s*([\d.]+)\s*[:/]\s*([\d.]+)\s*$/ );
 					var stageHeight;
 
-					if ( 'auto' === props.ratio ) {
+					if ( cover ) {
+						stageHeight = COVER_HEIGHT;
+					} else if ( 'auto' === attributes.ratio ) {
 						stageHeight = ( ( width - 2 * STAGE_PADDING - gap ) / across ) * ( base.height / base.width ) + 2 * STAGE_PADDING;
 					} else if ( shape ) {
 						stageHeight = ( width * parseFloat( shape[ 2 ] ) ) / parseFloat( shape[ 1 ] ) - TOOLBAR_HEIGHT;
 					} else {
-						stageHeight = heightToPx( props.height ) - TOOLBAR_HEIGHT;
+						stageHeight = heightToPx( attributes.height ) - TOOLBAR_HEIGHT;
 					}
-					var limit = parseLimit( props.max_height );
+					var limit = cover ? 0 : parseLimit( attributes.max_height );
 					if ( limit ) {
 						stageHeight = Math.min( stageHeight, limit - TOOLBAR_HEIGHT );
 					}
@@ -175,20 +245,14 @@
 						: Math.min( ( boxW - gap ) / across / base.width, boxH / base.height );
 					stopPainting();
 					paint( page, canvas, scale );
-					var pair = 2 === across && !! nextPage;
-					second.style.display = pair ? 'block' : 'none';
-					if ( pair ) {
+					second.style.display = nextPage ? 'block' : 'none';
+					if ( nextPage ) {
 						paint( nextPage, second, scale );
 					}
 				}
 
-				pdfjs
-					// The editor canvas is an iframe: fonts inside the PDF have to be loaded into that
-					// document, or its text is drawn as empty boxes.
-					.getDocument( { url: props.file, isEvalSupported: false, ownerDocument: canvas.ownerDocument } )
-					.promise.then( function ( pdf ) {
-						return Promise.all( [ pdf.getPage( 1 ), pdf.numPages > 1 ? pdf.getPage( 2 ) : null ] );
-					} )
+				var pair = 2 === across && first < pdf.numPages && ! ( 'flip' === view && 1 === first );
+				Promise.all( [ pdf.getPage( first ), pair ? pdf.getPage( first + 1 ) : null ] )
 					.then( function ( pages ) {
 						page = pages[ 0 ];
 						nextPage = pages[ 1 ];
@@ -214,14 +278,67 @@
 					stopPainting();
 				};
 			},
-			[ props.file, props.ratio, props.height, props.max_height, props.view ]
+			[ pdf, first, view, mode, attributes.ratio, attributes.height, attributes.max_height ]
 		);
+
+		var theme = attributes.theme || defaults.theme || 'light';
+		var bar = attributes.toolbar || defaults.toolbar || 'dark';
+		var accent = 'contrast' === theme ? '#ffe500' : attributes.accent || defaults.accent || '#2271b1';
+		var poster = 'true' === attributes.poster || ( 'false' !== attributes.poster && !! defaults.poster );
+		var openLabel = attributes.label || __( 'Open document', 'flipset' );
+		var name = attributes.title || decodeURIComponent( String( file ).split( /[?#]/ )[ 0 ].split( '/' ).pop() || '' );
+		var button = el( 'span', { className: 'flipset-bp-button' }, openLabel );
+		var stage = el(
+			'div',
+			{ ref: stageRef, className: 'flipset-block-preview-stage' + ( 'rtl' === attributes.direction ? ' is-rtl' : '' ) },
+			el( 'canvas', { ref: canvasRef, className: 'flipset-block-preview-canvas' } ),
+			el( 'canvas', { ref: secondRef, className: 'flipset-block-preview-canvas', style: { display: 'none' } } )
+		);
+
+		var body;
+		if ( 'button' === mode ) {
+			body = el( 'div', { key: 'button', className: 'flipset-bp-popup' }, button );
+		} else if ( 'link' === mode ) {
+			body = el( 'div', { key: 'link', className: 'flipset-bp-popup' }, el( 'span', { className: 'flipset-bp-link' }, attributes.label || name ) );
+		} else if ( 'cover' === mode ) {
+			body = el( 'div', { key: 'cover', className: 'flipset-bp-frame' }, stage, el( 'div', { className: 'flipset-bp-covertext' }, el( 'span', null, name ), button ) );
+		} else {
+			body = el(
+				'div',
+				{ key: 'viewer', className: 'flipset-bp-frame' },
+				el(
+					'div',
+					{ className: 'flipset-bp-bar' },
+					icon( 'arrow-left-alt2' ),
+					el( 'span', { className: 'flipset-bp-count' }, total ? first + ' / ' + total : '…' ),
+					icon( 'arrow-right-alt2' ),
+					icon( 'minus' ),
+					icon( 'plus-alt2' ),
+					el( 'span', { className: 'flipset-bp-space' } ),
+					attributes.autoflip > 0 ? icon( 'controls-play' ) : null,
+					false !== attributes.print ? icon( 'printer' ) : null,
+					false !== attributes.download ? icon( 'download' ) : null,
+					icon( 'fullscreen-alt' )
+				),
+				el(
+					'div',
+					{ className: 'flipset-bp-track' },
+					el( 'i', { style: { left: 'calc(12px + (100% - 24px) * ' + ( total > 1 ? ( first - 1 ) / ( total - 1 ) : 0 ) + ')' } } )
+				),
+				el( 'div', { className: 'flipset-bp-view' }, stage, poster ? el( 'div', { className: 'flipset-bp-poster' }, button ) : null )
+			);
+		}
 
 		return el(
 			'div',
-			{ ref: stageRef, className: 'flipset-block-preview-stage', 'aria-hidden': 'true' },
-			el( 'canvas', { ref: canvasRef, className: 'flipset-block-preview-canvas' } ),
-			el( 'canvas', { ref: secondRef, className: 'flipset-block-preview-canvas', style: { display: 'none' } } )
+			{
+				ref: rootRef,
+				className: 'flipset-bp is-theme-' + theme + ' is-bar-' + bar,
+				style: { width: cssWidth( attributes.width ), '--flipset-bp-accent': accent, '--flipset-bp-on-accent': textOn( accent ) },
+				'aria-hidden': 'true',
+			},
+			attributes.title && 'link' !== mode && 'cover' !== mode ? el( 'p', { className: 'flipset-bp-title' }, attributes.title ) : null,
+			body
 		);
 	}
 
@@ -263,10 +380,87 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'PDF settings', 'flipset' ), initialOpen: true },
+						{ title: __( 'Document', 'flipset' ), initialOpen: true },
 						embedId > 0
 							? el( 'p', { style: { fontStyle: 'italic', marginBottom: '12px' } }, sprintf( /* translators: %d: saved embed ID number. */ __( 'Using saved embed #%d. Anything you change below replaces that saved setting.', 'flipset' ), embedId ) )
 							: null,
+						el( TextControl, {
+							label: __( 'Title', 'flipset' ),
+							help: __( 'Shown above the PDF (optional).', 'flipset' ),
+							value: attributes.title || '',
+							onChange: function ( value ) {
+								setAttributes( { title: value } );
+							},
+						} ),
+						el( RangeControl, {
+							label: __( 'Open on page', 'flipset' ),
+							value: attributes.page || 1,
+							min: 1,
+							max: 999,
+							onChange: function ( value ) {
+								setAttributes( { page: value } );
+							},
+						} ),
+						el( SelectControl, {
+							label: __( 'Reading direction', 'flipset' ),
+							help: __( 'Right to left is for Arabic, Hebrew, Persian and Urdu books: the first page is on the right. Automatic follows the PDF.', 'flipset' ),
+							value: 'rtl' === attributes.direction || 'ltr' === attributes.direction ? attributes.direction : 'auto',
+							options: [
+								{ label: __( 'Automatic (follow the PDF)', 'flipset' ), value: 'auto' },
+								{ label: __( 'Left to right', 'flipset' ), value: 'ltr' },
+								{ label: __( 'Right to left', 'flipset' ), value: 'rtl' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { direction: value } );
+							},
+						} )
+					),
+					el(
+						PanelBody,
+						{ title: __( 'Reading', 'flipset' ), initialOpen: false },
+						el( SelectControl, {
+							label: __( 'How should it open?', 'flipset' ),
+								value: attributes.view || 'page',
+							options: [
+								{ label: __( 'One page at a time', 'flipset' ), value: 'page' },
+								{ label: __( 'Scroll down', 'flipset' ), value: 'scroll' },
+								{ label: __( 'Two pages side by side', 'flipset' ), value: 'spread' },
+								{ label: __( '3D flip book', 'flipset' ), value: 'flip' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { view: value } );
+							},
+						} ),
+						el( RangeControl, {
+							label: __( 'Turn pages by itself every (seconds)', 'flipset' ),
+							help: __( '0 keeps it off. A visitor who asks their device for less motion has to press play.', 'flipset' ),
+							value: attributes.autoflip || 0,
+							min: 0,
+							max: 60,
+							onChange: function ( value ) {
+								setAttributes( { autoflip: value || 0 } );
+							},
+						} ),
+						attributes.autoflip > 0
+							? el( ToggleControl, {
+								label: __( 'Start over after the last page', 'flipset' ),
+								checked: !! attributes.autoflip_loop,
+								onChange: function ( value ) {
+									setAttributes( { autoflip_loop: value } );
+								},
+							} )
+							: null,
+						el( ToggleControl, {
+							label: __( 'Remember where the visitor stopped', 'flipset' ),
+							checked: false !== attributes.resume,
+							onChange: function ( value ) {
+								setAttributes( { resume: value } );
+							},
+						} )
+					),
+					el(
+						PanelBody,
+						{ title: __( 'Size', 'flipset' ), initialOpen: false },
 						el( TextControl, {
 							label: __( 'Width', 'flipset' ),
 							help: __( 'For example 100% or 720px.', 'flipset' ),
@@ -323,50 +517,11 @@
 							onChange: function ( value ) {
 								setAttributes( { sticky: value } );
 							},
-						} ),
-						el( TextControl, {
-							label: __( 'Title', 'flipset' ),
-							help: __( 'Shown above the PDF (optional).', 'flipset' ),
-							value: attributes.title || '',
-							onChange: function ( value ) {
-								setAttributes( { title: value } );
-							},
-						} ),
-						el( RangeControl, {
-							label: __( 'Open on page', 'flipset' ),
-							value: attributes.page || 1,
-							min: 1,
-							max: 999,
-							onChange: function ( value ) {
-								setAttributes( { page: value } );
-							},
-						} ),
-						el( SelectControl, {
-							label: __( 'How should it open?', 'flipset' ),
-								value: attributes.view || 'page',
-							options: [
-								{ label: __( 'One page at a time', 'flipset' ), value: 'page' },
-								{ label: __( 'Scroll down', 'flipset' ), value: 'scroll' },
-								{ label: __( 'Two pages side by side', 'flipset' ), value: 'spread' },
-								{ label: __( '3D flip book', 'flipset' ), value: 'flip' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { view: value } );
-							},
-						} ),
-						el( SelectControl, {
-							label: __( 'Reading direction', 'flipset' ),
-							help: __( 'Right to left is for Arabic, Hebrew, Persian and Urdu books: the first page is on the right. Automatic follows the PDF.', 'flipset' ),
-							value: 'rtl' === attributes.direction || 'ltr' === attributes.direction ? attributes.direction : 'auto',
-							options: [
-								{ label: __( 'Automatic (follow the PDF)', 'flipset' ), value: 'auto' },
-								{ label: __( 'Left to right', 'flipset' ), value: 'ltr' },
-								{ label: __( 'Right to left', 'flipset' ), value: 'rtl' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { direction: value } );
-							},
-						} ),
+						} )
+					),
+					el(
+						PanelBody,
+						{ title: __( 'Colors', 'flipset' ), initialOpen: false },
 						el( SelectControl, {
 							label: __( 'Reader colors', 'flipset' ),
 							help: __( 'Auto follows whether the visitor prefers light or dark.', 'flipset' ),
@@ -411,7 +566,11 @@
 							onChange: function ( value ) {
 								setAttributes( { toolbar: value } );
 							},
-						} ),
+						} )
+					),
+					el(
+						PanelBody,
+						{ title: __( 'Pop-up, cover and buttons', 'flipset' ), initialOpen: false },
 						el( SelectControl, {
 							label: __( 'Where to show it', 'flipset' ),
 								help: __( 'In the page, or in a pop-up that a visitor opens from a button, the cover or a text link.', 'flipset' ),
@@ -436,25 +595,6 @@
 								},
 							} )
 							: null,
-						el( RangeControl, {
-							label: __( 'Turn pages by itself every (seconds)', 'flipset' ),
-							help: __( '0 keeps it off. A visitor who asks their device for less motion has to press play.', 'flipset' ),
-							value: attributes.autoflip || 0,
-							min: 0,
-							max: 60,
-							onChange: function ( value ) {
-								setAttributes( { autoflip: value || 0 } );
-							},
-						} ),
-						attributes.autoflip > 0
-							? el( ToggleControl, {
-								label: __( 'Start over after the last page', 'flipset' ),
-								checked: !! attributes.autoflip_loop,
-								onChange: function ( value ) {
-									setAttributes( { autoflip_loop: value } );
-								},
-							} )
-							: null,
 						el( SelectControl, {
 							label: __( 'Show a cover first', 'flipset' ),
 							help: __( 'Shows the cover with an Open button. The PDF loads only when a visitor clicks.', 'flipset' ),
@@ -466,13 +606,6 @@
 							],
 							onChange: function ( value ) {
 								setAttributes( { poster: value } );
-							},
-						} ),
-						el( ToggleControl, {
-							label: __( 'Remember where the visitor stopped', 'flipset' ),
-							checked: false !== attributes.resume,
-							onChange: function ( value ) {
-								setAttributes( { resume: value } );
 							},
 						} ),
 						el( ToggleControl, {
@@ -578,7 +711,7 @@
 								} )
 							),
 							attributes.file
-								? el( PdfFirstPage, { file: attributes.file, ratio: attributes.ratio, height: attributes.height, max_height: attributes.max_height, view: attributes.view } )
+								? el( ViewerPreview, { attributes: attributes } )
 								: el(
 										'p',
 										{ className: 'flipset-block-editor-placeholder' },

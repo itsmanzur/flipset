@@ -69,7 +69,7 @@ class Flipset_Block {
 		wp_register_style(
 			'flipset-block-editor',
 			Flipset::asset_url( 'assets/css/flipset-block-editor.css' ),
-			array(),
+			array( 'dashicons' ),
 			FLIPSET_VERSION
 		);
 
@@ -81,6 +81,7 @@ class Flipset_Block {
 			'FlipsetBlock',
 			array(
 				'workerSrc' => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
+				'defaults'  => $this->preview_defaults(),
 			)
 		);
 
@@ -119,6 +120,24 @@ class Flipset_Block {
 	}
 
 	/**
+	 * The site settings the editor preview needs for a block left on "Site default".
+	 *
+	 * @return array{theme: string, toolbar: string, accent: string, poster: bool}
+	 */
+	public function preview_defaults() {
+		$settings = get_option( 'flipset_settings', array() );
+		$settings = is_array( $settings ) ? $settings : array();
+		$accent   = Flipset_Viewer::accent_palette( $settings['accent_color'] ?? '' );
+
+		return array(
+			'theme'   => Flipset_Viewer::reading_theme( '', $settings ),
+			'toolbar' => Flipset_Viewer::toolbar_style( $settings['toolbar_style'] ?? '' ),
+			'accent'  => $accent ? $accent['accent'] : '',
+			'poster'  => ! empty( $settings['poster_mode'] ),
+		);
+	}
+
+	/**
 	 * Register curated block patterns for document layouts.
 	 */
 	public function register_block_patterns() {
@@ -130,6 +149,46 @@ class Flipset_Block {
 			'flipset',
 			array(
 				'label' => __( 'Flipset Documents', 'flipset' ),
+			)
+		);
+
+		register_block_pattern(
+			'flipset/brochure',
+			array(
+				'title'       => __( 'Brochure', 'flipset' ),
+				'description' => __( 'A heading, a short line and your brochure as a flip book.', 'flipset' ),
+				'categories'  => array( 'flipset' ),
+				'content'     => '<!-- wp:group {"align":"wide","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading {"textAlign":"center"} -->
+<h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Our Brochure', 'flipset' ) . '</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">' . esc_html__( 'Flip through our products and services.', 'flipset' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:flipset/viewer {"view":"flip","ratio":"auto"} /--></div>
+<!-- /wp:group -->',
+			)
+		);
+
+		register_block_pattern(
+			'flipset/menu',
+			array(
+				'title'       => __( 'Menu', 'flipset' ),
+				'description' => __( 'A restaurant or price menu that visitors scroll through.', 'flipset' ),
+				'categories'  => array( 'flipset' ),
+				'content'     => '<!-- wp:group {"layout":{"type":"constrained"}} -->
+<div class="wp-block-group"><!-- wp:heading {"textAlign":"center"} -->
+<h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Our Menu', 'flipset' ) . '</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">' . esc_html__( 'Add your opening hours or a short note here.', 'flipset' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:flipset/viewer {"view":"scroll","ratio":"210:297"} /--></div>
+<!-- /wp:group -->',
 			)
 		);
 
