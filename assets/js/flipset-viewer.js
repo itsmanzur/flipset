@@ -4194,6 +4194,23 @@
 			startLoadingDocument();
 		}
 
+		var ready = new Promise( function ( resolve ) {
+			if ( state.pdf ) {
+				resolve();
+				return;
+			}
+			container.addEventListener( 'flipset:ready', function onReady( event ) {
+				if ( event.target === container ) {
+					container.removeEventListener( 'flipset:ready', onReady );
+					resolve();
+				}
+			} );
+		} );
+
+		function whenReady( action ) {
+			return ready.then( action ).then( function () {} );
+		}
+
 		var isLazy = container.getAttribute( 'data-loading' ) === 'lazy';
 		if ( isLazy && typeof window.IntersectionObserver === 'function' ) {
 			var lazyPlaceholder = document.createElement( 'div' );
@@ -4243,6 +4260,41 @@
 				}
 			},
 			goTo: goTo,
+			// The public API (see Flipset.get below).
+			api: {
+				goTo: function ( page ) {
+					return whenReady( function () {
+						return goTo( page );
+					} );
+				},
+				next: function () {
+					return whenReady( nextPage );
+				},
+				prev: function () {
+					return whenReady( prevPage );
+				},
+				zoom: function ( value ) {
+					return whenReady( function () {
+						if ( value === 'page' ) {
+							return fitPage();
+						}
+						if ( value === 'width' ) {
+							return fitWidth();
+						}
+						var next = parseFloat( value );
+						return isFinite( next ) ? setZoom( next ) : null;
+					} );
+				},
+				getPage: function () {
+					return state.page;
+				},
+				getNumPages: function () {
+					return state.pdf ? state.numPages : 0;
+				},
+				ready: function () {
+					return ready;
+				},
+			},
 			destroy: function () {
 				disconnectPageObserver();
 				cancelPrefetch();
@@ -4335,6 +4387,64 @@
 				this.bind( container );
 			}
 		}
+	};
+
+	/**
+	 * The viewer at, inside or around an element.
+	 *
+	 * @param {Element|string} target Element, element id or CSS selector.
+	 * @return {Element|null} The .flipset-viewer element.
+	 */
+	function findViewer( target ) {
+		var el = target;
+		if ( typeof target === 'string' ) {
+			try {
+				el = document.getElementById( target ) || document.querySelector( target );
+			} catch ( err ) {
+				return null;
+			}
+		}
+		if ( ! el || ! el.querySelector ) {
+			return null;
+		}
+		if ( el.classList.contains( 'flipset-viewer' ) ) {
+			return el;
+		}
+		return el.querySelector( '.flipset-viewer[data-file]' ) || el.closest( '.flipset-viewer' );
+	}
+
+	window.Flipset = window.Flipset || {};
+
+	/**
+	 * A handle on one viewer: Flipset.get( el ).goTo( 5 ). A viewer that is still waiting to be
+	 * scrolled into view is started. Documented in docs/JS-API.md.
+	 *
+	 * @param {Element|string} target Element, element id or CSS selector.
+	 * @return {Object|null} The handle, or null when there is no Flipset viewer there.
+	 */
+	window.Flipset.get = function ( target ) {
+		var container = findViewer( target );
+		if ( ! container || ! container.getAttribute( 'data-file' ) ) {
+			return null;
+		}
+		// A deferred viewer belongs to a lightbox that has not been opened; there is nothing to size it by yet.
+		if ( ! container._flipsetInstance && ! container.hasAttribute( 'data-flipset-defer' ) ) {
+			window.FlipsetViewer.bind( container );
+		}
+		if ( ! container._flipsetInstance ) {
+			return null;
+		}
+		// loading="lazy" keeps the file back until the viewer is near the screen; asking for it loads it.
+		var lazyButton = container.querySelector( '.flipset-lazy-btn' );
+		if ( lazyButton ) {
+			lazyButton.click();
+		}
+		var api =container._flipsetInstance.api;
+		var handle = { element: container };
+		Object.keys( api ).forEach( function ( name ) {
+			handle[ name ] = api[ name ];
+		} );
+		return handle;
 	};
 
 	if ( document.readyState === 'loading' ) {

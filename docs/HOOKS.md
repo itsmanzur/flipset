@@ -501,33 +501,9 @@ The Schema.org `DigitalDocument` array printed as JSON-LD for each PDF embedded 
 
 ---
 
-## Related: DOM events
+## Related: JavaScript API and DOM events
 
-These are **not** WordPress hooks. The front-end viewer dispatches bubbling `CustomEvent`s on the `.flipset-viewer` element (`assets/js/flipset-viewer.js`). `event.detail` always includes `fileUrl` plus the fields below.
-
-| Event | Extra `detail` fields |
-|-------|----------------------|
-| `flipset:ready` | `numPages`, `viewMode` |
-| `flipset:pagechange` | `page`, `numPages` |
-| `flipset:lightbox-open`, `flipset:lightbox-close` | Dispatched on `document` (not on the viewer, which is not bound until the first open); `detail.dialog` is the dialog element |
-| `flipset:autoflip` | `playing` (boolean), `seconds` |
-| `flipset:zoom` | `zoom`, `fitMode` (`page`, `width` or `none`) |
-| `flipset:search` | `query`, `hitsCount`, `currentHit` (absent when there are no hits) |
-| `flipset:print` | `page`, `pages` (the page numbers actually sent to the print window) |
-| `flipset:download` | — |
-| `flipset:error` | `stage` (`load` or `render`), `kind`, `error`; for `load` also `isCors` (the file is on another site) and `url`. `kind` is `notfound`, `damaged`, `denied`, `server`, `network`, `cors` or `other` for `load`, and `render` for `render` |
-
-```js
-document.addEventListener( 'flipset:pagechange', function ( event ) {
-	console.log( event.detail.page, 'of', event.detail.numPages );
-} );
-```
-
-### JavaScript globals
-
-- `window.FlipsetViewer.bind( element )` binds a `.flipset-viewer` that was added to the page after load.
-- `window.FlipsetPoster.init()` binds `.flipset-poster` elements added after load. On a page that has only posters, `window.FlipsetViewer` exists only after the first poster is opened.
-- `window.Flipset.pdfjsLib` is Flipset's own bundled PDF.js (3.11.174), captured right after its script runs. Use it instead of `window.pdfjsLib`: Flipset puts `window.pdfjsLib` back exactly as it found it (another plugin's copy, or unset) so it never collides with other PDF plugins, and you should not depend on the global either. Set `workerSrc` on this object to Flipset's worker (`FlipsetConfig.workerSrc`).
+These are **not** WordPress hooks. `Flipset.get( el ).goTo( 5 )`, the viewer's `flipset:*` events and the other front-end globals are documented in [JS-API.md](JS-API.md).
 
 ---
 
@@ -830,3 +806,23 @@ The "More from The Readscope" list at the end of the Welcome screen. The list sh
 | Name | Type | Meaning |
 |------|------|---------|
 | `$plugins` | `array[]` | Each: `slug` (WordPress.org slug), `file` (main plugin file name), `name`, `text`, `icon` (dashicon name without `dashicons-`) |
+
+---
+
+## `flipset/health/optimizers`
+
+**Type:** filter
+**Fired from:** `Flipset_Health::optimizers()` in `includes/class-flipset-health.php`
+
+The optimizer plugins named by the Site Health check. `handled` lists the ones Flipset protects its scripts from itself; `manual` lists the ones where the site owner has to add an exclusion, which turns the check to "recommended".
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$found` | `array` | `[ 'handled' => string[], 'manual' => string[] ]` of plugin names that are active |
+
+```php
+add_filter( 'flipset/health/optimizers', function ( $found ) {
+	$found['manual'][] = 'My optimizer';
+	return $found;
+} );
+```
