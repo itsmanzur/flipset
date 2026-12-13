@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipset JavaScript API | Flipset docs</title>
+<meta name="description" content="Control a Flipset PDF viewer from JavaScript: Flipset.get, page and zoom methods, and flipset:* events.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
+<main>
+<h1>Flipset JavaScript API</h1>
+<p>Since 1.4.0. For scripts on the front end that want to control a viewer or react to it.</p>
+<p>The API is there once the viewer script has run. Load your script after it (give it <code>flipset-viewer</code> as a dependency), or wait for <code>DOMContentLoaded</code>. A page that shows only <code>[flipset display=&quot;button&quot;]</code> or <code>display=&quot;cover&quot;</code> loads the viewer script when the first one is opened, so <code>Flipset.get</code> does not exist there before that.</p>
+<h2 id="flipset-get-target"><code>Flipset.get( target )</code></h2>
+<p><code>target</code> is an element, an element id or a CSS selector. It may be the <code>.flipset-viewer</code> itself, something inside it, or a wrapper around it (the first viewer inside is used).</p>
+<p>Returns a handle, or <code>null</code> when there is no viewer there, or when the viewer belongs to a lightbox that has not been opened yet. A viewer that is still waiting to be scrolled into view is started by this call.</p>
+<pre><code>var book = Flipset.get( '#my-block .flipset-viewer' );
+
+book.goTo( 5 );</code></pre>
+<h2 id="the-handle">The handle</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>What it does</th></tr></thead><tbody><tr><td><code>goTo( page )</code></td><td>Show a page. Numbers outside the document are brought inside it</td></tr><tr><td><code>next()</code>, <code>prev()</code></td><td>Turn forward or back. In two-page and flip views this moves a spread</td></tr><tr><td><code>zoom( value )</code></td><td>A number from <code>0.4</code> to <code>3</code>, or <code>'page'</code> or <code>'width'</code> to fit</td></tr><tr><td><code>getPage()</code></td><td>The current page number</td></tr><tr><td><code>getNumPages()</code></td><td>Pages in the document, <code>0</code> until it has loaded</td></tr><tr><td><code>ready()</code></td><td>A promise that resolves when the document has loaded</td></tr><tr><td><code>element</code></td><td>The <code>.flipset-viewer</code> element</td></tr></tbody></table></div>
+<p><code>goTo</code>, <code>next</code>, <code>prev</code> and <code>zoom</code> return a promise. They can be called straight away: a call made while the file is still loading runs when it arrives. If the file never loads (not found, or a password nobody types), the promise stays pending; listen for <code>flipset:error</code> to handle that.</p>
+<p>A handle belongs to the viewer as it was when you asked. If the viewer is rebuilt (<code>FlipsetViewer.rebind</code>), call <code>Flipset.get</code> again.</p>
+<pre><code>&lt;button type=&quot;button&quot; id=&quot;to-prices&quot;&gt;See the price list&lt;/button&gt;
+&lt;script&gt;
+document.getElementById( 'to-prices' ).addEventListener( 'click', function () {
+	var book = Flipset.get( '.flipset-viewer' );
+	if ( book ) {
+		book.goTo( 12 ).then( function () {
+			book.element.scrollIntoView( { behavior: 'smooth' } );
+		} );
+	}
+} );
+&lt;/script&gt;</code></pre>
+<h2 id="events">Events</h2>
+<p>The viewer dispatches bubbling <code>CustomEvent</code>s on the <code>.flipset-viewer</code> element. <code>event.detail</code> always includes <code>fileUrl</code> plus the fields below.</p>
+<div class="table"><table><thead><tr><th>Event</th><th>Extra <code>detail</code> fields</th></tr></thead><tbody><tr><td><code>flipset:ready</code></td><td><code>numPages</code>, <code>viewMode</code></td></tr><tr><td><code>flipset:pagechange</code></td><td><code>page</code>, <code>numPages</code></td></tr><tr><td><code>flipset:lightbox-open</code>, <code>flipset:lightbox-close</code></td><td>Dispatched on <code>document</code> (not on the viewer, which is not bound until the first open); <code>detail.dialog</code> is the dialog element</td></tr><tr><td><code>flipset:autoflip</code></td><td><code>playing</code> (boolean), <code>seconds</code></td></tr><tr><td><code>flipset:zoom</code></td><td><code>zoom</code>, <code>fitMode</code> (<code>page</code>, <code>width</code> or <code>none</code>)</td></tr><tr><td><code>flipset:search</code></td><td><code>query</code>, <code>hitsCount</code>, <code>currentHit</code> (absent when there are no hits)</td></tr><tr><td><code>flipset:print</code></td><td><code>page</code>, <code>pages</code> (the page numbers actually sent to the print window)</td></tr><tr><td><code>flipset:download</code></td><td>—</td></tr><tr><td><code>flipset:error</code></td><td><code>stage</code> (<code>load</code> or <code>render</code>), <code>kind</code>, <code>error</code>; for <code>load</code> also <code>isCors</code> (the file is on another site) and <code>url</code>. <code>kind</code> is <code>notfound</code>, <code>damaged</code>, <code>denied</code>, <code>server</code>, <code>network</code>, <code>cors</code> or <code>other</code> for <code>load</code>, and <code>render</code> for <code>render</code></td></tr></tbody></table></div>
+<pre><code>document.addEventListener( 'flipset:pagechange', function ( event ) {
+	console.log( event.detail.page, 'of', event.detail.numPages );
+} );</code></pre>
+<h2 id="other-globals">Other globals</h2>
+<ul><li><code>window.FlipsetViewer.bind( element )</code> binds a <code>.flipset-viewer</code> that was added to the page after load.</li><li><code>window.FlipsetPoster.init()</code> binds <code>.flipset-poster</code> elements added after load. On a page that has only posters, <code>window.FlipsetViewer</code> exists only after the first poster is opened.</li><li><code>window.Flipset.pdfjsLib</code> is Flipset's own bundled PDF.js (3.11.174), captured right after its script runs. Use it instead of <code>window.pdfjsLib</code>: Flipset puts <code>window.pdfjsLib</code> back exactly as it found it (another plugin's copy, or unset) so it never collides with other PDF plugins, and you should not depend on the global either. Set <code>workerSrc</code> on this object to Flipset's worker (<code>FlipsetConfig.workerSrc</code>).</li></ul>
+</main>
+</body>
+</html>

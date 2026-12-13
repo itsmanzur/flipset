@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from PDF Embedder to Flipset | Flipset docs</title>
+<meta name="description" content="How to move your PDF Embedder PDFs to Flipset: what is converted, what you do by hand, and how to undo.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
+<main>
+<h1>Switching from PDF Embedder to Flipset</h1>
+<p>Flipset can find PDF Embedder blocks and shortcodes and rewrite them as Flipset viewers. Blocks stay blocks, shortcodes stay shortcodes.</p>
+<p><a class="cta" href="https://wordpress.org/plugins/flipset/">Get Flipset, free on WordPress.org</a></p>
+<h2 id="what-is-converted">What is converted</h2>
+<div class="table"><table><thead><tr><th>In PDF Embedder</th><th>In Flipset</th></tr></thead><tbody><tr><td>PDF Embedder block</td><td>Flipset block</td></tr><tr><td><code>[pdf-embedder url=&quot;…&quot;]</code></td><td><code>[flipset file=&quot;…&quot;]</code></td></tr><tr><td><code>width</code>, <code>height</code></td><td>The same size</td></tr><tr><td><code>page</code></td><td>The same starting page</td></tr><tr><td>No download or print button in its free viewer</td><td>Download and print turned off, so visitors get nothing new</td></tr></tbody></table></div>
+<p>If you want download or print buttons after switching, turn them on in the block or remove <code>download=&quot;false&quot;</code> and <code>print=&quot;false&quot;</code> from the shortcode.</p>
+<h2 id="what-you-do-by-hand">What you do by hand</h2>
+<ul><li>An embed with no PDF address saved in it is listed with a note.</li></ul>
+<h2 id="how-to-switch">How to switch</h2>
+<ol><li>Install and activate Flipset. Leave PDF Embedder active for now.</li><li>Open <strong>Flipset → Switch to Flipset</strong>. It lists the posts and pages with an embed, and shows what each one would become.</li><li>Tick the pages you want to change and press <strong>Switch the ticked pages</strong>.</li><li>Look at those pages. Each one has an <strong>Undo</strong> button on the same screen.</li><li>When nothing on your site needs PDF Embedder any more, deactivate it.</li></ol>
+<p>Only the pages you tick are changed, and only their content. The original is kept for Undo. PDF Embedder and its data are not touched. Undo is refused for a page you edited after switching, so your edits are not lost: use the page's revisions there.</p>
+<h2 id="what-the-screen-does-not-reach">What the screen does not reach</h2>
+<ul><li>Widgets, theme template files and page builder layouts are not searched.</li><li>Pages built with Elementor or Beaver Builder are listed, but you change them in the builder.</li><li>One scan lists up to 200 pages, newest first. Switch those and reload to see the rest.</li><li>Your account needs permission to save unfiltered HTML. On a multisite network that usually means a network administrator.</li><li>Colours, toolbar choices and other design settings of the old plugin are not copied. Set them once under <strong>Flipset → Settings</strong>.</li></ul>
+<hr>
+<p>Tested with PDF Embedder 5.0.2 (the free version). Its premium versions were not tested. Flipset is not affiliated with the makers of PDF Embedder.</p>
+</main>
+</body>
+</html>

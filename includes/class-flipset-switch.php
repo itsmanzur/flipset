@@ -73,6 +73,23 @@ class Flipset_Switch {
 		);
 	}
 
+	/**
+	 * The switching guide for a source plugin. The pages are built from docs/switch/.
+	 *
+	 * @param string $source Source key, see sources().
+	 * @return string URL, or '' for an unknown source.
+	 */
+	public static function guide_url( $source ) {
+		$pages = array(
+			'dearflip'     => 'dearflip',
+			'pdf-embedder' => 'pdf-embedder',
+			'embedpress'   => 'embedpress',
+			'real3d'       => 'real3d-flipbook',
+			'pdfjs'        => 'pdfjs-viewer',
+		);
+		return isset( $pages[ $source ] ) ? 'https://flipset.thereadscope.com/docs/switch-from-' . $pages[ $source ] . '.html' : '';
+	}
+
 	/*
 	 * ---------------------------------------------------------------------
 	 * Finding.
@@ -821,6 +838,12 @@ class Flipset_Switch {
 	private function render_found( $found ) {
 		$sources = self::sources();
 		?>
+		<p>
+				<?php esc_html_e( 'Switching guides:', 'flipset' ); ?>
+				<?php foreach ( $this->found_sources( $found ) as $source ) : ?>
+					<a href="<?php echo esc_url( self::guide_url( $source ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $sources[ $source ] ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'flipset' ); ?></span></a>&ensp;
+				<?php endforeach; ?>
+		</p>
 		<table class="widefat striped">
 			<thead>
 				<tr>
@@ -874,6 +897,20 @@ class Flipset_Switch {
 			<button type="submit" class="button button-primary" <?php disabled( ! current_user_can( 'unfiltered_html' ) ); ?>><?php esc_html_e( 'Switch the ticked pages', 'flipset' ); ?></button>
 		</p>
 		<?php
+	}
+
+	/**
+	 * The plugins that have at least one embed in the results.
+	 *
+	 * @param array[] $found From scan().
+	 * @return string[] Source keys.
+	 */
+	private function found_sources( $found ) {
+		$keys = array();
+		foreach ( $found as $row ) {
+			$keys = array_merge( $keys, wp_list_pluck( $row['items'], 'source' ) );
+		}
+		return array_values( array_unique( $keys ) );
 	}
 
 	/**

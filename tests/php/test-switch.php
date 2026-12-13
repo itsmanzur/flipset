@@ -157,6 +157,15 @@ class Test_Flipset_Switch extends Flipset_TestCase {
 		$this->assertSame( 'My new text', get_post( $id )->post_content );
 	}
 
+	public function test_every_source_has_a_built_switching_guide() {
+		foreach ( array_keys( Flipset_Switch::sources() ) as $source ) {
+			$url = Flipset_Switch::guide_url( $source );
+			$this->assertNotEmpty( $url, $source );
+			$this->assertFileExists( FLIPSET_DIR . 'docs/site/' . basename( $url ) );
+		}
+		$this->assertSame( '', Flipset_Switch::guide_url( 'unknown' ) );
+	}
+
 	public function test_page_builder_pages_and_visitors_are_refused() {
 		wp_set_current_user( 0 );
 		$content = '[dflip source="https://example.com/a.pdf"]';

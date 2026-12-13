@@ -73,6 +73,11 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 
 - [ ] Delete the plugin. `flipset_settings`, `flipset_welcome_seen`, `flipset_review`, saved embeds, Flipset post meta and thumbnails are gone; **PDFs and other media stay**.
 
+## Docs site
+
+- [ ] `node bin/build-docs.js` leaves `docs/site/` unchanged (the pages are up to date).
+- [ ] `docs/site/` is uploaded to `https://flipset.thereadscope.com/docs/` **before** the release: the Switch to Flipset screen links there.
+
 ## WordPress.org
 
 - [ ] Plugin Check on the uploaded zip shows 0 errors.
