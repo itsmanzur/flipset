@@ -81,7 +81,7 @@ jobs:
           ignore-warnings: true
 
   phpunit:
-    name: PHPUnit (PHP ${{ matrix.php }} / WP ${{ matrix.wp }})
+    name: PHPUnit (PHP ${{ matrix.php }} / WP ${{ matrix.wp }}${{ matrix.multisite && ' multisite' || '' }})
     # Pinned: the 26.04 image has no subversion and apt cannot find it.
     runs-on: ubuntu-24.04
     strategy:
@@ -92,6 +92,9 @@ jobs:
             wp: '6.7.2'
           - php: '8.2'
             wp: 'latest'
+          - php: '8.2'
+            wp: 'latest'
+            multisite: '1'
     services:
       mysql:
         image: mysql:8.0
@@ -142,6 +145,7 @@ jobs:
       - name: Run PHPUnit
         env:
           WP_TESTS_DIR: /tmp/wordpress-tests-lib
+          WP_MULTISITE: ${{ matrix.multisite || '0' }}
         run: vendor/bin/phpunit --configuration phpunit.xml.dist
 
   e2e:

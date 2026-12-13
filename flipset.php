@@ -77,18 +77,22 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
  * @param bool $network_wide True when network-activated on multisite.
  */
 function flipset_activate( $network_wide = false ) {
-	if ( false === get_option( 'flipset_settings' ) ) {
-		// A brand-new site has nothing to be told about earlier versions (see Flipset_Admin::render_library_notice()).
-		add_option( 'flipset_fresh_install', time(), '', false );
-		add_option(
-			'flipset_settings',
+	// On a network every existing site gets the same start. Very large networks are left to
+	// the built-in defaults rather than walked site by site during one request.
+	if ( $network_wide && is_multisite() && ! wp_is_large_network() ) {
+		$flipset_sites = get_sites(
 			array(
-				'default_width'          => '100%',
-				'default_height'         => '600px',
-				'autoembed_url'          => true,
-				'embed_attachment_pages' => true,
+				'fields' => 'ids',
+				'number' => 0,
 			)
 		);
+		foreach ( $flipset_sites as $site_id ) {
+			switch_to_blog( $site_id );
+			flipset_add_default_options();
+			restore_current_blog();
+		}
+	} else {
+		flipset_add_default_options();
 	}
 	// No redirect for WP-CLI, network activation, bulk activation, or once the Welcome screen has been seen.
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- core verifies the bulk action; values are only compared.
@@ -102,6 +106,48 @@ function flipset_activate( $network_wide = false ) {
 	set_transient( 'flipset_activation_redirect', get_current_user_id(), 60 );
 }
 register_activation_hook( FLIPSET_FILE, 'flipset_activate' );
+
+/**
+ * Settings for a site that has none yet, and a note that it is new to Flipset.
+ *
+ * @return void
+ */
+function flipset_add_default_options() {
+	if ( false !== get_option( 'flipset_settings' ) ) {
+		return;
+	}
+	// A brand-new site has nothing to be told about earlier versions (see Flipset_Admin::render_library_notice()).
+	add_option( 'flipset_fresh_install', time(), '', false );
+	add_option(
+		'flipset_settings',
+		array(
+			'default_width'          => '100%',
+			'default_height'         => '600px',
+			'autoembed_url'          => true,
+			'embed_attachment_pages' => true,
+		)
+	);
+}
+
+/**
+ * A site added to a network where Flipset is network active starts like a fresh install.
+ *
+ * @param WP_Site $site The new site.
+ * @return void
+ */
+function flipset_initialize_site( $site ) {
+	if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+	if ( ! is_plugin_active_for_network( plugin_basename( FLIPSET_FILE ) ) ) {
+		return;
+	}
+	switch_to_blog( $site->blog_id );
+	flipset_add_default_options();
+	restore_current_blog();
+}
+// After core has created the new site's tables (priority 10).
+add_action( 'wp_initialize_site', 'flipset_initialize_site', 100 );
 
 /**
  * One-time redirect to the Welcome screen after the first activation.
