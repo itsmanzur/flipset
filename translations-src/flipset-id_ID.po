@@ -1,0 +1,5023 @@
+# Draft translation of Flipset, Indonesian. Machine drafted and not yet reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: Flipset\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: flipset\n"
+
+#. Plugin Name of the plugin
+#: flipset.php
+msgid "Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library"
+msgstr "Flipset – Penampil PDF, Semat PDF, Flipbook 3D & Pustaka Dokumen"
+
+#. Plugin URI of the plugin
+#: flipset.php
+msgid "https://flipset.thereadscope.com"
+msgstr ""
+
+#. Description of the plugin
+#: flipset.php
+msgid "Embed PDFs with a fast PDF viewer, 3D flipbook and document library. Searchable PDF text, accessible, no CDN. Works with Gutenberg, Elementor, Divi."
+msgstr "Sematkan PDF dengan penampil PDF yang cepat, flipbook 3D, dan pustaka dokumen. Teks PDF bisa dicari, aksesibel, tanpa CDN. Berfungsi dengan Gutenberg, Elementor, Divi."
+
+#. Author of the plugin
+#: flipset.php
+msgid "The Readscope"
+msgstr ""
+
+#. Author URI of the plugin
+#: flipset.php
+msgid "https://thereadscope.com"
+msgstr ""
+
+#: includes/builders/class-flipset-beaver-library.php:23
+#: includes/builders/class-flipset-divi-library.php:45
+#: includes/builders/class-flipset-elementor-library.php:32
+msgid "Flipset Gallery"
+msgstr "Galeri Flipset"
+
+#: includes/builders/class-flipset-beaver-library.php:24
+msgid "A grid of Media Library PDFs."
+msgstr "Grid berisi PDF dari Pustaka Media."
+
+#: includes/builders/class-flipset-beaver-library.php:25
+#: includes/builders/class-flipset-beaver-viewer.php:25
+#: includes/class-flipset-admin.php:85
+#: includes/class-flipset-admin.php:86
+#: includes/class-flipset-admin.php:885
+#: includes/class-flipset-admin.php:1832
+#: includes/class-flipset-builders.php:66
+msgid "Flipset"
+msgstr ""
+
+#: includes/builders/class-flipset-beaver-library.php:26
+#: includes/builders/class-flipset-beaver-viewer.php:26
+msgid "Media"
+msgstr "Media"
+
+#: includes/builders/class-flipset-beaver-viewer.php:23
+#: includes/builders/class-flipset-divi-viewer.php:45
+#: includes/builders/class-flipset-elementor-viewer.php:32
+#: assets/js/flipset-block.js:746
+msgid "Flipset Viewer"
+msgstr "Penampil Flipset"
+
+#: includes/builders/class-flipset-beaver-viewer.php:24
+msgid "Embed a PDF with the Flipset viewer."
+msgstr "Sematkan PDF dengan penampil Flipset."
+
+#: includes/builders/class-flipset-divi-library.php:49
+#: includes/builders/class-flipset-elementor-library.php:69
+#: includes/class-flipset-builders.php:222
+#: assets/js/flipset-library-block.js:351
+msgid "Grid"
+msgstr "Grid"
+
+#: includes/builders/class-flipset-divi-library.php:63
+#: includes/builders/class-flipset-elementor-library.php:76
+#: includes/class-flipset-admin.php:2889
+#: includes/class-flipset-builders.php:226
+#: assets/js/flipset-library-block.js:273
+msgid "Columns"
+msgstr "Kolom"
+
+#: includes/builders/class-flipset-divi-library.php:78
+#: includes/builders/class-flipset-elementor-library.php:93
+#: includes/class-flipset-builders.php:239
+msgid "Per page"
+msgstr "Per halaman"
+
+#: includes/builders/class-flipset-divi-library.php:85
+#: includes/builders/class-flipset-elementor-library.php:104
+#: includes/class-flipset-builders.php:244
+#: assets/js/flipset-library-block.js:291
+msgid "Order by"
+msgstr "Urutkan menurut"
+
+#: includes/builders/class-flipset-divi-library.php:88
+#: includes/builders/class-flipset-elementor-library.php:108
+#: includes/class-flipset-admin.php:2600
+#: includes/class-flipset-builders.php:247
+#: assets/js/flipset-library-block.js:294
+msgid "Date"
+msgstr "Tanggal"
+
+#: includes/builders/class-flipset-divi-library.php:89
+#: includes/builders/class-flipset-elementor-library.php:109
+#: includes/class-flipset-admin.php:2966
+#: includes/class-flipset-builders.php:248
+#: assets/js/flipset-block.js:388
+#: assets/js/flipset-library-block.js:295
+msgid "Title"
+msgstr "Judul"
+
+#: includes/builders/class-flipset-divi-library.php:90
+#: includes/builders/class-flipset-elementor-library.php:110
+#: includes/class-flipset-builders.php:249
+msgid "Modified"
+msgstr "Diubah"
+
+#: includes/builders/class-flipset-divi-library.php:97
+#: includes/builders/class-flipset-elementor-library.php:118
+#: includes/class-flipset-admin.php:2971
+#: includes/class-flipset-builders.php:254
+#: assets/js/flipset-library-block.js:303
+msgid "Order"
+msgstr "Urutan"
+
+#: includes/builders/class-flipset-divi-library.php:100
+#: includes/builders/class-flipset-elementor-library.php:122
+#: includes/class-flipset-builders.php:257
+#: assets/js/flipset-library-block.js:306
+msgid "Newest first"
+msgstr "Terbaru dulu"
+
+#: includes/builders/class-flipset-divi-library.php:101
+#: includes/builders/class-flipset-elementor-library.php:123
+#: includes/class-flipset-builders.php:258
+#: assets/js/flipset-library-block.js:307
+msgid "Oldest first"
+msgstr "Terlama dulu"
+
+#: includes/builders/class-flipset-divi-library.php:108
+#: includes/builders/class-flipset-elementor-library.php:131
+#: includes/class-flipset-builders.php:263
+msgid "Search box"
+msgstr "Kotak pencarian"
+
+#: includes/builders/class-flipset-divi-library.php:111
+#: includes/builders/class-flipset-divi-viewer.php:106
+#: includes/builders/class-flipset-divi-viewer.php:117
+#: includes/builders/class-flipset-elementor-library.php:133
+#: includes/builders/class-flipset-elementor-viewer.php:134
+#: includes/builders/class-flipset-elementor-viewer.php:146
+#: includes/class-flipset-admin.php:3327
+#: includes/class-flipset-builders.php:184
+#: includes/class-flipset-builders.php:193
+#: includes/class-flipset-builders.php:266
+msgid "Show"
+msgstr "Tampilkan"
+
+#: includes/builders/class-flipset-divi-library.php:112
+#: includes/builders/class-flipset-divi-viewer.php:107
+#: includes/builders/class-flipset-divi-viewer.php:118
+#: includes/builders/class-flipset-elementor-library.php:134
+#: includes/builders/class-flipset-elementor-viewer.php:135
+#: includes/builders/class-flipset-elementor-viewer.php:147
+#: includes/class-flipset-admin.php:3327
+#: includes/class-flipset-admin.php:3328
+#: includes/class-flipset-builders.php:185
+#: includes/class-flipset-builders.php:194
+#: includes/class-flipset-builders.php:267
+msgid "Hide"
+msgstr "Sembunyikan"
+
+#: includes/builders/class-flipset-divi-library.php:119
+#: includes/builders/class-flipset-elementor-library.php:152
+#: includes/class-flipset-builders.php:277
+#: assets/js/flipset-library-block.js:73
+msgid "Only these PDFs"
+msgstr "Hanya PDF ini"
+
+#: includes/builders/class-flipset-divi-library.php:122
+msgid "Media Library IDs, separated by commas, for example 12, 34. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs."
+msgstr "ID Pustaka Media, dipisahkan koma, misalnya 12, 34. Kosongkan untuk menampilkan semua PDF yang tidak disembunyikan. ID tertera di bawah tiap berkas di Flipset → PDF Saya."
+
+#: includes/builders/class-flipset-divi-library.php:127
+#: includes/builders/class-flipset-elementor-library.php:164
+#: includes/class-flipset-builders.php:284
+msgid "Leave these out"
+msgstr "Kecualikan ini"
+
+#: includes/builders/class-flipset-divi-library.php:130
+#: includes/builders/class-flipset-elementor-library.php:168
+#: includes/class-flipset-builders.php:287
+msgid "Media Library IDs of PDFs to skip, separated by commas."
+msgstr "ID Pustaka Media dari PDF yang dilewati, dipisahkan koma."
+
+#: includes/builders/class-flipset-divi-library.php:135
+#: includes/builders/class-flipset-elementor-library.php:185
+#: includes/class-flipset-admin.php:973
+#: includes/class-flipset-admin.php:981
+#: includes/class-flipset-builders.php:296
+#: includes/class-flipset-viewer.php:767
+#: assets/js/flipset-library-block.js:177
+msgid "View"
+msgstr "Tampilan"
+
+#: includes/builders/class-flipset-divi-library.php:138
+#: includes/builders/class-flipset-divi-library.php:152
+#: includes/builders/class-flipset-divi-library.php:167
+#: includes/builders/class-flipset-elementor-library.php:189
+#: includes/builders/class-flipset-elementor-library.php:205
+#: includes/builders/class-flipset-elementor-library.php:222
+#: includes/class-flipset-admin.php:2904
+#: includes/class-flipset-admin.php:2914
+#: includes/class-flipset-admin.php:2980
+#: includes/class-flipset-builders.php:299
+#: includes/class-flipset-builders.php:311
+#: includes/class-flipset-builders.php:324
+#: assets/js/flipset-library-block.js:180
+#: assets/js/flipset-library-block.js:194
+#: assets/js/flipset-library-block.js:209
+msgid "Same as Flipset settings"
+msgstr "Sama dengan pengaturan Flipset"
+
+#: includes/builders/class-flipset-divi-library.php:139
+#: includes/builders/class-flipset-elementor-library.php:190
+#: includes/class-flipset-admin.php:2366
+#: includes/class-flipset-admin.php:2905
+#: includes/class-flipset-builders.php:300
+#: assets/js/flipset-block.js:425
+#: assets/js/flipset-library-block.js:181
+msgid "One page at a time"
+msgstr "Satu halaman sekali"
+
+#: includes/builders/class-flipset-divi-library.php:140
+#: includes/builders/class-flipset-elementor-library.php:191
+#: includes/class-flipset-admin.php:2374
+#: includes/class-flipset-admin.php:2906
+#: includes/class-flipset-builders.php:301
+#: assets/js/flipset-block.js:427
+#: assets/js/flipset-library-block.js:182
+msgid "Two pages side by side"
+msgstr "Dua halaman berdampingan"
+
+#: includes/builders/class-flipset-divi-library.php:141
+#: includes/builders/class-flipset-elementor-library.php:192
+#: includes/class-flipset-admin.php:2378
+#: includes/class-flipset-admin.php:2907
+#: includes/class-flipset-builders.php:302
+#: includes/class-flipset-setup.php:53
+#: includes/class-flipset-welcome.php:323
+#: assets/js/flipset-block.js:428
+#: assets/js/flipset-library-block.js:183
+msgid "3D flip book"
+msgstr "Buku balik 3D"
+
+#: includes/builders/class-flipset-divi-library.php:142
+#: includes/builders/class-flipset-elementor-library.php:193
+#: includes/class-flipset-admin.php:2908
+#: includes/class-flipset-builders.php:303
+#: includes/class-flipset-setup.php:51
+#: includes/class-flipset-welcome.php:321
+#: assets/js/flipset-library-block.js:184
+msgid "Scroll"
+msgstr "Gulir"
+
+#: includes/builders/class-flipset-divi-library.php:149
+#: includes/builders/class-flipset-elementor-library.php:201
+#: includes/class-flipset-admin.php:2912
+#: includes/class-flipset-builders.php:308
+#: assets/js/flipset-block.js:526
+msgid "Reader colors"
+msgstr "Warna pembaca"
+
+#: includes/builders/class-flipset-divi-library.php:153
+#: includes/builders/class-flipset-elementor-library.php:206
+#: includes/class-flipset-admin.php:1285
+#: includes/class-flipset-admin.php:1519
+#: includes/class-flipset-admin.php:2262
+#: includes/class-flipset-admin.php:2915
+#: includes/class-flipset-builders.php:312
+#: assets/js/flipset-block.js:531
+#: assets/js/flipset-block.js:563
+#: assets/js/flipset-library-block.js:195
+msgid "Light"
+msgstr "Terang"
+
+#: includes/builders/class-flipset-divi-library.php:154
+#: includes/builders/class-flipset-elementor-library.php:207
+#: includes/class-flipset-admin.php:1284
+#: includes/class-flipset-admin.php:2916
+#: includes/class-flipset-builders.php:313
+#: assets/js/flipset-block.js:532
+#: assets/js/flipset-block.js:562
+#: assets/js/flipset-library-block.js:196
+msgid "Dark"
+msgstr "Gelap"
+
+#: includes/builders/class-flipset-divi-library.php:155
+#: includes/builders/class-flipset-elementor-library.php:208
+#: includes/class-flipset-admin.php:2917
+#: includes/class-flipset-builders.php:314
+#: assets/js/flipset-block.js:533
+#: assets/js/flipset-library-block.js:197
+msgid "Sepia"
+msgstr "Sepia"
+
+#: includes/builders/class-flipset-divi-library.php:156
+#: includes/builders/class-flipset-elementor-library.php:209
+#: includes/class-flipset-admin.php:1522
+#: includes/class-flipset-admin.php:2283
+#: includes/class-flipset-admin.php:2918
+#: includes/class-flipset-builders.php:315
+#: assets/js/flipset-block.js:534
+#: assets/js/flipset-library-block.js:198
+msgid "High contrast"
+msgstr "Kontras tinggi"
+
+#: includes/builders/class-flipset-divi-library.php:157
+#: includes/builders/class-flipset-elementor-library.php:210
+#: includes/class-flipset-admin.php:2919
+#: includes/class-flipset-builders.php:316
+#: assets/js/flipset-library-block.js:199
+msgid "Follow the visitor"
+msgstr "Ikuti pengunjung"
+
+#: includes/builders/class-flipset-divi-library.php:164
+#: includes/builders/class-flipset-elementor-library.php:218
+#: includes/class-flipset-admin.php:2978
+#: includes/class-flipset-builders.php:321
+msgid "Reader height"
+msgstr "Tinggi pembaca"
+
+#: includes/builders/class-flipset-divi-library.php:168
+#: includes/builders/class-flipset-elementor-library.php:223
+#: includes/class-flipset-admin.php:2981
+#: includes/class-flipset-builders.php:325
+#: assets/js/flipset-library-block.js:210
+msgid "Short (500px)"
+msgstr "Pendek (500px)"
+
+#: includes/builders/class-flipset-divi-library.php:169
+#: includes/builders/class-flipset-elementor-library.php:224
+#: includes/class-flipset-admin.php:2982
+#: includes/class-flipset-builders.php:326
+#: assets/js/flipset-library-block.js:211
+msgid "Medium (650px)"
+msgstr "Sedang (650px)"
+
+#: includes/builders/class-flipset-divi-library.php:170
+#: includes/builders/class-flipset-elementor-library.php:225
+#: includes/class-flipset-admin.php:2983
+#: includes/class-flipset-builders.php:327
+#: assets/js/flipset-library-block.js:212
+msgid "Tall (800px)"
+msgstr "Tinggi (800px)"
+
+#: includes/builders/class-flipset-divi-library.php:171
+#: includes/builders/class-flipset-elementor-library.php:226
+#: includes/class-flipset-admin.php:2984
+#: includes/class-flipset-builders.php:328
+#: assets/js/flipset-library-block.js:213
+msgid "Almost the whole screen"
+msgstr "Hampir seluruh layar"
+
+#: includes/builders/class-flipset-divi-viewer.php:51
+#: includes/builders/class-flipset-elementor-viewer.php:69
+#: includes/class-flipset-admin.php:3464
+#: includes/class-flipset-builders.php:141
+#: assets/js/flipset-block.js:383
+msgid "Document"
+msgstr "Dokumen"
+
+#: includes/builders/class-flipset-divi-viewer.php:52
+#: includes/builders/class-flipset-elementor-viewer.php:107
+#: includes/class-flipset-admin.php:2870
+#: includes/class-flipset-builders.php:167
+#: includes/class-flipset-library.php:980
+#: assets/js/flipset-library-block.js:348
+msgid "Layout"
+msgstr "Tata letak"
+
+#: includes/builders/class-flipset-divi-viewer.php:66
+#: includes/builders/class-flipset-elementor-viewer.php:76
+msgid "PDF file"
+msgstr "Berkas PDF"
+
+#: includes/builders/class-flipset-divi-viewer.php:69
+msgid "Select a PDF"
+msgstr "Pilih PDF"
+
+#: includes/builders/class-flipset-divi-viewer.php:70
+msgid "Choose a PDF"
+msgstr "Pilih sebuah PDF"
+
+#: includes/builders/class-flipset-divi-viewer.php:71
+msgid "Set as PDF"
+msgstr "Jadikan PDF"
+
+#: includes/builders/class-flipset-divi-viewer.php:72
+msgid "Select a PDF from the Media Library. If the upload picker shows images only, paste the PDF URL instead."
+msgstr "Pilih PDF dari Pustaka Media. Jika jendela unggah hanya menampilkan gambar, tempelkan URL PDF."
+
+#: includes/builders/class-flipset-divi-viewer.php:76
+#: includes/builders/class-flipset-elementor-viewer.php:86
+#: includes/class-flipset-builders.php:151
+msgid "Title caption"
+msgstr "Judul keterangan"
+
+#: includes/builders/class-flipset-divi-viewer.php:82
+#: includes/builders/class-flipset-elementor-viewer.php:95
+#: includes/class-flipset-builders.php:156
+msgid "Start page"
+msgstr "Halaman awal"
+
+#: includes/builders/class-flipset-divi-viewer.php:89
+#: includes/builders/class-flipset-elementor-viewer.php:114
+#: includes/class-flipset-builders.php:171
+#: assets/js/flipset-block.js:465
+msgid "Width"
+msgstr "Lebar"
+
+#: includes/builders/class-flipset-divi-viewer.php:96
+#: includes/builders/class-flipset-elementor-viewer.php:123
+#: includes/class-flipset-builders.php:176
+#: assets/js/flipset-block.js:496
+#: assets/js/flipset-library-block.js:206
+msgid "Height"
+msgstr "Tinggi"
+
+#: includes/builders/class-flipset-divi-viewer.php:103
+#: includes/builders/class-flipset-elementor-viewer.php:132
+#: includes/class-flipset-admin.php:436
+#: includes/class-flipset-admin.php:1319
+#: includes/class-flipset-builders.php:181
+msgid "Download button"
+msgstr "Tombol unduh"
+
+#: includes/builders/class-flipset-divi-viewer.php:114
+#: includes/builders/class-flipset-elementor-viewer.php:144
+#: includes/class-flipset-admin.php:444
+#: includes/class-flipset-admin.php:1325
+#: includes/class-flipset-builders.php:190
+msgid "Print button"
+msgstr "Tombol cetak"
+
+#: includes/builders/class-flipset-divi-viewer.php:125
+#: includes/builders/class-flipset-elementor-viewer.php:156
+#: includes/class-flipset-admin.php:468
+#: includes/class-flipset-builders.php:199
+msgid "Poster mode"
+msgstr "Mode sampul"
+
+#: includes/builders/class-flipset-divi-viewer.php:128
+#: includes/builders/class-flipset-elementor-viewer.php:160
+#: includes/class-flipset-builders.php:202
+#: assets/js/flipset-block.js:530
+#: assets/js/flipset-block.js:561
+#: assets/js/flipset-block.js:603
+msgid "Site default"
+msgstr "Bawaan situs"
+
+#: includes/builders/class-flipset-divi-viewer.php:129
+#: includes/builders/class-flipset-elementor-viewer.php:161
+#: includes/class-flipset-builders.php:203
+#: assets/js/flipset-block.js:604
+msgid "On"
+msgstr "Aktif"
+
+#: includes/builders/class-flipset-divi-viewer.php:130
+#: includes/builders/class-flipset-elementor-viewer.php:162
+#: includes/class-flipset-admin.php:3564
+#: includes/class-flipset-admin.php:3578
+#: includes/class-flipset-builders.php:204
+#: assets/js/flipset-block.js:605
+msgid "Off"
+msgstr "Nonaktif"
+
+#: includes/builders/class-flipset-divi-viewer.php:133
+#: includes/builders/class-flipset-elementor-viewer.php:164
+#: includes/class-flipset-builders.php:206
+msgid "Show the cover and an Open button; the viewer loads only when a visitor clicks."
+msgstr "Tampilkan sampul dan tombol Buka; penampil baru dimuat saat pengunjung mengeklik."
+
+#: includes/builders/class-flipset-elementor-library.php:145
+#: includes/class-flipset-builders.php:273
+#: assets/js/flipset-library-block.js:57
+msgid "Which PDFs"
+msgstr "PDF mana"
+
+#: includes/builders/class-flipset-elementor-library.php:156
+#: includes/class-flipset-builders.php:280
+msgid "Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs."
+msgstr "ID Pustaka Media, dipisahkan koma. Kosongkan untuk menampilkan semua PDF yang tidak disembunyikan. ID tertera di bawah tiap berkas di Flipset → PDF Saya."
+
+#: includes/builders/class-flipset-elementor-library.php:178
+#: includes/class-flipset-builders.php:292
+#: assets/js/flipset-library-block.js:175
+msgid "When a document opens"
+msgstr "Saat dokumen dibuka"
+
+#: includes/builders/class-flipset-elementor-viewer.php:79
+msgid "Choose a PDF from the Media Library."
+msgstr "Pilih PDF dari Pustaka Media."
+
+#: includes/class-flipset-a11y.php:89
+#: includes/class-flipset-a11y.php:104
+#: includes/class-flipset-admin.php:3035
+#: includes/class-flipset-admin.php:4553
+#: includes/class-flipset-admin.php:4574
+#: includes/class-flipset-admin.php:4642
+#: includes/class-flipset-admin.php:4693
+#: includes/class-flipset-bulk.php:38
+#: includes/class-flipset-library.php:65
+#: includes/class-flipset-library.php:115
+#: includes/class-flipset-library.php:126
+#: includes/class-flipset-review.php:212
+#: includes/class-flipset-seo.php:84
+#: includes/class-flipset-seo.php:99
+#: includes/class-flipset-setup.php:173
+#: includes/class-flipset-switch.php:743
+#: includes/class-flipset-thumbnails.php:123
+#: includes/class-flipset-thumbnails.php:134
+#: includes/class-flipset-thumbnails.php:304
+#: includes/class-flipset-thumbnails.php:315
+#: includes/class-flipset-transfer.php:81
+#: includes/class-flipset-transfer.php:99
+msgid "Forbidden."
+msgstr "Dilarang."
+
+#: includes/class-flipset-a11y.php:93
+msgid "PDF accessibility checks are turned off."
+msgstr "Pemeriksaan aksesibilitas PDF dinonaktifkan."
+
+#: includes/class-flipset-a11y.php:100
+#: includes/class-flipset-library.php:122
+#: includes/class-flipset-seo.php:95
+#: includes/class-flipset-thumbnails.php:130
+#: includes/class-flipset-thumbnails.php:311
+msgid "That file is not a PDF attachment."
+msgstr "Berkas itu bukan lampiran PDF."
+
+#: includes/class-flipset-admin.php:96
+msgid "Flipset Dashboard"
+msgstr "Dasbor Flipset"
+
+#: includes/class-flipset-admin.php:97
+msgid "Dashboard"
+msgstr "Dasbor"
+
+#: includes/class-flipset-admin.php:105
+#: includes/class-flipset-admin.php:106
+#: includes/class-flipset-admin.php:928
+#: includes/class-flipset-admin.php:2126
+#: includes/class-flipset-admin.php:2700
+#: includes/class-flipset-admin.php:3292
+#: includes/class-flipset-admin.php:3337
+msgid "Embed a PDF"
+msgstr "Sematkan PDF"
+
+#: includes/class-flipset-admin.php:114
+#: includes/class-flipset-admin.php:115
+#: includes/class-flipset-admin.php:929
+#: includes/class-flipset-admin.php:2748
+msgid "Document Gallery"
+msgstr "Galeri Dokumen"
+
+#: includes/class-flipset-admin.php:123
+#: includes/class-flipset-admin.php:124
+#: includes/class-flipset-admin.php:915
+#: includes/class-flipset-admin.php:932
+#: includes/class-flipset-admin.php:3280
+msgid "My PDFs"
+msgstr "PDF Saya"
+
+#: includes/class-flipset-admin.php:132
+msgid "Flipset Settings"
+msgstr "Pengaturan Flipset"
+
+#: includes/class-flipset-admin.php:133
+#: includes/class-flipset-admin.php:1834
+#: includes/class-flipset-admin.php:1837
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: includes/class-flipset-admin.php:263
+#: includes/class-flipset-admin.php:3560
+msgid "Searchable"
+msgstr "Bisa dicari"
+
+#: includes/class-flipset-admin.php:264
+#: includes/class-flipset-admin.php:3562
+msgid "Image only"
+msgstr "Hanya gambar"
+
+#: includes/class-flipset-admin.php:265
+#: includes/class-flipset-admin.php:3571
+msgid "Good"
+msgstr "Baik"
+
+#: includes/class-flipset-admin.php:266
+#: includes/class-flipset-admin.php:3416
+#: includes/class-flipset-admin.php:3576
+msgid "Can improve"
+msgstr "Bisa ditingkatkan"
+
+#: includes/class-flipset-admin.php:267
+#: includes/class-flipset-admin.php:3575
+msgid "Blind visitors may find this PDF hard to follow. To improve it, save the PDF again from Word, InDesign or Acrobat with the \"tagged PDF\" option on."
+msgstr "Pengunjung tunanetra mungkin kesulitan mengikuti PDF ini. Untuk memperbaikinya, simpan ulang PDF dari Word, InDesign, atau Acrobat dengan opsi \"PDF bertag\" aktif."
+
+#: includes/class-flipset-admin.php:268
+#: includes/class-flipset-admin.php:3571
+msgid "Good. Screen readers can follow this PDF."
+msgstr "Baik. Pembaca layar dapat mengikuti PDF ini."
+
+#: includes/class-flipset-admin.php:269
+#: includes/class-flipset-admin.php:3560
+msgid "Done. The search on your site can find words inside this PDF."
+msgstr "Selesai. Pencarian di situs Anda dapat menemukan kata di dalam PDF ini."
+
+#: includes/class-flipset-admin.php:270
+#: includes/class-flipset-admin.php:3562
+msgid "This PDF is a picture of pages, with no text to search."
+msgstr "PDF ini berupa gambar halaman, tanpa teks untuk dicari."
+
+#: includes/class-flipset-admin.php:295
+#: assets/js/flipset-block.js:700
+msgid "Select PDF"
+msgstr "Pilih PDF"
+
+#: includes/class-flipset-admin.php:296
+msgid "Use this PDF"
+msgstr "Gunakan PDF ini"
+
+#: includes/class-flipset-admin.php:297
+msgid "Copied!"
+msgstr "Tersalin!"
+
+#: includes/class-flipset-admin.php:298
+msgid "Shortcode copied"
+msgstr "Shortcode tersalin"
+
+#: includes/class-flipset-admin.php:299
+msgid "Code snippet copied to clipboard"
+msgstr "Potongan kode disalin ke papan klip"
+
+#: includes/class-flipset-admin.php:300
+msgid "Dismissed"
+msgstr "Disingkirkan"
+
+#. translators: 1: completed steps, 2: total steps.
+#: includes/class-flipset-admin.php:302
+#: includes/class-flipset-admin.php:1011
+#, php-format
+msgid "%1$s of %2$s steps complete"
+msgstr "%1$s dari %2$s langkah selesai"
+
+#: includes/class-flipset-admin.php:303
+#: includes/class-flipset-admin.php:1008
+msgid "You are set. New PDFs go in My PDFs or the Media Library."
+msgstr "Sudah siap. PDF baru masuk ke PDF Saya atau Pustaka Media."
+
+#: includes/class-flipset-admin.php:304
+#: includes/class-flipset-admin.php:1114
+msgid "Drop a PDF to embed it"
+msgstr "Jatuhkan PDF untuk menyematkannya"
+
+#: includes/class-flipset-admin.php:305
+msgid "Uploading…"
+msgstr "Mengunggah…"
+
+#: includes/class-flipset-admin.php:306
+msgid "Creating page…"
+msgstr "Membuat halaman…"
+
+#: includes/class-flipset-admin.php:307
+msgid "Test page ready"
+msgstr "Halaman uji siap"
+
+#: includes/class-flipset-admin.php:308
+msgid "Could not create the test page."
+msgstr "Tidak bisa membuat halaman uji."
+
+#: includes/class-flipset-admin.php:309
+#: includes/class-flipset-admin.php:1170
+#: includes/class-flipset-admin.php:3013
+#: includes/class-flipset-admin.php:3586
+#: includes/class-flipset-admin.php:3690
+msgid "Copy shortcode"
+msgstr "Salin shortcode"
+
+#: includes/class-flipset-admin.php:310
+msgid "Please drop a PDF file."
+msgstr "Harap jatuhkan berkas PDF."
+
+#: includes/class-flipset-admin.php:311
+msgid "Upload failed. Try the Media Library."
+msgstr "Unggah gagal. Coba lewat Pustaka Media."
+
+#: includes/class-flipset-admin.php:312
+msgid "Preset applied"
+msgstr "Preset diterapkan"
+
+#: includes/class-flipset-admin.php:313
+#: includes/class-flipset-admin.php:1725
+#: includes/class-flipset-admin.php:1730
+#: includes/class-flipset-embeds.php:403
+msgid "Please select a PDF file."
+msgstr "Harap pilih berkas PDF."
+
+#: includes/class-flipset-admin.php:314
+#: includes/class-flipset-admin.php:2527
+msgid "Select or upload a PDF above to see live interactive preview."
+msgstr "Pilih atau unggah PDF di atas untuk melihat pratinjau interaktif."
+
+#: includes/class-flipset-admin.php:315
+msgid "Saving…"
+msgstr "Menyimpan…"
+
+#: includes/class-flipset-admin.php:316
+#: includes/class-flipset-admin.php:2550
+msgid "Update this embed"
+msgstr "Perbarui sematan ini"
+
+#: includes/class-flipset-admin.php:317
+msgid "✓ Saved! Copied"
+msgstr "✓ Tersimpan! Tersalin"
+
+#. translators: %s: shortcode that was copied.
+#: includes/class-flipset-admin.php:319
+#, php-format
+msgid "Saved! %s copied to clipboard."
+msgstr "Tersimpan! %s disalin ke papan klip."
+
+#: includes/class-flipset-admin.php:320
+#: includes/class-flipset-embeds.php:186
+msgid "Could not save embed."
+msgstr "Tidak bisa menyimpan sematan."
+
+#: includes/class-flipset-admin.php:321
+msgid "Could not create test page."
+msgstr "Tidak bisa membuat halaman uji."
+
+#. translators: %s: text that was copied.
+#: includes/class-flipset-admin.php:323
+#, php-format
+msgid "Copied: %s"
+msgstr "Tersalin: %s"
+
+#: includes/class-flipset-admin.php:324
+#: includes/class-flipset-embeds.php:489
+msgid "Embed duplicated successfully."
+msgstr "Sematan berhasil diduplikasi."
+
+#: includes/class-flipset-admin.php:325
+msgid "Could not duplicate embed."
+msgstr "Tidak bisa menduplikasi sematan."
+
+#. translators: %s: embed ID.
+#: includes/class-flipset-admin.php:327
+#, php-format
+msgid "Are you sure you want to delete this embed? Any shortcode using id=\"%s\" will no longer work."
+msgstr "Yakin ingin menghapus sematan ini? Shortcode yang memakai id=\"%s\" tidak akan berfungsi lagi."
+
+#. translators: 1: embed ID, 2: number of places that show it.
+#: includes/class-flipset-admin.php:329
+#, php-format
+msgid "Embed %1$s is used in %2$s places. They will stop showing the PDF. Delete it anyway?"
+msgstr "Sematan %1$s dipakai di %2$s tempat. Tempat itu akan berhenti menampilkan PDF. Tetap hapus?"
+
+#: includes/class-flipset-admin.php:330
+#: includes/class-flipset-embeds.php:467
+msgid "Embed deleted."
+msgstr "Sematan dihapus."
+
+#: includes/class-flipset-admin.php:331
+#: includes/class-flipset-embeds.php:464
+msgid "Could not delete embed."
+msgstr "Tidak bisa menghapus sematan."
+
+#: includes/class-flipset-admin.php:332
+msgid "Choose a cover image"
+msgstr "Pilih gambar sampul"
+
+#: includes/class-flipset-admin.php:333
+msgid "Use as cover"
+msgstr "Gunakan sebagai sampul"
+
+#: includes/class-flipset-admin.php:334
+msgid "Cover updated"
+msgstr "Sampul diperbarui"
+
+#: includes/class-flipset-admin.php:335
+msgid "Cover reset to the first page"
+msgstr "Sampul dikembalikan ke halaman pertama"
+
+#: includes/class-flipset-admin.php:336
+msgid "Could not change the cover."
+msgstr "Tidak bisa mengganti sampul."
+
+#: includes/class-flipset-admin.php:337
+msgid "Applying…"
+msgstr "Menerapkan…"
+
+#: includes/class-flipset-admin.php:338
+msgid "Could not apply the change."
+msgstr "Tidak bisa menerapkan perubahan."
+
+#: includes/class-flipset-admin.php:339
+#: includes/class-flipset-admin.php:3553
+msgid "Hide from gallery"
+msgstr "Sembunyikan dari galeri"
+
+#: includes/class-flipset-admin.php:340
+#: includes/class-flipset-admin.php:3553
+msgid "Show in gallery"
+msgstr "Tampilkan di galeri"
+
+#: includes/class-flipset-admin.php:341
+msgid "Hidden from the library"
+msgstr "Disembunyikan dari pustaka"
+
+#: includes/class-flipset-admin.php:342
+msgid "Shown in the library again"
+msgstr "Ditampilkan lagi di pustaka"
+
+#: includes/class-flipset-admin.php:343
+msgid "Could not change the library setting."
+msgstr "Tidak bisa mengubah pengaturan pustaka."
+
+#: includes/class-flipset-admin.php:344
+#: includes/class-flipset-admin.php:380
+msgid "Could not load the preview."
+msgstr "Tidak bisa memuat pratinjau."
+
+#: includes/class-flipset-admin.php:345
+msgid "Tick at least one PDF to see the gallery."
+msgstr "Centang minimal satu PDF untuk melihat galeri."
+
+#. translators: %s: number of PDFs ticked.
+#: includes/class-flipset-admin.php:347
+#: includes/class-flipset-admin.php:353
+#, php-format
+msgid "%s selected"
+msgstr "%s dipilih"
+
+#: includes/class-flipset-admin.php:348
+msgid "A draft page was created."
+msgstr "Halaman draf sudah dibuat."
+
+#: includes/class-flipset-admin.php:349
+msgid "Edit the page"
+msgstr "Sunting halaman"
+
+#: includes/class-flipset-admin.php:350
+#: includes/class-flipset-setup.php:295
+msgid "Preview it"
+msgstr "Pratinjau"
+
+#: includes/class-flipset-admin.php:351
+#: includes/class-flipset-admin.php:3054
+msgid "Could not create the page."
+msgstr "Tidak bisa membuat halaman."
+
+#. translators: 1: number of switches turned on, 2: number of switches in the section.
+#: includes/class-flipset-admin.php:376
+#, php-format
+msgid "%1$s/%2$s on"
+msgstr "%1$s/%2$s aktif"
+
+#: includes/class-flipset-admin.php:377
+msgid "Settings saved"
+msgstr "Pengaturan disimpan"
+
+#: includes/class-flipset-admin.php:378
+msgid "Reset this section to the default values? Nothing is saved until you click Save changes."
+msgstr "Kembalikan bagian ini ke nilai bawaan? Tidak ada yang disimpan sampai Anda mengeklik Simpan perubahan."
+
+#: includes/class-flipset-admin.php:379
+msgid "Replace the current settings with the ones in this file?"
+msgstr "Ganti pengaturan saat ini dengan yang ada di berkas ini?"
+
+#. translators: %s: configured viewer height, for example 600px.
+#: includes/class-flipset-admin.php:382
+#: includes/class-flipset-admin.php:1972
+#, php-format
+msgid "Height %s · scaled to fit"
+msgstr "Tinggi %s · diskalakan agar pas"
+
+#: includes/class-flipset-admin.php:383
+msgid "Loading preview…"
+msgstr "Memuat pratinjau…"
+
+#: includes/class-flipset-admin.php:413
+msgid "Viewer Defaults"
+msgstr "Bawaan Penampil"
+
+#: includes/class-flipset-admin.php:420
+#: includes/class-flipset-admin.php:1257
+msgid "Default width"
+msgstr "Lebar bawaan"
+
+#: includes/class-flipset-admin.php:428
+#: includes/class-flipset-admin.php:1263
+msgid "Default height"
+msgstr "Tinggi bawaan"
+
+#: includes/class-flipset-admin.php:452
+#: includes/class-flipset-admin.php:1269
+msgid "Default theme"
+msgstr "Tema bawaan"
+
+#: includes/class-flipset-admin.php:460
+msgid "Lazy loading"
+msgstr "Pemuatan tunda"
+
+#: includes/class-flipset-admin.php:476
+#: includes/class-flipset-admin.php:1331
+#: includes/class-flipset-admin.php:1903
+msgid "Credit link"
+msgstr "Tautan kredit"
+
+#: includes/class-flipset-admin.php:484
+msgid "Toolbar Controls"
+msgstr "Kontrol Bilah Alat"
+
+#: includes/class-flipset-admin.php:491
+#: includes/class-flipset-admin.php:1336
+msgid "Search in document"
+msgstr "Cari di dokumen"
+
+#: includes/class-flipset-admin.php:499
+#: includes/class-flipset-admin.php:1343
+msgid "Theme switcher"
+msgstr "Pengalih tema"
+
+#: includes/class-flipset-admin.php:507
+#: includes/class-flipset-admin.php:1350
+msgid "Share button"
+msgstr "Tombol bagikan"
+
+#: includes/class-flipset-admin.php:515
+#: includes/class-flipset-admin.php:1357
+msgid "Keyboard shortcuts guide"
+msgstr "Panduan pintasan papan ketik"
+
+#: includes/class-flipset-admin.php:523
+#: includes/class-flipset-admin.php:1364
+msgid "Full screen button"
+msgstr "Tombol layar penuh"
+
+#: includes/class-flipset-admin.php:531
+#: includes/class-flipset-admin.php:1371
+msgid "Presentation button"
+msgstr "Tombol presentasi"
+
+#: includes/class-flipset-admin.php:539
+msgid "Search and sharing"
+msgstr "Pencarian dan berbagi"
+
+#: includes/class-flipset-admin.php:546
+#: includes/class-flipset-admin.php:3465
+msgid "Site search"
+msgstr "Pencarian situs"
+
+#: includes/class-flipset-admin.php:554
+#: includes/class-flipset-admin.php:1388
+msgid "Social preview"
+msgstr "Pratinjau sosial"
+
+#: includes/class-flipset-admin.php:562
+msgid "Accessibility tags"
+msgstr "Tag aksesibilitas"
+
+#: includes/class-flipset-admin.php:570
+msgid "Direct PDF auto-embed"
+msgstr "Semat otomatis PDF langsung"
+
+#: includes/class-flipset-admin.php:578
+msgid "Attachment pages"
+msgstr "Halaman lampiran"
+
+#: includes/class-flipset-admin.php:694
+#: includes/class-flipset-admin.php:1917
+msgid "Enable or disable specific buttons across all embedded PDF viewers. Individual embeds can also customize controls via the \"hide\" attribute."
+msgstr "Aktifkan atau nonaktifkan tombol tertentu di semua penampil PDF tersemat. Tiap sematan juga bisa mengatur kontrol lewat atribut \"hide\"."
+
+#: includes/class-flipset-admin.php:834
+#: includes/class-flipset-admin.php:1939
+msgid "Make embedded PDFs findable in WordPress search and nicer when a page is shared."
+msgstr "Buat PDF tersemat bisa ditemukan di pencarian WordPress dan lebih menarik saat halaman dibagikan."
+
+#: includes/class-flipset-admin.php:888
+msgid "Show your PDFs on your website. Nothing to sign up for, and nothing leaves your site."
+msgstr "Tampilkan PDF Anda di situs web Anda. Tanpa daftar, dan tidak ada yang keluar dari situs Anda."
+
+#: includes/class-flipset-admin.php:891
+msgid "Plain permalinks — share links need Post name"
+msgstr "Permalink polos — tautan berbagi memerlukan \"Nama pos\""
+
+#: includes/class-flipset-admin.php:911
+msgid "New Embed"
+msgstr "Sematan Baru"
+
+#: includes/class-flipset-admin.php:922
+msgid "Quick actions:"
+msgstr "Tindakan cepat:"
+
+#: includes/class-flipset-admin.php:925
+#: includes/class-flipset-admin.php:2012
+#: includes/class-flipset-admin.php:2760
+#: includes/class-flipset-admin.php:3288
+#: includes/class-flipset-admin.php:3632
+msgid "Upload PDF"
+msgstr "Unggah PDF"
+
+#: includes/class-flipset-admin.php:930
+#: includes/class-flipset-admin.php:979
+msgid "Saved Embeds"
+msgstr "Sematan Tersimpan"
+
+#: includes/class-flipset-admin.php:931
+msgid "Viewer Settings"
+msgstr "Pengaturan Penampil"
+
+#: includes/class-flipset-admin.php:941
+msgid "Show one PDF"
+msgstr "Tampilkan satu PDF"
+
+#: includes/class-flipset-admin.php:942
+msgid "Pick a PDF, choose how it looks, then put it on a page."
+msgstr "Pilih PDF, tentukan tampilannya, lalu taruh di halaman."
+
+#: includes/class-flipset-admin.php:948
+msgid "Show many PDFs"
+msgstr "Tampilkan banyak PDF"
+
+#: includes/class-flipset-admin.php:949
+msgid "A searchable grid of covers. You choose which PDFs go in."
+msgstr "Grid sampul yang bisa dicari. Anda memilih PDF mana yang masuk."
+
+#: includes/class-flipset-admin.php:957
+msgid "New here? Click \"Show one PDF\" and follow the steps. It takes about a minute."
+msgstr "Baru di sini? Klik \"Tampilkan satu PDF\" dan ikuti langkahnya. Sekitar satu menit."
+
+#: includes/class-flipset-admin.php:960
+msgid "Dismiss this notice."
+msgstr "Singkirkan pemberitahuan ini."
+
+#: includes/class-flipset-admin.php:971
+msgid "PDFs"
+msgstr "PDF"
+
+#: includes/class-flipset-admin.php:987
+msgid "Pages using Flipset"
+msgstr "Halaman yang memakai Flipset"
+
+#: includes/class-flipset-admin.php:994
+msgid "Setup"
+msgstr "Penyiapan"
+
+#: includes/class-flipset-admin.php:1004
+msgid "Get started"
+msgstr "Mulai"
+
+#: includes/class-flipset-admin.php:1018
+msgid "Setup progress"
+msgstr "Kemajuan penyiapan"
+
+#: includes/class-flipset-admin.php:1023
+msgid "You're all set"
+msgstr "Semua sudah siap"
+
+#: includes/class-flipset-admin.php:1024
+#: includes/class-flipset-admin.php:1025
+msgid "Show steps"
+msgstr "Tampilkan langkah"
+
+#: includes/class-flipset-admin.php:1024
+msgid "Hide steps"
+msgstr "Sembunyikan langkah"
+
+#: includes/class-flipset-admin.php:1033
+#: includes/class-flipset-library.php:1101
+msgid "Upload a PDF"
+msgstr "Unggah PDF"
+
+#: includes/class-flipset-admin.php:1034
+msgid "Add a file, or drop one on the stage."
+msgstr "Tambahkan berkas, atau jatuhkan di panggung."
+
+#: includes/class-flipset-admin.php:1037
+msgid "Upload"
+msgstr "Unggah"
+
+#: includes/class-flipset-admin.php:1043
+msgid "Copy a shortcode"
+msgstr "Salin shortcode"
+
+#: includes/class-flipset-admin.php:1044
+msgid "Click the code on the stage to copy."
+msgstr "Klik kode di panggung untuk menyalin."
+
+#: includes/class-flipset-admin.php:1047
+msgid "Show stage"
+msgstr "Tampilkan panggung"
+
+#: includes/class-flipset-admin.php:1053
+msgid "Put it on a page"
+msgstr "Taruh di halaman"
+
+#: includes/class-flipset-admin.php:1054
+msgid "Publish a test page, or use the viewer block."
+msgstr "Terbitkan halaman uji, atau gunakan blok penampil."
+
+#: includes/class-flipset-admin.php:1057
+msgid "Create page"
+msgstr "Buat halaman"
+
+#: includes/class-flipset-admin.php:1068
+msgid "Embed a document"
+msgstr "Sematkan dokumen"
+
+#: includes/class-flipset-admin.php:1069
+msgid "Drop a PDF, pick a cover, or browse the library."
+msgstr "Jatuhkan PDF, pilih sampul, atau jelajahi pustaka."
+
+#: includes/class-flipset-admin.php:1072
+#: includes/class-flipset-admin.php:3548
+msgid "Customize"
+msgstr "Sesuaikan"
+
+#: includes/class-flipset-admin.php:1091
+msgid "No document selected"
+msgstr "Belum ada dokumen dipilih"
+
+#: includes/class-flipset-admin.php:1092
+#: includes/class-flipset-admin.php:2538
+#: includes/class-flipset-admin.php:2599
+#: includes/class-flipset-admin.php:3467
+#: includes/class-flipset-welcome.php:427
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: includes/class-flipset-admin.php:1093
+msgid "Click to copy"
+msgstr "Klik untuk menyalin"
+
+#: includes/class-flipset-admin.php:1102
+#: includes/class-flipset-admin.php:2553
+#: includes/class-flipset-admin.php:4024
+#: includes/class-flipset-admin.php:4038
+#: includes/class-flipset-admin.php:4052
+#: includes/class-flipset-admin.php:4255
+#: includes/class-flipset-viewer.php:850
+msgid "Copy"
+msgstr "Salin"
+
+#: includes/class-flipset-admin.php:1107
+#: includes/class-flipset-admin.php:3547
+msgid "Show on a page"
+msgstr "Tampilkan di halaman"
+
+#: includes/class-flipset-admin.php:1109
+msgid "Browse Media Library"
+msgstr "Jelajahi Pustaka Media"
+
+#: includes/class-flipset-admin.php:1119
+msgid "Recent"
+msgstr "Terkini"
+
+#: includes/class-flipset-admin.php:1147
+#: includes/class-flipset-admin.php:1774
+msgid "Viewer defaults"
+msgstr "Bawaan penampil"
+
+#: includes/class-flipset-admin.php:1157
+msgid "Recent saved embeds"
+msgstr "Sematan tersimpan terbaru"
+
+#: includes/class-flipset-admin.php:1160
+msgid "View all"
+msgstr "Lihat semua"
+
+#: includes/class-flipset-admin.php:1167
+msgid "Untitled embed"
+msgstr "Sematan tanpa judul"
+
+#: includes/class-flipset-admin.php:1176
+#: includes/class-flipset-admin.php:2681
+msgid "Edit"
+msgstr "Sunting"
+
+#: includes/class-flipset-admin.php:1184
+#: includes/class-flipset-admin.php:2697
+msgid "No saved embeds yet"
+msgstr "Belum ada sematan tersimpan"
+
+#: includes/class-flipset-admin.php:1185
+msgid "Create your first embed"
+msgstr "Buat sematan pertama Anda"
+
+#: includes/class-flipset-admin.php:1258
+msgid "Width of every viewer. Use a number with a unit, for example 100% or 800px."
+msgstr "Lebar setiap penampil. Gunakan angka dengan satuan, misalnya 100% atau 800px."
+
+#: includes/class-flipset-admin.php:1264
+msgid "Height of the reading area, for example 600px or 80vh."
+msgstr "Tinggi area baca, misalnya 600px atau 80vh."
+
+#: includes/class-flipset-admin.php:1270
+msgid "Default reader color scheme for visitors. Auto follows their light or dark preference."
+msgstr "Skema warna pembaca bawaan untuk pengunjung. Otomatis mengikuti preferensi terang atau gelap mereka."
+
+#: includes/class-flipset-admin.php:1274
+msgid "Accent colour"
+msgstr "Warna aksen"
+
+#: includes/class-flipset-admin.php:1275
+msgid "Colour of buttons, the progress bar, the page slider and focus outlines. Leave it empty for the default blue."
+msgstr "Warna tombol, bilah kemajuan, penggeser halaman, dan garis fokus. Kosongkan untuk biru bawaan."
+
+#: includes/class-flipset-admin.php:1280
+msgid "Toolbar style"
+msgstr "Gaya bilah alat"
+
+#: includes/class-flipset-admin.php:1281
+msgid "Look of the toolbar and its panels."
+msgstr "Tampilan bilah alat dan panelnya."
+
+#: includes/class-flipset-admin.php:1286
+#: assets/js/flipset-block.js:564
+msgid "Glass"
+msgstr "Kaca"
+
+#: includes/class-flipset-admin.php:1291
+msgid "Load PDFs as visitors scroll"
+msgstr "Muat PDF saat pengunjung menggulir"
+
+#: includes/class-flipset-admin.php:1292
+msgid "A PDF loads only when the visitor scrolls to it, so the page opens faster."
+msgstr "PDF baru dimuat saat pengunjung menggulir ke sana, sehingga halaman terbuka lebih cepat."
+
+#: includes/class-flipset-admin.php:1296
+#: includes/class-flipset-admin.php:2481
+#: assets/js/flipset-block.js:599
+msgid "Show a cover first"
+msgstr "Tampilkan sampul dulu"
+
+#: includes/class-flipset-admin.php:1297
+msgid "Shows the cover with an Open button. The PDF loads only when a visitor clicks, so the page stays light."
+msgstr "Menampilkan sampul dengan tombol Buka. PDF baru dimuat saat pengunjung mengeklik, jadi halaman tetap ringan."
+
+#: includes/class-flipset-admin.php:1302
+msgid "Open PDF links in a pop-up"
+msgstr "Buka tautan PDF dalam pop-up"
+
+#: includes/class-flipset-admin.php:1303
+msgid "Links to PDFs that are already in your pages open the PDF in a pop-up on the same page. Nothing changes until a rule below matches, or a link has the class flipset-pdf-link."
+msgstr "Tautan PDF yang sudah ada di halaman Anda membuka PDF dalam pop-up di halaman yang sama. Tidak ada yang berubah sampai aturan di bawah cocok, atau tautan punya kelas flipset-pdf-link."
+
+#: includes/class-flipset-admin.php:1307
+msgid "Only links inside this part of the page (advanced)"
+msgstr "Hanya tautan di bagian halaman ini (lanjutan)"
+
+#: includes/class-flipset-admin.php:1308
+msgid "Leave empty unless you know CSS. For example .entry-content a. A link must also point at a .pdf file."
+msgstr "Kosongkan jika tidak paham CSS. Misalnya .entry-content a. Tautan juga harus mengarah ke berkas .pdf."
+
+#: includes/class-flipset-admin.php:1313
+msgid "Links to these domains"
+msgstr "Tautan ke domain ini"
+
+#: includes/class-flipset-admin.php:1314
+msgid "Separate with commas, for example files.example.com. Subdomains are included. A PDF on another website only opens if that website allows it."
+msgstr "Pisahkan dengan koma, misalnya files.example.com. Subdomain ikut. PDF di situs lain hanya terbuka jika situs itu mengizinkan."
+
+#: includes/class-flipset-admin.php:1320
+msgid "Show the download button on the viewer toolbar."
+msgstr "Tampilkan tombol unduh di bilah alat penampil."
+
+#: includes/class-flipset-admin.php:1326
+msgid "Show the print button on the viewer toolbar."
+msgstr "Tampilkan tombol cetak di bilah alat penampil."
+
+#: includes/class-flipset-admin.php:1332
+msgid "Show a small “Powered by Flipset” link under each viewer. Off by default. Turn it on to support the plugin."
+msgstr "Tampilkan tautan kecil “Powered by Flipset” di bawah tiap penampil. Nonaktif secara bawaan. Aktifkan untuk mendukung plugin."
+
+#: includes/class-flipset-admin.php:1337
+msgid "Show the search/find input on the toolbar."
+msgstr "Tampilkan isian cari di bilah alat."
+
+#: includes/class-flipset-admin.php:1344
+msgid "Show the Dark / Light / Sepia theme toggle button."
+msgstr "Tampilkan tombol pengalih tema Gelap / Terang / Sepia."
+
+#: includes/class-flipset-admin.php:1351
+msgid "Show the share and copy page link button."
+msgstr "Tampilkan tombol bagikan dan salin tautan halaman."
+
+#: includes/class-flipset-admin.php:1358
+msgid "Show the keyboard shortcuts guide button (?) and enable keyboard navigation."
+msgstr "Tampilkan tombol panduan pintasan (?) dan aktifkan navigasi papan ketik."
+
+#: includes/class-flipset-admin.php:1365
+msgid "Show the full screen toggle button."
+msgstr "Tampilkan tombol layar penuh."
+
+#: includes/class-flipset-admin.php:1372
+msgid "Show the distraction-free presentation mode button."
+msgstr "Tampilkan tombol mode presentasi tanpa gangguan."
+
+#: includes/class-flipset-admin.php:1378
+msgid "Make PDF text searchable"
+msgstr "Buat teks PDF bisa dicari"
+
+#: includes/class-flipset-admin.php:1379
+msgid "Lets the search on your site find words inside your PDFs, and powers the gallery search. Open My PDFs once so Flipset can read each PDF."
+msgstr "Membuat pencarian situs menemukan kata di dalam PDF Anda, dan menggerakkan pencarian galeri. Buka PDF Saya sekali agar Flipset membaca tiap PDF."
+
+#: includes/class-flipset-admin.php:1383
+msgid "Check PDFs for screen readers"
+msgstr "Periksa PDF untuk pembaca layar"
+
+#: includes/class-flipset-admin.php:1384
+msgid "In My PDFs, mark a PDF \"Can improve\" when blind visitors may find it hard to follow."
+msgstr "Di PDF Saya, tandai PDF \"Bisa ditingkatkan\" bila pengunjung tunanetra mungkin sulit mengikutinya."
+
+#: includes/class-flipset-admin.php:1389
+msgid "When someone shares a page that shows a Flipset PDF, use the first page of the PDF as the picture, unless an SEO plugin already set one."
+msgstr "Saat halaman dengan PDF Flipset dibagikan, pakai halaman pertama PDF sebagai gambar, kecuali plugin SEO sudah menetapkannya."
+
+#: includes/class-flipset-admin.php:1393
+msgid "Show pasted PDF links as a viewer"
+msgstr "Tampilkan tautan PDF yang ditempel sebagai penampil"
+
+#: includes/class-flipset-admin.php:1394
+msgid "A link to a PDF, pasted on a line of its own in a post or page, turns into a Flipset viewer."
+msgstr "Tautan PDF yang ditempel pada baris tersendiri di pos atau halaman berubah menjadi penampil Flipset."
+
+#: includes/class-flipset-admin.php:1398
+msgid "PDF attachment pages"
+msgstr "Halaman lampiran PDF"
+
+#: includes/class-flipset-admin.php:1399
+msgid "Show the Flipset viewer on the page WordPress makes for each PDF."
+msgstr "Tampilkan penampil Flipset di halaman yang dibuat WordPress untuk tiap PDF."
+
+#: includes/class-flipset-admin.php:1459
+msgid "Pick a colour"
+msgstr "Pilih warna"
+
+#: includes/class-flipset-admin.php:1462
+#: includes/class-flipset-admin.php:1506
+msgid "Quick values"
+msgstr "Nilai cepat"
+
+#: includes/class-flipset-admin.php:1466
+msgid "Default"
+msgstr "Bawaan"
+
+#: includes/class-flipset-admin.php:1511
+msgid "Use a number with a unit, e.g. 600px"
+msgstr "Gunakan angka dengan satuan, mis. 600px"
+
+#: includes/class-flipset-admin.php:1520
+#: includes/class-flipset-admin.php:2269
+msgid "Dark Mode"
+msgstr "Mode Gelap"
+
+#: includes/class-flipset-admin.php:1521
+#: includes/class-flipset-admin.php:2276
+msgid "Sepia (Warm)"
+msgstr "Sepia (Hangat)"
+
+#: includes/class-flipset-admin.php:1523
+#: includes/class-flipset-admin.php:2290
+#: assets/js/flipset-block.js:535
+msgid "Auto"
+msgstr "Otomatis"
+
+#: includes/class-flipset-admin.php:1579
+msgid "Shortcode option for a single embed:"
+msgstr "Opsi shortcode untuk satu sematan:"
+
+#: includes/class-flipset-admin.php:1720
+msgid "You are not allowed to do this."
+msgstr "Anda tidak diizinkan melakukan ini."
+
+#: includes/class-flipset-admin.php:1779
+#: includes/class-flipset-admin.php:2406
+#: includes/class-flipset-admin.php:2416
+#: includes/class-flipset-admin.php:2436
+#: includes/class-flipset-admin.php:2446
+msgid "Toolbar"
+msgstr "Bilah alat"
+
+#: includes/class-flipset-admin.php:1784
+msgid "Search & sharing"
+msgstr "Pencarian & berbagi"
+
+#. translators: 1: number of indexed PDFs, 2: total PDFs.
+#: includes/class-flipset-admin.php:1796
+#, php-format
+msgid "%1$s of %2$s PDFs are searchable"
+msgstr "%1$s dari %2$s PDF bisa dicari"
+
+#: includes/class-flipset-admin.php:1802
+#: includes/class-flipset-admin.php:1815
+msgid "Open My PDFs →"
+msgstr "Buka PDF Saya →"
+
+#. translators: 1: number of tagged PDFs, 2: number of checked PDFs.
+#: includes/class-flipset-admin.php:1809
+#, php-format
+msgid "%1$s of %2$s checked PDFs are good for screen readers"
+msgstr "%1$s dari %2$s PDF yang diperiksa baik untuk pembaca layar"
+
+#: includes/class-flipset-admin.php:1831
+msgid "Breadcrumb"
+msgstr "Remah roti"
+
+#: includes/class-flipset-admin.php:1838
+msgid "Site-wide defaults for every Flipset viewer. Individual embeds and saved shortcodes can still override them."
+msgstr "Bawaan seluruh situs untuk setiap penampil Flipset. Sematan dan shortcode tersimpan tetap bisa menimpanya."
+
+#: includes/class-flipset-admin.php:1841
+msgid "Unsaved changes"
+msgstr "Perubahan belum disimpan"
+
+#: includes/class-flipset-admin.php:1844
+#: includes/class-flipset-admin.php:2026
+msgid "Save changes"
+msgstr "Simpan perubahan"
+
+#: includes/class-flipset-admin.php:1851
+msgid "Search settings"
+msgstr "Cari pengaturan"
+
+#: includes/class-flipset-admin.php:1852
+msgid "Search settings…"
+msgstr "Cari pengaturan…"
+
+#: includes/class-flipset-admin.php:1853
+msgid "No settings match your search."
+msgstr "Tidak ada pengaturan yang cocok."
+
+#: includes/class-flipset-admin.php:1856
+msgid "Settings sections"
+msgstr "Bagian pengaturan"
+
+#: includes/class-flipset-admin.php:1880
+#: includes/class-flipset-admin.php:2326
+#: assets/js/flipset-block.js:463
+msgid "Size"
+msgstr "Ukuran"
+
+#: includes/class-flipset-admin.php:1884
+msgid "Reader"
+msgstr "Pembaca"
+
+#: includes/class-flipset-admin.php:1891
+msgid "Links to PDFs"
+msgstr "Tautan ke PDF"
+
+#: includes/class-flipset-admin.php:1896
+msgid "Toolbar actions"
+msgstr "Tindakan bilah alat"
+
+#: includes/class-flipset-admin.php:1910
+#: includes/class-flipset-admin.php:1932
+#: includes/class-flipset-admin.php:1953
+msgid "Reset to defaults"
+msgstr "Kembalikan ke bawaan"
+
+#: includes/class-flipset-admin.php:1919
+msgid "Enable all"
+msgstr "Aktifkan semua"
+
+#: includes/class-flipset-admin.php:1920
+msgid "Disable all"
+msgstr "Nonaktifkan semua"
+
+#: includes/class-flipset-admin.php:1941
+#: includes/class-flipset-admin.php:2897
+#: includes/class-flipset-admin.php:3407
+#: includes/class-flipset-library.php:944
+msgid "Search"
+msgstr "Cari"
+
+#: includes/class-flipset-admin.php:1945
+msgid "Sharing"
+msgstr "Berbagi"
+
+#: includes/class-flipset-admin.php:1948
+msgid "Auto-embed"
+msgstr "Semat otomatis"
+
+#: includes/class-flipset-admin.php:1964
+msgid "Live preview"
+msgstr "Pratinjau langsung"
+
+#: includes/class-flipset-admin.php:1978
+msgid "Preview size"
+msgstr "Ukuran pratinjau"
+
+#: includes/class-flipset-admin.php:1979
+#: includes/class-flipset-admin.php:1980
+#: includes/class-flipset-admin.php:2506
+msgid "Desktop View (100%)"
+msgstr "Tampilan Desktop (100%)"
+
+#: includes/class-flipset-admin.php:1982
+#: includes/class-flipset-admin.php:1983
+#: includes/class-flipset-admin.php:2509
+msgid "Tablet View (768px)"
+msgstr "Tampilan Tablet (768px)"
+
+#: includes/class-flipset-admin.php:1985
+#: includes/class-flipset-admin.php:1986
+#: includes/class-flipset-admin.php:2512
+msgid "Mobile View (375px)"
+msgstr "Tampilan Ponsel (375px)"
+
+#: includes/class-flipset-admin.php:1990
+msgid "Show preview"
+msgstr "Tampilkan pratinjau"
+
+#: includes/class-flipset-admin.php:1990
+msgid "Hide preview"
+msgstr "Sembunyikan pratinjau"
+
+#: includes/class-flipset-admin.php:1995
+msgid "Preview PDF"
+msgstr "PDF pratinjau"
+
+#: includes/class-flipset-admin.php:2007
+msgid "Unsaved changes are previewed here only."
+msgstr "Perubahan yang belum disimpan hanya dipratinjau di sini."
+
+#: includes/class-flipset-admin.php:2011
+msgid "Upload a PDF to preview"
+msgstr "Unggah PDF untuk pratinjau"
+
+#: includes/class-flipset-admin.php:2022
+msgid "You have unsaved changes"
+msgstr "Ada perubahan yang belum disimpan"
+
+#: includes/class-flipset-admin.php:2024
+msgid "Discard"
+msgstr "Buang"
+
+#: includes/class-flipset-admin.php:2129
+msgid "Pick a PDF, choose how it looks and watch the live preview, then save to get a short shortcode like [flipset id=\"1\"]. To show many PDFs at once, use Document Gallery."
+msgstr "Pilih PDF, tentukan tampilannya, lihat pratinjau langsung, lalu simpan untuk mendapat shortcode pendek seperti [flipset id=\"1\"]. Untuk menampilkan banyak PDF sekaligus, pakai Galeri Dokumen."
+
+#: includes/class-flipset-admin.php:2133
+msgid "1-Click Presets:"
+msgstr "Preset 1 klik:"
+
+#: includes/class-flipset-admin.php:2135
+msgid "3D realistic FlipBook with Web Audio page turn sound"
+msgstr "FlipBook 3D realistis dengan suara balik halaman"
+
+#: includes/class-flipset-admin.php:2136
+#: includes/class-flipset-viewer.php:1334
+msgid "3D FlipBook"
+msgstr "FlipBook 3D"
+
+#: includes/class-flipset-admin.php:2138
+msgid "Sepia theme, continuous scroll, search enabled"
+msgstr "Tema sepia, gulir berkelanjutan, pencarian aktif"
+
+#: includes/class-flipset-admin.php:2139
+msgid "E-Book Reader"
+msgstr "Pembaca E-Book"
+
+#: includes/class-flipset-admin.php:2141
+msgid "Clean white theme, presentation and download enabled"
+msgstr "Tema putih bersih, presentasi dan unduh aktif"
+
+#: includes/class-flipset-admin.php:2142
+msgid "Corporate Report"
+msgstr "Laporan Perusahaan"
+
+#: includes/class-flipset-admin.php:2144
+msgid "Dark theme, fullscreen and zoom enabled"
+msgstr "Tema gelap, layar penuh dan zoom aktif"
+
+#: includes/class-flipset-admin.php:2145
+msgid "Night Reader"
+msgstr "Pembaca Malam"
+
+#: includes/class-flipset-admin.php:2147
+msgid "Download and print hidden, pan and zoom allowed"
+msgstr "Unduh dan cetak disembunyikan, geser dan zoom diizinkan"
+
+#: includes/class-flipset-admin.php:2148
+msgid "View Only (Protected)"
+msgstr "Hanya Lihat (Terlindungi)"
+
+#: includes/class-flipset-admin.php:2150
+msgid "Lazy loaded, compact toolbar, faster initial load"
+msgstr "Muat tunda, bilah alat ringkas, pemuatan awal lebih cepat"
+
+#: includes/class-flipset-admin.php:2151
+msgid "Speed Optimized"
+msgstr "Dioptimalkan untuk Kecepatan"
+
+#: includes/class-flipset-admin.php:2161
+msgid "New embed"
+msgstr "Sematan baru"
+
+#: includes/class-flipset-admin.php:2165
+#: includes/class-flipset-admin.php:2580
+msgid "My Saved Embeds"
+msgstr "Sematan Tersimpan Saya"
+
+#. translators: 1: Embed name, 2: Embed ID
+#: includes/class-flipset-admin.php:2178
+#, php-format
+msgid "Editing Saved Embed: %1$s (ID: #%2$d)"
+msgstr "Menyunting Sematan Tersimpan: %1$s (ID: #%2$d)"
+
+#: includes/class-flipset-admin.php:2186
+msgid "+ Create New Embed"
+msgstr "+ Buat Sematan Baru"
+
+#: includes/class-flipset-admin.php:2202
+msgid "1. Document & Style"
+msgstr "1. Dokumen & Gaya"
+
+#: includes/class-flipset-admin.php:2206
+msgid "2. Size & Layout"
+msgstr "2. Ukuran & Tata Letak"
+
+#: includes/class-flipset-admin.php:2210
+msgid "3. Toolbar & Advanced"
+msgstr "3. Bilah Alat & Lanjutan"
+
+#: includes/class-flipset-admin.php:2219
+#: includes/class-flipset-admin.php:2597
+msgid "Choose the PDF"
+msgstr "Pilih PDF"
+
+#: includes/class-flipset-admin.php:2223
+msgid "Choose from Media Library"
+msgstr "Pilih dari Pustaka Media"
+
+#: includes/class-flipset-admin.php:2226
+msgid "Upload New PDF"
+msgstr "Unggah PDF Baru"
+
+#: includes/class-flipset-admin.php:2231
+msgid "Or paste a PDF web address:"
+msgstr "Atau tempelkan alamat web PDF:"
+
+#: includes/class-flipset-admin.php:2237
+msgid "Or select a recent PDF:"
+msgstr "Atau pilih PDF terbaru:"
+
+#: includes/class-flipset-admin.php:2252
+msgid "Colors and title"
+msgstr "Warna dan judul"
+
+#: includes/class-flipset-admin.php:2256
+msgid "Reader colors:"
+msgstr "Warna pembaca:"
+
+#: includes/class-flipset-admin.php:2297
+msgid "Title shown above the PDF (optional):"
+msgstr "Judul di atas PDF (opsional):"
+
+#: includes/class-flipset-admin.php:2298
+msgid "e.g. Official Edition"
+msgstr "mis. Edisi Resmi"
+
+#: includes/class-flipset-admin.php:2302
+msgid "Name for this embed (optional):"
+msgstr "Nama sematan ini (opsional):"
+
+#: includes/class-flipset-admin.php:2303
+msgid "e.g. Annual report 2026"
+msgstr "mis. Laporan tahunan 2026"
+
+#: includes/class-flipset-admin.php:2305
+msgid "Only you see this name. It fills in by itself when you pick a PDF, so you can find the embed later in My Saved Embeds."
+msgstr "Hanya Anda yang melihat nama ini. Terisi sendiri saat Anda memilih PDF, agar mudah ditemukan nanti di Sematan Tersimpan Saya."
+
+#: includes/class-flipset-admin.php:2309
+msgid "Tags (optional):"
+msgstr "Tag (opsional):"
+
+#: includes/class-flipset-admin.php:2310
+msgid "e.g. reports, 2026"
+msgstr "mis. laporan, 2026"
+
+#: includes/class-flipset-admin.php:2311
+msgid "Only you see tags. Separate them with commas, and use them to find embeds in My Saved Embeds."
+msgstr "Hanya Anda yang melihat tag. Pisahkan dengan koma, dan gunakan untuk mencari di Sematan Tersimpan Saya."
+
+#: includes/class-flipset-admin.php:2317
+msgid "Next: Size & Layout →"
+msgstr "Berikutnya: Ukuran & Tata Letak →"
+
+#: includes/class-flipset-admin.php:2331
+msgid "Width:"
+msgstr "Lebar:"
+
+#: includes/class-flipset-admin.php:2340
+msgid "Height:"
+msgstr "Tinggi:"
+
+#: includes/class-flipset-admin.php:2353
+msgid "First page and view"
+msgstr "Halaman pertama dan tampilan"
+
+#: includes/class-flipset-admin.php:2358
+msgid "Open on page:"
+msgstr "Buka di halaman:"
+
+#: includes/class-flipset-admin.php:2362
+#: assets/js/flipset-block.js:422
+msgid "How should it open?"
+msgstr "Bagaimana dibukanya?"
+
+#: includes/class-flipset-admin.php:2370
+#: assets/js/flipset-block.js:426
+msgid "Scroll down"
+msgstr "Gulir ke bawah"
+
+#: includes/class-flipset-admin.php:2386
+#: includes/class-flipset-admin.php:2487
+msgid "← Back"
+msgstr "← Kembali"
+
+#: includes/class-flipset-admin.php:2389
+msgid "Next: Toolbar & Advanced →"
+msgstr "Berikutnya: Bilah Alat & Lanjutan →"
+
+#: includes/class-flipset-admin.php:2398
+msgid "Buttons visitors see"
+msgstr "Tombol yang dilihat pengunjung"
+
+#: includes/class-flipset-admin.php:2399
+msgid "Uncheck any button you want to hide from the viewer toolbar:"
+msgstr "Hapus centang tombol yang ingin disembunyikan dari bilah alat penampil:"
+
+#: includes/class-flipset-admin.php:2405
+#: includes/class-flipset-viewer.php:668
+msgid "Download"
+msgstr "Unduh"
+
+#: includes/class-flipset-admin.php:2410
+msgid "Print"
+msgstr "Cetak"
+
+#: includes/class-flipset-admin.php:2411
+#: includes/class-flipset-admin.php:2421
+#: includes/class-flipset-admin.php:2426
+#: includes/class-flipset-admin.php:2431
+#: includes/class-flipset-admin.php:2441
+#: includes/class-flipset-admin.php:2451
+#: includes/class-flipset-admin.php:2456
+msgid "⋮ Menu"
+msgstr "Menu ⋮"
+
+#: includes/class-flipset-admin.php:2415
+msgid "Text Search (Ctrl+F)"
+msgstr "Pencarian Teks (Ctrl+F)"
+
+#: includes/class-flipset-admin.php:2420
+msgid "Theme Switcher"
+msgstr "Pengalih Tema"
+
+#: includes/class-flipset-admin.php:2425
+msgid "Share & Page Link"
+msgstr "Bagikan & Tautan Halaman"
+
+#: includes/class-flipset-admin.php:2430
+msgid "Keyboard shortcuts (?)"
+msgstr "Pintasan papan ketik (?)"
+
+#: includes/class-flipset-admin.php:2435
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: includes/class-flipset-admin.php:2440
+#: includes/class-flipset-viewer.php:733
+msgid "Presentation Mode"
+msgstr "Mode Presentasi"
+
+#: includes/class-flipset-admin.php:2445
+msgid "Zoom In / Out"
+msgstr "Perbesar / Perkecil"
+
+#: includes/class-flipset-admin.php:2450
+msgid "Rotate Document"
+msgstr "Putar Dokumen"
+
+#: includes/class-flipset-admin.php:2455
+msgid "Hand / Pan Tool"
+msgstr "Alat Tangan / Geser"
+
+#: includes/class-flipset-admin.php:2463
+msgid "Speed and extras"
+msgstr "Kecepatan dan tambahan"
+
+#: includes/class-flipset-admin.php:2469
+msgid "Load the PDF only when it is seen"
+msgstr "Muat PDF hanya saat terlihat"
+
+#: includes/class-flipset-admin.php:2469
+msgid "The page opens faster."
+msgstr "Halaman terbuka lebih cepat."
+
+#: includes/class-flipset-admin.php:2473
+msgid "Link to the page being read"
+msgstr "Tautan ke halaman yang sedang dibaca"
+
+#: includes/class-flipset-admin.php:2473
+msgid "The web address changes as pages turn, so a visitor can bookmark or share one page."
+msgstr "Alamat web berubah saat halaman dibalik, sehingga pengunjung bisa menandai atau membagikan satu halaman."
+
+#: includes/class-flipset-admin.php:2477
+#: assets/js/flipset-block.js:454
+msgid "Remember where the visitor stopped"
+msgstr "Ingat di mana pengunjung berhenti"
+
+#: includes/class-flipset-admin.php:2477
+msgid "The PDF opens on the page they were last reading."
+msgstr "PDF terbuka di halaman yang terakhir mereka baca."
+
+#: includes/class-flipset-admin.php:2481
+msgid "Shows the cover with an Open button. The PDF loads only on click. This preview always shows the PDF."
+msgstr "Menampilkan sampul dengan tombol Buka. PDF baru dimuat saat diklik. Pratinjau ini selalu menampilkan PDF."
+
+#: includes/class-flipset-admin.php:2503
+msgid "Real-Time Live Preview"
+msgstr "Pratinjau Langsung Waktu Nyata"
+
+#: includes/class-flipset-admin.php:2539
+msgid "For theme developers"
+msgstr "Untuk pengembang tema"
+
+#: includes/class-flipset-admin.php:2540
+msgid "For the block editor"
+msgstr "Untuk editor blok"
+
+#: includes/class-flipset-admin.php:2550
+msgid "Save this embed"
+msgstr "Simpan sematan ini"
+
+#: includes/class-flipset-admin.php:2552
+msgid "Copy code to clipboard"
+msgstr "Salin kode ke papan klip"
+
+#: includes/class-flipset-admin.php:2556
+msgid "Show it on a new page"
+msgstr "Tampilkan di halaman baru"
+
+#: includes/class-flipset-admin.php:2560
+msgid "Easiest: click \"Show it on a new page\" to see it live. To use it on your own page, click Copy and paste it into the page editor."
+msgstr "Paling mudah: klik \"Tampilkan di halaman baru\" untuk melihatnya langsung. Untuk halaman Anda sendiri, klik Salin lalu tempel di editor halaman."
+
+#: includes/class-flipset-admin.php:2565
+msgid "Show the long version of the shortcode (for developers)"
+msgstr "Tampilkan versi panjang shortcode (untuk pengembang)"
+
+#: includes/class-flipset-admin.php:2583
+msgid "Search embeds…"
+msgstr "Cari sematan…"
+
+#: includes/class-flipset-admin.php:2585
+msgid "Create New Embed"
+msgstr "Buat Sematan Baru"
+
+#: includes/class-flipset-admin.php:2595
+msgid "ID"
+msgstr "ID"
+
+#: includes/class-flipset-admin.php:2596
+msgid "Embed Name / Title"
+msgstr "Nama / Judul Sematan"
+
+#: includes/class-flipset-admin.php:2598
+msgid "Layout & Theme"
+msgstr "Tata Letak & Tema"
+
+#: includes/class-flipset-admin.php:2601
+msgid "Actions"
+msgstr "Tindakan"
+
+#. translators: %s: number of places that show this embed.
+#: includes/class-flipset-admin.php:2635
+#, php-format
+msgid "Used in %s place"
+msgid_plural "Used in %s places"
+msgstr[0] "Dipakai di %s tempat"
+msgstr[1] "Dipakai di %s tempat"
+
+#: includes/class-flipset-admin.php:2654
+msgid "Widgets"
+msgstr "Widget"
+
+#: includes/class-flipset-admin.php:2659
+msgid "Looked in posts, pages, templates, widgets, Elementor and Beaver Builder. Theme PHP files are not checked."
+msgstr "Dicari di pos, halaman, templat, widget, Elementor, dan Beaver Builder. Berkas PHP tema tidak diperiksa."
+
+#: includes/class-flipset-admin.php:2659
+msgid "No use found"
+msgstr "Tidak ditemukan pemakaian"
+
+#: includes/class-flipset-admin.php:2673
+msgid "Click to copy shortcode"
+msgstr "Klik untuk menyalin shortcode"
+
+#: includes/class-flipset-admin.php:2683
+msgid "Duplicate this embed"
+msgstr "Duplikasi sematan ini"
+
+#: includes/class-flipset-admin.php:2684
+msgid "Duplicate"
+msgstr "Duplikasi"
+
+#: includes/class-flipset-admin.php:2686
+msgid "Delete this embed"
+msgstr "Hapus sematan ini"
+
+#: includes/class-flipset-admin.php:2687
+msgid "Delete"
+msgstr "Hapus"
+
+#: includes/class-flipset-admin.php:2698
+msgid "Pick a PDF on the Embed a PDF screen and click \"Save this embed\". You get a short shortcode like [flipset id=\"1\"]."
+msgstr "Pilih PDF di layar Sematkan PDF lalu klik \"Simpan sematan ini\". Anda mendapat shortcode pendek seperti [flipset id=\"1\"]."
+
+#: includes/class-flipset-admin.php:2750
+msgid "Show many PDFs on one page, as a grid visitors can search and open."
+msgstr "Tampilkan banyak PDF di satu halaman, sebagai grid yang bisa dicari dan dibuka pengunjung."
+
+#: includes/class-flipset-admin.php:2758
+msgid "Upload a PDF first"
+msgstr "Unggah PDF dulu"
+
+#: includes/class-flipset-admin.php:2759
+msgid "A gallery lists the PDFs in your Media Library. Add at least one to build a gallery."
+msgstr "Galeri mendaftar PDF di Pustaka Media Anda. Tambahkan minimal satu untuk membuat galeri."
+
+#: includes/class-flipset-admin.php:2770
+#: includes/class-flipset-admin.php:2775
+msgid "Which PDFs?"
+msgstr "PDF yang mana?"
+
+#: includes/class-flipset-admin.php:2779
+msgid "All my PDFs"
+msgstr "Semua PDF saya"
+
+#. translators: %s: number of PDFs in the Media Library.
+#: includes/class-flipset-admin.php:2784
+#, php-format
+msgid "%s PDF now. New uploads show up by themselves. PDFs hidden in My PDFs stay out."
+msgid_plural "%s PDFs now. New uploads show up by themselves. PDFs hidden in My PDFs stay out."
+msgstr[0] "%s PDF saat ini. Unggahan baru muncul sendiri. PDF yang disembunyikan di PDF Saya tetap tidak tampil."
+msgstr[1] "%s PDF saat ini. Unggahan baru muncul sendiri. PDF yang disembunyikan di PDF Saya tetap tidak tampil."
+
+#: includes/class-flipset-admin.php:2794
+msgid "Only the PDFs I pick"
+msgstr "Hanya PDF yang saya pilih"
+
+#: includes/class-flipset-admin.php:2795
+msgid "Tick the ones to show. Nothing else will be listed."
+msgstr "Centang yang ingin ditampilkan. Tidak ada lainnya yang akan didaftar."
+
+#: includes/class-flipset-admin.php:2802
+msgid "Find a PDF"
+msgstr "Cari PDF"
+
+#: includes/class-flipset-admin.php:2803
+msgid "Find a PDF…"
+msgstr "Cari PDF…"
+
+#: includes/class-flipset-admin.php:2804
+msgid "Tick all"
+msgstr "Centang semua"
+
+#: includes/class-flipset-admin.php:2805
+msgid "Untick all"
+msgstr "Hapus semua centang"
+
+#: includes/class-flipset-admin.php:2839
+msgid "Hidden from galleries that list every PDF. It shows here because you picked it."
+msgstr "Disembunyikan dari galeri yang mendaftar semua PDF. Tampil di sini karena Anda memilihnya."
+
+#: includes/class-flipset-admin.php:2839
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+#. translators: %d: number of PDFs listed.
+#: includes/class-flipset-admin.php:2851
+#, php-format
+msgid "Showing the newest %d PDFs."
+msgstr "Menampilkan %d PDF terbaru."
+
+#: includes/class-flipset-admin.php:2865
+msgid "How should it look?"
+msgstr "Bagaimana tampilannya?"
+
+#: includes/class-flipset-admin.php:2872
+msgid "Grid of covers"
+msgstr "Grid sampul"
+
+#: includes/class-flipset-admin.php:2873
+#: assets/js/flipset-library-block.js:352
+msgid "List"
+msgstr "Daftar"
+
+#: includes/class-flipset-admin.php:2877
+#: assets/js/flipset-library-block.js:359
+msgid "Card style"
+msgstr "Gaya kartu"
+
+#: includes/class-flipset-admin.php:2879
+#: assets/js/flipset-library-block.js:362
+msgid "Boxed"
+msgstr "Berbingkai"
+
+#: includes/class-flipset-admin.php:2880
+#: assets/js/flipset-library-block.js:363
+msgid "Cover only, text below"
+msgstr "Sampul saja, teks di bawah"
+
+#: includes/class-flipset-admin.php:2881
+#: assets/js/flipset-library-block.js:364
+msgid "Text over the cover"
+msgstr "Teks di atas sampul"
+
+#: includes/class-flipset-admin.php:2885
+msgid "Description"
+msgstr "Deskripsi"
+
+#: includes/class-flipset-admin.php:2886
+#: assets/js/flipset-library-block.js:371
+msgid "Show each PDF's description"
+msgstr "Tampilkan deskripsi tiap PDF"
+
+#: includes/class-flipset-admin.php:2898
+msgid "Show a search box"
+msgstr "Tampilkan kotak pencarian"
+
+#: includes/class-flipset-admin.php:2899
+#: assets/js/flipset-library-block.js:333
+msgid "Show matching text in results"
+msgstr "Tampilkan teks yang cocok di hasil"
+
+#: includes/class-flipset-admin.php:2902
+msgid "When a PDF opens"
+msgstr "Saat PDF dibuka"
+
+#: includes/class-flipset-admin.php:2933
+#: includes/class-flipset-admin.php:3119
+msgid "Category"
+msgstr "Kategori"
+
+#: includes/class-flipset-admin.php:2935
+#: assets/js/flipset-library-block.js:124
+msgid "All categories"
+msgstr "Semua kategori"
+
+#: includes/class-flipset-admin.php:2942
+msgid "Filter"
+msgstr "Saring"
+
+#: includes/class-flipset-admin.php:2944
+msgid "Show category buttons to visitors"
+msgstr "Tampilkan tombol kategori kepada pengunjung"
+
+#: includes/class-flipset-admin.php:2950
+msgid "More options"
+msgstr "Opsi lainnya"
+
+#: includes/class-flipset-admin.php:2952
+msgid "PDFs per page"
+msgstr "PDF per halaman"
+
+#: includes/class-flipset-admin.php:2956
+msgid "More PDFs"
+msgstr "PDF lainnya"
+
+#: includes/class-flipset-admin.php:2958
+#: assets/js/flipset-library-block.js:317
+msgid "Page numbers"
+msgstr "Nomor halaman"
+
+#: includes/class-flipset-admin.php:2959
+#: assets/js/flipset-library-block.js:318
+msgid "\"Load more\" button"
+msgstr "Tombol \"Muat lagi\""
+
+#: includes/class-flipset-admin.php:2963
+msgid "Sort by"
+msgstr "Urutkan menurut"
+
+#: includes/class-flipset-admin.php:2965
+msgid "Date added"
+msgstr "Tanggal ditambahkan"
+
+#: includes/class-flipset-admin.php:2967
+msgid "Last changed"
+msgstr "Terakhir diubah"
+
+#: includes/class-flipset-admin.php:2973
+msgid "Newest or Z–A first"
+msgstr "Terbaru atau Z–A dulu"
+
+#: includes/class-flipset-admin.php:2974
+msgid "Oldest or A–Z first"
+msgstr "Terlama atau A–Z dulu"
+
+#: includes/class-flipset-admin.php:2988
+msgid "Visitors can"
+msgstr "Pengunjung bisa"
+
+#: includes/class-flipset-admin.php:2990
+msgid "Change the sort order"
+msgstr "Mengubah urutan"
+
+#: includes/class-flipset-admin.php:2991
+msgid "Switch between grid and list"
+msgstr "Beralih antara grid dan daftar"
+
+#: includes/class-flipset-admin.php:3003
+msgid "Preview and use it"
+msgstr "Pratinjau dan gunakan"
+
+#: includes/class-flipset-admin.php:3004
+msgid "Opening a document works here. Search, sorting and page links work on the page itself."
+msgstr "Membuka dokumen berfungsi di sini. Pencarian, pengurutan, dan tautan halaman berfungsi di halaman aslinya."
+
+#: includes/class-flipset-admin.php:3012
+msgid "Create a page with this gallery"
+msgstr "Buat halaman berisi galeri ini"
+
+#: includes/class-flipset-admin.php:3016
+msgid "Shortcode, to paste into any page"
+msgstr "Shortcode, untuk ditempel di halaman mana pun"
+
+#: includes/class-flipset-admin.php:3041
+msgid "That is not a gallery shortcode."
+msgstr "Itu bukan shortcode galeri."
+
+#: includes/class-flipset-admin.php:3048
+msgid "Document gallery"
+msgstr "Galeri dokumen"
+
+#: includes/class-flipset-admin.php:3109
+msgid "Bulk action"
+msgstr "Tindakan massal"
+
+#: includes/class-flipset-admin.php:3111
+msgid "Bulk actions"
+msgstr "Tindakan massal"
+
+#: includes/class-flipset-admin.php:3112
+msgid "Add to category"
+msgstr "Tambahkan ke kategori"
+
+#: includes/class-flipset-admin.php:3113
+msgid "Remove from category"
+msgstr "Hapus dari kategori"
+
+#: includes/class-flipset-admin.php:3114
+msgid "Add tags"
+msgstr "Tambahkan tag"
+
+#: includes/class-flipset-admin.php:3115
+msgid "Remove tags"
+msgstr "Hapus tag"
+
+#: includes/class-flipset-admin.php:3116
+msgid "Hide from galleries"
+msgstr "Sembunyikan dari galeri"
+
+#: includes/class-flipset-admin.php:3117
+msgid "Show in galleries"
+msgstr "Tampilkan di galeri"
+
+#: includes/class-flipset-admin.php:3120
+msgid "Choose a category"
+msgstr "Pilih kategori"
+
+#: includes/class-flipset-admin.php:3125
+msgid "New category…"
+msgstr "Kategori baru…"
+
+#: includes/class-flipset-admin.php:3128
+msgid "New category name"
+msgstr "Nama kategori baru"
+
+#: includes/class-flipset-admin.php:3128
+msgid "Tags, separated by commas"
+msgstr "Tag, dipisahkan koma"
+
+#: includes/class-flipset-admin.php:3129
+msgid "Apply"
+msgstr "Terapkan"
+
+#: includes/class-flipset-admin.php:3267
+msgid "Every PDF in your Media Library, ready to embed. No duplicate storage."
+msgstr "Setiap PDF di Pustaka Media Anda, siap disematkan. Tanpa penyimpanan ganda."
+
+#: includes/class-flipset-admin.php:3268
+msgid "Shortcodes, blocks, deep links and page builders, all in one reference."
+msgstr "Shortcode, blok, tautan dalam, dan pembangun halaman, semua dalam satu referensi."
+
+#: includes/class-flipset-admin.php:3269
+msgid "Everything Flipset can do. Fast, local and accessible."
+msgstr "Semua yang bisa dilakukan Flipset. Cepat, lokal, dan aksesibel."
+
+#: includes/class-flipset-admin.php:3299
+msgid "My PDFs sections"
+msgstr "Bagian PDF Saya"
+
+#: includes/class-flipset-admin.php:3302
+msgid "PDF list"
+msgstr "Daftar PDF"
+
+#: includes/class-flipset-admin.php:3307
+msgid "User Guide"
+msgstr "Panduan Pengguna"
+
+#: includes/class-flipset-admin.php:3311
+msgid "All Features"
+msgstr "Semua Fitur"
+
+#: includes/class-flipset-admin.php:3325
+msgid "4 ways to embed your documents"
+msgstr "4 cara menyematkan dokumen Anda"
+
+#: includes/class-flipset-admin.php:3338
+msgid "Open Embed a PDF to choose the look (3D flip book, colors, buttons), then copy the short code it gives you."
+msgstr "Buka Sematkan PDF untuk memilih tampilan (buku balik 3D, warna, tombol), lalu salin kode pendeknya."
+
+#: includes/class-flipset-admin.php:3344
+msgid "Copy and paste"
+msgstr "Salin dan tempel"
+
+#: includes/class-flipset-admin.php:3345
+msgid "Click the copy button on any PDF below, then paste it into a page, a post or a widget."
+msgstr "Klik tombol salin pada PDF di bawah, lalu tempel di halaman, pos, atau widget."
+
+#: includes/class-flipset-admin.php:3351
+msgid "See it live"
+msgstr "Lihat langsung"
+
+#: includes/class-flipset-admin.php:3352
+msgid "Under any PDF below, click \"Show on a page\" to see it live in a new tab."
+msgstr "Di bawah PDF mana pun, klik \"Tampilkan di halaman\" untuk melihatnya di tab baru."
+
+#: includes/class-flipset-admin.php:3358
+msgid "Block or pasted link"
+msgstr "Blok atau tautan yang ditempel"
+
+#: includes/class-flipset-admin.php:3359
+msgid "In the page editor, add the \"Flipset Viewer\" block, or paste a link to a PDF on a line of its own."
+msgstr "Di editor halaman, tambahkan blok \"Flipset Viewer\", atau tempel tautan PDF pada baris tersendiri."
+
+#: includes/class-flipset-admin.php:3367
+msgid "When you open this screen, Flipset makes a cover picture for each PDF, makes its text searchable on your site, and checks it for screen readers. This can take a moment."
+msgstr "Saat layar ini dibuka, Flipset membuat gambar sampul tiap PDF, membuat teksnya bisa dicari di situs, dan memeriksanya untuk pembaca layar. Ini bisa sebentar."
+
+#: includes/class-flipset-admin.php:3369
+msgid "Open the User Guide"
+msgstr "Buka Panduan Pengguna"
+
+#: includes/class-flipset-admin.php:3374
+msgid "Getting your PDFs ready: covers, search and screen-reader checks. Please keep this page open."
+msgstr "Menyiapkan PDF Anda: sampul, pencarian, dan pemeriksaan pembaca layar. Biarkan halaman ini terbuka."
+
+#. translators: %s: number of untagged PDFs on this page.
+#: includes/class-flipset-admin.php:3383
+#, php-format
+msgid "%s PDF on this page is not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat."
+msgid_plural "%s PDFs on this page are not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat."
+msgstr[0] "%s PDF di halaman ini tidak bertag. Pembaca layar mungkin tidak mengikuti urutan baca yang dimaksud. Ekspor PDF bertag dari Word, InDesign, atau Acrobat."
+msgstr[1] "%s PDF di halaman ini tidak bertag. Pembaca layar mungkin tidak mengikuti urutan baca yang dimaksud. Ekspor PDF bertag dari Word, InDesign, atau Acrobat."
+
+#: includes/class-flipset-admin.php:3397
+msgid "Documents"
+msgstr "Dokumen"
+
+#: includes/class-flipset-admin.php:3404
+#: includes/class-flipset-library.php:936
+msgid "Search documents"
+msgstr "Cari dokumen"
+
+#: includes/class-flipset-admin.php:3406
+#: includes/class-flipset-library.php:942
+msgid "Search documents…"
+msgstr "Cari dokumen…"
+
+#: includes/class-flipset-admin.php:3410
+msgid "Filter by status"
+msgstr "Saring menurut status"
+
+#: includes/class-flipset-admin.php:3413
+#: includes/class-flipset-library.php:289
+msgid "All"
+msgstr "Semua"
+
+#: includes/class-flipset-admin.php:3414
+msgid "Ready"
+msgstr "Siap"
+
+#: includes/class-flipset-admin.php:3415
+msgid "Getting ready"
+msgstr "Sedang disiapkan"
+
+#. translators: %s: number of PDFs
+#: includes/class-flipset-admin.php:3444
+#, php-format
+msgid "%s document"
+msgid_plural "%s documents"
+msgstr[0] "%s dokumen"
+msgstr[1] "%s dokumen"
+
+#: includes/class-flipset-admin.php:3456
+msgid "Make a gallery from these"
+msgstr "Buat galeri dari ini"
+
+#: includes/class-flipset-admin.php:3462
+msgid "Select all PDFs on this page"
+msgstr "Pilih semua PDF di halaman ini"
+
+#: includes/class-flipset-admin.php:3463
+msgid "Preview"
+msgstr "Pratinjau"
+
+#: includes/class-flipset-admin.php:3466
+msgid "Accessibility"
+msgstr "Aksesibilitas"
+
+#. translators: %s: PDF title.
+#: includes/class-flipset-admin.php:3503
+#, php-format
+msgid "Select %s"
+msgstr "Pilih %s"
+
+#. translators: %s: Media Library ID of the PDF, as used in ids="12,34".
+#: includes/class-flipset-admin.php:3534
+#, php-format
+msgid "ID %s"
+msgstr "ID %s"
+
+#: includes/class-flipset-admin.php:3535
+msgid "Media Library ID. Use it in ids=\"…\" or exclude=\"…\" of [flipset_library]."
+msgstr "ID Pustaka Media. Gunakan di ids=\"…\" atau exclude=\"…\" pada [flipset_library]."
+
+#: includes/class-flipset-admin.php:3545
+msgid "Left out of galleries that show every PDF. You can still embed it on its own, or pick it by name in the Document Gallery."
+msgstr "Tidak disertakan di galeri yang menampilkan semua PDF. Tetap bisa disematkan sendiri, atau dipilih menurut nama di Galeri Dokumen."
+
+#: includes/class-flipset-admin.php:3545
+msgid "Hidden from galleries"
+msgstr "Tersembunyi dari galeri"
+
+#: includes/class-flipset-admin.php:3550
+#: assets/js/flipset-library-block.js:137
+msgid "Categories"
+msgstr "Kategori"
+
+#: includes/class-flipset-admin.php:3551
+msgid "Change cover"
+msgstr "Ganti sampul"
+
+#: includes/class-flipset-admin.php:3552
+msgid "Reset cover"
+msgstr "Kembalikan sampul"
+
+#: includes/class-flipset-admin.php:3555
+msgid "Open file"
+msgstr "Buka berkas"
+
+#: includes/class-flipset-admin.php:3564
+msgid "PDF text indexing is turned off in Settings."
+msgstr "Pengindeksan teks PDF dinonaktifkan di Pengaturan."
+
+#: includes/class-flipset-admin.php:3566
+msgid "Getting this PDF ready for search. Please keep this page open."
+msgstr "Menyiapkan PDF ini untuk pencarian. Biarkan halaman ini terbuka."
+
+#: includes/class-flipset-admin.php:3566
+#: includes/class-flipset-admin.php:3580
+msgid "Checking…"
+msgstr "Memeriksa…"
+
+#: includes/class-flipset-admin.php:3578
+msgid "Accessibility checks are turned off in Settings."
+msgstr "Pemeriksaan aksesibilitas dinonaktifkan di Pengaturan."
+
+#: includes/class-flipset-admin.php:3580
+msgid "Checking this PDF for screen readers. Please keep this page open."
+msgstr "Memeriksa PDF ini untuk pembaca layar. Biarkan halaman ini terbuka."
+
+#. translators: %s: the search term.
+#: includes/class-flipset-admin.php:3623
+#, php-format
+msgid "No documents match \"%s\""
+msgstr "Tidak ada dokumen yang cocok dengan \"%s\""
+
+#: includes/class-flipset-admin.php:3626
+msgid "Clear search"
+msgstr "Bersihkan pencarian"
+
+#: includes/class-flipset-admin.php:3628
+msgid "No documents in this status."
+msgstr "Tidak ada dokumen dengan status ini."
+
+#: includes/class-flipset-admin.php:3629
+msgid "Show all documents"
+msgstr "Tampilkan semua dokumen"
+
+#: includes/class-flipset-admin.php:3631
+msgid "No PDFs yet"
+msgstr "Belum ada PDF"
+
+#: includes/class-flipset-admin.php:3656
+msgid "Flipset User Guide & Complete Reference"
+msgstr "Panduan Pengguna & Referensi Lengkap Flipset"
+
+#: includes/class-flipset-admin.php:3657
+msgid "Learn how to easily embed PDFs, customize 3D FlipBook view modes, use shortcodes, integrate with page builders, and optimize for SEO and speed."
+msgstr "Pelajari cara menyematkan PDF, menyesuaikan mode FlipBook 3D, memakai shortcode, memadukan dengan pembangun halaman, serta mengoptimalkan SEO dan kecepatan."
+
+#: includes/class-flipset-admin.php:3662
+msgid "Guide sections"
+msgstr "Bagian panduan"
+
+#: includes/class-flipset-admin.php:3663
+msgid "Quick Start"
+msgstr "Mulai Cepat"
+
+#: includes/class-flipset-admin.php:3664
+msgid "[flipset] API"
+msgstr "API [flipset]"
+
+#: includes/class-flipset-admin.php:3665
+msgid "[flipset_library]"
+msgstr ""
+
+#: includes/class-flipset-admin.php:3666
+msgid "Deep Linking"
+msgstr "Tautan Dalam"
+
+#: includes/class-flipset-admin.php:3667
+msgid "Page Builders"
+msgstr "Pembangun Halaman"
+
+#: includes/class-flipset-admin.php:3668
+msgid "FAQs & Tips"
+msgstr "Tanya Jawab & Tips"
+
+#: includes/class-flipset-admin.php:3678
+msgid "1. Quick Start: 3 Easy Ways to Embed"
+msgstr "1. Mulai Cepat: 3 Cara Mudah Menyematkan"
+
+#: includes/class-flipset-admin.php:3679
+msgid "Choose whichever workflow fits your editing style."
+msgstr "Pilih alur yang sesuai gaya menyunting Anda."
+
+#: includes/class-flipset-admin.php:3686
+msgid "Shortcode (Anywhere)"
+msgstr "Shortcode (Di Mana Saja)"
+
+#: includes/class-flipset-admin.php:3687
+msgid "Copy [flipset file=\"...\"] from My PDFs and paste it into any post, page, widget, or template."
+msgstr "Salin [flipset file=\"...\"] dari PDF Saya dan tempel di pos, halaman, widget, atau templat."
+
+#: includes/class-flipset-admin.php:3699
+msgid "Gutenberg Native Block"
+msgstr "Blok Asli Gutenberg"
+
+#: includes/class-flipset-admin.php:3700
+msgid "In the Block Editor, insert the \"Flipset Viewer\" block. Pick any PDF from your Media Library with instant live rendering."
+msgstr "Di Editor Blok, sisipkan blok \"Flipset Viewer\". Pilih PDF dari Pustaka Media dan lihat hasilnya seketika."
+
+#: includes/class-flipset-admin.php:3703
+msgid "Visual Editor Block"
+msgstr "Blok Editor Visual"
+
+#: includes/class-flipset-admin.php:3710
+msgid "Auto oEmbed (Paste URL)"
+msgstr "oEmbed Otomatis (Tempel URL)"
+
+#: includes/class-flipset-admin.php:3711
+msgid "Simply paste a direct .pdf link on a new line in your editor. WordPress automatically transforms it into an interactive reader."
+msgstr "Cukup tempel tautan .pdf langsung pada baris baru. WordPress mengubahnya menjadi pembaca interaktif."
+
+#: includes/class-flipset-admin.php:3714
+msgid "Zero Shortcode Required"
+msgstr "Tanpa Shortcode"
+
+#: includes/class-flipset-admin.php:3728
+msgid "2. [flipset] Shortcode Parameters & Attributes"
+msgstr "2. Parameter & Atribut Shortcode [flipset]"
+
+#: includes/class-flipset-admin.php:3729
+msgid "Customize every aspect of your PDF viewer with these parameters:"
+msgstr "Sesuaikan setiap aspek penampil PDF dengan parameter ini:"
+
+#: includes/class-flipset-admin.php:3737
+#: includes/class-flipset-admin.php:4076
+msgid "Attribute"
+msgstr "Atribut"
+
+#: includes/class-flipset-admin.php:3738
+msgid "Type & Default"
+msgstr "Tipe & Bawaan"
+
+#: includes/class-flipset-admin.php:3739
+msgid "Description & Options"
+msgstr "Deskripsi & Opsi"
+
+#: includes/class-flipset-admin.php:3740
+msgid "Example"
+msgstr "Contoh"
+
+#: includes/class-flipset-admin.php:3748
+msgid "Recommended"
+msgstr "Disarankan"
+
+#: includes/class-flipset-admin.php:3753
+msgid "Saved Embed ID"
+msgstr "ID Sematan Tersimpan"
+
+#: includes/class-flipset-admin.php:3756
+msgid "Clean Saved Embed Shortcode:"
+msgstr "Shortcode Sematan Tersimpan yang Ringkas:"
+
+#: includes/class-flipset-admin.php:3756
+msgid "Encapsulates all PDF settings, dimensions, themes, 3D flipbook mode, and toolbar options made on the Embed a PDF screen into a clean, short code."
+msgstr "Merangkum semua pengaturan PDF, dimensi, tema, mode flipbook 3D, dan opsi bilah alat dari layar Sematkan PDF dalam kode pendek."
+
+#: includes/class-flipset-admin.php:3769
+msgid "Required unless id is set"
+msgstr "Wajib kecuali id diisi"
+
+#: includes/class-flipset-admin.php:3776
+msgid "Direct http or https URL to your PDF (local Media Library or CORS-enabled remote host). Other address types such as javascript: or data: are refused."
+msgstr "URL http atau https langsung ke PDF Anda (Pustaka Media lokal atau host jarak jauh yang mengizinkan CORS). Jenis alamat lain seperti javascript: atau data: ditolak."
+
+#: includes/class-flipset-admin.php:3789
+#: includes/class-flipset-admin.php:3816
+#: includes/class-flipset-admin.php:3837
+#: includes/class-flipset-admin.php:3858
+#: includes/class-flipset-admin.php:3879
+#: includes/class-flipset-admin.php:3900
+#: includes/class-flipset-admin.php:3921
+#: includes/class-flipset-admin.php:3942
+#: includes/class-flipset-admin.php:3962
+#: includes/class-flipset-admin.php:3985
+msgid "Optional"
+msgstr "Opsional"
+
+#: includes/class-flipset-admin.php:3797
+msgid "Reading Layout Mode:"
+msgstr "Mode Tata Baca:"
+
+#: includes/class-flipset-admin.php:3799
+msgid "3D realistic FlipBook with Web Audio page turn sound."
+msgstr "FlipBook 3D realistis dengan suara balik halaman."
+
+#: includes/class-flipset-admin.php:3800
+msgid "Continuous vertical scrolling feed."
+msgstr "Gulir vertikal berkelanjutan."
+
+#: includes/class-flipset-admin.php:3801
+msgid "Two-page magazine book spread."
+msgstr "Bentangan dua halaman ala majalah."
+
+#: includes/class-flipset-admin.php:3802
+msgid "Standard single page reader."
+msgstr "Pembaca satu halaman standar."
+
+#: includes/class-flipset-admin.php:3824
+msgid "Viewer container width. Supports percentage (%), pixels (px), or viewport width (vw)."
+msgstr "Lebar wadah penampil: persentase (%), piksel (px), atau lebar viewport (vw)."
+
+#: includes/class-flipset-admin.php:3845
+msgid "Viewer container height. Supports pixels (px), viewport height (vh), or em/rem."
+msgstr "Tinggi wadah penampil: piksel (px), tinggi viewport (vh), atau em/rem."
+
+#: includes/class-flipset-admin.php:3866
+msgid "Initial starting page number when the document opens."
+msgstr "Nomor halaman awal saat dokumen dibuka."
+
+#: includes/class-flipset-admin.php:3887
+msgid "Show or hide the direct PDF download button in the toolbar."
+msgstr "Tampilkan atau sembunyikan tombol unduh PDF di bilah alat."
+
+#: includes/class-flipset-admin.php:3908
+msgid "Show or hide the print button in the toolbar."
+msgstr "Tampilkan atau sembunyikan tombol cetak di bilah alat."
+
+#: includes/class-flipset-admin.php:3929
+msgid "Enable or disable the in-document text search (Find) toolbar tool."
+msgstr "Aktifkan atau nonaktifkan alat pencarian teks di dalam dokumen."
+
+#: includes/class-flipset-admin.php:3949
+msgid "Optional caption heading displayed directly above the viewer frame."
+msgstr "Judul keterangan opsional yang tampil tepat di atas penampil."
+
+#: includes/class-flipset-admin.php:3969
+msgid "Hide specific toolbar buttons (comma-separated):"
+msgstr "Sembunyikan tombol bilah alat tertentu (dipisahkan koma):"
+
+#: includes/class-flipset-admin.php:3992
+msgid "Show the cover and an Open button instead of the viewer. The viewer scripts and the PDF load only when a visitor clicks. Leave it out to use the Settings default."
+msgstr "Tampilkan sampul dan tombol Buka alih-alih penampil. Skrip dan PDF baru dimuat saat diklik. Jangan diisi untuk memakai bawaan Pengaturan."
+
+#: includes/class-flipset-admin.php:4010
+msgid "Ready-to-Use Copy Presets"
+msgstr "Preset Siap Salin"
+
+#: includes/class-flipset-admin.php:4011
+msgid "Click the copy button on any preset to copy the full shortcode:"
+msgstr "Klik tombol salin pada preset untuk menyalin shortcode lengkap:"
+
+#: includes/class-flipset-admin.php:4017
+msgid "3D FlipBook Mode"
+msgstr "Mode FlipBook 3D"
+
+#: includes/class-flipset-admin.php:4018
+msgid "Realistic Sound & Perspective"
+msgstr "Suara & Perspektif Realistis"
+
+#: includes/class-flipset-admin.php:4031
+msgid "Vertical Continuous Scroll"
+msgstr "Gulir Vertikal Berkelanjutan"
+
+#: includes/class-flipset-admin.php:4032
+msgid "Ideal for Long Reports & Ebooks"
+msgstr "Ideal untuk Laporan Panjang & Ebook"
+
+#: includes/class-flipset-admin.php:4045
+msgid "Read-Only Presentation"
+msgstr "Presentasi Hanya Baca"
+
+#: includes/class-flipset-admin.php:4046
+msgid "No Direct Download or Printing"
+msgstr "Tanpa Unduh atau Cetak Langsung"
+
+#: includes/class-flipset-admin.php:4067
+msgid "3. [flipset_library] Document Gallery Shortcode"
+msgstr "3. Shortcode Galeri Dokumen [flipset_library]"
+
+#: includes/class-flipset-admin.php:4068
+msgid "Display all your Media Library PDFs in a responsive, searchable grid gallery with lightbox reading modal:"
+msgstr "Tampilkan semua PDF Pustaka Media dalam galeri grid responsif yang bisa dicari, dengan modal baca:"
+
+#: includes/class-flipset-admin.php:4077
+msgid "Values / Default"
+msgstr "Nilai / Bawaan"
+
+#: includes/class-flipset-admin.php:4078
+msgid "Description & Behavior"
+msgstr "Deskripsi & Perilaku"
+
+#: includes/class-flipset-admin.php:4088
+msgid "Number of document grid columns on desktop viewports (automatically reflows on mobile)."
+msgstr "Jumlah kolom di layar desktop (otomatis menyesuaikan di ponsel)."
+
+#: includes/class-flipset-admin.php:4096
+msgid "How many PDF cards to display per page before showing pagination controls."
+msgstr "Berapa kartu PDF per halaman sebelum muncul paginasi."
+
+#: includes/class-flipset-admin.php:4104
+msgid "Sorting order for the gallery catalog items."
+msgstr "Urutan item galeri."
+
+#: includes/class-flipset-admin.php:4112
+msgid "Show real-time instant search input box above the document gallery."
+msgstr "Tampilkan kotak pencarian instan di atas galeri."
+
+#: includes/class-flipset-admin.php:4120
+msgid "Direction of the sort set by orderby: newest first (DESC) or oldest first (ASC)."
+msgstr "Arah urutan dari orderby: terbaru dulu (DESC) atau terlama dulu (ASC)."
+
+#: includes/class-flipset-admin.php:4128
+msgid "Show a sort menu (Newest, Oldest, Title A to Z, Title Z to A) that re-sorts the gallery in place and keeps the current search."
+msgstr "Tampilkan menu urutkan (Terbaru, Terlama, Judul A–Z, Z–A) yang mengurutkan ulang galeri di tempat dan mempertahankan pencarian."
+
+#: includes/class-flipset-admin.php:4136
+msgid "How each card looks: boxed, cover with the text below it, or text over the cover."
+msgstr "Tampilan kartu: berbingkai, sampul dengan teks di bawah, atau teks di atas sampul."
+
+#: includes/class-flipset-admin.php:4144
+msgid "Show each PDF's Description or Caption from the Media Library on its card."
+msgstr "Tampilkan Deskripsi atau Keterangan PDF dari Pustaka Media pada kartunya."
+
+#: includes/class-flipset-admin.php:4152
+msgid "In search results, show the matching text from each PDF under its title."
+msgstr "Di hasil pencarian, tampilkan teks yang cocok dari tiap PDF di bawah judulnya."
+
+#: includes/class-flipset-admin.php:4160
+msgid "How visitors reach more documents: page numbers, or a \"Load more\" button that adds them below."
+msgstr "Cara pengunjung melihat dokumen lain: nomor halaman, atau tombol \"Muat lagi\" yang menambah di bawah."
+
+#: includes/class-flipset-admin.php:4168
+msgid "List only PDFs in these PDF categories (and their subcategories). Separate several slugs with commas."
+msgstr "Daftar hanya PDF di kategori PDF ini (dan subkategorinya). Pisahkan beberapa slug dengan koma."
+
+#: includes/class-flipset-admin.php:4176
+msgid "List only PDFs with one of these PDF tags. Separate several slugs with commas."
+msgstr "Daftar hanya PDF dengan salah satu tag PDF ini. Pisahkan beberapa slug dengan koma."
+
+#: includes/class-flipset-admin.php:4184
+msgid "Show category buttons above the gallery so visitors can narrow it."
+msgstr "Tampilkan tombol kategori di atas galeri agar bisa dipersempit."
+
+#: includes/class-flipset-admin.php:4192
+msgid "Show documents as a card grid or as a compact list."
+msgstr "Tampilkan dokumen sebagai grid kartu atau daftar ringkas."
+
+#: includes/class-flipset-admin.php:4200
+msgid "Let visitors switch between grid and list. Their choice is remembered in their own browser only."
+msgstr "Izinkan beralih antara grid dan daftar. Pilihan hanya diingat di browser pengunjung."
+
+#: includes/class-flipset-admin.php:4208
+msgid "List only these PDFs, by Media Library ID, for example ids=\"12,34\". Hidden PDFs are listed when you name them here. Empty lists every PDF that is not hidden."
+msgstr "Daftar hanya PDF ini menurut ID Pustaka Media, misalnya ids=\"12,34\". PDF tersembunyi tampil bila disebut di sini. Kosong berarti semua yang tidak tersembunyi."
+
+#: includes/class-flipset-admin.php:4216
+msgid "Leave these PDFs out, by Media Library ID, for example exclude=\"56\". To hide a PDF from every gallery, use \"Hide from gallery\" under it in My PDFs."
+msgstr "Kecualikan PDF ini menurut ID, misalnya exclude=\"56\". Untuk menyembunyikan PDF dari semua galeri, pakai \"Sembunyikan dari galeri\" di PDF Saya."
+
+#: includes/class-flipset-admin.php:4224
+msgid "How a document opens: page (one page), spread (two pages), flip (3D flip book) or scroll. Empty follows your Flipset settings."
+msgstr "Cara dokumen dibuka: page (satu halaman), spread (dua halaman), flip (buku balik 3D), atau scroll. Kosong mengikuti pengaturan Flipset."
+
+#: includes/class-flipset-admin.php:4232
+msgid "Reader colors of an opened document: light, dark, sepia, contrast or auto. Empty follows your Flipset settings."
+msgstr "Warna pembaca dokumen: light, dark, sepia, contrast, atau auto. Kosong mengikuti pengaturan Flipset."
+
+#: includes/class-flipset-admin.php:4240
+msgid "Height of an opened document, for example 650px or 85vh. Empty follows your Flipset settings."
+msgstr "Tinggi dokumen yang dibuka, misalnya 650px atau 85vh. Kosong mengikuti pengaturan Flipset."
+
+#: includes/class-flipset-admin.php:4248
+msgid "Interactive Gallery Preset"
+msgstr "Preset Galeri Interaktif"
+
+#: includes/class-flipset-admin.php:4249
+msgid "Searchable 4-column document directory"
+msgstr "Direktori dokumen 4 kolom yang bisa dicari"
+
+#: includes/class-flipset-admin.php:4268
+msgid "4. Deep Linking & URL Hashes (#page=X)"
+msgstr "4. Tautan Dalam & Hash URL (#page=X)"
+
+#: includes/class-flipset-admin.php:4269
+msgid "Send visitors directly to any specific page inside an embedded document by appending hash anchors:"
+msgstr "Arahkan pengunjung ke halaman tertentu dalam dokumen tersemat dengan menambahkan jangkar hash:"
+
+#: includes/class-flipset-admin.php:4277
+msgid "Loads the handbook page and automatically jumps directly to page 14 with smooth animation."
+msgstr "Memuat halaman buku panduan dan otomatis lompat ke halaman 14 dengan animasi halus."
+
+#: includes/class-flipset-admin.php:4283
+msgid "Alternative namespaced syntax to avoid conflicting with other on-page anchors or sliders."
+msgstr "Sintaks alternatif berawalan untuk menghindari bentrok dengan jangkar atau slider lain di halaman."
+
+#: includes/class-flipset-admin.php:4295
+msgid "5. Page Builders & Compatibility"
+msgstr "5. Pembangun Halaman & Kompatibilitas"
+
+#: includes/class-flipset-admin.php:4296
+msgid "Native visual blocks and widgets bundled for your favorite WordPress builders:"
+msgstr "Blok dan widget visual bawaan untuk pembangun WordPress favorit Anda:"
+
+#: includes/class-flipset-admin.php:4303
+msgid "Gutenberg Block Editor"
+msgstr "Editor Blok Gutenberg"
+
+#: includes/class-flipset-admin.php:4305
+msgid "Search for \"Flipset Viewer\" or \"Flipset Gallery\" in the block inserter. Customize dimensions, starting page, view mode (including 3D FlipBook), and download toggles directly in the block sidebar."
+msgstr "Cari \"Flipset Viewer\" atau \"Flipset Gallery\" di penyisip blok. Atur dimensi, halaman awal, mode tampilan (termasuk FlipBook 3D), dan tombol unduh di bilah samping."
+
+#: includes/class-flipset-admin.php:4310
+msgid "Elementor Page Builder"
+msgstr "Pembangun Halaman Elementor"
+
+#: includes/class-flipset-admin.php:4312
+msgid "Find \"Flipset PDF Viewer\" and \"Flipset PDF Library\" widgets in the Elementor panel. Full visual styling controls with zero extra setup."
+msgstr "Temukan widget \"Flipset PDF Viewer\" dan \"Flipset PDF Library\" di panel Elementor. Kontrol visual lengkap tanpa penyiapan tambahan."
+
+#: includes/class-flipset-admin.php:4317
+msgid "Divi & Beaver Builder"
+msgstr "Divi & Beaver Builder"
+
+#: includes/class-flipset-admin.php:4319
+msgid "Native Divi modules and Beaver Builder modules are bundled right in Flipset. Select your PDF directly inside their builder interfaces."
+msgstr "Modul asli Divi dan Beaver Builder sudah ada di Flipset. Pilih PDF langsung di antarmuka mereka."
+
+#: includes/class-flipset-admin.php:4324
+msgid "WPML & Polylang Multi-Language"
+msgstr "Multibahasa WPML & Polylang"
+
+#: includes/class-flipset-admin.php:4326
+msgid "When you translate Media Library PDFs, Flipset automatically swaps the document URL for the active visitor language on that page."
+msgstr "Saat PDF Pustaka Media diterjemahkan, Flipset otomatis menukar URL dokumen sesuai bahasa pengunjung."
+
+#: includes/class-flipset-admin.php:4338
+msgid "6. Troubleshooting & Best Practices"
+msgstr "6. Pemecahan Masalah & Praktik Terbaik"
+
+#: includes/class-flipset-admin.php:4339
+msgid "Answers to frequent configuration questions and hosting best practices:"
+msgstr "Jawaban atas pertanyaan konfigurasi dan hosting yang sering muncul:"
+
+#: includes/class-flipset-admin.php:4359
+msgid "How do I embed a PDF in WordPress?"
+msgstr "Bagaimana menyematkan PDF di WordPress?"
+
+#: includes/class-flipset-admin.php:4360
+msgid "Add `[flipset file=\"https://example.com/document.pdf\"]` to a post or page, insert the \"Flipset Viewer\" block and pick a PDF from the Media Library, or paste a direct `.pdf` link on its own line."
+msgstr "Tambahkan `[flipset file=\"https://example.com/document.pdf\"]` ke pos atau halaman, sisipkan blok \"Flipset Viewer\" dan pilih PDF, atau tempel tautan `.pdf` langsung pada baris tersendiri."
+
+#: includes/class-flipset-admin.php:4364
+msgid "Shortcode or block - which should I use?"
+msgstr "Shortcode atau blok - mana yang dipakai?"
+
+#: includes/class-flipset-admin.php:4365
+msgid "They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file=\"...\"]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Gallery widgets that use the same renderer."
+msgstr "Keduanya menampilkan penampil yang sama. Pakai blok jika ingin pemilih berkas dan pratinjau halaman pertama. Pakai `[flipset file=\"...\"]` di editor klasik, widget, atau templat PHP. Elementor, Divi, dan Beaver Builder punya widget Flipset Viewer dan Flipset Gallery."
+
+#: includes/class-flipset-admin.php:4369
+msgid "Can I save an embed and reuse it?"
+msgstr "Bisakah sematan disimpan dan dipakai ulang?"
+
+#: includes/class-flipset-admin.php:4370
+msgid "Yes. Build it in Flipset → Embed a PDF, save it, and use `[flipset id=\"1\"]` or the block's saved-embed ID. Edit the saved embed later and every page that uses it updates."
+msgstr "Bisa. Buat di Flipset → Sematkan PDF, simpan, lalu pakai `[flipset id=\"1\"]` atau ID sematan di blok. Saat disunting nanti, semua halaman yang memakainya ikut berubah."
+
+#: includes/class-flipset-admin.php:4374
+msgid "How do I show a gallery of all my PDFs?"
+msgstr "Bagaimana menampilkan galeri semua PDF saya?"
+
+#: includes/class-flipset-admin.php:4375
+msgid "Add `[flipset_library]` to a page, or insert the Flipset Gallery block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page."
+msgstr "Tambahkan `[flipset_library]` ke halaman, atau sisipkan blok Flipset Gallery. Pengunjung melihat grid PDF dan membuka dokumen mana pun tanpa meninggalkan halaman."
+
+#: includes/class-flipset-admin.php:4379
+msgid "Does this send my documents to a third-party server?"
+msgstr "Apakah dokumen saya dikirim ke server pihak ketiga?"
+
+#: includes/class-flipset-admin.php:4380
+msgid "No. Rendering happens in the visitor's browser with the PDF.js library bundled in this plugin. Share links open outside sites only when a visitor clicks them."
+msgstr "Tidak. Perenderan berlangsung di browser pengunjung dengan pustaka PDF.js yang disertakan dalam plugin. Tautan berbagi membuka situs luar hanya saat diklik."
+
+#: includes/class-flipset-admin.php:4384
+msgid "How do I resolve CORS (Cross-Origin) errors when loading remote PDFs?"
+msgstr "Bagaimana mengatasi galat CORS saat memuat PDF jarak jauh?"
+
+#: includes/class-flipset-admin.php:4385
+msgid "Browsers block scripts from reading PDFs hosted on other domains unless that remote server allows CORS. The easiest fix is uploading the PDF directly to your WordPress Media Library. If you must use a remote host, configure the header Access-Control-Allow-Origin: * on that remote server."
+msgstr "Browser memblokir pembacaan PDF dari domain lain kecuali server itu mengizinkan CORS. Cara termudah: unggah PDF ke Pustaka Media. Jika harus memakai host jarak jauh, atur header Access-Control-Allow-Origin: * di server itu."
+
+#: includes/class-flipset-admin.php:4389
+msgid "Why are PDF.js scripts excluded from cache plugins?"
+msgstr "Mengapa skrip PDF.js dikecualikan dari plugin cache?"
+
+#: includes/class-flipset-admin.php:4390
+msgid "PDF.js requires its worker script (pdf.worker.min.js) to load in an isolated worker thread. Combining, deferring, or minifying it with other theme JS breaks web worker loading. Flipset automatically sets data-no-optimize rules for WP Rocket, LiteSpeed Cache, Autoptimize, and W3 Total Cache."
+msgstr "PDF.js perlu memuat skrip worker (pdf.worker.min.js) di thread terpisah. Menggabung, menunda, atau memperkecilnya bersama JS lain merusak worker. Flipset otomatis memasang aturan data-no-optimize untuk WP Rocket, LiteSpeed Cache, Autoptimize, dan W3 Total Cache."
+
+#: includes/class-flipset-admin.php:4394
+msgid "How do thumbnail generation and search indexing work?"
+msgstr "Bagaimana pembuatan gambar mini dan pengindeksan pencarian bekerja?"
+
+#: includes/class-flipset-admin.php:4395
+msgid "The first time an admin opens My PDFs, the browser renders page 1 of each PDF and saves a high-quality cover thumbnail in your Media Library, while simultaneously extracting text so visitors can search for PDF contents using WordPress site search."
+msgstr "Saat admin pertama kali membuka PDF Saya, browser merender halaman 1 tiap PDF dan menyimpan sampul berkualitas di Pustaka Media, sekaligus mengambil teks agar isi PDF bisa dicari lewat pencarian WordPress."
+
+#: includes/class-flipset-admin.php:4445
+msgid "Ways to read a PDF"
+msgstr "Cara membaca PDF"
+
+#: includes/class-flipset-admin.php:4447
+msgid "3D flip book:"
+msgstr "Buku balik 3D:"
+
+#: includes/class-flipset-admin.php:4447
+msgid "Pages turn like a real book, with a cover and a stack of pages that grows and shrinks as you read."
+msgstr "Halaman berbalik seperti buku asli, dengan sampul dan tumpukan halaman yang bertambah dan berkurang saat dibaca."
+
+#: includes/class-flipset-admin.php:4448
+msgid "Page-turn sound:"
+msgstr "Suara balik halaman:"
+
+#: includes/class-flipset-admin.php:4448
+msgid "A soft paper sound when a page turns. It is made on the fly, so nothing extra is downloaded."
+msgstr "Suara kertas lembut saat halaman dibalik. Dibuat seketika, jadi tidak ada unduhan tambahan."
+
+#: includes/class-flipset-admin.php:4449
+msgid "Four ways to read:"
+msgstr "Empat cara membaca:"
+
+#: includes/class-flipset-admin.php:4449
+msgid "One page at a time, two pages side by side, scrolling down, or the 3D flip book."
+msgstr "Satu halaman, dua halaman berdampingan, gulir ke bawah, atau buku balik 3D."
+
+#: includes/class-flipset-admin.php:4450
+msgid "Page thumbnails:"
+msgstr "Gambar mini halaman:"
+
+#: includes/class-flipset-admin.php:4450
+msgid "A strip of small pages. Click one to jump straight to it."
+msgstr "Deretan halaman kecil. Klik untuk langsung lompat."
+
+#: includes/class-flipset-admin.php:4451
+msgid "Works on phones:"
+msgstr "Berfungsi di ponsel:"
+
+#: includes/class-flipset-admin.php:4451
+msgid "Swipe to turn a page and pinch to zoom."
+msgstr "Geser untuk membalik halaman dan cubit untuk memperbesar."
+
+#: includes/class-flipset-admin.php:4452
+msgid "Reading colors:"
+msgstr "Warna baca:"
+
+#: includes/class-flipset-admin.php:4452
+msgid "Light, dark, sepia and high contrast, easy on the eyes."
+msgstr "Terang, gelap, sepia, dan kontras tinggi, nyaman di mata."
+
+#: includes/class-flipset-admin.php:4458
+msgid "Embed a PDF and save it"
+msgstr "Sematkan PDF dan simpan"
+
+#: includes/class-flipset-admin.php:4460
+msgid "Short shortcodes:"
+msgstr "Shortcode pendek:"
+
+#: includes/class-flipset-admin.php:4460
+msgid "Save your choices once and use a short code like [flipset id=\"1\"] anywhere."
+msgstr "Simpan pilihan sekali lalu pakai kode pendek seperti [flipset id=\"1\"] di mana saja."
+
+#: includes/class-flipset-admin.php:4461
+msgid "Saved embeds:"
+msgstr "Sematan tersimpan:"
+
+#: includes/class-flipset-admin.php:4461
+msgid "Find, copy, duplicate and change your saved embeds in one place."
+msgstr "Cari, salin, duplikasi, dan ubah sematan tersimpan di satu tempat."
+
+#: includes/class-flipset-admin.php:4462
+msgid "Live preview:"
+msgstr "Pratinjau langsung:"
+
+#: includes/class-flipset-admin.php:4462
+msgid "See the PDF on desktop, tablet and phone while you change the settings."
+msgstr "Lihat PDF di desktop, tablet, dan ponsel sambil mengubah pengaturan."
+
+#: includes/class-flipset-admin.php:4463
+msgid "One-click styles:"
+msgstr "Gaya sekali klik:"
+
+#: includes/class-flipset-admin.php:4463
+msgid "Start from a ready-made look: 3D flip book, e-book, report, night reader or fast loading."
+msgstr "Mulai dari tampilan jadi: buku balik 3D, e-book, laporan, pembaca malam, atau muat cepat."
+
+#: includes/class-flipset-admin.php:4464
+msgid "For developers:"
+msgstr "Untuk pengembang:"
+
+#: includes/class-flipset-admin.php:4464
+msgid "Switch the code box to a long shortcode, a PHP snippet or block code."
+msgstr "Ganti kotak kode menjadi shortcode panjang, potongan PHP, atau kode blok."
+
+#: includes/class-flipset-admin.php:4470
+msgid "Pages and galleries"
+msgstr "Halaman dan galeri"
+
+#: includes/class-flipset-admin.php:4472
+msgid "Block editor:"
+msgstr "Editor blok:"
+
+#: includes/class-flipset-admin.php:4472
+msgid "The Flipset Viewer block lets you pick a PDF and shows its first page right in the editor."
+msgstr "Blok Flipset Viewer memungkinkan memilih PDF dan menampilkan halaman pertamanya di editor."
+
+#: includes/class-flipset-admin.php:4473
+msgid "Paste a link:"
+msgstr "Tempel tautan:"
+
+#: includes/class-flipset-admin.php:4473
+msgid "Paste a link to a PDF on a line of its own and it turns into a viewer."
+msgstr "Tempel tautan PDF pada baris tersendiri dan ia menjadi penampil."
+
+#: includes/class-flipset-admin.php:4474
+msgid "Elementor, Divi and Beaver Builder:"
+msgstr "Elementor, Divi, dan Beaver Builder:"
+
+#: includes/class-flipset-admin.php:4474
+msgid "Ready-made widgets. The shortcode works everywhere else."
+msgstr "Widget siap pakai. Shortcode berfungsi di tempat lain."
+
+#: includes/class-flipset-admin.php:4475
+msgid "Document Gallery:"
+msgstr "Galeri Dokumen:"
+
+#: includes/class-flipset-admin.php:4475
+msgid "A searchable grid of your PDFs. You choose which ones go in and how they open."
+msgstr "Grid PDF yang bisa dicari. Anda memilih mana yang masuk dan cara membukanya."
+
+#: includes/class-flipset-admin.php:4476
+msgid "Sort and list view:"
+msgstr "Urutkan dan tampilan daftar:"
+
+#: includes/class-flipset-admin.php:4476
+msgid "Visitors can sort the gallery and switch between a grid and a list."
+msgstr "Pengunjung bisa mengurutkan galeri dan beralih antara grid dan daftar."
+
+#: includes/class-flipset-admin.php:4477
+msgid "Your own covers:"
+msgstr "Sampul sendiri:"
+
+#: includes/class-flipset-admin.php:4477
+msgid "Choose any picture as the cover of a PDF. It is also used when the page is shared."
+msgstr "Pilih gambar apa pun sebagai sampul PDF. Gambar itu juga dipakai saat halaman dibagikan."
+
+#: includes/class-flipset-admin.php:4478
+msgid "Choose what is shown:"
+msgstr "Pilih yang ditampilkan:"
+
+#: includes/class-flipset-admin.php:4478
+msgid "Hide a PDF from galleries, show only the PDFs you pick, or leave a few out."
+msgstr "Sembunyikan PDF dari galeri, tampilkan hanya yang dipilih, atau kecualikan beberapa."
+
+#: includes/class-flipset-admin.php:4479
+msgid "PDF attachment pages:"
+msgstr "Halaman lampiran PDF:"
+
+#: includes/class-flipset-admin.php:4479
+msgid "WordPress shows the viewer on the page it makes for each PDF."
+msgstr "WordPress menampilkan penampil di halaman yang dibuatnya untuk tiap PDF."
+
+#: includes/class-flipset-admin.php:4485
+msgid "Search, sharing and accessibility"
+msgstr "Pencarian, berbagi, dan aksesibilitas"
+
+#: includes/class-flipset-admin.php:4487
+msgid "Search inside PDFs:"
+msgstr "Cari di dalam PDF:"
+
+#: includes/class-flipset-admin.php:4487
+msgid "Your site search finds words inside your PDFs."
+msgstr "Pencarian situs menemukan kata di dalam PDF Anda."
+
+#: includes/class-flipset-admin.php:4488
+msgid "Better Google results:"
+msgstr "Hasil Google lebih baik:"
+
+#: includes/class-flipset-admin.php:4488
+msgid "Search engines can understand that the page holds a document."
+msgstr "Mesin pencari paham bahwa halaman memuat dokumen."
+
+#: includes/class-flipset-admin.php:4489
+msgid "Nice share previews:"
+msgstr "Pratinjau berbagi yang menarik:"
+
+#: includes/class-flipset-admin.php:4489
+msgid "When a page is shared, the first page of the PDF is the picture."
+msgstr "Saat halaman dibagikan, halaman pertama PDF menjadi gambarnya."
+
+#: includes/class-flipset-admin.php:4490
+msgid "Accessibility check:"
+msgstr "Pemeriksaan aksesibilitas:"
+
+#: includes/class-flipset-admin.php:4490
+msgid "Shows which PDFs blind visitors may find hard to follow, and how to fix them."
+msgstr "Menunjukkan PDF mana yang mungkin sulit bagi tunanetra, dan cara memperbaikinya."
+
+#: includes/class-flipset-admin.php:4491
+msgid "Private by design:"
+msgstr "Privat sejak awal:"
+
+#: includes/class-flipset-admin.php:4491
+msgid "Everything runs from your own website. Nothing is sent to other companies."
+msgstr "Semua berjalan dari situs Anda sendiri. Tidak ada yang dikirim ke perusahaan lain."
+
+#: includes/class-flipset-admin.php:4492
+msgid "Safe PDF handling:"
+msgstr "Penanganan PDF yang aman:"
+
+#: includes/class-flipset-admin.php:4492
+msgid "PDF files cannot run code on your site, and only normal web addresses are accepted."
+msgstr "Berkas PDF tidak bisa menjalankan kode di situs Anda, dan hanya alamat web biasa yang diterima."
+
+#: includes/class-flipset-admin.php:4509
+msgid "Everything Flipset Can Do"
+msgstr "Semua yang Bisa Dilakukan Flipset"
+
+#: includes/class-flipset-admin.php:4510
+msgid "A fast, accessible and locally rendered PDF reading experience with no external dependencies, plus builder widgets and SEO integration."
+msgstr "Pengalaman membaca PDF yang cepat, aksesibel, dan dirender lokal tanpa dependensi luar, plus widget pembangun dan integrasi SEO."
+
+#: includes/class-flipset-admin.php:4514
+msgid "reading modes"
+msgstr "mode baca"
+
+#: includes/class-flipset-admin.php:4516
+msgid "external requests"
+msgstr "permintaan eksternal"
+
+#: includes/class-flipset-admin.php:4528
+msgid "Free"
+msgstr "Gratis"
+
+#: includes/class-flipset-admin.php:4579
+msgid "Select a PDF first."
+msgstr "Pilih PDF dulu."
+
+#: includes/class-flipset-admin.php:4586
+msgid "Only PDFs from the Media Library can be used here."
+msgstr "Hanya PDF dari Pustaka Media yang bisa dipakai di sini."
+
+#: includes/class-flipset-admin.php:4590
+msgid "That file is not a PDF."
+msgstr "Berkas itu bukan PDF."
+
+#: includes/class-flipset-admin.php:4607
+msgid "Could not update the test page."
+msgstr "Tidak bisa memperbarui halaman uji."
+
+#: includes/class-flipset-admin.php:4615
+msgid "Flipset Test"
+msgstr "Uji Flipset"
+
+#: includes/class-flipset-admin.php:4673
+msgid "Good to know: a Flipset gallery shows every PDF in your Media Library, unless you choose which ones."
+msgstr "Perlu diketahui: galeri Flipset menampilkan semua PDF di Pustaka Media, kecuali Anda memilihnya."
+
+#: includes/class-flipset-admin.php:4677
+msgid "Choose which PDFs"
+msgstr "Pilih PDF mana"
+
+#: includes/class-flipset-admin.php:4679
+msgid "Got it"
+msgstr "Mengerti"
+
+#: includes/class-flipset-block.php:151
+msgid "Flipset Documents"
+msgstr "Dokumen Flipset"
+
+#: includes/class-flipset-block.php:158
+msgid "Brochure"
+msgstr "Brosur"
+
+#: includes/class-flipset-block.php:159
+msgid "A heading, a short line and your brochure as a flip book."
+msgstr "Judul, satu baris singkat, dan brosur Anda sebagai buku balik."
+
+#: includes/class-flipset-block.php:163
+msgid "Our Brochure"
+msgstr "Brosur Kami"
+
+#: includes/class-flipset-block.php:167
+msgid "Flip through our products and services."
+msgstr "Balik-balik produk dan layanan kami."
+
+#: includes/class-flipset-block.php:178
+msgid "Menu"
+msgstr "Menu"
+
+#: includes/class-flipset-block.php:179
+msgid "A restaurant or price menu that visitors scroll through."
+msgstr "Menu restoran atau daftar harga yang digulir pengunjung."
+
+#: includes/class-flipset-block.php:183
+msgid "Our Menu"
+msgstr "Menu Kami"
+
+#: includes/class-flipset-block.php:187
+msgid "Add your opening hours or a short note here."
+msgstr "Tambahkan jam buka atau catatan singkat di sini."
+
+#: includes/class-flipset-block.php:198
+msgid "Whitepaper / Lead Magnet"
+msgstr "Whitepaper / Magnet Prospek"
+
+#: includes/class-flipset-block.php:199
+msgid "Two-column document showcase with title, summary, and PDF viewer."
+msgstr "Pajangan dokumen dua kolom dengan judul, ringkasan, dan penampil PDF."
+
+#: includes/class-flipset-block.php:204
+msgid "Free Research Report"
+msgstr "Laporan Riset Gratis"
+
+#: includes/class-flipset-block.php:208
+msgid "Explore key insights, comprehensive findings, and actionable recommendations in our latest publication."
+msgstr "Jelajahi wawasan utama, temuan lengkap, dan rekomendasi dalam publikasi terbaru kami."
+
+#: includes/class-flipset-block.php:213
+msgid "Download PDF"
+msgstr "Unduh PDF"
+
+#: includes/class-flipset-block.php:228
+msgid "Academic / Research Document"
+msgstr "Dokumen Akademik / Riset"
+
+#: includes/class-flipset-block.php:229
+msgid "Formal document layout with metadata, abstract callout, and full-width PDF viewer."
+msgstr "Tata letak formal dengan metadata, sorotan abstrak, dan penampil PDF selebar penuh."
+
+#: includes/class-flipset-block.php:233
+msgid "Document Title & Research Paper"
+msgstr "Judul Dokumen & Makalah Riset"
+
+#: includes/class-flipset-block.php:237
+msgid "Published by Author / Institution — Last Updated: 2026"
+msgstr "Diterbitkan oleh Penulis / Institusi — Terakhir Diperbarui: 2026"
+
+#: includes/class-flipset-block.php:241
+msgid "Abstract:"
+msgstr "Abstrak:"
+
+#: includes/class-flipset-block.php:241
+msgid "This publication examines core methodologies, experimental data, and concluding outcomes."
+msgstr "Publikasi ini mengkaji metodologi inti, data eksperimen, dan hasil akhirnya."
+
+#: includes/class-flipset-block.php:252
+msgid "Annual Report / Catalog Hero"
+msgstr "Sorotan Laporan Tahunan / Katalog"
+
+#: includes/class-flipset-block.php:253
+msgid "Wide annual report showcase with key metrics and wide-format PDF reader."
+msgstr "Pajangan laporan tahunan lebar dengan metrik utama dan pembaca PDF lebar."
+
+#: includes/class-flipset-block.php:257
+msgid "Annual Report & Highlights"
+msgstr "Laporan Tahunan & Sorotan"
+
+#: includes/class-flipset-block.php:261
+msgid "Browse through our full annual review, financial statistics, and milestones."
+msgstr "Telusuri tinjauan tahunan lengkap, statistik keuangan, dan pencapaian kami."
+
+#: includes/class-flipset-builders.php:138
+#: includes/class-flipset-library.php:855
+msgid "PDF"
+msgstr "PDF"
+
+#: includes/class-flipset-builders.php:145
+msgid "PDF URL"
+msgstr "URL PDF"
+
+#: includes/class-flipset-builders.php:147
+msgid "Paste a Media Library PDF URL, or copy one from Flipset → My PDFs."
+msgstr "Tempel URL PDF Pustaka Media, atau salin dari Flipset → PDF Saya."
+
+#: includes/class-flipset-builders.php:219
+msgid "Library"
+msgstr "Pustaka"
+
+#: includes/class-flipset-bulk.php:64
+msgid "None of the selected files can be changed."
+msgstr "Tidak ada berkas terpilih yang bisa diubah."
+
+#: includes/class-flipset-bulk.php:90
+msgid "Choose a category."
+msgstr "Pilih kategori."
+
+#: includes/class-flipset-bulk.php:101
+msgid "Type at least one tag."
+msgstr "Ketik minimal satu tag."
+
+#: includes/class-flipset-bulk.php:106
+msgid "Choose an action."
+msgstr "Pilih tindakan."
+
+#. translators: %s: number of PDFs.
+#: includes/class-flipset-bulk.php:145
+#, php-format
+msgid "%s PDF updated."
+msgid_plural "%s PDFs updated."
+msgstr[0] "%s PDF diperbarui."
+msgstr[1] "%s PDF diperbarui."
+
+#: includes/class-flipset-bulk.php:172
+msgid "Type a name for the new category."
+msgstr "Ketik nama kategori baru."
+
+#: includes/class-flipset-bulk.php:176
+msgid "You are not allowed to create categories."
+msgstr "Anda tidak diizinkan membuat kategori."
+
+#: includes/class-flipset-embeds.php:57
+msgid "Flipset Embeds"
+msgstr "Sematan Flipset"
+
+#: includes/class-flipset-embeds.php:58
+msgid "Flipset Embed"
+msgstr "Sematan Flipset"
+
+#: includes/class-flipset-embeds.php:164
+msgid "PDF Embed"
+msgstr "Sematan PDF"
+
+#: includes/class-flipset-embeds.php:177
+msgid "Invalid embed ID."
+msgstr "ID sematan tidak valid."
+
+#: includes/class-flipset-embeds.php:257
+msgid "Embed not found."
+msgstr "Sematan tidak ditemukan."
+
+#. translators: %s: original embed title/name.
+#: includes/class-flipset-embeds.php:262
+#, php-format
+msgid "%s (Copy)"
+msgstr "%s (Salinan)"
+
+#: includes/class-flipset-embeds.php:396
+#: includes/class-flipset-embeds.php:459
+#: includes/class-flipset-embeds.php:477
+#: includes/class-flipset-embeds.php:501
+msgid "Permission denied."
+msgstr "Izin ditolak."
+
+#: includes/class-flipset-embeds.php:447
+msgid "Embed updated successfully!"
+msgstr "Sematan berhasil diperbarui!"
+
+#: includes/class-flipset-embeds.php:447
+msgid "Embed saved successfully!"
+msgstr "Sematan berhasil disimpan!"
+
+#: includes/class-flipset-health.php:38
+msgid "PDF uploads"
+msgstr "Unggahan PDF"
+
+#: includes/class-flipset-health.php:42
+msgid "PDF upload size"
+msgstr "Ukuran unggah PDF"
+
+#: includes/class-flipset-health.php:46
+msgid "PDF viewer and optimizer plugins"
+msgstr "Penampil PDF dan plugin pengoptimal"
+
+#: includes/class-flipset-health.php:50
+msgid "PDF range requests"
+msgstr "Permintaan rentang PDF"
+
+#: includes/class-flipset-health.php:84
+msgid "PDF files can be uploaded"
+msgstr "Berkas PDF bisa diunggah"
+
+#: includes/class-flipset-health.php:84
+msgid "You can add PDF files to the Media Library and show them with Flipset."
+msgstr "Anda bisa menambahkan PDF ke Pustaka Media dan menampilkannya dengan Flipset."
+
+#: includes/class-flipset-health.php:86
+msgid "PDF files cannot be uploaded"
+msgstr "Berkas PDF tidak bisa diunggah"
+
+#: includes/class-flipset-health.php:86
+msgid "Something on this site has removed PDF from the allowed file types, often a security plugin or custom code. Allow PDF again, or host your PDFs elsewhere and paste their address into Flipset."
+msgstr "Sesuatu di situs ini menghapus PDF dari jenis berkas yang diizinkan, sering kali plugin keamanan atau kode khusus. Izinkan PDF lagi, atau taruh PDF di tempat lain dan tempel alamatnya ke Flipset."
+
+#. translators: %s: a file size such as "64 MB".
+#: includes/class-flipset-health.php:97
+#, php-format
+msgid "The largest file you can upload is %s."
+msgstr "Berkas terbesar yang bisa Anda unggah adalah %s."
+
+#: includes/class-flipset-health.php:99
+msgid "The upload limit suits PDF files"
+msgstr "Batas unggah cocok untuk berkas PDF"
+
+#: includes/class-flipset-health.php:101
+msgid "The upload limit is small for PDF files"
+msgstr "Batas unggah kecil untuk berkas PDF"
+
+#: includes/class-flipset-health.php:101
+msgid "Ask your host to raise upload_max_filesize and post_max_size, or make your PDFs smaller."
+msgstr "Minta hosting menaikkan upload_max_filesize dan post_max_size, atau perkecil PDF Anda."
+
+#: includes/class-flipset-health.php:115
+msgid "An optimizer plugin may need a setting for the PDF viewer"
+msgstr "Plugin pengoptimal mungkin perlu pengaturan untuk penampil PDF"
+
+#. translators: 1: plugin names, 2: a folder path.
+#: includes/class-flipset-health.php:118
+#, php-format
+msgid "Flipset cannot set this for %1$s. If a viewer stays empty, exclude %2$s from JavaScript minify, combine and delay."
+msgstr "Flipset tidak bisa mengatur ini untuk %1$s. Jika penampil tetap kosong, kecualikan %2$s dari minify, gabung, dan tunda JavaScript."
+
+#. translators: %s: plugin names.
+#: includes/class-flipset-health.php:126
+#, php-format
+msgid "Flipset tells %s to leave the viewer scripts as they are."
+msgstr "Flipset memberi tahu %s agar membiarkan skrip penampil apa adanya."
+
+#: includes/class-flipset-health.php:127
+msgid "No optimizer plugin that could change the viewer scripts was found."
+msgstr "Tidak ditemukan plugin pengoptimal yang bisa mengubah skrip penampil."
+
+#: includes/class-flipset-health.php:128
+msgid "The PDF viewer scripts are safe from optimizers"
+msgstr "Skrip penampil PDF aman dari pengoptimal"
+
+#: includes/class-flipset-health.php:187
+msgid "Your server can send PDFs in parts"
+msgstr "Server Anda bisa mengirim PDF per bagian"
+
+#: includes/class-flipset-health.php:187
+msgid "Readers see the first page without waiting for the whole file."
+msgstr "Pembaca melihat halaman pertama tanpa menunggu seluruh berkas."
+
+#: includes/class-flipset-health.php:190
+msgid "Your server sends the whole PDF at once"
+msgstr "Server Anda mengirim seluruh PDF sekaligus"
+
+#: includes/class-flipset-health.php:190
+msgid "A request for part of a PDF returned the whole file, so large documents take longer to open. Ask your host to turn on HTTP range requests (Accept-Ranges: bytes) for PDF files."
+msgstr "Permintaan sebagian PDF mengembalikan seluruh berkas, sehingga dokumen besar lebih lama terbuka. Minta hosting mengaktifkan permintaan rentang HTTP (Accept-Ranges: bytes) untuk berkas PDF."
+
+#: includes/class-flipset-health.php:192
+msgid "Range requests could not be checked"
+msgstr "Permintaan rentang tidak bisa diperiksa"
+
+#: includes/class-flipset-health.php:192
+msgid "This site could not request one of its own PDF files. PDFs may still work; check that loopback requests are allowed and run this test again."
+msgstr "Situs ini tidak bisa meminta salah satu PDF-nya sendiri. PDF mungkin tetap berfungsi; pastikan permintaan loopback diizinkan lalu jalankan tes lagi."
+
+#: includes/class-flipset-library.php:294
+msgid "Filter by category"
+msgstr "Saring menurut kategori"
+
+#. translators: %s: number of documents.
+#: includes/class-flipset-library.php:435
+#: includes/class-flipset-library.php:1003
+#, php-format
+msgid "%s document found."
+msgid_plural "%s documents found."
+msgstr[0] "%s dokumen ditemukan."
+msgstr[1] "%s dokumen ditemukan."
+
+#: includes/class-flipset-library.php:948
+msgid "Sort documents"
+msgstr "Urutkan dokumen"
+
+#: includes/class-flipset-library.php:971
+msgid "Grid view"
+msgstr "Tampilan grid"
+
+#: includes/class-flipset-library.php:975
+msgid "List view"
+msgstr "Tampilan daftar"
+
+#. translators: %s: name of the selected sort order, for example "Newest".
+#: includes/class-flipset-library.php:1008
+#, php-format
+msgid "Sorted by %s."
+msgstr "Diurutkan menurut %s."
+
+#. translators: 1: current page number, 2: number of pages.
+#: includes/class-flipset-library.php:1013
+#, php-format
+msgid "Page %1$s of %2$s."
+msgstr "Halaman %1$s dari %2$s."
+
+#: includes/class-flipset-library.php:1047
+msgid "Previous"
+msgstr "Sebelumnya"
+
+#: includes/class-flipset-library.php:1048
+msgid "Next"
+msgstr "Berikutnya"
+
+#: includes/class-flipset-library.php:1056
+msgid "Document library pages"
+msgstr "Halaman pustaka dokumen"
+
+#. translators: %s: number of documents just added to the list.
+#: includes/class-flipset-library.php:1077
+#, php-format
+msgid "%s more document loaded."
+msgid_plural "%s more documents loaded."
+msgstr[0] "%s dokumen lagi dimuat."
+msgstr[1] "%s dokumen lagi dimuat."
+
+#: includes/class-flipset-library.php:1084
+msgid "Load more"
+msgstr "Muat lagi"
+
+#: includes/class-flipset-library.php:1097
+msgid "No documents matched that search."
+msgstr "Tidak ada dokumen yang cocok dengan pencarian itu."
+
+#: includes/class-flipset-library.php:1098
+msgid "No documents found."
+msgstr "Dokumen tidak ditemukan."
+
+#. translators: %s: number of pages in the PDF.
+#: includes/class-flipset-library.php:1221
+#, php-format
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s halaman"
+msgstr[1] "%s halaman"
+
+#: includes/class-flipset-library.php:1233
+msgid "Newest"
+msgstr "Terbaru"
+
+#: includes/class-flipset-library.php:1238
+msgid "Oldest"
+msgstr "Terlama"
+
+#: includes/class-flipset-library.php:1243
+msgid "Title A–Z"
+msgstr "Judul A–Z"
+
+#: includes/class-flipset-library.php:1248
+msgid "Title Z–A"
+msgstr "Judul Z–A"
+
+#: includes/class-flipset-library.php:1266
+msgid "Default order"
+msgstr "Urutan bawaan"
+
+#: includes/class-flipset-readscope-plugins.php:54
+msgid "Free automated WCAG 2.1 & 2.2 accessibility checker + self-hosted click heatmaps + behavior analytics."
+msgstr "Pemeriksa aksesibilitas WCAG 2.1 & 2.2 otomatis gratis + peta panas klik di server sendiri + analisis perilaku."
+
+#: includes/class-flipset-readscope-plugins.php:61
+msgid "Ultra-light Google Consent Mode v2 for WordPress. Simple cookie banner, GTM loading after choice, WooCommerce-ready."
+msgstr "Google Consent Mode v2 super ringan untuk WordPress. Spanduk kuki sederhana, GTM dimuat setelah pilihan, siap WooCommerce."
+
+#: includes/class-flipset-readscope-plugins.php:68
+msgid "A lightweight WooCommerce helpdesk: tickets, order context for agents, and an optional customer chat widget — all stored locally on your site."
+msgstr "Helpdesk WooCommerce yang ringan: tiket, konteks pesanan untuk agen, dan widget obrolan opsional — semua tersimpan di situs Anda."
+
+#: includes/class-flipset-readscope-plugins.php:75
+msgid "Product documentation, knowledge base, and help center for WordPress — fast, theme-independent, and easy to set up in 5 minutes."
+msgstr "Dokumentasi produk, basis pengetahuan, dan pusat bantuan untuk WordPress — cepat, bebas tema, siap dalam 5 menit."
+
+#: includes/class-flipset-readscope-plugins.php:82
+msgid "Widgets and blocks for architects, interior designers and builders: quote form, timelines, diagrams, case studies. Elementor, Gutenberg, Divi."
+msgstr "Widget dan blok untuk arsitek, desainer interior, dan kontraktor: formulir penawaran, linimasa, diagram, studi kasus. Elementor, Gutenberg, Divi."
+
+#: includes/class-flipset-readscope-plugins.php:89
+msgid "Mosque management for WordPress: prayer times, Jumuah & Minbar, Duas, Quran, Islamic calendar, TV display, events, and notices."
+msgstr "Pengelolaan masjid untuk WordPress: waktu salat, Jumat & Mimbar, Doa, Al-Qur'an, kalender Islam, tampilan TV, acara, dan pengumuman."
+
+#: includes/class-flipset-readscope-plugins.php:96
+msgid "The Next-Gen Travel, Tour & Accommodation Booking Engine for WordPress. Dual-engine architecture for tours and hotel stays."
+msgstr "Mesin pemesanan perjalanan, tur, dan akomodasi generasi baru untuk WordPress. Arsitektur ganda untuk tur dan penginapan hotel."
+
+#: includes/class-flipset-readscope-plugins.php:200
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+#: includes/class-flipset-readscope-plugins.php:218
+msgid "Active"
+msgstr "Aktif"
+
+#: includes/class-flipset-readscope-plugins.php:228
+msgid "Activate"
+msgstr "Aktifkan"
+
+#: includes/class-flipset-readscope-plugins.php:232
+#: includes/class-flipset-welcome.php:600
+msgid "Installed"
+msgstr "Terpasang"
+
+#. translators: %s: plugin name.
+#: includes/class-flipset-readscope-plugins.php:244
+#, php-format
+msgid "Install %s: opens the plugin details"
+msgstr "Pasang %s: membuka detail plugin"
+
+#: includes/class-flipset-readscope-plugins.php:245
+msgid "Install"
+msgstr "Pasang"
+
+#: includes/class-flipset-review.php:157
+msgid "Is Flipset working well for you?"
+msgstr "Apakah Flipset berfungsi baik untuk Anda?"
+
+#: includes/class-flipset-review.php:158
+msgid "It is on several of your published pages now. If you have a minute, an honest review on WordPress.org helps other people decide."
+msgstr "Flipset sudah ada di beberapa halaman terbit Anda. Jika ada satu menit, ulasan jujur di WordPress.org membantu orang lain memutuskan."
+
+#: includes/class-flipset-review.php:162
+msgid "Write a review"
+msgstr "Tulis ulasan"
+
+#: includes/class-flipset-review.php:163
+#: includes/class-flipset-review.php:171
+#: includes/class-flipset-switch.php:844
+#: includes/class-flipset-welcome.php:151
+msgid "(opens in a new tab)"
+msgstr "(terbuka di tab baru)"
+
+#: includes/class-flipset-review.php:165
+msgid "Maybe later"
+msgstr "Mungkin nanti"
+
+#: includes/class-flipset-review.php:166
+msgid "Don't ask again"
+msgstr "Jangan tanya lagi"
+
+#: includes/class-flipset-review.php:170
+msgid "Something not working? Ask in the support forum."
+msgstr "Ada yang tidak berfungsi? Tanyakan di forum dukungan."
+
+#: includes/class-flipset-seo.php:88
+msgid "PDF text indexing is turned off."
+msgstr "Pengindeksan teks PDF dinonaktifkan."
+
+#: includes/class-flipset-setup.php:50
+#: includes/class-flipset-welcome.php:320
+msgid "One page"
+msgstr "Satu halaman"
+
+#: includes/class-flipset-setup.php:50
+msgid "One page at a time. Good for most documents."
+msgstr "Satu halaman sekali. Cocok untuk kebanyakan dokumen."
+
+#: includes/class-flipset-setup.php:51
+msgid "All pages in one column, like a web page."
+msgstr "Semua halaman dalam satu kolom, seperti halaman web."
+
+#: includes/class-flipset-setup.php:52
+#: includes/class-flipset-welcome.php:322
+msgid "Two pages"
+msgstr "Dua halaman"
+
+#: includes/class-flipset-setup.php:52
+msgid "Side by side, like an open magazine."
+msgstr "Berdampingan, seperti majalah terbuka."
+
+#: includes/class-flipset-setup.php:53
+msgid "Pages that turn. Good for brochures and catalogues."
+msgstr "Halaman yang berbalik. Cocok untuk brosur dan katalog."
+
+#: includes/class-flipset-setup.php:78
+msgid "The sample PDF is missing from the plugin folder."
+msgstr "PDF contoh tidak ada di folder plugin."
+
+#: includes/class-flipset-setup.php:89
+msgid "Flipset sample"
+msgstr "Contoh Flipset"
+
+#: includes/class-flipset-setup.php:119
+msgid "Choose a PDF."
+msgstr "Pilih PDF."
+
+#: includes/class-flipset-setup.php:134
+msgid "My PDF"
+msgstr "PDF Saya"
+
+#: includes/class-flipset-setup.php:149
+msgid "You are not allowed to upload files."
+msgstr "Anda tidak diizinkan mengunggah berkas."
+
+#: includes/class-flipset-setup.php:186
+msgid "Choose a PDF file to upload."
+msgstr "Pilih berkas PDF untuk diunggah."
+
+#: includes/class-flipset-setup.php:224
+msgid "Put your first PDF on a page"
+msgstr "Taruh PDF pertama Anda di halaman"
+
+#: includes/class-flipset-setup.php:236
+msgid "1. Pick a PDF"
+msgstr "1. Pilih PDF"
+
+#: includes/class-flipset-setup.php:239
+msgid "Try it with our four-page sample"
+msgstr "Coba dengan contoh empat halaman kami"
+
+#: includes/class-flipset-setup.php:244
+msgid "One from your Media Library"
+msgstr "Satu dari Pustaka Media"
+
+#: includes/class-flipset-setup.php:246
+msgid "PDF from your Media Library"
+msgstr "PDF dari Pustaka Media Anda"
+
+#: includes/class-flipset-setup.php:255
+msgid "Upload one now"
+msgstr "Unggah sekarang"
+
+#: includes/class-flipset-setup.php:257
+msgid "PDF file to upload"
+msgstr "Berkas PDF untuk diunggah"
+
+#: includes/class-flipset-setup.php:262
+msgid "2. Choose how it reads"
+msgstr "2. Pilih cara membacanya"
+
+#: includes/class-flipset-setup.php:272
+msgid "3. Get your page"
+msgstr "3. Dapatkan halaman Anda"
+
+#: includes/class-flipset-setup.php:273
+msgid "A draft page is created. Nothing is public until you publish it."
+msgstr "Halaman draf dibuat. Tidak ada yang publik sampai Anda menerbitkannya."
+
+#: includes/class-flipset-setup.php:274
+msgid "Create the page"
+msgstr "Buat halaman"
+
+#: includes/class-flipset-setup.php:293
+msgid "Your page is ready as a draft."
+msgstr "Halaman Anda siap sebagai draf."
+
+#: includes/class-flipset-setup.php:296
+msgid "Edit and publish"
+msgstr "Sunting dan terbitkan"
+
+#: includes/class-flipset-switch.php:350
+msgid "This PDF is locked or scheduled in EmbedPress. Switching would show it to everyone, so replace it by hand."
+msgstr "PDF ini dikunci atau dijadwalkan di EmbedPress. Beralih akan menampilkannya ke semua orang, jadi ganti secara manual."
+
+#: includes/class-flipset-switch.php:444
+#: includes/class-flipset-switch.php:486
+msgid "This shows several books at once. Replace it with a Flipset gallery by hand."
+msgstr "Ini menampilkan beberapa buku sekaligus. Ganti secara manual dengan galeri Flipset."
+
+#: includes/class-flipset-switch.php:450
+msgid "DearFlip does not show this book to visitors (hidden, draft, private or password protected). Switching would make the PDF public, so replace it by hand."
+msgstr "DearFlip tidak menampilkan buku ini kepada pengunjung (tersembunyi, draf, privat, atau berkata sandi). Beralih akan membuat PDF publik, jadi ganti secara manual."
+
+#: includes/class-flipset-switch.php:457
+#: includes/class-flipset-switch.php:495
+msgid "This book is made of images, not a PDF file. Upload it as a PDF, then add it with Flipset."
+msgstr "Buku ini terbuat dari gambar, bukan berkas PDF. Unggah sebagai PDF, lalu tambahkan dengan Flipset."
+
+#: includes/class-flipset-switch.php:524
+msgid "No PDF file was found for this one. Replace it by hand."
+msgstr "Berkas PDF untuk yang ini tidak ditemukan. Ganti secara manual."
+
+#: includes/class-flipset-switch.php:651
+#: includes/class-flipset-switch.php:689
+msgid "You are not allowed to change that page."
+msgstr "Anda tidak diizinkan mengubah halaman itu."
+
+#: includes/class-flipset-switch.php:654
+msgid "That page is built with a page builder. Change it in the builder."
+msgstr "Halaman itu dibuat dengan pembangun halaman. Ubah di pembangunnya."
+
+#: includes/class-flipset-switch.php:658
+msgid "Nothing on that page can be converted."
+msgstr "Tidak ada yang bisa dikonversi di halaman itu."
+
+#: includes/class-flipset-switch.php:692
+msgid "There is nothing to undo for that page."
+msgstr "Tidak ada yang bisa diurungkan di halaman itu."
+
+#: includes/class-flipset-switch.php:695
+msgid "That page was edited after the switch. Use its revisions instead, so your edits are not lost."
+msgstr "Halaman itu disunting setelah peralihan. Gunakan revisinya agar suntingan Anda tidak hilang."
+
+#: includes/class-flipset-switch.php:728
+#: includes/class-flipset-switch.php:729
+#: includes/class-flipset-switch.php:784
+msgid "Switch to Flipset"
+msgstr "Beralih ke Flipset"
+
+#: includes/class-flipset-switch.php:785
+msgid "Finds PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook and PDF.js Viewer, and shows what each would become. Only the pages you tick are changed. The original is kept, so you can undo. The other plugin and its data are not touched."
+msgstr "Menemukan PDF yang ditambahkan dengan DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook, dan PDF.js Viewer, serta menunjukkan jadinya. Hanya halaman yang dicentang yang diubah. Aslinya disimpan sehingga bisa diurungkan. Plugin lain dan datanya tidak disentuh."
+
+#: includes/class-flipset-switch.php:786
+msgid "Not searched: widgets, theme files and page builder layouts."
+msgstr "Tidak dicari: widget, berkas tema, dan tata letak pembangun halaman."
+
+#: includes/class-flipset-switch.php:790
+msgid "Your account cannot save unfiltered HTML, so converting is turned off to protect your pages. Ask a network administrator."
+msgstr "Akun Anda tidak bisa menyimpan HTML tanpa filter, sehingga konversi dimatikan untuk melindungi halaman. Hubungi administrator jaringan."
+
+#: includes/class-flipset-switch.php:800
+msgid "Nothing to switch: no embeds from those plugins were found."
+msgstr "Tidak ada yang dialihkan: tidak ditemukan sematan dari plugin tersebut."
+
+#. translators: %d: number of pages.
+#: includes/class-flipset-switch.php:822
+#, php-format
+msgid "%d page switched to Flipset. Check it, then you can deactivate the other plugin."
+msgid_plural "%d pages switched to Flipset. Check them, then you can deactivate the other plugin."
+msgstr[0] "%d halaman dialihkan ke Flipset. Periksa, lalu Anda bisa menonaktifkan plugin lain."
+msgstr[1] "%d halaman dialihkan ke Flipset. Periksa, lalu Anda bisa menonaktifkan plugin lain."
+
+#: includes/class-flipset-switch.php:825
+msgid "The page is back as it was."
+msgstr "Halaman sudah kembali seperti semula."
+
+#: includes/class-flipset-switch.php:842
+msgid "Switching guides:"
+msgstr "Panduan beralih:"
+
+#: includes/class-flipset-switch.php:850
+msgid "Select"
+msgstr "Pilih"
+
+#: includes/class-flipset-switch.php:851
+#: includes/class-flipset-viewer.php:626
+msgid "Page"
+msgstr "Halaman"
+
+#: includes/class-flipset-switch.php:852
+msgid "What changes"
+msgstr "Yang berubah"
+
+#: includes/class-flipset-switch.php:859
+#: includes/class-flipset-switch.php:938
+msgid "(no title)"
+msgstr "(tanpa judul)"
+
+#. translators: %s: page builder name.
+#: includes/class-flipset-switch.php:872
+#, php-format
+msgid "Built with %s: change this one in the builder."
+msgstr "Dibuat dengan %s: ubah yang ini di pembangunnya."
+
+#: includes/class-flipset-switch.php:881
+msgid "becomes"
+msgstr "menjadi"
+
+#: includes/class-flipset-switch.php:894
+msgid "Only the newest pages are listed. Switch these, then reload to see the rest."
+msgstr "Hanya halaman terbaru yang didaftar. Alihkan ini, lalu muat ulang untuk melihat sisanya."
+
+#: includes/class-flipset-switch.php:897
+msgid "Switch the ticked pages"
+msgstr "Alihkan halaman yang dicentang"
+
+#: includes/class-flipset-switch.php:934
+msgid "Already switched"
+msgstr "Sudah dialihkan"
+
+#: includes/class-flipset-switch.php:939
+msgid "Undo"
+msgstr "Urungkan"
+
+#: includes/class-flipset-terms.php:50
+#: includes/class-flipset-terms.php:52
+msgid "PDF Categories"
+msgstr "Kategori PDF"
+
+#: includes/class-flipset-terms.php:51
+msgid "PDF Category"
+msgstr "Kategori PDF"
+
+#: includes/class-flipset-terms.php:53
+msgid "All PDF Categories"
+msgstr "Semua Kategori PDF"
+
+#: includes/class-flipset-terms.php:54
+msgid "Edit PDF Category"
+msgstr "Sunting Kategori PDF"
+
+#: includes/class-flipset-terms.php:55
+msgid "Add New PDF Category"
+msgstr "Tambah Kategori PDF Baru"
+
+#: includes/class-flipset-terms.php:56
+msgid "Search PDF Categories"
+msgstr "Cari Kategori PDF"
+
+#: includes/class-flipset-terms.php:57
+msgid "No PDF categories found."
+msgstr "Kategori PDF tidak ditemukan."
+
+#: includes/class-flipset-terms.php:71
+#: includes/class-flipset-terms.php:73
+msgid "PDF Tags"
+msgstr "Tag PDF"
+
+#: includes/class-flipset-terms.php:72
+msgid "PDF Tag"
+msgstr "Tag PDF"
+
+#: includes/class-flipset-terms.php:74
+msgid "All PDF Tags"
+msgstr "Semua Tag PDF"
+
+#: includes/class-flipset-terms.php:75
+msgid "Edit PDF Tag"
+msgstr "Sunting Tag PDF"
+
+#: includes/class-flipset-terms.php:76
+msgid "Add New PDF Tag"
+msgstr "Tambah Tag PDF Baru"
+
+#: includes/class-flipset-terms.php:77
+msgid "Search PDF Tags"
+msgstr "Cari Tag PDF"
+
+#: includes/class-flipset-terms.php:78
+msgid "No PDF tags found."
+msgstr "Tag PDF tidak ditemukan."
+
+#: includes/class-flipset-thumbnails.php:142
+#: includes/class-flipset-thumbnails.php:147
+#: includes/class-flipset-thumbnails.php:157
+#: includes/class-flipset-thumbnails.php:166
+#: includes/class-flipset-thumbnails.php:175
+#: includes/class-flipset-thumbnails.php:200
+msgid "Invalid thumbnail data."
+msgstr "Data gambar mini tidak valid."
+
+#: includes/class-flipset-thumbnails.php:152
+#: includes/class-flipset-thumbnails.php:161
+msgid "Thumbnail is too large."
+msgstr "Gambar mini terlalu besar."
+
+#: includes/class-flipset-thumbnails.php:189
+#: includes/class-flipset-thumbnails.php:194
+#: includes/class-flipset-thumbnails.php:228
+msgid "Could not save the thumbnail."
+msgstr "Tidak bisa menyimpan gambar mini."
+
+#. translators: %s: PDF title.
+#: includes/class-flipset-thumbnails.php:216
+#, php-format
+msgid "Flipset thumbnail: %s"
+msgstr "Gambar mini Flipset: %s"
+
+#: includes/class-flipset-thumbnails.php:322
+msgid "Pick an image from the Media Library."
+msgstr "Pilih gambar dari Pustaka Media."
+
+#: includes/class-flipset-transfer.php:62
+msgid "That is not a Flipset settings file."
+msgstr "Itu bukan berkas pengaturan Flipset."
+
+#: includes/class-flipset-transfer.php:134
+msgid "Settings imported."
+msgstr "Pengaturan diimpor."
+
+#: includes/class-flipset-transfer.php:136
+msgid "Nothing was imported. Choose a settings file exported by Flipset."
+msgstr "Tidak ada yang diimpor. Pilih berkas pengaturan hasil ekspor Flipset."
+
+#: includes/class-flipset-transfer.php:152
+msgid "Move settings to another site"
+msgstr "Pindahkan pengaturan ke situs lain"
+
+#: includes/class-flipset-transfer.php:156
+msgid "Download these settings as a file, or load a file saved on another site. PDFs and saved embeds are not included."
+msgstr "Unduh pengaturan ini sebagai berkas, atau muat berkas dari situs lain. PDF dan sematan tersimpan tidak disertakan."
+
+#: includes/class-flipset-transfer.php:158
+msgid "Export settings"
+msgstr "Ekspor pengaturan"
+
+#: includes/class-flipset-transfer.php:162
+msgid "Settings file"
+msgstr "Berkas pengaturan"
+
+#: includes/class-flipset-transfer.php:164
+msgid "Import settings"
+msgstr "Impor pengaturan"
+
+#. translators: %d: embed ID number.
+#: includes/class-flipset-viewer.php:240
+#, php-format
+msgid "Flipset: Embed ID #%d not found."
+msgstr "Flipset: Sematan ID #%d tidak ditemukan."
+
+#: includes/class-flipset-viewer.php:314
+msgid "Flipset: no file URL was provided. Use [flipset file=\"https://example.com/document.pdf\"]."
+msgstr "Flipset: URL berkas tidak diberikan. Gunakan [flipset file=\"https://example.com/document.pdf\"]."
+
+#: includes/class-flipset-viewer.php:390
+msgid "Powered by Flipset"
+msgstr "Powered by Flipset"
+
+#. translators: %s: document title or fallback
+#: includes/class-flipset-viewer.php:404
+#, php-format
+msgid "Open document: %s (PDF)"
+msgstr "Buka dokumen: %s (PDF)"
+
+#: includes/class-flipset-viewer.php:425
+#: includes/class-flipset-viewer.php:611
+msgid "PDF viewer"
+msgstr "Penampil PDF"
+
+#. translators: %s: document title.
+#: includes/class-flipset-viewer.php:546
+#, php-format
+msgid "Open document: %s"
+msgstr "Buka dokumen: %s"
+
+#: includes/class-flipset-viewer.php:549
+#: includes/class-flipset-viewer.php:1487
+#: assets/js/flipset-block.js:288
+msgid "Open document"
+msgstr "Buka dokumen"
+
+#: includes/class-flipset-viewer.php:613
+#: includes/class-flipset-viewer.php:1321
+msgid "Table of contents"
+msgstr "Daftar isi"
+
+#: includes/class-flipset-viewer.php:616
+#: includes/class-flipset-viewer.php:1322
+#: includes/class-flipset-viewer.php:1324
+msgid "Page thumbnails"
+msgstr "Gambar mini halaman"
+
+#: includes/class-flipset-viewer.php:622
+msgid "Previous page (←)"
+msgstr "Halaman sebelumnya (←)"
+
+#: includes/class-flipset-viewer.php:622
+#: includes/class-flipset-viewer.php:761
+msgid "Previous page"
+msgstr "Halaman sebelumnya"
+
+#: includes/class-flipset-viewer.php:630
+msgid "Next page (→)"
+msgstr "Halaman berikutnya (→)"
+
+#: includes/class-flipset-viewer.php:630
+#: includes/class-flipset-viewer.php:760
+msgid "Next page"
+msgstr "Halaman berikutnya"
+
+#: includes/class-flipset-viewer.php:637
+msgid "Zoom out (-)"
+msgstr "Perkecil (-)"
+
+#: includes/class-flipset-viewer.php:637
+msgid "Zoom out"
+msgstr "Perkecil"
+
+#: includes/class-flipset-viewer.php:641
+msgid "Zoom in (+)"
+msgstr "Perbesar (+)"
+
+#: includes/class-flipset-viewer.php:641
+msgid "Zoom in"
+msgstr "Perbesar"
+
+#: includes/class-flipset-viewer.php:646
+msgid "Fit page (0)"
+msgstr "Paskan halaman (0)"
+
+#: includes/class-flipset-viewer.php:646
+#: includes/class-flipset-viewer.php:1326
+msgid "Fit page"
+msgstr "Paskan halaman"
+
+#: includes/class-flipset-viewer.php:655
+msgid "Find"
+msgstr "Cari"
+
+#: includes/class-flipset-viewer.php:655
+#: includes/class-flipset-viewer.php:780
+msgid "Find in document"
+msgstr "Cari di dokumen"
+
+#: includes/class-flipset-viewer.php:658
+msgid "Previous match"
+msgstr "Hasil sebelumnya"
+
+#: includes/class-flipset-viewer.php:661
+msgid "Next match"
+msgstr "Hasil berikutnya"
+
+#: includes/class-flipset-viewer.php:673
+msgid "Full screen (F)"
+msgstr "Layar penuh (F)"
+
+#: includes/class-flipset-viewer.php:673
+#: includes/class-flipset-viewer.php:773
+msgid "Full screen"
+msgstr "Layar penuh"
+
+#: includes/class-flipset-viewer.php:678
+#: includes/class-flipset-viewer.php:1337
+msgid "More tools"
+msgstr "Alat lainnya"
+
+#: includes/class-flipset-viewer.php:685
+#: includes/class-flipset-viewer.php:771
+msgid "Rotate"
+msgstr "Putar"
+
+#: includes/class-flipset-viewer.php:691
+msgid "View Mode"
+msgstr "Mode Tampilan"
+
+#: includes/class-flipset-viewer.php:697
+msgid "Hand Tool"
+msgstr "Alat Tangan"
+
+#: includes/class-flipset-viewer.php:703
+msgid "Switch Theme"
+msgstr "Ganti Tema"
+
+#: includes/class-flipset-viewer.php:709
+#: includes/class-flipset-viewer.php:841
+msgid "Share Document"
+msgstr "Bagikan Dokumen"
+
+#: includes/class-flipset-viewer.php:715
+msgid "Shortcuts Guide"
+msgstr "Panduan Pintasan"
+
+#: includes/class-flipset-viewer.php:721
+msgid "Print Document"
+msgstr "Cetak Dokumen"
+
+#: includes/class-flipset-viewer.php:727
+msgid "Auto-flip slideshow"
+msgstr "Peraga balik otomatis"
+
+#: includes/class-flipset-viewer.php:740
+msgid "Keyboard: arrows or Page Up and Page Down change page, plus and minus zoom, R rotates, Home and End jump to first or last page, Ctrl or Command F finds text, D toggles reading theme, ? opens shortcuts guide."
+msgstr "Papan ketik: panah atau Page Up dan Page Down ganti halaman, plus dan minus zoom, R memutar, Home dan End ke halaman pertama atau terakhir, Ctrl atau Command F mencari teks, D mengganti tema baca, ? membuka panduan pintasan."
+
+#: includes/class-flipset-viewer.php:758
+msgid "Turn pages"
+msgstr "Balik halaman"
+
+#: includes/class-flipset-viewer.php:762
+msgid "First / last page"
+msgstr "Halaman pertama / terakhir"
+
+#: includes/class-flipset-viewer.php:763
+msgid "Next / previous in presentation"
+msgstr "Berikutnya / sebelumnya dalam presentasi"
+
+#: includes/class-flipset-viewer.php:769
+msgid "Zoom in / out"
+msgstr "Perbesar / perkecil"
+
+#: includes/class-flipset-viewer.php:770
+msgid "Fit page / fit width"
+msgstr "Paskan halaman / paskan lebar"
+
+#: includes/class-flipset-viewer.php:772
+msgid "Reading theme (light, dark, sepia, high contrast)"
+msgstr "Tema baca (terang, gelap, sepia, kontras tinggi)"
+
+#: includes/class-flipset-viewer.php:774
+msgid "Presentation mode"
+msgstr "Mode presentasi"
+
+#: includes/class-flipset-viewer.php:778
+msgid "Tools"
+msgstr "Alat"
+
+#: includes/class-flipset-viewer.php:781
+msgid "Hand (drag to pan)"
+msgstr "Tangan (seret untuk menggeser)"
+
+#: includes/class-flipset-viewer.php:782
+msgid "Play or pause the auto-flip slideshow"
+msgstr "Putar atau jeda peraga balik otomatis"
+
+#: includes/class-flipset-viewer.php:783
+msgid "This guide"
+msgstr "Panduan ini"
+
+#: includes/class-flipset-viewer.php:784
+msgid "Close a panel or clear the search"
+msgstr "Tutup panel atau bersihkan pencarian"
+
+#: includes/class-flipset-viewer.php:805
+msgid "Keyboard Shortcuts"
+msgstr "Pintasan Papan Ketik"
+
+#: includes/class-flipset-viewer.php:806
+#: includes/class-flipset-viewer.php:842
+#: includes/class-flipset-viewer.php:1503
+msgid "Close"
+msgstr "Tutup"
+
+#: includes/class-flipset-viewer.php:837
+msgid "Share document"
+msgstr "Bagikan dokumen"
+
+#: includes/class-flipset-viewer.php:854
+msgid "Link to current page (page "
+msgstr "Tautan ke halaman saat ini (halaman "
+
+#: includes/class-flipset-viewer.php:1307
+#: includes/class-flipset-viewer.php:1502
+#: includes/class-flipset-viewer.php:1939
+msgid "Loading document…"
+msgstr "Memuat dokumen…"
+
+#. translators: %s: percent loaded.
+#: includes/class-flipset-viewer.php:1309
+#, php-format
+msgid "Loading %s…"
+msgstr "Memuat %s…"
+
+#. translators: 1: amount downloaded, 2: file size, for example "1.2 MB of 3.4 MB".
+#: includes/class-flipset-viewer.php:1311
+#, php-format
+msgctxt "download progress"
+msgid "%1$s of %2$s"
+msgstr "%1$s dari %2$s"
+
+#: includes/class-flipset-viewer.php:1312
+msgid "Still loading… this file is large or the connection is slow."
+msgstr "Masih memuat… berkas ini besar atau koneksinya lambat."
+
+#: includes/class-flipset-viewer.php:1313
+msgid "This document could not be loaded."
+msgstr "Dokumen ini tidak bisa dimuat."
+
+#. translators: 1: current page number, 2: total pages.
+#: includes/class-flipset-viewer.php:1315
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr "Halaman %1$s dari %2$s"
+
+#: includes/class-flipset-viewer.php:1316
+msgid "Go to page"
+msgstr "Ke halaman"
+
+#: includes/class-flipset-viewer.php:1317
+msgid "This document is password-protected."
+msgstr "Dokumen ini dilindungi kata sandi."
+
+#: includes/class-flipset-viewer.php:1318
+msgid "Incorrect password."
+msgstr "Kata sandi salah."
+
+#: includes/class-flipset-viewer.php:1319
+msgid "Unlock"
+msgstr "Buka kunci"
+
+#: includes/class-flipset-viewer.php:1320
+msgid "Password"
+msgstr "Kata sandi"
+
+#: includes/class-flipset-viewer.php:1323
+msgid "Document outline"
+msgstr "Kerangka dokumen"
+
+#: includes/class-flipset-viewer.php:1325
+msgid "Close panel"
+msgstr "Tutup panel"
+
+#: includes/class-flipset-viewer.php:1327
+msgid "Fit width"
+msgstr "Paskan lebar"
+
+#. translators: 1: current match, 2: total matches.
+#: includes/class-flipset-viewer.php:1329
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s dari %2$s"
+
+#: includes/class-flipset-viewer.php:1330
+msgid "No matches"
+msgstr "Tidak ada hasil"
+
+#: includes/class-flipset-viewer.php:1331
+msgid "Single page"
+msgstr "Satu halaman"
+
+#: includes/class-flipset-viewer.php:1332
+msgid "Continuous scroll"
+msgstr "Gulir berkelanjutan"
+
+#: includes/class-flipset-viewer.php:1333
+msgid "Two-page spread"
+msgstr "Bentangan dua halaman"
+
+#: includes/class-flipset-viewer.php:1335
+msgid "Hand tool"
+msgstr "Alat tangan"
+
+#: includes/class-flipset-viewer.php:1336
+msgid "Text select"
+msgstr "Pilih teks"
+
+#: includes/class-flipset-viewer.php:1338
+msgid "Presentation"
+msgstr "Presentasi"
+
+#: includes/class-flipset-viewer.php:1339
+msgid "Slideshow playing"
+msgstr "Peraga sedang berjalan"
+
+#: includes/class-flipset-viewer.php:1340
+msgid "Slideshow paused"
+msgstr "Peraga dijeda"
+
+#: includes/class-flipset-viewer.php:1341
+msgid "Slideshow finished"
+msgstr "Peraga selesai"
+
+#: includes/class-flipset-viewer.php:1342
+msgid "Link copied!"
+msgstr "Tautan tersalin!"
+
+#: includes/class-flipset-viewer.php:1343
+msgid "Click to load document"
+msgstr "Klik untuk memuat dokumen"
+
+#: includes/class-flipset-viewer.php:1344
+msgid "Try again"
+msgstr "Coba lagi"
+
+#: includes/class-flipset-viewer.php:1345
+msgid "This PDF was not found"
+msgstr "PDF ini tidak ditemukan"
+
+#: includes/class-flipset-viewer.php:1346
+msgid "The file may have been moved or deleted. Try again, or let the site owner know."
+msgstr "Berkas mungkin sudah dipindahkan atau dihapus. Coba lagi, atau beri tahu pemilik situs."
+
+#: includes/class-flipset-viewer.php:1347
+msgid "This file is not a readable PDF"
+msgstr "Berkas ini bukan PDF yang bisa dibaca"
+
+#: includes/class-flipset-viewer.php:1348
+msgid "It may be damaged, or only part of it was uploaded."
+msgstr "Mungkin rusak, atau hanya sebagian yang terunggah."
+
+#: includes/class-flipset-viewer.php:1349
+msgid "You do not have access to this PDF"
+msgstr "Anda tidak punya akses ke PDF ini"
+
+#: includes/class-flipset-viewer.php:1350
+msgid "The server refused the request. You may need to sign in first."
+msgstr "Server menolak permintaan. Mungkin Anda perlu masuk dulu."
+
+#: includes/class-flipset-viewer.php:1351
+msgid "The server had a problem"
+msgstr "Server mengalami masalah"
+
+#: includes/class-flipset-viewer.php:1352
+msgid "This is usually short-lived. Try again in a moment."
+msgstr "Biasanya hanya sebentar. Coba lagi sesaat lagi."
+
+#: includes/class-flipset-viewer.php:1353
+msgid "Could not reach the file"
+msgstr "Tidak bisa menjangkau berkas"
+
+#: includes/class-flipset-viewer.php:1354
+msgid "Check your connection and try again."
+msgstr "Periksa koneksi Anda dan coba lagi."
+
+#: includes/class-flipset-viewer.php:1355
+msgid "Try again, or open the PDF directly."
+msgstr "Coba lagi, atau buka PDF langsung."
+
+#: includes/class-flipset-viewer.php:1356
+msgid "This page could not be shown"
+msgstr "Halaman ini tidak bisa ditampilkan"
+
+#: includes/class-flipset-viewer.php:1357
+msgid "The page did not draw. Try again, or open the PDF directly."
+msgstr "Halaman tidak tergambar. Coba lagi, atau buka PDF langsung."
+
+#: includes/class-flipset-viewer.php:1358
+msgid "Unable to load document (Cross-Origin Restriction)"
+msgstr "Tidak bisa memuat dokumen (Pembatasan Lintas Asal)"
+
+#. translators: %s: remote host name
+#: includes/class-flipset-viewer.php:1360
+#, php-format
+msgid "This PDF is hosted on an external domain (%s) which restricts cross-origin access (CORS)."
+msgstr "PDF ini ada di domain eksternal (%s) yang membatasi akses lintas asal (CORS)."
+
+#: includes/class-flipset-viewer.php:1361
+msgid "Open / Download PDF directly"
+msgstr "Buka / Unduh PDF langsung"
+
+#: includes/class-flipset-viewer.php:1362
+msgid "Site Admin: To enable direct embedding, configure Access-Control-Allow-Origin headers on the host server or upload the PDF to your WordPress Media Library."
+msgstr "Admin Situs: Agar bisa disematkan langsung, atur header Access-Control-Allow-Origin di server host atau unggah PDF ke Pustaka Media WordPress."
+
+#. translators: %s: document title.
+#: includes/class-flipset-viewer.php:1501
+#: includes/class-flipset-viewer.php:1585
+#, php-format
+msgid "Document: %s"
+msgstr "Dokumen: %s"
+
+#: includes/class-flipset-welcome.php:73
+#: includes/class-flipset-welcome.php:333
+msgid "Welcome to Flipset"
+msgstr "Selamat datang di Flipset"
+
+#: includes/class-flipset-welcome.php:74
+msgid "Welcome"
+msgstr "Selamat datang"
+
+#: includes/class-flipset-welcome.php:90
+msgid "Welcome & what's new"
+msgstr "Selamat datang & yang baru"
+
+#: includes/class-flipset-welcome.php:163
+msgid "Add a PDF"
+msgstr "Tambah PDF"
+
+#: includes/class-flipset-welcome.php:164
+msgid "Ways to add a PDF"
+msgstr "Cara menambah PDF"
+
+#: includes/class-flipset-welcome.php:165
+msgid "All of these show the same viewer."
+msgstr "Semuanya menampilkan penampil yang sama."
+
+#: includes/class-flipset-welcome.php:170
+msgid "Features"
+msgstr "Fitur"
+
+#: includes/class-flipset-welcome.php:171
+msgid "Included in Flipset"
+msgstr "Termasuk dalam Flipset"
+
+#: includes/class-flipset-welcome.php:172
+msgid "No paid features are sold or locked in this plugin."
+msgstr "Tidak ada fitur berbayar yang dijual atau dikunci di plugin ini."
+
+#: includes/class-flipset-welcome.php:177
+msgid "What's new"
+msgstr "Yang baru"
+
+#: includes/class-flipset-welcome.php:178
+msgid "Recent releases"
+msgstr "Rilis terbaru"
+
+#: includes/class-flipset-welcome.php:179
+msgid "Read from the changelog in the plugin's readme."
+msgstr "Dibaca dari catatan perubahan di readme plugin."
+
+#: includes/class-flipset-welcome.php:184
+msgid "Answers"
+msgstr "Jawaban"
+
+#: includes/class-flipset-welcome.php:185
+msgid "Quick answers"
+msgstr "Jawaban singkat"
+
+#: includes/class-flipset-welcome.php:191
+msgid "Help"
+msgstr "Bantuan"
+
+#: includes/class-flipset-welcome.php:192
+msgid "Need a hand?"
+msgstr "Perlu bantuan?"
+
+#: includes/class-flipset-welcome.php:198
+msgid "More plugins"
+msgstr "Plugin lain"
+
+#: includes/class-flipset-welcome.php:199
+msgid "More from The Readscope"
+msgstr "Lainnya dari The Readscope"
+
+#: includes/class-flipset-welcome.php:200
+msgid "Free plugins by the same team on WordPress.org."
+msgstr "Plugin gratis dari tim yang sama di WordPress.org."
+
+#: includes/class-flipset-welcome.php:239
+msgid "Add your first PDF"
+msgstr "Tambahkan PDF pertama Anda"
+
+#: includes/class-flipset-welcome.php:245
+msgid "Documentation"
+msgstr "Dokumentasi"
+
+#: includes/class-flipset-welcome.php:251
+msgid "Live demo"
+msgstr "Demo langsung"
+
+#: includes/class-flipset-welcome.php:257
+msgid "Video on YouTube"
+msgstr "Video di YouTube"
+
+#: includes/class-flipset-welcome.php:335
+msgid "Show your PDFs on your website as a page-turning book, or as a gallery your visitors can search. Works with the WordPress editor, Elementor, Divi and Beaver Builder."
+msgstr "Tampilkan PDF di situs Anda sebagai buku yang bisa dibalik, atau galeri yang bisa dicari pengunjung. Berfungsi dengan editor WordPress, Elementor, Divi, dan Beaver Builder."
+
+#: includes/class-flipset-welcome.php:336
+msgid "At a glance"
+msgstr "Sekilas"
+
+#: includes/class-flipset-welcome.php:337
+msgid "Private: nothing is sent to other websites, no cookies, no tracking"
+msgstr "Privat: tidak ada yang dikirim ke situs lain, tanpa kuki, tanpa pelacakan"
+
+#: includes/class-flipset-welcome.php:338
+msgid "Your site search can find words inside your PDFs"
+msgstr "Pencarian situs bisa menemukan kata di dalam PDF Anda"
+
+#: includes/class-flipset-welcome.php:339
+msgid "Works with the keyboard and with screen readers"
+msgstr "Berfungsi dengan papan ketik dan pembaca layar"
+
+#: includes/class-flipset-welcome.php:359
+msgid "Four ways to read"
+msgstr "Empat cara membaca"
+
+#. translators: %s: version number.
+#: includes/class-flipset-welcome.php:375
+#, php-format
+msgid "Version %s"
+msgstr "Versi %s"
+
+#: includes/class-flipset-welcome.php:379
+msgid "On this page"
+msgstr "Di halaman ini"
+
+#: includes/class-flipset-welcome.php:385
+msgid "Go to the dashboard"
+msgstr "Ke dasbor"
+
+#: includes/class-flipset-welcome.php:428
+msgid "Pick your PDF on the Embed a PDF screen, watch the live preview, then paste the short code into a page."
+msgstr "Pilih PDF di layar Sematkan PDF, lihat pratinjau, lalu tempel kode pendek ke halaman."
+
+#: includes/class-flipset-welcome.php:431
+msgid "Open Embed a PDF"
+msgstr "Buka Sematkan PDF"
+
+#: includes/class-flipset-welcome.php:436
+msgid "Block"
+msgstr "Blok"
+
+#: includes/class-flipset-welcome.php:437
+msgid "In the page editor, add the \"Flipset Viewer\" block and pick a PDF. The editor shows its first page."
+msgstr "Di editor halaman, tambahkan blok \"Flipset Viewer\" dan pilih PDF. Editor menampilkan halaman pertamanya."
+
+#: includes/class-flipset-welcome.php:439
+msgid "Add a new page"
+msgstr "Tambah halaman baru"
+
+#: includes/class-flipset-welcome.php:444
+msgid "Page builder widget"
+msgstr "Widget pembangun halaman"
+
+#: includes/class-flipset-welcome.php:445
+msgid "Elementor, Divi and Beaver Builder each have a Flipset Viewer and a Flipset Gallery widget."
+msgstr "Elementor, Divi, dan Beaver Builder masing-masing punya widget Flipset Viewer dan Flipset Gallery."
+
+#: includes/class-flipset-welcome.php:447
+msgid "Page builder guide"
+msgstr "Panduan pembangun halaman"
+
+#: includes/class-flipset-welcome.php:453
+msgid "Paste a link"
+msgstr "Tempel tautan"
+
+#: includes/class-flipset-welcome.php:455
+msgid "On for this site"
+msgstr "Aktif di situs ini"
+
+#: includes/class-flipset-welcome.php:457
+msgid "Turned off in Settings"
+msgstr "Dinonaktifkan di Pengaturan"
+
+#: includes/class-flipset-welcome.php:460
+msgid "Paste a link to a PDF on a line of its own, in a post or page."
+msgstr "Tempel tautan PDF pada baris tersendiri, di pos atau halaman."
+
+#: includes/class-flipset-welcome.php:463
+msgid "Open Settings"
+msgstr "Buka Pengaturan"
+
+#: includes/class-flipset-welcome.php:469
+msgid "A gallery of your PDFs"
+msgstr "Galeri PDF Anda"
+
+#: includes/class-flipset-welcome.php:472
+msgid "Open Document Gallery, choose your PDFs and create a page with one click."
+msgstr "Buka Galeri Dokumen, pilih PDF, dan buat halaman dengan sekali klik."
+
+#: includes/class-flipset-welcome.php:505
+msgid "See every feature"
+msgstr "Lihat semua fitur"
+
+#: includes/class-flipset-welcome.php:523
+msgid "More in the user guide"
+msgstr "Selengkapnya di panduan pengguna"
+
+#: includes/class-flipset-welcome.php:525
+msgid "Online documentation"
+msgstr "Dokumentasi daring"
+
+#: includes/class-flipset-welcome.php:535
+msgid "Support forum"
+msgstr "Forum dukungan"
+
+#: includes/class-flipset-welcome.php:536
+msgid "Report a bug or ask for a feature"
+msgstr "Laporkan bug atau minta fitur"
+
+#: includes/class-flipset-welcome.php:537
+msgid "Report a security problem privately"
+msgstr "Laporkan masalah keamanan secara pribadi"
+
+#: includes/class-flipset-welcome.php:538
+msgid "Leave a review on WordPress.org"
+msgstr "Beri ulasan di WordPress.org"
+
+#: includes/class-flipset-welcome.php:563
+msgid "New"
+msgstr "Baru"
+
+#: includes/class-flipset-welcome.php:564
+msgid "Improved"
+msgstr "Ditingkatkan"
+
+#: includes/class-flipset-welcome.php:565
+msgid "Fixed"
+msgstr "Diperbaiki"
+
+#: includes/class-flipset-welcome.php:566
+msgid "Security"
+msgstr "Keamanan"
+
+#: includes/class-flipset-welcome.php:567
+msgid "For developers"
+msgstr "Untuk pengembang"
+
+#: includes/class-flipset-welcome.php:568
+msgid "Changes"
+msgstr "Perubahan"
+
+#: includes/class-flipset-welcome.php:581
+msgid "No changelog found."
+msgstr "Catatan perubahan tidak ditemukan."
+
+#: includes/class-flipset-welcome.php:602
+msgid "In development"
+msgstr "Dalam pengembangan"
+
+#. translators: 1: number of changes, 2: change group name such as "New" or "Fixed".
+#: includes/class-flipset-welcome.php:609
+#, php-format
+msgid "%1$d %2$s"
+msgstr "%1$d %2$s"
+
+#: includes/class-flipset-welcome.php:643
+msgid "Full changelog on WordPress.org"
+msgstr "Catatan perubahan lengkap di WordPress.org"
+
+#. translators: %d: saved embed ID number.
+#: assets/js/flipset-block.js:385
+#, php-format
+msgid "Using saved embed #%d. Anything you change below replaces that saved setting."
+msgstr "Memakai sematan tersimpan #%d. Apa pun yang diubah di bawah menggantikan pengaturan tersimpan itu."
+
+#: assets/js/flipset-block.js:389
+msgid "Shown above the PDF (optional)."
+msgstr "Tampil di atas PDF (opsional)."
+
+#: assets/js/flipset-block.js:396
+msgid "Open on page"
+msgstr "Buka di halaman"
+
+#: assets/js/flipset-block.js:405
+msgid "Reading direction"
+msgstr "Arah baca"
+
+#: assets/js/flipset-block.js:406
+msgid "Right to left is for Arabic, Hebrew, Persian and Urdu books: the first page is on the right. Automatic follows the PDF."
+msgstr "Kanan ke kiri untuk buku berbahasa Arab, Ibrani, Persia, dan Urdu: halaman pertama di kanan. Otomatis mengikuti PDF."
+
+#: assets/js/flipset-block.js:409
+msgid "Automatic (follow the PDF)"
+msgstr "Otomatis (ikuti PDF)"
+
+#: assets/js/flipset-block.js:410
+msgid "Left to right"
+msgstr "Kiri ke kanan"
+
+#: assets/js/flipset-block.js:411
+msgid "Right to left"
+msgstr "Kanan ke kiri"
+
+#: assets/js/flipset-block.js:420
+msgid "Reading"
+msgstr "Membaca"
+
+#: assets/js/flipset-block.js:435
+msgid "Turn pages by itself every (seconds)"
+msgstr "Balik halaman sendiri setiap (detik)"
+
+#: assets/js/flipset-block.js:436
+msgid "0 keeps it off. A visitor who asks their device for less motion has to press play."
+msgstr "0 berarti mati. Pengunjung yang meminta perangkatnya mengurangi gerakan harus menekan putar."
+
+#: assets/js/flipset-block.js:446
+msgid "Start over after the last page"
+msgstr "Mulai lagi setelah halaman terakhir"
+
+#: assets/js/flipset-block.js:466
+msgid "For example 100% or 720px."
+msgstr "Misalnya 100% atau 720px."
+
+#: assets/js/flipset-block.js:473
+msgid "Shape"
+msgstr "Bentuk"
+
+#: assets/js/flipset-block.js:474
+msgid "A fixed shape keeps the PDF in proportion on every screen. \"Fit to the book\" makes the viewer exactly as tall as the open pages, with no empty space."
+msgstr "Bentuk tetap menjaga proporsi PDF di semua layar. \"Paskan ke buku\" membuat tinggi penampil persis setinggi halaman yang terbuka, tanpa ruang kosong."
+
+#: assets/js/flipset-block.js:477
+msgid "Fixed height"
+msgstr "Tinggi tetap"
+
+#: assets/js/flipset-block.js:478
+msgid "Fit to the book"
+msgstr "Paskan ke buku"
+
+#: assets/js/flipset-block.js:479
+msgid "Widescreen 16:9"
+msgstr "Layar lebar 16:9"
+
+#: assets/js/flipset-block.js:480
+msgid "Landscape 4:3"
+msgstr "Lanskap 4:3"
+
+#: assets/js/flipset-block.js:481
+msgid "Square 1:1"
+msgstr "Persegi 1:1"
+
+#: assets/js/flipset-block.js:482
+msgid "Portrait 3:4"
+msgstr "Potret 3:4"
+
+#: assets/js/flipset-block.js:483
+msgid "A4 page"
+msgstr "Halaman A4"
+
+#: assets/js/flipset-block.js:506
+msgid "Maximum height"
+msgstr "Tinggi maksimum"
+
+#: assets/js/flipset-block.js:507
+msgid "Optional. For example 900px, or 80vh for 80% of the screen height."
+msgstr "Opsional. Misalnya 900px, atau 80vh untuk 80% tinggi layar."
+
+#: assets/js/flipset-block.js:514
+msgid "Keep the buttons in view"
+msgstr "Jaga tombol tetap terlihat"
+
+#: assets/js/flipset-block.js:515
+msgid "The buttons stay on screen while visitors scroll past a tall PDF."
+msgstr "Tombol tetap di layar saat pengunjung menggulir PDF yang tinggi."
+
+#: assets/js/flipset-block.js:524
+msgid "Colors"
+msgstr "Warna"
+
+#: assets/js/flipset-block.js:527
+msgid "Auto follows whether the visitor prefers light or dark."
+msgstr "Otomatis mengikuti preferensi terang atau gelap pengunjung."
+
+#: assets/js/flipset-block.js:543
+msgid "Accent color"
+msgstr "Warna aksen"
+
+#: assets/js/flipset-block.js:543
+msgid "For this PDF only. Clear it to use the site color."
+msgstr "Hanya untuk PDF ini. Kosongkan untuk memakai warna situs."
+
+#: assets/js/flipset-block.js:546
+msgid "Blue"
+msgstr "Biru"
+
+#: assets/js/flipset-block.js:547
+msgid "Green"
+msgstr "Hijau"
+
+#: assets/js/flipset-block.js:548
+msgid "Red"
+msgstr "Merah"
+
+#: assets/js/flipset-block.js:549
+msgid "Purple"
+msgstr "Ungu"
+
+#: assets/js/flipset-block.js:558
+msgid "Button bar style"
+msgstr "Gaya bilah tombol"
+
+#: assets/js/flipset-block.js:573
+msgid "Pop-up, cover and buttons"
+msgstr "Pop-up, sampul, dan tombol"
+
+#: assets/js/flipset-block.js:575
+msgid "Where to show it"
+msgstr "Tempat menampilkan"
+
+#: assets/js/flipset-block.js:576
+msgid "In the page, or in a pop-up that a visitor opens from a button, the cover or a text link."
+msgstr "Di halaman, atau dalam pop-up yang dibuka dari tombol, sampul, atau tautan teks."
+
+#: assets/js/flipset-block.js:579
+msgid "In the page"
+msgstr "Di halaman"
+
+#: assets/js/flipset-block.js:580
+msgid "In a pop-up, from a button"
+msgstr "Dalam pop-up, dari tombol"
+
+#: assets/js/flipset-block.js:581
+msgid "In a pop-up, from the cover"
+msgstr "Dalam pop-up, dari sampul"
+
+#: assets/js/flipset-block.js:582
+msgid "In a pop-up, from a text link"
+msgstr "Dalam pop-up, dari tautan teks"
+
+#: assets/js/flipset-block.js:590
+msgid "Button or link text"
+msgstr "Teks tombol atau tautan"
+
+#: assets/js/flipset-block.js:591
+msgid "Leave empty for \"Open document\", or the title for a text link."
+msgstr "Kosongkan untuk \"Buka dokumen\", atau judul untuk tautan teks."
+
+#: assets/js/flipset-block.js:600
+msgid "Shows the cover with an Open button. The PDF loads only when a visitor clicks."
+msgstr "Menampilkan sampul dengan tombol Buka. PDF baru dimuat saat diklik."
+
+#: assets/js/flipset-block.js:612
+msgid "Show a download button"
+msgstr "Tampilkan tombol unduh"
+
+#: assets/js/flipset-block.js:619
+msgid "Show a print button"
+msgstr "Tampilkan tombol cetak"
+
+#. translators: %d: saved embed ID number.
+#: assets/js/flipset-block.js:661
+#, php-format
+msgid "Saved embed #%d"
+msgstr "Sematan tersimpan #%d"
+
+#: assets/js/flipset-block.js:669
+msgid "Set up in Flipset → Embed a PDF. Visitors will see the full viewer."
+msgstr "Diatur di Flipset → Sematkan PDF. Pengunjung akan melihat penampil lengkap."
+
+#: assets/js/flipset-block.js:699
+msgid "Replace PDF"
+msgstr "Ganti PDF"
+
+#: assets/js/flipset-block.js:718
+msgid "Select a PDF to see its first page here. Visitors will see the full viewer."
+msgstr "Pilih PDF untuk melihat halaman pertamanya di sini. Pengunjung akan melihat penampil lengkap."
+
+#: assets/js/flipset-block.js:747
+msgid "A PDF in the page, one page at a time."
+msgstr "PDF di halaman, satu halaman sekali."
+
+#: assets/js/flipset-block.js:758
+msgid "Flipset Flipbook"
+msgstr "Flipbook Flipset"
+
+#: assets/js/flipset-block.js:759
+msgid "A PDF as a 3D book that turns its pages."
+msgstr "PDF sebagai buku 3D yang membalik halamannya."
+
+#: assets/js/flipset-block.js:770
+msgid "Flipset Lightbox Button"
+msgstr "Tombol Pop-up Flipset"
+
+#: assets/js/flipset-block.js:771
+msgid "A button that opens the PDF in a pop-up."
+msgstr "Tombol yang membuka PDF dalam pop-up."
+
+#. translators: %d: number of PDFs picked for the library.
+#: assets/js/flipset-library-block.js:64
+#, php-format
+msgid "Only %d PDF is listed."
+msgid_plural "Only %d PDFs are listed."
+msgstr[0] "Hanya %d PDF yang didaftar."
+msgstr[1] "Hanya %d PDF yang didaftar."
+
+#: assets/js/flipset-library-block.js:67
+msgid "Every PDF in the Media Library is listed, except the ones hidden in Flipset → My PDFs."
+msgstr "Semua PDF di Pustaka Media didaftar, kecuali yang disembunyikan di Flipset → PDF Saya."
+
+#: assets/js/flipset-library-block.js:92
+msgid "Change PDFs"
+msgstr "Ganti PDF"
+
+#: assets/js/flipset-library-block.js:92
+msgid "Only these PDFs…"
+msgstr "Hanya PDF ini…"
+
+#: assets/js/flipset-library-block.js:108
+msgid "List every PDF"
+msgstr "Daftar semua PDF"
+
+#: assets/js/flipset-library-block.js:142
+msgid "No PDF categories yet. Add them under Media → PDF Categories, then give your PDFs a category."
+msgstr "Belum ada kategori PDF. Tambahkan di Media → Kategori PDF, lalu beri kategori pada PDF Anda."
+
+#: assets/js/flipset-library-block.js:146
+msgid "List only this category"
+msgstr "Daftar hanya kategori ini"
+
+#: assets/js/flipset-library-block.js:154
+msgid "Show category filter"
+msgstr "Tampilkan saringan kategori"
+
+#: assets/js/flipset-library-block.js:155
+msgid "Visitors can narrow the gallery to one category."
+msgstr "Pengunjung bisa mempersempit galeri ke satu kategori."
+
+#: assets/js/flipset-library-block.js:191
+msgid "Theme"
+msgstr "Tema"
+
+#: assets/js/flipset-library-block.js:271
+msgid "Gallery settings"
+msgstr "Pengaturan galeri"
+
+#: assets/js/flipset-library-block.js:282
+msgid "Documents per page"
+msgstr "Dokumen per halaman"
+
+#: assets/js/flipset-library-block.js:296
+msgid "Last modified"
+msgstr "Terakhir diubah"
+
+#: assets/js/flipset-library-block.js:314
+msgid "More documents"
+msgstr "Dokumen lainnya"
+
+#: assets/js/flipset-library-block.js:325
+msgid "Show search"
+msgstr "Tampilkan pencarian"
+
+#: assets/js/flipset-library-block.js:341
+msgid "Show sort menu"
+msgstr "Tampilkan menu urutkan"
+
+#: assets/js/flipset-library-block.js:372
+msgid "Taken from the Description or Caption in the Media Library."
+msgstr "Diambil dari Deskripsi atau Keterangan di Pustaka Media."
+
+#: assets/js/flipset-library-block.js:379
+msgid "Show grid / list switch"
+msgstr "Tampilkan pengalih grid / daftar"
+
+#: blocks/library/block.json
+msgctxt "block title"
+msgid "Flipset Gallery"
+msgstr "Galeri Flipset"
+
+#: blocks/library/block.json
+msgctxt "block description"
+msgid "A searchable grid of your PDFs, from the Media Library."
+msgstr "Grid PDF dari Pustaka Media yang bisa dicari."
+
+#: blocks/library/block.json
+#: blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "pdf"
+msgstr "pdf"
+
+#: blocks/library/block.json
+msgctxt "block keyword"
+msgid "library"
+msgstr "pustaka"
+
+#: blocks/library/block.json
+msgctxt "block keyword"
+msgid "gallery"
+msgstr "galeri"
+
+#: blocks/library/block.json
+msgctxt "block keyword"
+msgid "documents"
+msgstr "dokumen"
+
+#: blocks/viewer/block.json
+msgctxt "block title"
+msgid "Flipset Viewer"
+msgstr "Penampil Flipset"
+
+#: blocks/viewer/block.json
+msgctxt "block description"
+msgid "Embed a PDF document with the Flipset viewer."
+msgstr "Sematkan dokumen PDF dengan penampil Flipset."
+
+#: blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "document"
+msgstr "dokumen"
+
+#: blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "viewer"
+msgstr "penampil"
+
+#: blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "flipbook"
+msgstr "flipbook"
