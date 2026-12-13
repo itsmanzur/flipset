@@ -118,6 +118,13 @@ class Flipset {
 	public $switcher;
 
 	/**
+	 * Site Health checks.
+	 *
+	 * @var Flipset_Health
+	 */
+	public $health;
+
+	/**
 	 * Saved embeds.
 	 *
 	 * @var Flipset_Embeds
@@ -211,6 +218,7 @@ class Flipset {
 		$this->transfer   = new Flipset_Transfer();
 		$this->setup      = new Flipset_Setup();
 		$this->switcher   = new Flipset_Switch();
+		$this->health     = new Flipset_Health();
 		$this->embeds     = new Flipset_Embeds();
 		$this->block      = new Flipset_Block();
 		$this->autoembed  = new Flipset_Autoembed();
@@ -240,6 +248,7 @@ class Flipset {
 		$this->transfer->init();
 		$this->setup->init();
 		$this->switcher->init();
+		$this->health->init();
 		$this->block->init();
 		$this->autoembed->init();
 
