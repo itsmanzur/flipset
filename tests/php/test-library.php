@@ -635,6 +635,27 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->assertStringNotContainsString( 'flipset-library-snippet', $html );
 	}
 
+	public function test_excluded_pdf_text_is_not_searched_but_its_title_is() {
+		$locked = $this->create_pdf_attachment( 'Board minutes' );
+		update_post_meta( $locked, Flipset_SEO::META_TEXT, 'The merger closes in March.' );
+		$open = $this->create_pdf_attachment( 'Newsletter' );
+		update_post_meta( $open, Flipset_SEO::META_TEXT, 'The merger was in the news.' );
+
+		$exclude = function () use ( $locked ) {
+			return array( $locked );
+		};
+		add_filter( 'flipset/library_text_excluded_ids', $exclude );
+		$by_text  = $this->render_search( 'merger' );
+		$by_title = $this->render_search( 'minutes' );
+		remove_filter( 'flipset/library_text_excluded_ids', $exclude );
+
+		$this->assertStringContainsString( 'Newsletter', $by_text );
+		$this->assertStringNotContainsString( 'Board minutes', $by_text );
+		$this->assertStringNotContainsString( 'closes in March', $by_text );
+		$this->assertStringContainsString( 'Board minutes', $by_title );
+		$this->assertStringContainsString( 'Board minutes', $this->render_search( 'merger' ) );
+	}
+
 	public function test_card_style_adds_a_class_only_for_known_styles() {
 		$this->create_pdf_attachment( 'One' );
 		$library = Flipset::instance()->library;

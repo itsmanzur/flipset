@@ -246,6 +246,7 @@
 		if ( ! fileUrl ) {
 			return;
 		}
+		var activeTask = null; // PDF.js loading task, so destroy() can free the document.
 		container.setAttribute( 'data-flipset-bound', '1' );
 
 		var i18n = config.i18n || {};
@@ -741,12 +742,16 @@
 
 		var DOUBLE_TAP_ZOOM = 2; // How far a double-tap zooms in, against the fitted page.
 
+		// A signed file address changes over time, so the page remembers its
+		// document by data-resume-key when the server gives one.
+		var storeKey = container.getAttribute( 'data-resume-key' ) || fileUrl;
+
 		function resumeKey() {
-			return 'flipset:page:' + fileUrl;
+			return 'flipset:page:' + storeKey;
 		}
 
 		function zoomKey() {
-			return 'flipset:zoom:' + fileUrl;
+			return 'flipset:zoom:' + storeKey;
 		}
 
 		// The zoom is kept on this device the way the last page is, and given back on the next visit.
@@ -2210,6 +2215,7 @@
 		function rotatePage() {
 			state.rotation = ( state.rotation + 90 ) % 360;
 			renderCurrent();
+			dispatchEvent( 'flipset:rotate', { rotation: state.rotation, page: state.page } );
 		}
 
 		function cycleView() {
@@ -3187,6 +3193,9 @@
 		container.__flipsetGetPage = function () {
 			return state.page;
 		};
+		container.__flipsetGetRotation = function () {
+			return state.rotation;
+		};
 
 		if ( downloadBtn ) {
 			downloadBtn.addEventListener( 'click', function () {
@@ -3997,6 +4006,7 @@
 				params.disableAutoFetch = true;
 			}
 			var loadingTask = pdfjs.getDocument( params );
+			activeTask = loadingTask;
 
 			// Stall watchdog: a huge file or a dead connection must never leave a
 			// silent viewer. After 20 s without progress, say so (the download keeps
@@ -4291,6 +4301,9 @@
 				getNumPages: function () {
 					return state.pdf ? state.numPages : 0;
 				},
+				getRotation: function () {
+					return state.rotation;
+				},
 				ready: function () {
 					return ready;
 				},
@@ -4299,6 +4312,16 @@
 				disconnectPageObserver();
 				cancelPrefetch();
 				retireSlots();
+				// Free the parsed document and its worker; otherwise every rebuild keeps one alive.
+				if ( activeTask ) {
+					try {
+						activeTask.destroy();
+					} catch ( e ) {
+						// Already gone.
+					}
+					activeTask = null;
+				}
+				state.pdf = null;
 				if ( scrub && scrub.wrap.parentNode ) {
 					scrub.wrap.parentNode.removeChild( scrub.wrap );
 				}

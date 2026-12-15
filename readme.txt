@@ -402,6 +402,12 @@ Flipset is developed and maintained by itsmanzur.
 
 == Changelog ==
 
+= 1.4.1 =
+* Fix: when a site or add-on serves the PDF from a signed address that changes over time, the viewer now still remembers the reader's last page and zoom.
+* Fix: a viewer that is rebuilt (for example by `FlipsetViewer.rebind()`) now frees the previous PDF instead of keeping it in memory.
+* New for developers: a `flipset:rotate` event and `getRotation()` on `Flipset.get()`, so page scripts know when a reader turns the pages.
+* New for developers: the `flipset/library_text_excluded_ids` filter keeps chosen PDFs' text out of gallery search, and `Flipset_SEO::reindex_pdf()` refreshes site search after an add-on changes who may read a PDF.
+
 = 1.4.0 =
 * New: PDF categories and tags, under Media. The gallery can list only some of them (`category`, `tag`) and can show category buttons (`filter="true"`).
 * New: a "Load more" button for the gallery (`pagination="load_more"`), as well as page numbers.

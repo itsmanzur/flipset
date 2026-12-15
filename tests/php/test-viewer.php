@@ -94,6 +94,21 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( 'data-view="page"', $invalid );
 	}
 
+	public function test_signed_file_url_keeps_a_stable_resume_key() {
+		$plain = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertStringNotContainsString( 'data-resume-key', $plain );
+
+		$sign = function () {
+			return 'https://example.com/signed/123/abc/a.pdf';
+		};
+		add_filter( 'flipset/viewer_file_url', $sign );
+		$signed = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		remove_filter( 'flipset/viewer_file_url', $sign );
+
+		$this->assertStringContainsString( 'data-file="https://example.com/signed/123/abc/a.pdf"', $signed );
+		$this->assertStringContainsString( 'data-resume-key="https://example.com/a.pdf"', $signed );
+	}
+
 	public function test_phone_toolbar_goes_to_the_bottom_by_default() {
 		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
 		$this->assertMatchesRegularExpression( '/class="flipset-shell [^"]*has-bottom-bar/', $html );

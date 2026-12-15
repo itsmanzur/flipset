@@ -171,12 +171,48 @@ class Flipset_SEO {
 		}
 
 		global $wpdb;
-		$key   = $this->search_meta_key( $query );
+		$key      = $this->search_meta_key( $query );
+		$skip     = '';
+		$excluded = array();
+		if ( self::META_TEXT === $key ) {
+			/**
+			 * Filter: flipset/library_text_excluded_ids
+			 *
+			 * PDFs whose stored text the current reader's library search must not
+			 * look at, for example documents they are not allowed to open. They
+			 * can still be found by title.
+			 *
+			 * @since 1.4.1
+			 *
+			 * @param int[]    $ids   Attachment IDs. Default empty.
+			 * @param WP_Query $query The library query.
+			 */
+			$excluded = array_values( array_filter( array_map( 'absint', (array) apply_filters( 'flipset/library_text_excluded_ids', array(), $query ) ) ) );
+			if ( $excluded ) {
+				$skip = ' AND flipset_search_idx.post_id NOT IN (' . implode( ', ', array_fill( 0, count( $excluded ), '%d' ) ) . ')';
+			}
+		}
 		$join .= $wpdb->prepare(
-			" LEFT JOIN {$wpdb->postmeta} AS flipset_search_idx ON ({$wpdb->posts}.ID = flipset_search_idx.post_id AND flipset_search_idx.meta_key = %s) ",
-			$key
+			" LEFT JOIN {$wpdb->postmeta} AS flipset_search_idx ON ({$wpdb->posts}.ID = flipset_search_idx.post_id AND flipset_search_idx.meta_key = %s{$skip}) ", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table names and a list of placeholders only.
+			array_merge( array( $key ), $excluded )
 		);
 		return $join;
+	}
+
+	/**
+	 * Rebuild the site-search text of every post that embeds a PDF, for an
+	 * add-on that changed who may read it.
+	 *
+	 * @since 1.4.1
+	 *
+	 * @param int $attachment_id PDF attachment ID.
+	 * @return void
+	 */
+	public static function reindex_pdf( $attachment_id ) {
+		$seo = Flipset::instance()->seo ?? null;
+		if ( $seo instanceof self ) {
+			$seo->rebuild_posts_embedding( absint( $attachment_id ) );
+		}
 	}
 
 	/**

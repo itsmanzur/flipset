@@ -285,7 +285,7 @@ add_filter( 'flipset/viewer_html', function ( $html, $atts ) {
 **Type:** filter
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
-The URL the front-end viewer loads (`data-file`) and the no-JavaScript fallback link uses. Use it for signed or proxied URLs. It runs only on the free PDF path.
+The URL the front-end viewer loads (`data-file`) and the no-JavaScript fallback link uses. Use it for signed or proxied URLs. It runs only on the free PDF path. Since 1.4.1, when the filter changes the address, the viewer gets `data-resume-key` with the original one, so the last page and zoom a reader saw are remembered even when the signed address changes.
 
 **Parameters**
 
@@ -593,6 +593,27 @@ add_filter( 'flipset/library_snippet', function ( $html, $id, $terms ) {
 
 ---
 
+## `flipset/library_text_excluded_ids`
+
+**Type:** filter
+**Since:** 1.4.1
+**Fired from:** `Flipset_SEO::filter_posts_join()` in `includes/class-flipset-seo.php`
+
+PDFs whose stored text a library search must not look at for the current reader. Use it for documents the reader may not open: otherwise a search for a word would reveal that the word is in the document. Those PDFs can still be found by their title. It runs for `[flipset_library]`, the REST library and the admin Documents search, never for core site search (use `flipset/search_index` for that).
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$ids` | `int[]` | Attachment IDs, empty by default |
+| `$query` | `WP_Query` | The library query |
+
+**Returns** `int[]`.
+
+After an add-on changes who may read a PDF, `Flipset_SEO::reindex_pdf( $attachment_id )` (since 1.4.1) rebuilds the `flipset/search_index` text of every post that embeds it.
+
+---
+
 ## `flipset/cover_webp`
 
 **Type:** filter
@@ -885,6 +906,7 @@ These are **not** WordPress hooks: they run in the visitor's browser. A longer g
 | `zoom( value )` | `Promise` | A number from `0.4` to `3`, or `'page'` or `'width'` to fit |
 | `getPage()` | `number` | The current page |
 | `getNumPages()` | `number` | Pages in the document, `0` until it has loaded |
+| `getRotation()` | `number` | How far the reader turned the pages with Rotate: `0`, `90`, `180` or `270` degrees clockwise (since 1.4.1) |
 | `ready()` | `Promise` | Resolves when the document has loaded |
 | `element` | `Element` | The `.flipset-viewer` element |
 
@@ -914,6 +936,7 @@ The viewer dispatches bubbling `CustomEvent`s on the `.flipset-viewer` element. 
 | `flipset:autoflip` | `playing` (boolean), `seconds` |
 | `flipset:print` | `page`, `pages` (the page numbers sent to the print window) |
 | `flipset:download` | none beyond `fileUrl` |
+| `flipset:rotate` | `rotation` (`0`, `90`, `180` or `270`), `page`. Since 1.4.1 |
 | `flipset:error` | `stage` (`load` or `render`), `kind`, `error`. For `load` also `isCors` (the file is on another site) and `url`. `kind` is `notfound`, `damaged`, `denied`, `server`, `network`, `cors` or `other` for `load`, and `render` for `render` |
 | `flipset:lightbox-open`, `flipset:lightbox-close` | Dispatched on `document`, not on a viewer. `detail.dialog` is the dialog element; there is no `fileUrl` |
 

@@ -392,6 +392,11 @@ class Flipset_Viewer {
 		}
 
 		$file_src = self::match_page_scheme( (string) apply_filters( 'flipset/viewer_file_url', $atts['file'], $atts ) );
+		// A filter may hand the viewer a signed address that changes every hour.
+		// The last page and zoom are remembered under the document's own address.
+		if ( $file_src !== $atts['file'] ) {
+			$extra .= ' data-resume-key="' . esc_attr( $atts['file'] ) . '"';
+		}
 
 		// A plain element, shown by the stylesheet only when scripting is off: a <noscript> element makes
 		// wp_kses() drop everything after it, which broke pages with more than one viewer. A poster or a
