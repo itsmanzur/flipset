@@ -2,11 +2,11 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flipset 1.3.1\n"
+"Project-Id-Version: Flipset 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flipset\n"
-"POT-Creation-Date: 2026-12-10 13:00+0000\n"
-"PO-Revision-Date: 2026-12-10 13:14+0000\n"
-"Last-Translator: The Read Scope <hello@thereadscope.com>\n"
+"POT-Creation-Date: 2026-12-13 13:32+0000\n"
+"PO-Revision-Date: 2026-12-13 13:32+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn_BD\n"
 "Language-Team: Bengali (Bangladesh)\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -53,7 +53,7 @@ msgstr "মিডিয়া লাইব্রেরির PDF-এর এক�
 #: includes/builders/class-flipset-beaver-library.php:25
 #: includes/builders/class-flipset-beaver-viewer.php:25
 #: includes/class-flipset-admin.php:85 includes/class-flipset-admin.php:86
-#: includes/class-flipset-admin.php:880 includes/class-flipset-admin.php:1826
+#: includes/class-flipset-admin.php:885 includes/class-flipset-admin.php:1832
 #: includes/class-flipset-builders.php:66
 msgid "Flipset"
 msgstr "Flipset"
@@ -63,7 +63,7 @@ msgstr "Flipset"
 msgid "Media"
 msgstr "মিডিয়া"
 
-#: assets/js/flipset-block.js:613
+#: assets/js/flipset-block.js:746
 #: includes/builders/class-flipset-beaver-viewer.php:23
 #: includes/builders/class-flipset-divi-viewer.php:45
 #: includes/builders/class-flipset-elementor-viewer.php:32
@@ -74,17 +74,17 @@ msgstr "Flipset ভিউয়ার"
 msgid "Embed a PDF with the Flipset viewer."
 msgstr "Flipset ভিউয়ার দিয়ে একটি PDF এমবেড করুন।"
 
-#: assets/js/flipset-library-block.js:278
+#: assets/js/flipset-library-block.js:351
 #: includes/builders/class-flipset-divi-library.php:49
 #: includes/builders/class-flipset-elementor-library.php:69
 #: includes/class-flipset-builders.php:222
 msgid "Grid"
 msgstr "গ্রিড"
 
-#: assets/js/flipset-library-block.js:220
+#: assets/js/flipset-library-block.js:273
 #: includes/builders/class-flipset-divi-library.php:63
 #: includes/builders/class-flipset-elementor-library.php:76
-#: includes/class-flipset-admin.php:2807
+#: includes/class-flipset-admin.php:2889
 #: includes/class-flipset-builders.php:226
 msgid "Columns"
 msgstr "কলাম"
@@ -95,25 +95,25 @@ msgstr "কলাম"
 msgid "Per page"
 msgstr "প্রতি পাতায়"
 
-#: assets/js/flipset-library-block.js:238
+#: assets/js/flipset-library-block.js:291
 #: includes/builders/class-flipset-divi-library.php:85
 #: includes/builders/class-flipset-elementor-library.php:104
 #: includes/class-flipset-builders.php:244
 msgid "Order by"
 msgstr "সাজানো"
 
-#: assets/js/flipset-library-block.js:241
+#: assets/js/flipset-library-block.js:294
 #: includes/builders/class-flipset-divi-library.php:88
 #: includes/builders/class-flipset-elementor-library.php:108
-#: includes/class-flipset-admin.php:2577
+#: includes/class-flipset-admin.php:2600
 #: includes/class-flipset-builders.php:247
 msgid "Date"
 msgstr "তারিখ"
 
-#: assets/js/flipset-block.js:328 assets/js/flipset-library-block.js:242
+#: assets/js/flipset-block.js:388 assets/js/flipset-library-block.js:295
 #: includes/builders/class-flipset-divi-library.php:89
 #: includes/builders/class-flipset-elementor-library.php:109
-#: includes/class-flipset-admin.php:2850
+#: includes/class-flipset-admin.php:2966
 #: includes/class-flipset-builders.php:248
 msgid "Title"
 msgstr "শিরোনাম"
@@ -124,22 +124,22 @@ msgstr "শিরোনাম"
 msgid "Modified"
 msgstr "পরিবর্তিত"
 
-#: assets/js/flipset-library-block.js:250
+#: assets/js/flipset-library-block.js:303
 #: includes/builders/class-flipset-divi-library.php:97
 #: includes/builders/class-flipset-elementor-library.php:118
-#: includes/class-flipset-admin.php:2855
+#: includes/class-flipset-admin.php:2971
 #: includes/class-flipset-builders.php:254
 msgid "Order"
 msgstr "ক্রম"
 
-#: assets/js/flipset-library-block.js:253
+#: assets/js/flipset-library-block.js:306
 #: includes/builders/class-flipset-divi-library.php:100
 #: includes/builders/class-flipset-elementor-library.php:122
 #: includes/class-flipset-builders.php:257
 msgid "Newest first"
 msgstr "নতুন আগে"
 
-#: assets/js/flipset-library-block.js:254
+#: assets/js/flipset-library-block.js:307
 #: includes/builders/class-flipset-divi-library.php:101
 #: includes/builders/class-flipset-elementor-library.php:123
 #: includes/class-flipset-builders.php:258
@@ -158,7 +158,7 @@ msgstr "সার্চ বক্স"
 #: includes/builders/class-flipset-elementor-library.php:133
 #: includes/builders/class-flipset-elementor-viewer.php:134
 #: includes/builders/class-flipset-elementor-viewer.php:146
-#: includes/class-flipset-admin.php:3167
+#: includes/class-flipset-admin.php:3327
 #: includes/class-flipset-builders.php:184
 #: includes/class-flipset-builders.php:193
 #: includes/class-flipset-builders.php:266
@@ -171,7 +171,7 @@ msgstr "দেখান"
 #: includes/builders/class-flipset-elementor-library.php:134
 #: includes/builders/class-flipset-elementor-viewer.php:135
 #: includes/builders/class-flipset-elementor-viewer.php:147
-#: includes/class-flipset-admin.php:3167 includes/class-flipset-admin.php:3168
+#: includes/class-flipset-admin.php:3327 includes/class-flipset-admin.php:3328
 #: includes/class-flipset-builders.php:185
 #: includes/class-flipset-builders.php:194
 #: includes/class-flipset-builders.php:267
@@ -201,170 +201,171 @@ msgstr "এগুলো বাদ দিন"
 msgid "Media Library IDs of PDFs to skip, separated by commas."
 msgstr "বাদ দেওয়ার PDF-গুলোর মিডিয়া লাইব্রেরি ID, কমা দিয়ে আলাদা করে।"
 
-#: assets/js/flipset-library-block.js:127
+#: assets/js/flipset-library-block.js:177
 #: includes/builders/class-flipset-divi-library.php:135
 #: includes/builders/class-flipset-elementor-library.php:185
-#: includes/class-flipset-admin.php:968 includes/class-flipset-admin.php:976
+#: includes/class-flipset-admin.php:973 includes/class-flipset-admin.php:981
 #: includes/class-flipset-builders.php:296
 #: includes/class-flipset-viewer.php:767
 msgid "View"
 msgstr "ভিউ"
 
-#: assets/js/flipset-library-block.js:130
-#: assets/js/flipset-library-block.js:144
-#: assets/js/flipset-library-block.js:159
+#: assets/js/flipset-library-block.js:180
+#: assets/js/flipset-library-block.js:194
+#: assets/js/flipset-library-block.js:209
 #: includes/builders/class-flipset-divi-library.php:138
 #: includes/builders/class-flipset-divi-library.php:152
 #: includes/builders/class-flipset-divi-library.php:167
 #: includes/builders/class-flipset-elementor-library.php:189
 #: includes/builders/class-flipset-elementor-library.php:205
 #: includes/builders/class-flipset-elementor-library.php:222
-#: includes/class-flipset-admin.php:2821 includes/class-flipset-admin.php:2831
-#: includes/class-flipset-admin.php:2864
+#: includes/class-flipset-admin.php:2904 includes/class-flipset-admin.php:2914
+#: includes/class-flipset-admin.php:2980
 #: includes/class-flipset-builders.php:299
 #: includes/class-flipset-builders.php:311
 #: includes/class-flipset-builders.php:324
 msgid "Same as Flipset settings"
 msgstr "Flipset সেটিংসের মতো"
 
-#: assets/js/flipset-block.js:348 assets/js/flipset-library-block.js:131
+#: assets/js/flipset-block.js:425 assets/js/flipset-library-block.js:181
 #: includes/builders/class-flipset-divi-library.php:139
 #: includes/builders/class-flipset-elementor-library.php:190
-#: includes/class-flipset-admin.php:2343 includes/class-flipset-admin.php:2822
+#: includes/class-flipset-admin.php:2366 includes/class-flipset-admin.php:2905
 #: includes/class-flipset-builders.php:300
 msgid "One page at a time"
 msgstr "একবারে একটি পাতা"
 
-#: assets/js/flipset-block.js:350 assets/js/flipset-library-block.js:132
+#: assets/js/flipset-block.js:427 assets/js/flipset-library-block.js:182
 #: includes/builders/class-flipset-divi-library.php:140
 #: includes/builders/class-flipset-elementor-library.php:191
-#: includes/class-flipset-admin.php:2351 includes/class-flipset-admin.php:2823
+#: includes/class-flipset-admin.php:2374 includes/class-flipset-admin.php:2906
 #: includes/class-flipset-builders.php:301
 msgid "Two pages side by side"
 msgstr "দুটি পাতা পাশাপাশি"
 
-#: assets/js/flipset-block.js:351 assets/js/flipset-library-block.js:133
+#: assets/js/flipset-block.js:428 assets/js/flipset-library-block.js:183
 #: includes/builders/class-flipset-divi-library.php:141
 #: includes/builders/class-flipset-elementor-library.php:192
-#: includes/class-flipset-admin.php:2355 includes/class-flipset-admin.php:2824
-#: includes/class-flipset-builders.php:302
+#: includes/class-flipset-admin.php:2378 includes/class-flipset-admin.php:2907
+#: includes/class-flipset-builders.php:302 includes/class-flipset-setup.php:53
 #: includes/class-flipset-welcome.php:323
 msgid "3D flip book"
 msgstr "3D ফ্লিপবুক"
 
-#: assets/js/flipset-library-block.js:134
+#: assets/js/flipset-library-block.js:184
 #: includes/builders/class-flipset-divi-library.php:142
 #: includes/builders/class-flipset-elementor-library.php:193
-#: includes/class-flipset-admin.php:2825
-#: includes/class-flipset-builders.php:303
+#: includes/class-flipset-admin.php:2908
+#: includes/class-flipset-builders.php:303 includes/class-flipset-setup.php:51
 #: includes/class-flipset-welcome.php:321
 msgid "Scroll"
 msgstr "স্ক্রল"
 
-#: assets/js/flipset-block.js:371
+#: assets/js/flipset-block.js:526
 #: includes/builders/class-flipset-divi-library.php:149
 #: includes/builders/class-flipset-elementor-library.php:201
-#: includes/class-flipset-admin.php:2829
+#: includes/class-flipset-admin.php:2912
 #: includes/class-flipset-builders.php:308
 msgid "Reader colors"
 msgstr "রিডারের রঙ"
 
-#: assets/js/flipset-block.js:376 assets/js/flipset-block.js:408
-#: assets/js/flipset-library-block.js:145
+#: assets/js/flipset-block.js:531 assets/js/flipset-block.js:563
+#: assets/js/flipset-library-block.js:195
 #: includes/builders/class-flipset-divi-library.php:153
 #: includes/builders/class-flipset-elementor-library.php:206
-#: includes/class-flipset-admin.php:1280 includes/class-flipset-admin.php:1514
-#: includes/class-flipset-admin.php:2245 includes/class-flipset-admin.php:2832
+#: includes/class-flipset-admin.php:1285 includes/class-flipset-admin.php:1519
+#: includes/class-flipset-admin.php:2262 includes/class-flipset-admin.php:2915
 #: includes/class-flipset-builders.php:312
 msgid "Light"
 msgstr "লাইট"
 
-#: assets/js/flipset-block.js:377 assets/js/flipset-block.js:407
-#: assets/js/flipset-library-block.js:146
+#: assets/js/flipset-block.js:532 assets/js/flipset-block.js:562
+#: assets/js/flipset-library-block.js:196
 #: includes/builders/class-flipset-divi-library.php:154
 #: includes/builders/class-flipset-elementor-library.php:207
-#: includes/class-flipset-admin.php:1279 includes/class-flipset-admin.php:2833
+#: includes/class-flipset-admin.php:1284 includes/class-flipset-admin.php:2916
 #: includes/class-flipset-builders.php:313
 msgid "Dark"
 msgstr "ডার্ক"
 
-#: assets/js/flipset-block.js:378 assets/js/flipset-library-block.js:147
+#: assets/js/flipset-block.js:533 assets/js/flipset-library-block.js:197
 #: includes/builders/class-flipset-divi-library.php:155
 #: includes/builders/class-flipset-elementor-library.php:208
-#: includes/class-flipset-admin.php:2834
+#: includes/class-flipset-admin.php:2917
 #: includes/class-flipset-builders.php:314
 msgid "Sepia"
 msgstr "সেপিয়া"
 
-#: assets/js/flipset-block.js:379 assets/js/flipset-library-block.js:148
+#: assets/js/flipset-block.js:534 assets/js/flipset-library-block.js:198
 #: includes/builders/class-flipset-divi-library.php:156
 #: includes/builders/class-flipset-elementor-library.php:209
-#: includes/class-flipset-admin.php:1517 includes/class-flipset-admin.php:2266
-#: includes/class-flipset-admin.php:2835
+#: includes/class-flipset-admin.php:1522 includes/class-flipset-admin.php:2283
+#: includes/class-flipset-admin.php:2918
 #: includes/class-flipset-builders.php:315
 msgid "High contrast"
 msgstr "হাই কনট্রাস্ট"
 
-#: assets/js/flipset-library-block.js:149
+#: assets/js/flipset-library-block.js:199
 #: includes/builders/class-flipset-divi-library.php:157
 #: includes/builders/class-flipset-elementor-library.php:210
-#: includes/class-flipset-admin.php:2836
+#: includes/class-flipset-admin.php:2919
 #: includes/class-flipset-builders.php:316
 msgid "Follow the visitor"
 msgstr "দর্শকের পছন্দ অনুসরণ করুন"
 
 #: includes/builders/class-flipset-divi-library.php:164
 #: includes/builders/class-flipset-elementor-library.php:218
-#: includes/class-flipset-admin.php:2862
+#: includes/class-flipset-admin.php:2978
 #: includes/class-flipset-builders.php:321
 msgid "Reader height"
 msgstr "রিডারের উচ্চতা"
 
-#: assets/js/flipset-library-block.js:160
+#: assets/js/flipset-library-block.js:210
 #: includes/builders/class-flipset-divi-library.php:168
 #: includes/builders/class-flipset-elementor-library.php:223
-#: includes/class-flipset-admin.php:2865
+#: includes/class-flipset-admin.php:2981
 #: includes/class-flipset-builders.php:325
 msgid "Short (500px)"
 msgstr "ছোট (500px)"
 
-#: assets/js/flipset-library-block.js:161
+#: assets/js/flipset-library-block.js:211
 #: includes/builders/class-flipset-divi-library.php:169
 #: includes/builders/class-flipset-elementor-library.php:224
-#: includes/class-flipset-admin.php:2866
+#: includes/class-flipset-admin.php:2982
 #: includes/class-flipset-builders.php:326
 msgid "Medium (650px)"
 msgstr "মাঝারি (650px)"
 
-#: assets/js/flipset-library-block.js:162
+#: assets/js/flipset-library-block.js:212
 #: includes/builders/class-flipset-divi-library.php:170
 #: includes/builders/class-flipset-elementor-library.php:225
-#: includes/class-flipset-admin.php:2867
+#: includes/class-flipset-admin.php:2983
 #: includes/class-flipset-builders.php:327
 msgid "Tall (800px)"
 msgstr "লম্বা (800px)"
 
-#: assets/js/flipset-library-block.js:163
+#: assets/js/flipset-library-block.js:213
 #: includes/builders/class-flipset-divi-library.php:171
 #: includes/builders/class-flipset-elementor-library.php:226
-#: includes/class-flipset-admin.php:2868
+#: includes/class-flipset-admin.php:2984
 #: includes/class-flipset-builders.php:328
 msgid "Almost the whole screen"
 msgstr "প্রায় পুরো স্ক্রিন"
 
+#: assets/js/flipset-block.js:383
 #: includes/builders/class-flipset-divi-viewer.php:51
 #: includes/builders/class-flipset-elementor-viewer.php:69
-#: includes/class-flipset-admin.php:3303
+#: includes/class-flipset-admin.php:3464
 #: includes/class-flipset-builders.php:141
 msgid "Document"
 msgstr "ডকুমেন্ট"
 
-#: assets/js/flipset-library-block.js:275
+#: assets/js/flipset-library-block.js:348
 #: includes/builders/class-flipset-divi-viewer.php:52
 #: includes/builders/class-flipset-elementor-viewer.php:107
-#: includes/class-flipset-admin.php:2800
+#: includes/class-flipset-admin.php:2870
 #: includes/class-flipset-builders.php:167
-#: includes/class-flipset-library.php:547
+#: includes/class-flipset-library.php:980
 msgid "Layout"
 msgstr "লেআউট"
 
@@ -401,14 +402,14 @@ msgstr "শিরোনাম ক্যাপশন"
 msgid "Start page"
 msgstr "শুরুর পাতা"
 
-#: assets/js/flipset-block.js:271
+#: assets/js/flipset-block.js:465
 #: includes/builders/class-flipset-divi-viewer.php:89
 #: includes/builders/class-flipset-elementor-viewer.php:114
 #: includes/class-flipset-builders.php:171
 msgid "Width"
 msgstr "প্রস্থ"
 
-#: assets/js/flipset-block.js:302 assets/js/flipset-library-block.js:156
+#: assets/js/flipset-block.js:496 assets/js/flipset-library-block.js:206
 #: includes/builders/class-flipset-divi-viewer.php:96
 #: includes/builders/class-flipset-elementor-viewer.php:123
 #: includes/class-flipset-builders.php:176
@@ -417,43 +418,43 @@ msgstr "উচ্চতা"
 
 #: includes/builders/class-flipset-divi-viewer.php:103
 #: includes/builders/class-flipset-elementor-viewer.php:132
-#: includes/class-flipset-admin.php:431 includes/class-flipset-admin.php:1314
+#: includes/class-flipset-admin.php:436 includes/class-flipset-admin.php:1319
 #: includes/class-flipset-builders.php:181
 msgid "Download button"
 msgstr "ডাউনলোড বাটন"
 
 #: includes/builders/class-flipset-divi-viewer.php:114
 #: includes/builders/class-flipset-elementor-viewer.php:144
-#: includes/class-flipset-admin.php:439 includes/class-flipset-admin.php:1320
+#: includes/class-flipset-admin.php:444 includes/class-flipset-admin.php:1325
 #: includes/class-flipset-builders.php:190
 msgid "Print button"
 msgstr "প্রিন্ট বাটন"
 
 #: includes/builders/class-flipset-divi-viewer.php:125
 #: includes/builders/class-flipset-elementor-viewer.php:156
-#: includes/class-flipset-admin.php:463 includes/class-flipset-builders.php:199
+#: includes/class-flipset-admin.php:468 includes/class-flipset-builders.php:199
 msgid "Poster mode"
 msgstr "পোস্টার মোড"
 
-#: assets/js/flipset-block.js:375 assets/js/flipset-block.js:406
-#: assets/js/flipset-block.js:463
+#: assets/js/flipset-block.js:530 assets/js/flipset-block.js:561
+#: assets/js/flipset-block.js:603
 #: includes/builders/class-flipset-divi-viewer.php:128
 #: includes/builders/class-flipset-elementor-viewer.php:160
 #: includes/class-flipset-builders.php:202
 msgid "Site default"
 msgstr "সাইটের ডিফল্ট"
 
-#: assets/js/flipset-block.js:464
+#: assets/js/flipset-block.js:604
 #: includes/builders/class-flipset-divi-viewer.php:129
 #: includes/builders/class-flipset-elementor-viewer.php:161
 #: includes/class-flipset-builders.php:203
 msgid "On"
 msgstr "চালু"
 
-#: assets/js/flipset-block.js:465
+#: assets/js/flipset-block.js:605
 #: includes/builders/class-flipset-divi-viewer.php:130
 #: includes/builders/class-flipset-elementor-viewer.php:162
-#: includes/class-flipset-admin.php:3396 includes/class-flipset-admin.php:3410
+#: includes/class-flipset-admin.php:3564 includes/class-flipset-admin.php:3578
 #: includes/class-flipset-builders.php:204
 msgid "Off"
 msgstr "বন্ধ"
@@ -475,7 +476,7 @@ msgstr "কোন PDF"
 msgid "Media Library IDs, separated by commas. Leave empty to list every PDF that is not hidden. The ID is shown under each file in Flipset → My PDFs."
 msgstr "কমা দিয়ে আলাদা করা মিডিয়া লাইব্রেরি ID। লুকানো নয় এমন সব PDF তালিকাভুক্ত করতে ফাঁকা রাখুন। ID প্রতিটি ফাইলের নিচে Flipset → আমার PDF-এ দেখানো আছে।"
 
-#: assets/js/flipset-library-block.js:125
+#: assets/js/flipset-library-block.js:175
 #: includes/builders/class-flipset-elementor-library.php:178
 #: includes/class-flipset-builders.php:292
 msgid "When a document opens"
@@ -486,16 +487,19 @@ msgid "Choose a PDF from the Media Library."
 msgstr "মিডিয়া লাইব্রেরি থেকে একটি PDF বেছে নিন।"
 
 #: includes/class-flipset-a11y.php:89 includes/class-flipset-a11y.php:104
-#: includes/class-flipset-admin.php:2919 includes/class-flipset-admin.php:4329
-#: includes/class-flipset-admin.php:4350 includes/class-flipset-admin.php:4418
-#: includes/class-flipset-admin.php:4469 includes/class-flipset-library.php:65
-#: includes/class-flipset-library.php:113
-#: includes/class-flipset-library.php:124 includes/class-flipset-review.php:212
+#: includes/class-flipset-admin.php:3035 includes/class-flipset-admin.php:4553
+#: includes/class-flipset-admin.php:4574 includes/class-flipset-admin.php:4642
+#: includes/class-flipset-admin.php:4693 includes/class-flipset-bulk.php:38
+#: includes/class-flipset-library.php:65 includes/class-flipset-library.php:115
+#: includes/class-flipset-library.php:126 includes/class-flipset-review.php:212
 #: includes/class-flipset-seo.php:84 includes/class-flipset-seo.php:99
-#: includes/class-flipset-thumbnails.php:117
-#: includes/class-flipset-thumbnails.php:128
-#: includes/class-flipset-thumbnails.php:253
-#: includes/class-flipset-thumbnails.php:264
+#: includes/class-flipset-setup.php:173 includes/class-flipset-switch.php:743
+#: includes/class-flipset-thumbnails.php:123
+#: includes/class-flipset-thumbnails.php:134
+#: includes/class-flipset-thumbnails.php:304
+#: includes/class-flipset-thumbnails.php:315
+#: includes/class-flipset-transfer.php:81
+#: includes/class-flipset-transfer.php:99
 msgid "Forbidden."
 msgstr "অনুমতি নেই।"
 
@@ -503,9 +507,9 @@ msgstr "অনুমতি নেই।"
 msgid "PDF accessibility checks are turned off."
 msgstr "PDF অ্যাকসেসিবিলিটি চেক বন্ধ আছে।"
 
-#: includes/class-flipset-a11y.php:100 includes/class-flipset-library.php:120
-#: includes/class-flipset-seo.php:95 includes/class-flipset-thumbnails.php:124
-#: includes/class-flipset-thumbnails.php:260
+#: includes/class-flipset-a11y.php:100 includes/class-flipset-library.php:122
+#: includes/class-flipset-seo.php:95 includes/class-flipset-thumbnails.php:130
+#: includes/class-flipset-thumbnails.php:311
 msgid "That file is not a PDF attachment."
 msgstr "ওই ফাইলটি একটি PDF অ্যাটাচমেন্ট নয়।"
 
@@ -518,20 +522,20 @@ msgid "Dashboard"
 msgstr "ড্যাশবোর্ড"
 
 #: includes/class-flipset-admin.php:105 includes/class-flipset-admin.php:106
-#: includes/class-flipset-admin.php:923 includes/class-flipset-admin.php:2109
-#: includes/class-flipset-admin.php:2630 includes/class-flipset-admin.php:3132
-#: includes/class-flipset-admin.php:3177
+#: includes/class-flipset-admin.php:928 includes/class-flipset-admin.php:2126
+#: includes/class-flipset-admin.php:2700 includes/class-flipset-admin.php:3292
+#: includes/class-flipset-admin.php:3337
 msgid "Embed a PDF"
 msgstr "PDF এমবেড করুন"
 
 #: includes/class-flipset-admin.php:114 includes/class-flipset-admin.php:115
-#: includes/class-flipset-admin.php:924 includes/class-flipset-admin.php:2678
+#: includes/class-flipset-admin.php:929 includes/class-flipset-admin.php:2748
 msgid "Document Gallery"
 msgstr "ডকুমেন্ট গ্যালারি"
 
 #: includes/class-flipset-admin.php:123 includes/class-flipset-admin.php:124
-#: includes/class-flipset-admin.php:910 includes/class-flipset-admin.php:927
-#: includes/class-flipset-admin.php:3120
+#: includes/class-flipset-admin.php:915 includes/class-flipset-admin.php:932
+#: includes/class-flipset-admin.php:3280
 msgid "My PDFs"
 msgstr "আমার PDF"
 
@@ -539,45 +543,45 @@ msgstr "আমার PDF"
 msgid "Flipset Settings"
 msgstr "Flipset সেটিংস"
 
-#: includes/class-flipset-admin.php:133 includes/class-flipset-admin.php:1828
-#: includes/class-flipset-admin.php:1831
+#: includes/class-flipset-admin.php:133 includes/class-flipset-admin.php:1834
+#: includes/class-flipset-admin.php:1837
 msgid "Settings"
 msgstr "সেটিংস"
 
-#: includes/class-flipset-admin.php:263 includes/class-flipset-admin.php:3392
+#: includes/class-flipset-admin.php:263 includes/class-flipset-admin.php:3560
 msgid "Searchable"
 msgstr "সার্চযোগ্য"
 
-#: includes/class-flipset-admin.php:264 includes/class-flipset-admin.php:3394
+#: includes/class-flipset-admin.php:264 includes/class-flipset-admin.php:3562
 msgid "Image only"
 msgstr "শুধু ছবি"
 
-#: includes/class-flipset-admin.php:265 includes/class-flipset-admin.php:3403
+#: includes/class-flipset-admin.php:265 includes/class-flipset-admin.php:3571
 msgid "Good"
 msgstr "ভালো"
 
-#: includes/class-flipset-admin.php:266 includes/class-flipset-admin.php:3256
-#: includes/class-flipset-admin.php:3408
+#: includes/class-flipset-admin.php:266 includes/class-flipset-admin.php:3416
+#: includes/class-flipset-admin.php:3576
 msgid "Can improve"
 msgstr "উন্নত করা যায়"
 
-#: includes/class-flipset-admin.php:267 includes/class-flipset-admin.php:3407
+#: includes/class-flipset-admin.php:267 includes/class-flipset-admin.php:3575
 msgid "Blind visitors may find this PDF hard to follow. To improve it, save the PDF again from Word, InDesign or Acrobat with the \"tagged PDF\" option on."
 msgstr "দৃষ্টিহীন দর্শকদের এই PDF অনুসরণ করতে অসুবিধা হতে পারে। উন্নত করতে Word, InDesign বা Acrobat থেকে \"ট্যাগড PDF\" অপশন চালু রেখে PDF-টি আবার সংরক্ষণ করুন।"
 
-#: includes/class-flipset-admin.php:268 includes/class-flipset-admin.php:3403
+#: includes/class-flipset-admin.php:268 includes/class-flipset-admin.php:3571
 msgid "Good. Screen readers can follow this PDF."
 msgstr "ভালো। স্ক্রিন রিডার এই PDF অনুসরণ করতে পারবে।"
 
-#: includes/class-flipset-admin.php:269 includes/class-flipset-admin.php:3392
+#: includes/class-flipset-admin.php:269 includes/class-flipset-admin.php:3560
 msgid "Done. The search on your site can find words inside this PDF."
 msgstr "হয়ে গেছে। আপনার সাইটের সার্চ এই PDF-এর ভেতরের শব্দ খুঁজে পাবে।"
 
-#: includes/class-flipset-admin.php:270 includes/class-flipset-admin.php:3394
+#: includes/class-flipset-admin.php:270 includes/class-flipset-admin.php:3562
 msgid "This PDF is a picture of pages, with no text to search."
 msgstr "এই PDF পাতার ছবি মাত্র, সার্চ করার মতো কোনো লেখা নেই।"
 
-#: assets/js/flipset-block.js:567 includes/class-flipset-admin.php:295
+#: assets/js/flipset-block.js:700 includes/class-flipset-admin.php:295
 msgid "Select PDF"
 msgstr "PDF বেছে নিন"
 
@@ -602,16 +606,16 @@ msgid "Dismissed"
 msgstr "বাতিল"
 
 #. translators: 1: completed steps, 2: total steps.
-#: includes/class-flipset-admin.php:302 includes/class-flipset-admin.php:1006
+#: includes/class-flipset-admin.php:302 includes/class-flipset-admin.php:1011
 #, php-format
 msgid "%1$s of %2$s steps complete"
 msgstr "%2$s-এর মধ্যে %1$s ধাপ সম্পন্ন"
 
-#: includes/class-flipset-admin.php:303 includes/class-flipset-admin.php:1003
+#: includes/class-flipset-admin.php:303 includes/class-flipset-admin.php:1008
 msgid "You are set. New PDFs go in My PDFs or the Media Library."
 msgstr "সব ঠিক আছে। নতুন PDF আমার PDF বা মিডিয়া লাইব্রেরিতে রাখুন।"
 
-#: includes/class-flipset-admin.php:304 includes/class-flipset-admin.php:1109
+#: includes/class-flipset-admin.php:304 includes/class-flipset-admin.php:1114
 msgid "Drop a PDF to embed it"
 msgstr "এমবেড করতে একটি PDF ফেলুন"
 
@@ -631,9 +635,9 @@ msgstr "টেস্ট পেজ প্রস্তুত"
 msgid "Could not create the test page."
 msgstr "টেস্ট পেজ তৈরি করা যায়নি।"
 
-#: includes/class-flipset-admin.php:309 includes/class-flipset-admin.php:1165
-#: includes/class-flipset-admin.php:2897 includes/class-flipset-admin.php:3418
-#: includes/class-flipset-admin.php:3522
+#: includes/class-flipset-admin.php:309 includes/class-flipset-admin.php:1170
+#: includes/class-flipset-admin.php:3013 includes/class-flipset-admin.php:3586
+#: includes/class-flipset-admin.php:3690
 msgid "Copy shortcode"
 msgstr "শর্টকোড কপি করুন"
 
@@ -649,12 +653,12 @@ msgstr "আপলোড ব্যর্থ। মিডিয়া লাইব
 msgid "Preset applied"
 msgstr "প্রিসেট প্রয়োগ হয়েছে"
 
-#: includes/class-flipset-admin.php:313 includes/class-flipset-admin.php:1720
-#: includes/class-flipset-admin.php:1725 includes/class-flipset-embeds.php:263
+#: includes/class-flipset-admin.php:313 includes/class-flipset-admin.php:1725
+#: includes/class-flipset-admin.php:1730 includes/class-flipset-embeds.php:403
 msgid "Please select a PDF file."
 msgstr "অনুগ্রহ করে একটি PDF ফাইল বেছে নিন।"
 
-#: includes/class-flipset-admin.php:314 includes/class-flipset-admin.php:2504
+#: includes/class-flipset-admin.php:314 includes/class-flipset-admin.php:2527
 msgid "Select or upload a PDF above to see live interactive preview."
 msgstr "লাইভ ইন্টারেক্টিভ প্রিভিউ দেখতে উপরে একটি PDF বেছে নিন বা আপলোড করুন।"
 
@@ -662,7 +666,7 @@ msgstr "লাইভ ইন্টারেক্টিভ প্রিভিউ 
 msgid "Saving…"
 msgstr "সংরক্ষণ হচ্ছে…"
 
-#: includes/class-flipset-admin.php:316 includes/class-flipset-admin.php:2527
+#: includes/class-flipset-admin.php:316 includes/class-flipset-admin.php:2550
 msgid "Update this embed"
 msgstr "এই এমবেড আপডেট করুন"
 
@@ -676,7 +680,7 @@ msgstr "✓ সংরক্ষিত! কপি হয়েছে"
 msgid "Saved! %s copied to clipboard."
 msgstr "সংরক্ষিত! %s ক্লিপবোর্ডে কপি হয়েছে।"
 
-#: includes/class-flipset-admin.php:320 includes/class-flipset-embeds.php:173
+#: includes/class-flipset-admin.php:320 includes/class-flipset-embeds.php:186
 msgid "Could not save embed."
 msgstr "এমবেড সংরক্ষণ করা যায়নি।"
 
@@ -690,7 +694,7 @@ msgstr "টেস্ট পেজ তৈরি করা যায়নি।"
 msgid "Copied: %s"
 msgstr "কপি হয়েছে: %s"
 
-#: includes/class-flipset-admin.php:324 includes/class-flipset-embeds.php:348
+#: includes/class-flipset-admin.php:324 includes/class-flipset-embeds.php:489
 msgid "Embed duplicated successfully."
 msgstr "এমবেড সফলভাবে ডুপ্লিকেট হয়েছে।"
 
@@ -704,2170 +708,2406 @@ msgstr "এমবেড ডুপ্লিকেট করা যায়নি
 msgid "Are you sure you want to delete this embed? Any shortcode using id=\"%s\" will no longer work."
 msgstr "আপনি কি নিশ্চিত যে এই এমবেড মুছতে চান? id=\"%s\" ব্যবহারকারী যেকোনো শর্টকোড আর কাজ করবে না।"
 
-#: includes/class-flipset-admin.php:328 includes/class-flipset-embeds.php:326
+#. translators: 1: embed ID, 2: number of places that show it.
+#: includes/class-flipset-admin.php:329
+#, php-format
+msgid "Embed %1$s is used in %2$s places. They will stop showing the PDF. Delete it anyway?"
+msgstr "এমবেড %1$s %2$s টি জায়গায় ব্যবহার হচ্ছে। সেগুলোতে আর PDF দেখা যাবে না। তবুও মুছবেন?"
+
+#: includes/class-flipset-admin.php:330 includes/class-flipset-embeds.php:467
 msgid "Embed deleted."
 msgstr "এমবেড মোছা হয়েছে।"
 
-#: includes/class-flipset-admin.php:329 includes/class-flipset-embeds.php:323
+#: includes/class-flipset-admin.php:331 includes/class-flipset-embeds.php:464
 msgid "Could not delete embed."
 msgstr "এমবেড মোছা যায়নি।"
 
-#: includes/class-flipset-admin.php:330
+#: includes/class-flipset-admin.php:332
 msgid "Choose a cover image"
 msgstr "কভার ছবি বেছে নিন"
 
-#: includes/class-flipset-admin.php:331
+#: includes/class-flipset-admin.php:333
 msgid "Use as cover"
 msgstr "কভার হিসেবে ব্যবহার করুন"
 
-#: includes/class-flipset-admin.php:332
+#: includes/class-flipset-admin.php:334
 msgid "Cover updated"
 msgstr "কভার আপডেট হয়েছে"
 
-#: includes/class-flipset-admin.php:333
+#: includes/class-flipset-admin.php:335
 msgid "Cover reset to the first page"
 msgstr "কভার প্রথম পৃষ্ঠায় ফিরে গেছে"
 
-#: includes/class-flipset-admin.php:334
+#: includes/class-flipset-admin.php:336
 msgid "Could not change the cover."
 msgstr "কভার পরিবর্তন করা যায়নি।"
 
-#: includes/class-flipset-admin.php:335 includes/class-flipset-admin.php:3385
+#: includes/class-flipset-admin.php:337
+msgid "Applying…"
+msgstr "প্রয়োগ হচ্ছে…"
+
+#: includes/class-flipset-admin.php:338
+msgid "Could not apply the change."
+msgstr "পরিবর্তনটি প্রয়োগ করা যায়নি।"
+
+#: includes/class-flipset-admin.php:339 includes/class-flipset-admin.php:3553
 msgid "Hide from gallery"
 msgstr "গ্যালারি থেকে লুকান"
 
-#: includes/class-flipset-admin.php:336 includes/class-flipset-admin.php:3385
+#: includes/class-flipset-admin.php:340 includes/class-flipset-admin.php:3553
 msgid "Show in gallery"
 msgstr "গ্যালারিতে দেখান"
 
-#: includes/class-flipset-admin.php:337
+#: includes/class-flipset-admin.php:341
 msgid "Hidden from the library"
 msgstr "লাইব্রেরি থেকে লুকানো হয়েছে"
 
-#: includes/class-flipset-admin.php:338
+#: includes/class-flipset-admin.php:342
 msgid "Shown in the library again"
 msgstr "আবার লাইব্রেরিতে দেখানো হচ্ছে"
 
-#: includes/class-flipset-admin.php:339
+#: includes/class-flipset-admin.php:343
 msgid "Could not change the library setting."
 msgstr "লাইব্রেরি সেটিং পরিবর্তন করা যায়নি।"
 
-#: includes/class-flipset-admin.php:340 includes/class-flipset-admin.php:375
+#: includes/class-flipset-admin.php:344 includes/class-flipset-admin.php:380
 msgid "Could not load the preview."
 msgstr "প্রিভিউ লোড করা যায়নি।"
 
-#: includes/class-flipset-admin.php:341
+#: includes/class-flipset-admin.php:345
 msgid "Tick at least one PDF to see the gallery."
 msgstr "গ্যালারি দেখতে অন্তত একটি PDF টিক দিন।"
 
 #. translators: %s: number of PDFs ticked.
-#: includes/class-flipset-admin.php:343 includes/class-flipset-admin.php:349
+#: includes/class-flipset-admin.php:347 includes/class-flipset-admin.php:353
 #, php-format, python-format
 msgid "%s selected"
 msgstr "%s টি বাছাই করা হয়েছে"
 
-#: includes/class-flipset-admin.php:344
+#: includes/class-flipset-admin.php:348
 msgid "A draft page was created."
 msgstr "একটি ড্রাফট পেজ তৈরি হয়েছে।"
 
-#: includes/class-flipset-admin.php:345
+#: includes/class-flipset-admin.php:349
 msgid "Edit the page"
 msgstr "পেজ এডিট করুন"
 
-#: includes/class-flipset-admin.php:346
+#: includes/class-flipset-admin.php:350 includes/class-flipset-setup.php:295
 msgid "Preview it"
 msgstr "প্রিভিউ দেখুন"
 
-#: includes/class-flipset-admin.php:347 includes/class-flipset-admin.php:2938
+#: includes/class-flipset-admin.php:351 includes/class-flipset-admin.php:3054
 msgid "Could not create the page."
 msgstr "পেজ তৈরি করা যায়নি।"
 
 #. translators: 1: number of switches turned on, 2: number of switches in the
 #. section.
-#: includes/class-flipset-admin.php:372
+#: includes/class-flipset-admin.php:376
 #, php-format
 msgid "%1$s/%2$s on"
 msgstr "%1$s/%2$s চালু"
 
-#: includes/class-flipset-admin.php:373
+#: includes/class-flipset-admin.php:377
 msgid "Settings saved"
 msgstr "সেটিংস সংরক্ষিত হয়েছে"
 
-#: includes/class-flipset-admin.php:374
+#: includes/class-flipset-admin.php:378
 msgid "Reset this section to the default values? Nothing is saved until you click Save changes."
 msgstr "এই সেকশন ডিফল্ট মানে ফিরিয়ে নেবেন? \"পরিবর্তন সংরক্ষণ করুন\" চাপার আগে কিছুই সংরক্ষিত হবে না।"
 
+#: includes/class-flipset-admin.php:379
+msgid "Replace the current settings with the ones in this file?"
+msgstr "বর্তমান সেটিংস বদলে এই ফাইলের সেটিংস বসাবেন?"
+
 #. translators: %s: configured viewer height, for example 600px.
-#: includes/class-flipset-admin.php:377 includes/class-flipset-admin.php:1960
+#: includes/class-flipset-admin.php:382 includes/class-flipset-admin.php:1972
 #, php-format, python-format
 msgid "Height %s · scaled to fit"
 msgstr "উচ্চতা %s · জায়গা অনুযায়ী ছোট করা"
 
-#: includes/class-flipset-admin.php:378
+#: includes/class-flipset-admin.php:383
 msgid "Loading preview…"
 msgstr "প্রিভিউ লোড হচ্ছে…"
 
-#: includes/class-flipset-admin.php:408
+#: includes/class-flipset-admin.php:413
 msgid "Viewer Defaults"
 msgstr "ভিউয়ার ডিফল্ট"
 
-#: includes/class-flipset-admin.php:415 includes/class-flipset-admin.php:1252
+#: includes/class-flipset-admin.php:420 includes/class-flipset-admin.php:1257
 msgid "Default width"
 msgstr "ডিফল্ট প্রস্থ"
 
-#: includes/class-flipset-admin.php:423 includes/class-flipset-admin.php:1258
+#: includes/class-flipset-admin.php:428 includes/class-flipset-admin.php:1263
 msgid "Default height"
 msgstr "ডিফল্ট উচ্চতা"
 
-#: includes/class-flipset-admin.php:447 includes/class-flipset-admin.php:1264
+#: includes/class-flipset-admin.php:452 includes/class-flipset-admin.php:1269
 msgid "Default theme"
 msgstr "ডিফল্ট থিম"
 
-#: includes/class-flipset-admin.php:455
+#: includes/class-flipset-admin.php:460
 msgid "Lazy loading"
 msgstr "লেজি লোডিং"
 
-#: includes/class-flipset-admin.php:471 includes/class-flipset-admin.php:1326
-#: includes/class-flipset-admin.php:1891
+#: includes/class-flipset-admin.php:476 includes/class-flipset-admin.php:1331
+#: includes/class-flipset-admin.php:1903
 msgid "Credit link"
 msgstr "ক্রেডিট লিংক"
 
-#: includes/class-flipset-admin.php:479
+#: includes/class-flipset-admin.php:484
 msgid "Toolbar Controls"
 msgstr "টুলবার কন্ট্রোল"
 
-#: includes/class-flipset-admin.php:486 includes/class-flipset-admin.php:1331
+#: includes/class-flipset-admin.php:491 includes/class-flipset-admin.php:1336
 msgid "Search in document"
 msgstr "ডকুমেন্টে সার্চ"
 
-#: includes/class-flipset-admin.php:494 includes/class-flipset-admin.php:1338
+#: includes/class-flipset-admin.php:499 includes/class-flipset-admin.php:1343
 msgid "Theme switcher"
 msgstr "থিম সুইচার"
 
-#: includes/class-flipset-admin.php:502 includes/class-flipset-admin.php:1345
+#: includes/class-flipset-admin.php:507 includes/class-flipset-admin.php:1350
 msgid "Share button"
 msgstr "শেয়ার বাটন"
 
-#: includes/class-flipset-admin.php:510 includes/class-flipset-admin.php:1352
+#: includes/class-flipset-admin.php:515 includes/class-flipset-admin.php:1357
 msgid "Keyboard shortcuts guide"
 msgstr "কীবোর্ড শর্টকাট গাইড"
 
-#: includes/class-flipset-admin.php:518 includes/class-flipset-admin.php:1359
+#: includes/class-flipset-admin.php:523 includes/class-flipset-admin.php:1364
 msgid "Full screen button"
 msgstr "ফুল স্ক্রিন বাটন"
 
-#: includes/class-flipset-admin.php:526 includes/class-flipset-admin.php:1366
+#: includes/class-flipset-admin.php:531 includes/class-flipset-admin.php:1371
 msgid "Presentation button"
 msgstr "প্রেজেন্টেশন বাটন"
 
-#: includes/class-flipset-admin.php:534
+#: includes/class-flipset-admin.php:539
 msgid "Search and sharing"
 msgstr "সার্চ ও শেয়ারিং"
 
-#: includes/class-flipset-admin.php:541 includes/class-flipset-admin.php:3304
+#: includes/class-flipset-admin.php:546 includes/class-flipset-admin.php:3465
 msgid "Site search"
 msgstr "সাইট সার্চ"
 
-#: includes/class-flipset-admin.php:549 includes/class-flipset-admin.php:1383
+#: includes/class-flipset-admin.php:554 includes/class-flipset-admin.php:1388
 msgid "Social preview"
 msgstr "সোশ্যাল প্রিভিউ"
 
-#: includes/class-flipset-admin.php:557
+#: includes/class-flipset-admin.php:562
 msgid "Accessibility tags"
 msgstr "অ্যাকসেসিবিলিটি ট্যাগ"
 
-#: includes/class-flipset-admin.php:565
+#: includes/class-flipset-admin.php:570
 msgid "Direct PDF auto-embed"
 msgstr "সরাসরি PDF অটো-এমবেড"
 
-#: includes/class-flipset-admin.php:573
+#: includes/class-flipset-admin.php:578
 msgid "Attachment pages"
 msgstr "অ্যাটাচমেন্ট পেজ"
 
-#: includes/class-flipset-admin.php:689 includes/class-flipset-admin.php:1905
+#: includes/class-flipset-admin.php:694 includes/class-flipset-admin.php:1917
 msgid "Enable or disable specific buttons across all embedded PDF viewers. Individual embeds can also customize controls via the \"hide\" attribute."
 msgstr "সব এমবেড করা PDF ভিউয়ারে নির্দিষ্ট বাটন চালু বা বন্ধ করুন। আলাদা এমবেডে \"hide\" অ্যাট্রিবিউট দিয়েও কন্ট্রোল কাস্টমাইজ করা যায়।"
 
-#: includes/class-flipset-admin.php:829 includes/class-flipset-admin.php:1927
+#: includes/class-flipset-admin.php:834 includes/class-flipset-admin.php:1939
 msgid "Make embedded PDFs findable in WordPress search and nicer when a page is shared."
 msgstr "এমবেড করা PDF ওয়ার্ডপ্রেস সার্চে খুঁজে পাওয়া যাক, আর পেজ শেয়ার করলে প্রিভিউ ভালো দেখাক।"
 
-#: includes/class-flipset-admin.php:883
+#: includes/class-flipset-admin.php:888
 msgid "Show your PDFs on your website. Nothing to sign up for, and nothing leaves your site."
 msgstr "আপনার PDF ওয়েবসাইটে দেখান। কোথাও সাইন আপ করতে হবে না, আর কিছুই আপনার সাইটের বাইরে যায় না।"
 
-#: includes/class-flipset-admin.php:886
+#: includes/class-flipset-admin.php:891
 msgid "Plain permalinks — share links need Post name"
 msgstr "সাধারণ পারমালিংক — শেয়ার লিংকের জন্য Post name লাগে"
 
-#: includes/class-flipset-admin.php:906
+#: includes/class-flipset-admin.php:911
 msgid "New Embed"
 msgstr "নতুন এমবেড"
 
-#: includes/class-flipset-admin.php:917
+#: includes/class-flipset-admin.php:922
 msgid "Quick actions:"
 msgstr "দ্রুত কাজ:"
 
-#: includes/class-flipset-admin.php:920 includes/class-flipset-admin.php:2000
-#: includes/class-flipset-admin.php:2690 includes/class-flipset-admin.php:3128
-#: includes/class-flipset-admin.php:3464
+#: includes/class-flipset-admin.php:925 includes/class-flipset-admin.php:2012
+#: includes/class-flipset-admin.php:2760 includes/class-flipset-admin.php:3288
+#: includes/class-flipset-admin.php:3632
 msgid "Upload PDF"
 msgstr "PDF আপলোড"
 
-#: includes/class-flipset-admin.php:925 includes/class-flipset-admin.php:974
+#: includes/class-flipset-admin.php:930 includes/class-flipset-admin.php:979
 msgid "Saved Embeds"
 msgstr "সংরক্ষিত এমবেড"
 
-#: includes/class-flipset-admin.php:926
+#: includes/class-flipset-admin.php:931
 msgid "Viewer Settings"
 msgstr "ভিউয়ার সেটিংস"
 
-#: includes/class-flipset-admin.php:936
+#: includes/class-flipset-admin.php:941
 msgid "Show one PDF"
 msgstr "একটি PDF দেখান"
 
-#: includes/class-flipset-admin.php:937
+#: includes/class-flipset-admin.php:942
 msgid "Pick a PDF, choose how it looks, then put it on a page."
 msgstr "একটি PDF বেছে নিন, দেখতে কেমন হবে ঠিক করুন, তারপর পেজে বসান।"
 
-#: includes/class-flipset-admin.php:943
+#: includes/class-flipset-admin.php:948
 msgid "Show many PDFs"
 msgstr "অনেক PDF দেখান"
 
-#: includes/class-flipset-admin.php:944
+#: includes/class-flipset-admin.php:949
 msgid "A searchable grid of covers. You choose which PDFs go in."
 msgstr "কভারের একটি সার্চযোগ্য গ্রিড। কোন PDF থাকবে তা আপনি ঠিক করেন।"
 
-#: includes/class-flipset-admin.php:952
+#: includes/class-flipset-admin.php:957
 msgid "New here? Click \"Show one PDF\" and follow the steps. It takes about a minute."
 msgstr "নতুন? \"একটি PDF দেখান\" চাপুন এবং ধাপগুলো অনুসরণ করুন। প্রায় এক মিনিট লাগে।"
 
-#: includes/class-flipset-admin.php:955
+#: includes/class-flipset-admin.php:960
 msgid "Dismiss this notice."
 msgstr "এই নোটিশ বন্ধ করুন।"
 
-#: includes/class-flipset-admin.php:966
+#: includes/class-flipset-admin.php:971
 msgid "PDFs"
 msgstr "PDF"
 
-#: includes/class-flipset-admin.php:982
+#: includes/class-flipset-admin.php:987
 msgid "Pages using Flipset"
 msgstr "Flipset ব্যবহারকারী পেজ"
 
-#: includes/class-flipset-admin.php:989
+#: includes/class-flipset-admin.php:994
 msgid "Setup"
 msgstr "সেটআপ"
 
-#: includes/class-flipset-admin.php:999
+#: includes/class-flipset-admin.php:1004
 msgid "Get started"
 msgstr "শুরু করুন"
 
-#: includes/class-flipset-admin.php:1013
+#: includes/class-flipset-admin.php:1018
 msgid "Setup progress"
 msgstr "সেটআপের অগ্রগতি"
 
-#: includes/class-flipset-admin.php:1018
+#: includes/class-flipset-admin.php:1023
 msgid "You're all set"
 msgstr "সব প্রস্তুত"
 
-#: includes/class-flipset-admin.php:1019 includes/class-flipset-admin.php:1020
+#: includes/class-flipset-admin.php:1024 includes/class-flipset-admin.php:1025
 msgid "Show steps"
 msgstr "ধাপগুলো দেখান"
 
-#: includes/class-flipset-admin.php:1019
+#: includes/class-flipset-admin.php:1024
 msgid "Hide steps"
 msgstr "ধাপগুলো লুকান"
 
-#: includes/class-flipset-admin.php:1028 includes/class-flipset-library.php:631
+#: includes/class-flipset-admin.php:1033
+#: includes/class-flipset-library.php:1101
 msgid "Upload a PDF"
 msgstr "একটি PDF আপলোড করুন"
 
-#: includes/class-flipset-admin.php:1029
+#: includes/class-flipset-admin.php:1034
 msgid "Add a file, or drop one on the stage."
 msgstr "একটি ফাইল যোগ করুন, অথবা স্টেজে ফেলুন।"
 
-#: includes/class-flipset-admin.php:1032
+#: includes/class-flipset-admin.php:1037
 msgid "Upload"
 msgstr "আপলোড"
 
-#: includes/class-flipset-admin.php:1038
+#: includes/class-flipset-admin.php:1043
 msgid "Copy a shortcode"
 msgstr "একটি শর্টকোড কপি করুন"
 
-#: includes/class-flipset-admin.php:1039
+#: includes/class-flipset-admin.php:1044
 msgid "Click the code on the stage to copy."
 msgstr "কপি করতে স্টেজের কোডে ক্লিক করুন।"
 
-#: includes/class-flipset-admin.php:1042
+#: includes/class-flipset-admin.php:1047
 msgid "Show stage"
 msgstr "স্টেজ দেখান"
 
-#: includes/class-flipset-admin.php:1048
+#: includes/class-flipset-admin.php:1053
 msgid "Put it on a page"
 msgstr "একটি পেজে রাখুন"
 
-#: includes/class-flipset-admin.php:1049
+#: includes/class-flipset-admin.php:1054
 msgid "Publish a test page, or use the viewer block."
 msgstr "একটি টেস্ট পেজ প্রকাশ করুন, অথবা ভিউয়ার ব্লক ব্যবহার করুন।"
 
-#: includes/class-flipset-admin.php:1052
+#: includes/class-flipset-admin.php:1057
 msgid "Create page"
 msgstr "পেজ তৈরি করুন"
 
-#: includes/class-flipset-admin.php:1063
+#: includes/class-flipset-admin.php:1068
 msgid "Embed a document"
 msgstr "একটি ডকুমেন্ট এমবেড করুন"
 
-#: includes/class-flipset-admin.php:1064
+#: includes/class-flipset-admin.php:1069
 msgid "Drop a PDF, pick a cover, or browse the library."
 msgstr "একটি PDF ফেলুন, কভার বেছে নিন, অথবা লাইব্রেরি দেখুন।"
 
-#: includes/class-flipset-admin.php:1067 includes/class-flipset-admin.php:3381
+#: includes/class-flipset-admin.php:1072 includes/class-flipset-admin.php:3548
 msgid "Customize"
 msgstr "কাস্টমাইজ করুন"
 
-#: includes/class-flipset-admin.php:1086
+#: includes/class-flipset-admin.php:1091
 msgid "No document selected"
 msgstr "কোনো ডকুমেন্ট বেছে নেওয়া হয়নি"
 
-#: includes/class-flipset-admin.php:1087 includes/class-flipset-admin.php:2515
-#: includes/class-flipset-admin.php:2576 includes/class-flipset-admin.php:3306
+#: includes/class-flipset-admin.php:1092 includes/class-flipset-admin.php:2538
+#: includes/class-flipset-admin.php:2599 includes/class-flipset-admin.php:3467
 #: includes/class-flipset-welcome.php:427
 msgid "Shortcode"
 msgstr "শর্টকোড"
 
-#: includes/class-flipset-admin.php:1088
+#: includes/class-flipset-admin.php:1093
 msgid "Click to copy"
 msgstr "কপি করতে ক্লিক করুন"
 
-#: includes/class-flipset-admin.php:1097 includes/class-flipset-admin.php:2530
-#: includes/class-flipset-admin.php:3856 includes/class-flipset-admin.php:3870
-#: includes/class-flipset-admin.php:3884 includes/class-flipset-admin.php:4031
+#: includes/class-flipset-admin.php:1102 includes/class-flipset-admin.php:2553
+#: includes/class-flipset-admin.php:4024 includes/class-flipset-admin.php:4038
+#: includes/class-flipset-admin.php:4052 includes/class-flipset-admin.php:4255
 #: includes/class-flipset-viewer.php:850
 msgid "Copy"
 msgstr "কপি"
 
-#: includes/class-flipset-admin.php:1102 includes/class-flipset-admin.php:3380
+#: includes/class-flipset-admin.php:1107 includes/class-flipset-admin.php:3547
 msgid "Show on a page"
 msgstr "পেজে দেখান"
 
-#: includes/class-flipset-admin.php:1104
+#: includes/class-flipset-admin.php:1109
 msgid "Browse Media Library"
 msgstr "মিডিয়া লাইব্রেরি খুলুন"
 
-#: includes/class-flipset-admin.php:1114
+#: includes/class-flipset-admin.php:1119
 msgid "Recent"
 msgstr "সাম্প্রতিক"
 
-#: includes/class-flipset-admin.php:1142 includes/class-flipset-admin.php:1769
+#: includes/class-flipset-admin.php:1147 includes/class-flipset-admin.php:1774
 msgid "Viewer defaults"
 msgstr "ভিউয়ার ডিফল্ট"
 
-#: includes/class-flipset-admin.php:1152
+#: includes/class-flipset-admin.php:1157
 msgid "Recent saved embeds"
 msgstr "সাম্প্রতিক সংরক্ষিত এমবেড"
 
-#: includes/class-flipset-admin.php:1155
+#: includes/class-flipset-admin.php:1160
 msgid "View all"
 msgstr "সব দেখুন"
 
-#: includes/class-flipset-admin.php:1162
+#: includes/class-flipset-admin.php:1167
 msgid "Untitled embed"
 msgstr "নামহীন এমবেড"
 
-#: includes/class-flipset-admin.php:1171 includes/class-flipset-admin.php:2611
+#: includes/class-flipset-admin.php:1176 includes/class-flipset-admin.php:2681
 msgid "Edit"
 msgstr "সম্পাদনা"
 
-#: includes/class-flipset-admin.php:1179 includes/class-flipset-admin.php:2627
+#: includes/class-flipset-admin.php:1184 includes/class-flipset-admin.php:2697
 msgid "No saved embeds yet"
 msgstr "এখনও কোনো সংরক্ষিত এমবেড নেই"
 
-#: includes/class-flipset-admin.php:1180
+#: includes/class-flipset-admin.php:1185
 msgid "Create your first embed"
 msgstr "আপনার প্রথম এমবেড তৈরি করুন"
 
-#: includes/class-flipset-admin.php:1253
+#: includes/class-flipset-admin.php:1258
 #, python-format
 msgid "Width of every viewer. Use a number with a unit, for example 100% or 800px."
 msgstr "প্রতিটি ভিউয়ারের প্রস্থ। ইউনিটসহ সংখ্যা দিন, যেমন 100% বা 800px।"
 
-#: includes/class-flipset-admin.php:1259
+#: includes/class-flipset-admin.php:1264
 msgid "Height of the reading area, for example 600px or 80vh."
 msgstr "পড়ার এলাকার উচ্চতা, যেমন 600px বা 80vh।"
 
-#: includes/class-flipset-admin.php:1265
+#: includes/class-flipset-admin.php:1270
 msgid "Default reader color scheme for visitors. Auto follows their light or dark preference."
 msgstr "দর্শকদের জন্য রিডারের ডিফল্ট কালার স্কিম। \"অটো\" দর্শকের লাইট বা ডার্ক পছন্দ অনুসরণ করে।"
 
-#: includes/class-flipset-admin.php:1269
+#: includes/class-flipset-admin.php:1274
 msgid "Accent colour"
 msgstr "অ্যাকসেন্ট রঙ"
 
-#: includes/class-flipset-admin.php:1270
+#: includes/class-flipset-admin.php:1275
 msgid "Colour of buttons, the progress bar, the page slider and focus outlines. Leave it empty for the default blue."
 msgstr "বাটন, প্রোগ্রেস বার, পেজ স্লাইডার ও ফোকাস আউটলাইনের রঙ। ডিফল্ট নীল রাখতে ফাঁকা রাখুন।"
 
-#: includes/class-flipset-admin.php:1275
+#: includes/class-flipset-admin.php:1280
 msgid "Toolbar style"
 msgstr "টুলবারের স্টাইল"
 
-#: includes/class-flipset-admin.php:1276
+#: includes/class-flipset-admin.php:1281
 msgid "Look of the toolbar and its panels."
 msgstr "টুলবার ও এর প্যানেলগুলোর চেহারা।"
 
-#: assets/js/flipset-block.js:409 includes/class-flipset-admin.php:1281
+#: assets/js/flipset-block.js:564 includes/class-flipset-admin.php:1286
 msgid "Glass"
 msgstr "গ্লাস"
 
-#: includes/class-flipset-admin.php:1286
+#: includes/class-flipset-admin.php:1291
 msgid "Load PDFs as visitors scroll"
 msgstr "দর্শক স্ক্রল করলে PDF লোড করুন"
 
-#: includes/class-flipset-admin.php:1287
+#: includes/class-flipset-admin.php:1292
 msgid "A PDF loads only when the visitor scrolls to it, so the page opens faster."
 msgstr "দর্শক PDF পর্যন্ত স্ক্রল করলে তবেই সেটি লোড হয়, ফলে পেজ দ্রুত খোলে।"
 
-#: assets/js/flipset-block.js:459 includes/class-flipset-admin.php:1291
-#: includes/class-flipset-admin.php:2458
+#: assets/js/flipset-block.js:599 includes/class-flipset-admin.php:1296
+#: includes/class-flipset-admin.php:2481
 msgid "Show a cover first"
 msgstr "আগে কভার দেখান"
 
-#: includes/class-flipset-admin.php:1292
+#: includes/class-flipset-admin.php:1297
 msgid "Shows the cover with an Open button. The PDF loads only when a visitor clicks, so the page stays light."
 msgstr "কভার ও একটি \"খুলুন\" বাটন দেখায়। দর্শক ক্লিক করলে তবেই PDF লোড হয়, ফলে পেজ হালকা থাকে।"
 
-#: includes/class-flipset-admin.php:1297
+#: includes/class-flipset-admin.php:1302
 msgid "Open PDF links in a pop-up"
 msgstr "PDF লিংক পপ-আপে খুলুন"
 
-#: includes/class-flipset-admin.php:1298
+#: includes/class-flipset-admin.php:1303
 msgid "Links to PDFs that are already in your pages open the PDF in a pop-up on the same page. Nothing changes until a rule below matches, or a link has the class flipset-pdf-link."
 msgstr "আপনার পেজে আগে থেকে থাকা PDF-এর লিংক একই পেজে পপ-আপে PDF খোলে। নিচের কোনো নিয়ম না মিললে, বা লিংকে flipset-pdf-link ক্লাস না থাকলে কিছুই বদলাবে না।"
 
-#: includes/class-flipset-admin.php:1302
+#: includes/class-flipset-admin.php:1307
 msgid "Only links inside this part of the page (advanced)"
 msgstr "শুধু পেজের এই অংশের ভেতরের লিংক (অ্যাডভান্সড)"
 
-#: includes/class-flipset-admin.php:1303
+#: includes/class-flipset-admin.php:1308
 msgid "Leave empty unless you know CSS. For example .entry-content a. A link must also point at a .pdf file."
 msgstr "CSS না জানলে ফাঁকা রাখুন। যেমন .entry-content a। লিংকটিকে অবশ্যই একটি .pdf ফাইলের দিকে যেতে হবে।"
 
-#: includes/class-flipset-admin.php:1308
+#: includes/class-flipset-admin.php:1313
 msgid "Links to these domains"
 msgstr "এই ডোমেইনগুলোর লিংক"
 
-#: includes/class-flipset-admin.php:1309
+#: includes/class-flipset-admin.php:1314
 msgid "Separate with commas, for example files.example.com. Subdomains are included. A PDF on another website only opens if that website allows it."
 msgstr "কমা দিয়ে আলাদা করুন, যেমন files.example.com। সাবডোমেইনও ধরা হয়। অন্য ওয়েবসাইটের PDF শুধু তখনই খোলে, যখন সেই ওয়েবসাইট অনুমতি দেয়।"
 
-#: includes/class-flipset-admin.php:1315
+#: includes/class-flipset-admin.php:1320
 msgid "Show the download button on the viewer toolbar."
 msgstr "ভিউয়ার টুলবারে ডাউনলোড বাটন দেখান।"
 
-#: includes/class-flipset-admin.php:1321
+#: includes/class-flipset-admin.php:1326
 msgid "Show the print button on the viewer toolbar."
 msgstr "ভিউয়ার টুলবারে প্রিন্ট বাটন দেখান।"
 
-#: includes/class-flipset-admin.php:1327
+#: includes/class-flipset-admin.php:1332
 msgid "Show a small “Powered by Flipset” link under each viewer. Off by default. Turn it on to support the plugin."
 msgstr "প্রতিটি ভিউয়ারের নিচে ছোট “Powered by Flipset” লিংক দেখান। ডিফল্টে বন্ধ। প্লাগিনকে সমর্থন করতে চালু করতে পারেন।"
 
-#: includes/class-flipset-admin.php:1332
+#: includes/class-flipset-admin.php:1337
 msgid "Show the search/find input on the toolbar."
 msgstr "টুলবারে সার্চ/ফাইন্ড ইনপুট দেখান।"
 
-#: includes/class-flipset-admin.php:1339
+#: includes/class-flipset-admin.php:1344
 msgid "Show the Dark / Light / Sepia theme toggle button."
 msgstr "ডার্ক / লাইট / সেপিয়া থিম টগল বাটন দেখান।"
 
-#: includes/class-flipset-admin.php:1346
+#: includes/class-flipset-admin.php:1351
 msgid "Show the share and copy page link button."
 msgstr "শেয়ার ও পেজ লিংক কপির বাটন দেখান।"
 
-#: includes/class-flipset-admin.php:1353
+#: includes/class-flipset-admin.php:1358
 msgid "Show the keyboard shortcuts guide button (?) and enable keyboard navigation."
 msgstr "কীবোর্ড শর্টকাট গাইড বাটন (?) দেখান এবং কীবোর্ড নেভিগেশন চালু করুন।"
 
-#: includes/class-flipset-admin.php:1360
+#: includes/class-flipset-admin.php:1365
 msgid "Show the full screen toggle button."
 msgstr "ফুল স্ক্রিন টগল বাটন দেখান।"
 
-#: includes/class-flipset-admin.php:1367
+#: includes/class-flipset-admin.php:1372
 msgid "Show the distraction-free presentation mode button."
 msgstr "বিক্ষেপমুক্ত প্রেজেন্টেশন মোড বাটন দেখান।"
 
-#: includes/class-flipset-admin.php:1373
+#: includes/class-flipset-admin.php:1378
 msgid "Make PDF text searchable"
 msgstr "PDF-এর লেখা সার্চযোগ্য করুন"
 
-#: includes/class-flipset-admin.php:1374
+#: includes/class-flipset-admin.php:1379
 msgid "Lets the search on your site find words inside your PDFs, and powers the gallery search. Open My PDFs once so Flipset can read each PDF."
 msgstr "আপনার সাইটের সার্চকে PDF-এর ভেতরের শব্দ খুঁজতে দেয় এবং গ্যালারির সার্চ চালায়। Flipset যেন প্রতিটি PDF পড়তে পারে, সেজন্য একবার আমার PDF খুলুন।"
 
-#: includes/class-flipset-admin.php:1378
+#: includes/class-flipset-admin.php:1383
 msgid "Check PDFs for screen readers"
 msgstr "স্ক্রিন রিডারের জন্য PDF পরীক্ষা করুন"
 
-#: includes/class-flipset-admin.php:1379
+#: includes/class-flipset-admin.php:1384
 msgid "In My PDFs, mark a PDF \"Can improve\" when blind visitors may find it hard to follow."
 msgstr "আমার PDF-এ, দৃষ্টিহীন দর্শকদের অনুসরণ করতে অসুবিধা হতে পারে এমন PDF-কে \"উন্নত করা যায়\" চিহ্নিত করে।"
 
-#: includes/class-flipset-admin.php:1384
+#: includes/class-flipset-admin.php:1389
 msgid "When someone shares a page that shows a Flipset PDF, use the first page of the PDF as the picture, unless an SEO plugin already set one."
 msgstr "কেউ Flipset PDF দেখানো কোনো পেজ শেয়ার করলে PDF-এর প্রথম পাতা ছবি হিসেবে ব্যবহার করুন, যদি না কোনো SEO প্লাগিন আগেই একটি সেট করে থাকে।"
 
-#: includes/class-flipset-admin.php:1388
+#: includes/class-flipset-admin.php:1393
 msgid "Show pasted PDF links as a viewer"
 msgstr "পেস্ট করা PDF লিংক ভিউয়ার হিসেবে দেখান"
 
-#: includes/class-flipset-admin.php:1389
+#: includes/class-flipset-admin.php:1394
 msgid "A link to a PDF, pasted on a line of its own in a post or page, turns into a Flipset viewer."
 msgstr "পোস্ট বা পেজে আলাদা লাইনে পেস্ট করা PDF-এর লিংক Flipset ভিউয়ারে পরিণত হয়।"
 
-#: includes/class-flipset-admin.php:1393
+#: includes/class-flipset-admin.php:1398
 msgid "PDF attachment pages"
 msgstr "PDF অ্যাটাচমেন্ট পেজ"
 
-#: includes/class-flipset-admin.php:1394
+#: includes/class-flipset-admin.php:1399
 msgid "Show the Flipset viewer on the page WordPress makes for each PDF."
 msgstr "WordPress প্রতিটি PDF-এর জন্য যে পেজ বানায়, তাতে Flipset ভিউয়ার দেখান।"
 
-#: includes/class-flipset-admin.php:1454
+#: includes/class-flipset-admin.php:1459
 msgid "Pick a colour"
 msgstr "একটি রঙ বেছে নিন"
 
-#: includes/class-flipset-admin.php:1457 includes/class-flipset-admin.php:1501
+#: includes/class-flipset-admin.php:1462 includes/class-flipset-admin.php:1506
 msgid "Quick values"
 msgstr "দ্রুত মান"
 
-#: includes/class-flipset-admin.php:1461
+#: includes/class-flipset-admin.php:1466
 msgid "Default"
 msgstr "ডিফল্ট"
 
-#: includes/class-flipset-admin.php:1506
+#: includes/class-flipset-admin.php:1511
 msgid "Use a number with a unit, e.g. 600px"
 msgstr "ইউনিটসহ সংখ্যা দিন, যেমন 600px"
 
-#: includes/class-flipset-admin.php:1515 includes/class-flipset-admin.php:2252
+#: includes/class-flipset-admin.php:1520 includes/class-flipset-admin.php:2269
 msgid "Dark Mode"
 msgstr "ডার্ক মোড"
 
-#: includes/class-flipset-admin.php:1516 includes/class-flipset-admin.php:2259
+#: includes/class-flipset-admin.php:1521 includes/class-flipset-admin.php:2276
 msgid "Sepia (Warm)"
 msgstr "সেপিয়া (উষ্ণ)"
 
-#: assets/js/flipset-block.js:380 includes/class-flipset-admin.php:1518
-#: includes/class-flipset-admin.php:2273
+#: assets/js/flipset-block.js:535 includes/class-flipset-admin.php:1523
+#: includes/class-flipset-admin.php:2290
 msgid "Auto"
 msgstr "অটো"
 
-#: includes/class-flipset-admin.php:1574
+#: includes/class-flipset-admin.php:1579
 msgid "Shortcode option for a single embed:"
 msgstr "একটি এমবেডের জন্য শর্টকোড অপশন:"
 
-#: includes/class-flipset-admin.php:1715
+#: includes/class-flipset-admin.php:1720
 msgid "You are not allowed to do this."
 msgstr "এটি করার অনুমতি আপনার নেই।"
 
-#: includes/class-flipset-admin.php:1774 includes/class-flipset-admin.php:2383
-#: includes/class-flipset-admin.php:2393 includes/class-flipset-admin.php:2413
-#: includes/class-flipset-admin.php:2423
+#: includes/class-flipset-admin.php:1779 includes/class-flipset-admin.php:2406
+#: includes/class-flipset-admin.php:2416 includes/class-flipset-admin.php:2436
+#: includes/class-flipset-admin.php:2446
 msgid "Toolbar"
 msgstr "টুলবার"
 
-#: includes/class-flipset-admin.php:1779
+#: includes/class-flipset-admin.php:1784
 msgid "Search & sharing"
 msgstr "সার্চ ও শেয়ারিং"
 
 #. translators: 1: number of indexed PDFs, 2: total PDFs.
-#: includes/class-flipset-admin.php:1791
+#: includes/class-flipset-admin.php:1796
 #, php-format
 msgid "%1$s of %2$s PDFs are searchable"
 msgstr "%2$s টির মধ্যে %1$s টি PDF সার্চযোগ্য"
 
-#: includes/class-flipset-admin.php:1797 includes/class-flipset-admin.php:1810
+#: includes/class-flipset-admin.php:1802 includes/class-flipset-admin.php:1815
 msgid "Open My PDFs →"
 msgstr "আমার PDF খুলুন →"
 
 #. translators: 1: number of tagged PDFs, 2: number of checked PDFs.
-#: includes/class-flipset-admin.php:1804
+#: includes/class-flipset-admin.php:1809
 #, php-format
 msgid "%1$s of %2$s checked PDFs are good for screen readers"
 msgstr "পরীক্ষা করা %2$s টি PDF-এর মধ্যে %1$s টি স্ক্রিন রিডারের জন্য ভালো"
 
-#: includes/class-flipset-admin.php:1825
+#: includes/class-flipset-admin.php:1831
 msgid "Breadcrumb"
 msgstr "ব্রেডক্রাম্ব"
 
-#: includes/class-flipset-admin.php:1832
+#: includes/class-flipset-admin.php:1838
 msgid "Site-wide defaults for every Flipset viewer. Individual embeds and saved shortcodes can still override them."
 msgstr "প্রতিটি Flipset ভিউয়ারের সাইট-ওয়াইড ডিফল্ট। আলাদা এমবেড ও সংরক্ষিত শর্টকোড এগুলো বদলাতে পারে।"
 
-#: includes/class-flipset-admin.php:1835
+#: includes/class-flipset-admin.php:1841
 msgid "Unsaved changes"
 msgstr "অসংরক্ষিত পরিবর্তন"
 
-#: includes/class-flipset-admin.php:1838 includes/class-flipset-admin.php:2012
+#: includes/class-flipset-admin.php:1844 includes/class-flipset-admin.php:2026
 msgid "Save changes"
 msgstr "পরিবর্তন সংরক্ষণ করুন"
 
-#: includes/class-flipset-admin.php:1844
+#: includes/class-flipset-admin.php:1851
+msgid "Search settings"
+msgstr "সেটিংস খুঁজুন"
+
+#: includes/class-flipset-admin.php:1852
+msgid "Search settings…"
+msgstr "সেটিংস খুঁজুন…"
+
+#: includes/class-flipset-admin.php:1853
+msgid "No settings match your search."
+msgstr "আপনার সার্চের সাথে মেলে এমন কোনো সেটিংস নেই।"
+
+#: includes/class-flipset-admin.php:1856
 msgid "Settings sections"
 msgstr "সেটিংস সেকশন"
 
-#: includes/class-flipset-admin.php:1868 includes/class-flipset-admin.php:2303
+#: assets/js/flipset-block.js:463 includes/class-flipset-admin.php:1880
+#: includes/class-flipset-admin.php:2326
 msgid "Size"
 msgstr "আকার"
 
-#: includes/class-flipset-admin.php:1872
+#: includes/class-flipset-admin.php:1884
 msgid "Reader"
 msgstr "রিডার"
 
-#: includes/class-flipset-admin.php:1879
+#: includes/class-flipset-admin.php:1891
 msgid "Links to PDFs"
 msgstr "PDF-এর লিংক"
 
-#: includes/class-flipset-admin.php:1884
+#: includes/class-flipset-admin.php:1896
 msgid "Toolbar actions"
 msgstr "টুলবার অ্যাকশন"
 
-#: includes/class-flipset-admin.php:1898 includes/class-flipset-admin.php:1920
-#: includes/class-flipset-admin.php:1941
+#: includes/class-flipset-admin.php:1910 includes/class-flipset-admin.php:1932
+#: includes/class-flipset-admin.php:1953
 msgid "Reset to defaults"
 msgstr "ডিফল্টে ফিরুন"
 
-#: includes/class-flipset-admin.php:1907
+#: includes/class-flipset-admin.php:1919
 msgid "Enable all"
 msgstr "সব চালু করুন"
 
-#: includes/class-flipset-admin.php:1908
+#: includes/class-flipset-admin.php:1920
 msgid "Disable all"
 msgstr "সব বন্ধ করুন"
 
-#: includes/class-flipset-admin.php:1929 includes/class-flipset-admin.php:2815
-#: includes/class-flipset-admin.php:3247 includes/class-flipset-library.php:511
+#: includes/class-flipset-admin.php:1941 includes/class-flipset-admin.php:2897
+#: includes/class-flipset-admin.php:3407 includes/class-flipset-library.php:944
 msgid "Search"
 msgstr "সার্চ"
 
-#: includes/class-flipset-admin.php:1933
+#: includes/class-flipset-admin.php:1945
 msgid "Sharing"
 msgstr "শেয়ারিং"
 
-#: includes/class-flipset-admin.php:1936
+#: includes/class-flipset-admin.php:1948
 msgid "Auto-embed"
 msgstr "অটো-এমবেড"
 
-#: includes/class-flipset-admin.php:1952
+#: includes/class-flipset-admin.php:1964
 msgid "Live preview"
 msgstr "লাইভ প্রিভিউ"
 
-#: includes/class-flipset-admin.php:1966
+#: includes/class-flipset-admin.php:1978
 msgid "Preview size"
 msgstr "প্রিভিউ সাইজ"
 
-#: includes/class-flipset-admin.php:1967 includes/class-flipset-admin.php:1968
-#: includes/class-flipset-admin.php:2483
+#: includes/class-flipset-admin.php:1979 includes/class-flipset-admin.php:1980
+#: includes/class-flipset-admin.php:2506
 msgid "Desktop View (100%)"
 msgstr "ডেস্কটপ ভিউ (100%)"
 
-#: includes/class-flipset-admin.php:1970 includes/class-flipset-admin.php:1971
-#: includes/class-flipset-admin.php:2486
+#: includes/class-flipset-admin.php:1982 includes/class-flipset-admin.php:1983
+#: includes/class-flipset-admin.php:2509
 msgid "Tablet View (768px)"
 msgstr "ট্যাবলেট ভিউ (768px)"
 
-#: includes/class-flipset-admin.php:1973 includes/class-flipset-admin.php:1974
-#: includes/class-flipset-admin.php:2489
+#: includes/class-flipset-admin.php:1985 includes/class-flipset-admin.php:1986
+#: includes/class-flipset-admin.php:2512
 msgid "Mobile View (375px)"
 msgstr "মোবাইল ভিউ (375px)"
 
-#: includes/class-flipset-admin.php:1978
+#: includes/class-flipset-admin.php:1990
 msgid "Show preview"
 msgstr "প্রিভিউ দেখান"
 
-#: includes/class-flipset-admin.php:1978
+#: includes/class-flipset-admin.php:1990
 msgid "Hide preview"
 msgstr "প্রিভিউ লুকান"
 
-#: includes/class-flipset-admin.php:1983
+#: includes/class-flipset-admin.php:1995
 msgid "Preview PDF"
 msgstr "প্রিভিউ পিডিএফ"
 
-#: includes/class-flipset-admin.php:1995
+#: includes/class-flipset-admin.php:2007
 msgid "Unsaved changes are previewed here only."
 msgstr "অসংরক্ষিত পরিবর্তন শুধু এখানে প্রিভিউ হয়।"
 
-#: includes/class-flipset-admin.php:1999
+#: includes/class-flipset-admin.php:2011
 msgid "Upload a PDF to preview"
 msgstr "প্রিভিউ দেখতে একটি পিডিএফ আপলোড করুন"
 
-#: includes/class-flipset-admin.php:2008
+#: includes/class-flipset-admin.php:2022
 msgid "You have unsaved changes"
 msgstr "আপনার অসংরক্ষিত পরিবর্তন আছে"
 
-#: includes/class-flipset-admin.php:2010
+#: includes/class-flipset-admin.php:2024
 msgid "Discard"
 msgstr "বাতিল করুন"
 
-#: includes/class-flipset-admin.php:2112
+#: includes/class-flipset-admin.php:2129
 msgid "Pick a PDF, choose how it looks and watch the live preview, then save to get a short shortcode like [flipset id=\"1\"]. To show many PDFs at once, use Document Gallery."
 msgstr "একটি PDF বেছে নিন, দেখতে কেমন হবে ঠিক করুন এবং লাইভ প্রিভিউ দেখুন, তারপর সংরক্ষণ করে [flipset id=\"1\"]-এর মতো একটি ছোট শর্টকোড পান। একসঙ্গে অনেক PDF দেখাতে ডকুমেন্ট গ্যালারি ব্যবহার করুন।"
 
-#: includes/class-flipset-admin.php:2116
+#: includes/class-flipset-admin.php:2133
 msgid "1-Click Presets:"
 msgstr "১-ক্লিক প্রিসেট:"
 
-#: includes/class-flipset-admin.php:2118
+#: includes/class-flipset-admin.php:2135
 msgid "3D realistic FlipBook with Web Audio page turn sound"
 msgstr "Web Audio পেজ-টার্ন সাউন্ডসহ বাস্তবসম্মত 3D ফ্লিপবুক"
 
-#: includes/class-flipset-admin.php:2119 includes/class-flipset-viewer.php:1333
+#: includes/class-flipset-admin.php:2136 includes/class-flipset-viewer.php:1334
 msgid "3D FlipBook"
 msgstr "3D ফ্লিপবুক"
 
-#: includes/class-flipset-admin.php:2121
+#: includes/class-flipset-admin.php:2138
 msgid "Sepia theme, continuous scroll, search enabled"
 msgstr "সেপিয়া থিম, কন্টিনিউয়াস স্ক্রল, সার্চ চালু"
 
-#: includes/class-flipset-admin.php:2122
+#: includes/class-flipset-admin.php:2139
 msgid "E-Book Reader"
 msgstr "ই-বুক রিডার"
 
-#: includes/class-flipset-admin.php:2124
+#: includes/class-flipset-admin.php:2141
 msgid "Clean white theme, presentation and download enabled"
 msgstr "পরিষ্কার সাদা থিম, প্রেজেন্টেশন ও ডাউনলোড চালু"
 
-#: includes/class-flipset-admin.php:2125
+#: includes/class-flipset-admin.php:2142
 msgid "Corporate Report"
 msgstr "কর্পোরেট রিপোর্ট"
 
-#: includes/class-flipset-admin.php:2127
+#: includes/class-flipset-admin.php:2144
 msgid "Dark theme, fullscreen and zoom enabled"
 msgstr "ডার্ক থিম, ফুল স্ক্রিন ও জুম চালু"
 
-#: includes/class-flipset-admin.php:2128
+#: includes/class-flipset-admin.php:2145
 msgid "Night Reader"
 msgstr "নাইট রিডার"
 
-#: includes/class-flipset-admin.php:2130
+#: includes/class-flipset-admin.php:2147
 msgid "Download and print hidden, pan and zoom allowed"
 msgstr "ডাউনলোড ও প্রিন্ট লুকানো, প্যান ও জুম অনুমোদিত"
 
-#: includes/class-flipset-admin.php:2131
+#: includes/class-flipset-admin.php:2148
 msgid "View Only (Protected)"
 msgstr "শুধু দেখা (সুরক্ষিত)"
 
-#: includes/class-flipset-admin.php:2133
+#: includes/class-flipset-admin.php:2150
 msgid "Lazy loaded, compact toolbar, faster initial load"
 msgstr "লেজি লোড, কমপ্যাক্ট টুলবার, দ্রুত প্রাথমিক লোড"
 
-#: includes/class-flipset-admin.php:2134
+#: includes/class-flipset-admin.php:2151
 msgid "Speed Optimized"
 msgstr "স্পিড অপ্টিমাইজড"
 
-#: includes/class-flipset-admin.php:2144
+#: includes/class-flipset-admin.php:2161
 msgid "New embed"
 msgstr "নতুন এমবেড"
 
-#: includes/class-flipset-admin.php:2148 includes/class-flipset-admin.php:2557
+#: includes/class-flipset-admin.php:2165 includes/class-flipset-admin.php:2580
 msgid "My Saved Embeds"
 msgstr "আমার সংরক্ষিত এমবেড"
 
 #. translators: 1: Embed name, 2: Embed ID
-#: includes/class-flipset-admin.php:2161
+#: includes/class-flipset-admin.php:2178
 #, php-format
 msgid "Editing Saved Embed: %1$s (ID: #%2$d)"
 msgstr "সংরক্ষিত এমবেড সম্পাদনা: %1$s (ID: #%2$d)"
 
-#: includes/class-flipset-admin.php:2169
+#: includes/class-flipset-admin.php:2186
 msgid "+ Create New Embed"
 msgstr "+ নতুন এমবেড তৈরি করুন"
 
-#: includes/class-flipset-admin.php:2185
+#: includes/class-flipset-admin.php:2202
 msgid "1. Document & Style"
 msgstr "১. ডকুমেন্ট ও স্টাইল"
 
-#: includes/class-flipset-admin.php:2189
+#: includes/class-flipset-admin.php:2206
 msgid "2. Size & Layout"
 msgstr "২. সাইজ ও লেআউট"
 
-#: includes/class-flipset-admin.php:2193
+#: includes/class-flipset-admin.php:2210
 msgid "3. Toolbar & Advanced"
 msgstr "৩. টুলবার ও অ্যাডভান্সড"
 
-#: includes/class-flipset-admin.php:2202 includes/class-flipset-admin.php:2574
+#: includes/class-flipset-admin.php:2219 includes/class-flipset-admin.php:2597
 msgid "Choose the PDF"
 msgstr "PDF বেছে নিন"
 
-#: includes/class-flipset-admin.php:2206
+#: includes/class-flipset-admin.php:2223
 msgid "Choose from Media Library"
 msgstr "মিডিয়া লাইব্রেরি থেকে বেছে নিন"
 
-#: includes/class-flipset-admin.php:2209
+#: includes/class-flipset-admin.php:2226
 msgid "Upload New PDF"
 msgstr "নতুন PDF আপলোড করুন"
 
-#: includes/class-flipset-admin.php:2214
+#: includes/class-flipset-admin.php:2231
 msgid "Or paste a PDF web address:"
 msgstr "অথবা একটি PDF ওয়েব ঠিকানা পেস্ট করুন:"
 
-#: includes/class-flipset-admin.php:2220
+#: includes/class-flipset-admin.php:2237
 msgid "Or select a recent PDF:"
 msgstr "অথবা সাম্প্রতিক একটি PDF বেছে নিন:"
 
-#: includes/class-flipset-admin.php:2235
+#: includes/class-flipset-admin.php:2252
 msgid "Colors and title"
 msgstr "রঙ ও শিরোনাম"
 
-#: includes/class-flipset-admin.php:2239
+#: includes/class-flipset-admin.php:2256
 msgid "Reader colors:"
 msgstr "রিডারের রঙ:"
 
-#: includes/class-flipset-admin.php:2280
+#: includes/class-flipset-admin.php:2297
 msgid "Title shown above the PDF (optional):"
 msgstr "PDF-এর ওপরে দেখানো শিরোনাম (ঐচ্ছিক):"
 
-#: includes/class-flipset-admin.php:2281
+#: includes/class-flipset-admin.php:2298
 msgid "e.g. Official Edition"
 msgstr "যেমন: অফিসিয়াল সংস্করণ"
 
-#: includes/class-flipset-admin.php:2285
+#: includes/class-flipset-admin.php:2302
 msgid "Name for this embed (optional):"
 msgstr "এই এমবেডের নাম (ঐচ্ছিক):"
 
-#: includes/class-flipset-admin.php:2286
+#: includes/class-flipset-admin.php:2303
 msgid "e.g. Annual report 2026"
 msgstr "যেমন বার্ষিক প্রতিবেদন 2026"
 
-#: includes/class-flipset-admin.php:2288
+#: includes/class-flipset-admin.php:2305
 msgid "Only you see this name. It fills in by itself when you pick a PDF, so you can find the embed later in My Saved Embeds."
 msgstr "নামটি শুধু আপনি দেখেন। PDF বাছলে এটি নিজে থেকেই ভরে যায়, যাতে পরে আমার সংরক্ষিত এমবেডে এমবেডটি খুঁজে পান।"
 
-#: includes/class-flipset-admin.php:2294
+#: includes/class-flipset-admin.php:2309
+msgid "Tags (optional):"
+msgstr "ট্যাগ (ঐচ্ছিক):"
+
+#: includes/class-flipset-admin.php:2310
+msgid "e.g. reports, 2026"
+msgstr "যেমন: রিপোর্ট, 2026"
+
+#: includes/class-flipset-admin.php:2311
+msgid "Only you see tags. Separate them with commas, and use them to find embeds in My Saved Embeds."
+msgstr "ট্যাগ শুধু আপনি দেখেন। কমা দিয়ে আলাদা করুন, এবং আমার সংরক্ষিত এমবেডে এমবেড খুঁজতে এগুলো ব্যবহার করুন।"
+
+#: includes/class-flipset-admin.php:2317
 msgid "Next: Size & Layout →"
 msgstr "পরবর্তী: সাইজ ও লেআউট →"
 
-#: includes/class-flipset-admin.php:2308
+#: includes/class-flipset-admin.php:2331
 msgid "Width:"
 msgstr "প্রস্থ:"
 
-#: includes/class-flipset-admin.php:2317
+#: includes/class-flipset-admin.php:2340
 msgid "Height:"
 msgstr "উচ্চতা:"
 
-#: includes/class-flipset-admin.php:2330
+#: includes/class-flipset-admin.php:2353
 msgid "First page and view"
 msgstr "প্রথম পাতা ও ভিউ"
 
-#: includes/class-flipset-admin.php:2335
+#: includes/class-flipset-admin.php:2358
 msgid "Open on page:"
 msgstr "যে পাতায় খুলবে:"
 
-#: assets/js/flipset-block.js:345 includes/class-flipset-admin.php:2339
+#: assets/js/flipset-block.js:422 includes/class-flipset-admin.php:2362
 msgid "How should it open?"
 msgstr "কীভাবে খুলবে?"
 
-#: assets/js/flipset-block.js:349 includes/class-flipset-admin.php:2347
+#: assets/js/flipset-block.js:426 includes/class-flipset-admin.php:2370
 msgid "Scroll down"
 msgstr "নিচে স্ক্রল করুন"
 
-#: includes/class-flipset-admin.php:2363 includes/class-flipset-admin.php:2464
+#: includes/class-flipset-admin.php:2386 includes/class-flipset-admin.php:2487
 msgid "← Back"
 msgstr "← পেছনে"
 
-#: includes/class-flipset-admin.php:2366
+#: includes/class-flipset-admin.php:2389
 msgid "Next: Toolbar & Advanced →"
 msgstr "পরবর্তী: টুলবার ও অ্যাডভান্সড →"
 
-#: includes/class-flipset-admin.php:2375
+#: includes/class-flipset-admin.php:2398
 msgid "Buttons visitors see"
 msgstr "দর্শকদের দেখা বাটন"
 
-#: includes/class-flipset-admin.php:2376
+#: includes/class-flipset-admin.php:2399
 msgid "Uncheck any button you want to hide from the viewer toolbar:"
 msgstr "ভিউয়ার টুলবার থেকে যে বাটন লুকাতে চান তার টিক তুলে দিন:"
 
-#: includes/class-flipset-admin.php:2382 includes/class-flipset-viewer.php:668
+#: includes/class-flipset-admin.php:2405 includes/class-flipset-viewer.php:668
 msgid "Download"
 msgstr "ডাউনলোড"
 
-#: includes/class-flipset-admin.php:2387
+#: includes/class-flipset-admin.php:2410
 msgid "Print"
 msgstr "প্রিন্ট"
 
-#: includes/class-flipset-admin.php:2388 includes/class-flipset-admin.php:2398
-#: includes/class-flipset-admin.php:2403 includes/class-flipset-admin.php:2408
-#: includes/class-flipset-admin.php:2418 includes/class-flipset-admin.php:2428
-#: includes/class-flipset-admin.php:2433
+#: includes/class-flipset-admin.php:2411 includes/class-flipset-admin.php:2421
+#: includes/class-flipset-admin.php:2426 includes/class-flipset-admin.php:2431
+#: includes/class-flipset-admin.php:2441 includes/class-flipset-admin.php:2451
+#: includes/class-flipset-admin.php:2456
 msgid "⋮ Menu"
 msgstr "⋮ মেনু"
 
-#: includes/class-flipset-admin.php:2392
+#: includes/class-flipset-admin.php:2415
 msgid "Text Search (Ctrl+F)"
 msgstr "টেক্সট সার্চ (Ctrl+F)"
 
-#: includes/class-flipset-admin.php:2397
+#: includes/class-flipset-admin.php:2420
 msgid "Theme Switcher"
 msgstr "থিম সুইচার"
 
-#: includes/class-flipset-admin.php:2402
+#: includes/class-flipset-admin.php:2425
 msgid "Share & Page Link"
 msgstr "শেয়ার ও পেজ লিংক"
 
-#: includes/class-flipset-admin.php:2407
+#: includes/class-flipset-admin.php:2430
 msgid "Keyboard shortcuts (?)"
 msgstr "কীবোর্ড শর্টকাট (?)"
 
-#: includes/class-flipset-admin.php:2412
+#: includes/class-flipset-admin.php:2435
 msgid "Full Screen"
 msgstr "ফুল স্ক্রিন"
 
-#: includes/class-flipset-admin.php:2417 includes/class-flipset-viewer.php:733
+#: includes/class-flipset-admin.php:2440 includes/class-flipset-viewer.php:733
 msgid "Presentation Mode"
 msgstr "প্রেজেন্টেশন মোড"
 
-#: includes/class-flipset-admin.php:2422
+#: includes/class-flipset-admin.php:2445
 msgid "Zoom In / Out"
 msgstr "জুম ইন / আউট"
 
-#: includes/class-flipset-admin.php:2427
+#: includes/class-flipset-admin.php:2450
 msgid "Rotate Document"
 msgstr "ডকুমেন্ট ঘোরান"
 
-#: includes/class-flipset-admin.php:2432
+#: includes/class-flipset-admin.php:2455
 msgid "Hand / Pan Tool"
 msgstr "হ্যান্ড / প্যান টুল"
 
-#: includes/class-flipset-admin.php:2440
+#: includes/class-flipset-admin.php:2463
 msgid "Speed and extras"
 msgstr "গতি ও বাড়তি সুবিধা"
 
-#: includes/class-flipset-admin.php:2446
+#: includes/class-flipset-admin.php:2469
 msgid "Load the PDF only when it is seen"
 msgstr "শুধু দেখা গেলে PDF লোড করুন"
 
-#: includes/class-flipset-admin.php:2446
+#: includes/class-flipset-admin.php:2469
 msgid "The page opens faster."
 msgstr "পেজ দ্রুত খোলে।"
 
-#: includes/class-flipset-admin.php:2450
+#: includes/class-flipset-admin.php:2473
 msgid "Link to the page being read"
 msgstr "যে পাতা পড়া হচ্ছে তার লিংক"
 
-#: includes/class-flipset-admin.php:2450
+#: includes/class-flipset-admin.php:2473
 msgid "The web address changes as pages turn, so a visitor can bookmark or share one page."
 msgstr "পাতা উল্টালে ওয়েব ঠিকানা বদলে যায়, ফলে দর্শক একটি পাতা বুকমার্ক বা শেয়ার করতে পারেন।"
 
-#: assets/js/flipset-block.js:472 includes/class-flipset-admin.php:2454
+#: assets/js/flipset-block.js:454 includes/class-flipset-admin.php:2477
 msgid "Remember where the visitor stopped"
 msgstr "দর্শক যেখানে থেমেছিলেন মনে রাখুন"
 
-#: includes/class-flipset-admin.php:2454
+#: includes/class-flipset-admin.php:2477
 msgid "The PDF opens on the page they were last reading."
 msgstr "PDF সেই পাতায় খোলে, যেটি তারা শেষবার পড়ছিলেন।"
 
-#: includes/class-flipset-admin.php:2458
+#: includes/class-flipset-admin.php:2481
 msgid "Shows the cover with an Open button. The PDF loads only on click. This preview always shows the PDF."
 msgstr "কভার ও একটি \"খুলুন\" বাটন দেখায়। PDF শুধু ক্লিক করলে লোড হয়। এই প্রিভিউয়ে সবসময় PDF-ই দেখা যায়।"
 
-#: includes/class-flipset-admin.php:2480
+#: includes/class-flipset-admin.php:2503
 msgid "Real-Time Live Preview"
 msgstr "রিয়েল-টাইম লাইভ প্রিভিউ"
 
-#: includes/class-flipset-admin.php:2516
+#: includes/class-flipset-admin.php:2539
 msgid "For theme developers"
 msgstr "থিম ডেভেলপারদের জন্য"
 
-#: includes/class-flipset-admin.php:2517
+#: includes/class-flipset-admin.php:2540
 msgid "For the block editor"
 msgstr "ব্লক এডিটরের জন্য"
 
-#: includes/class-flipset-admin.php:2527
+#: includes/class-flipset-admin.php:2550
 msgid "Save this embed"
 msgstr "এই এমবেড সংরক্ষণ করুন"
 
-#: includes/class-flipset-admin.php:2529
+#: includes/class-flipset-admin.php:2552
 msgid "Copy code to clipboard"
 msgstr "কোড ক্লিপবোর্ডে কপি করুন"
 
-#: includes/class-flipset-admin.php:2533
+#: includes/class-flipset-admin.php:2556
 msgid "Show it on a new page"
 msgstr "নতুন পেজে দেখান"
 
-#: includes/class-flipset-admin.php:2537
+#: includes/class-flipset-admin.php:2560
 msgid "Easiest: click \"Show it on a new page\" to see it live. To use it on your own page, click Copy and paste it into the page editor."
 msgstr "সবচেয়ে সহজ: লাইভ দেখতে \"নতুন পেজে দেখান\" চাপুন। নিজের পেজে ব্যবহার করতে কপি চাপুন এবং পেজ এডিটরে পেস্ট করুন।"
 
-#: includes/class-flipset-admin.php:2542
+#: includes/class-flipset-admin.php:2565
 msgid "Show the long version of the shortcode (for developers)"
 msgstr "শর্টকোডের লম্বা সংস্করণ দেখান (ডেভেলপারদের জন্য)"
 
-#: includes/class-flipset-admin.php:2560
+#: includes/class-flipset-admin.php:2583
 msgid "Search embeds…"
 msgstr "এমবেড খুঁজুন…"
 
-#: includes/class-flipset-admin.php:2562
+#: includes/class-flipset-admin.php:2585
 msgid "Create New Embed"
 msgstr "নতুন এমবেড তৈরি করুন"
 
-#: includes/class-flipset-admin.php:2572
+#: includes/class-flipset-admin.php:2595
 msgid "ID"
 msgstr "ID"
 
-#: includes/class-flipset-admin.php:2573
+#: includes/class-flipset-admin.php:2596
 msgid "Embed Name / Title"
 msgstr "এমবেডের নাম / শিরোনাম"
 
-#: includes/class-flipset-admin.php:2575
+#: includes/class-flipset-admin.php:2598
 msgid "Layout & Theme"
 msgstr "লেআউট ও থিম"
 
-#: includes/class-flipset-admin.php:2578
+#: includes/class-flipset-admin.php:2601
 msgid "Actions"
 msgstr "অ্যাকশন"
 
-#: includes/class-flipset-admin.php:2603
+#. translators: %s: number of places that show this embed.
+#: includes/class-flipset-admin.php:2635
+#, php-format, python-format
+msgid "Used in %s place"
+msgid_plural "Used in %s places"
+msgstr[0] "%s টি জায়গায় ব্যবহৃত"
+msgstr[1] "%s টি জায়গায় ব্যবহৃত"
+
+#: includes/class-flipset-admin.php:2654
+msgid "Widgets"
+msgstr "উইজেট"
+
+#: includes/class-flipset-admin.php:2659
+msgid "Looked in posts, pages, templates, widgets, Elementor and Beaver Builder. Theme PHP files are not checked."
+msgstr "পোস্ট, পেজ, টেমপ্লেট, উইজেট, Elementor ও Beaver Builder-এ খোঁজা হয়েছে। থিমের PHP ফাইল যাচাই করা হয় না।"
+
+#: includes/class-flipset-admin.php:2659
+msgid "No use found"
+msgstr "কোথাও ব্যবহার পাওয়া যায়নি"
+
+#: includes/class-flipset-admin.php:2673
 msgid "Click to copy shortcode"
 msgstr "শর্টকোড কপি করতে ক্লিক করুন"
 
-#: includes/class-flipset-admin.php:2613
+#: includes/class-flipset-admin.php:2683
 msgid "Duplicate this embed"
 msgstr "এই এমবেডের কপি করুন"
 
-#: includes/class-flipset-admin.php:2614
+#: includes/class-flipset-admin.php:2684
 msgid "Duplicate"
 msgstr "ডুপ্লিকেট"
 
-#: includes/class-flipset-admin.php:2616
+#: includes/class-flipset-admin.php:2686
 msgid "Delete this embed"
 msgstr "এই এমবেড মুছুন"
 
-#: includes/class-flipset-admin.php:2617
+#: includes/class-flipset-admin.php:2687
 msgid "Delete"
 msgstr "মুছুন"
 
-#: includes/class-flipset-admin.php:2628
+#: includes/class-flipset-admin.php:2698
 msgid "Pick a PDF on the Embed a PDF screen and click \"Save this embed\". You get a short shortcode like [flipset id=\"1\"]."
 msgstr "PDF এমবেড করুন স্ক্রিনে একটি PDF বেছে নিন এবং \"এই এমবেড সংরক্ষণ করুন\" চাপুন। আপনি [flipset id=\"1\"]-এর মতো একটি ছোট শর্টকোড পাবেন।"
 
-#: includes/class-flipset-admin.php:2680
+#: includes/class-flipset-admin.php:2750
 msgid "Show many PDFs on one page, as a grid visitors can search and open."
 msgstr "একটি পেজে অনেক PDF দেখান, এমন একটি গ্রিড হিসেবে যেখানে দর্শক সার্চ করতে ও খুলতে পারেন।"
 
-#: includes/class-flipset-admin.php:2688
+#: includes/class-flipset-admin.php:2758
 msgid "Upload a PDF first"
 msgstr "আগে একটি PDF আপলোড করুন"
 
-#: includes/class-flipset-admin.php:2689
+#: includes/class-flipset-admin.php:2759
 msgid "A gallery lists the PDFs in your Media Library. Add at least one to build a gallery."
 msgstr "গ্যালারি আপনার মিডিয়া লাইব্রেরির PDF তালিকাভুক্ত করে। গ্যালারি বানাতে অন্তত একটি যোগ করুন।"
 
-#: includes/class-flipset-admin.php:2700 includes/class-flipset-admin.php:2705
+#: includes/class-flipset-admin.php:2770 includes/class-flipset-admin.php:2775
 msgid "Which PDFs?"
 msgstr "কোন PDF?"
 
-#: includes/class-flipset-admin.php:2709
+#: includes/class-flipset-admin.php:2779
 msgid "All my PDFs"
 msgstr "আমার সব PDF"
 
 #. translators: %s: number of PDFs in the Media Library.
-#: includes/class-flipset-admin.php:2714
+#: includes/class-flipset-admin.php:2784
 #, php-format, python-format
 msgid "%s PDF now. New uploads show up by themselves. PDFs hidden in My PDFs stay out."
 msgid_plural "%s PDFs now. New uploads show up by themselves. PDFs hidden in My PDFs stay out."
 msgstr[0] "এখন %s টি PDF। নতুন আপলোড নিজে থেকেই দেখা যাবে। আমার PDF-এ লুকানো PDF বাদ থাকবে।"
 msgstr[1] "এখন %s টি PDF। নতুন আপলোড নিজে থেকেই দেখা যাবে। আমার PDF-এ লুকানো PDF বাদ থাকবে।"
 
-#: includes/class-flipset-admin.php:2724
+#: includes/class-flipset-admin.php:2794
 msgid "Only the PDFs I pick"
 msgstr "শুধু আমার বাছাই করা PDF"
 
-#: includes/class-flipset-admin.php:2725
+#: includes/class-flipset-admin.php:2795
 msgid "Tick the ones to show. Nothing else will be listed."
 msgstr "যেগুলো দেখাতে চান টিক দিন। আর কিছু তালিকাভুক্ত হবে না।"
 
-#: includes/class-flipset-admin.php:2732
+#: includes/class-flipset-admin.php:2802
 msgid "Find a PDF"
 msgstr "একটি PDF খুঁজুন"
 
-#: includes/class-flipset-admin.php:2733
+#: includes/class-flipset-admin.php:2803
 msgid "Find a PDF…"
 msgstr "একটি PDF খুঁজুন…"
 
-#: includes/class-flipset-admin.php:2734
+#: includes/class-flipset-admin.php:2804
 msgid "Tick all"
 msgstr "সব টিক দিন"
 
-#: includes/class-flipset-admin.php:2735
+#: includes/class-flipset-admin.php:2805
 msgid "Untick all"
 msgstr "সব টিক সরান"
 
-#: includes/class-flipset-admin.php:2769
+#: includes/class-flipset-admin.php:2839
 msgid "Hidden from galleries that list every PDF. It shows here because you picked it."
 msgstr "সব PDF দেখানো গ্যালারি থেকে লুকানো। আপনি বেছে নিয়েছেন বলে এখানে দেখা যাচ্ছে।"
 
-#: includes/class-flipset-admin.php:2769
+#: includes/class-flipset-admin.php:2839
 msgid "Hidden"
 msgstr "লুকানো"
 
 #. translators: %d: number of PDFs listed.
-#: includes/class-flipset-admin.php:2781
+#: includes/class-flipset-admin.php:2851
 #, php-format, python-format
 msgid "Showing the newest %d PDFs."
 msgstr "নতুন %d টি PDF দেখানো হচ্ছে।"
 
-#: includes/class-flipset-admin.php:2795
+#: includes/class-flipset-admin.php:2865
 msgid "How should it look?"
 msgstr "দেখতে কেমন হবে?"
 
-#: includes/class-flipset-admin.php:2802
+#: includes/class-flipset-admin.php:2872
 msgid "Grid of covers"
 msgstr "কভারের গ্রিড"
 
-#: assets/js/flipset-library-block.js:279 includes/class-flipset-admin.php:2803
+#: assets/js/flipset-library-block.js:352 includes/class-flipset-admin.php:2873
 msgid "List"
 msgstr "লিস্ট"
 
-#: includes/class-flipset-admin.php:2816
+#: assets/js/flipset-library-block.js:359 includes/class-flipset-admin.php:2877
+msgid "Card style"
+msgstr "কার্ডের স্টাইল"
+
+#: assets/js/flipset-library-block.js:362 includes/class-flipset-admin.php:2879
+msgid "Boxed"
+msgstr "বক্সযুক্ত"
+
+#: assets/js/flipset-library-block.js:363 includes/class-flipset-admin.php:2880
+msgid "Cover only, text below"
+msgstr "শুধু কভার, লেখা নিচে"
+
+#: assets/js/flipset-library-block.js:364 includes/class-flipset-admin.php:2881
+msgid "Text over the cover"
+msgstr "কভারের ওপর লেখা"
+
+#: includes/class-flipset-admin.php:2885
+msgid "Description"
+msgstr "বিবরণ"
+
+#: assets/js/flipset-library-block.js:371 includes/class-flipset-admin.php:2886
+msgid "Show each PDF's description"
+msgstr "প্রতিটি PDF-এর বিবরণ দেখান"
+
+#: includes/class-flipset-admin.php:2898
 msgid "Show a search box"
 msgstr "সার্চ বক্স দেখান"
 
-#: includes/class-flipset-admin.php:2819
+#: assets/js/flipset-library-block.js:333 includes/class-flipset-admin.php:2899
+msgid "Show matching text in results"
+msgstr "ফলাফলে মেলানো লেখা দেখান"
+
+#: includes/class-flipset-admin.php:2902
 msgid "When a PDF opens"
 msgstr "PDF খোলার সময়"
 
-#: includes/class-flipset-admin.php:2841
+#: includes/class-flipset-admin.php:2933 includes/class-flipset-admin.php:3119
+msgid "Category"
+msgstr "ক্যাটাগরি"
+
+#: assets/js/flipset-library-block.js:124 includes/class-flipset-admin.php:2935
+msgid "All categories"
+msgstr "সব ক্যাটাগরি"
+
+#: includes/class-flipset-admin.php:2942
+msgid "Filter"
+msgstr "ফিল্টার"
+
+#: includes/class-flipset-admin.php:2944
+msgid "Show category buttons to visitors"
+msgstr "দর্শকদের ক্যাটাগরি বাটন দেখান"
+
+#: includes/class-flipset-admin.php:2950
 msgid "More options"
 msgstr "আরও অপশন"
 
-#: includes/class-flipset-admin.php:2843
+#: includes/class-flipset-admin.php:2952
 msgid "PDFs per page"
 msgstr "প্রতি পেজে PDF"
 
-#: includes/class-flipset-admin.php:2847
+#: includes/class-flipset-admin.php:2956
+msgid "More PDFs"
+msgstr "আরও PDF"
+
+#: assets/js/flipset-library-block.js:317 includes/class-flipset-admin.php:2958
+msgid "Page numbers"
+msgstr "পেজ নম্বর"
+
+#: assets/js/flipset-library-block.js:318 includes/class-flipset-admin.php:2959
+msgid "\"Load more\" button"
+msgstr "\"আরও লোড করুন\" বাটন"
+
+#: includes/class-flipset-admin.php:2963
 msgid "Sort by"
 msgstr "সাজানোর ক্রম"
 
-#: includes/class-flipset-admin.php:2849
+#: includes/class-flipset-admin.php:2965
 msgid "Date added"
 msgstr "যোগ করার তারিখ"
 
-#: includes/class-flipset-admin.php:2851
+#: includes/class-flipset-admin.php:2967
 msgid "Last changed"
 msgstr "শেষ পরিবর্তন"
 
-#: includes/class-flipset-admin.php:2857
+#: includes/class-flipset-admin.php:2973
 msgid "Newest or Z–A first"
 msgstr "নতুন বা Z–A আগে"
 
-#: includes/class-flipset-admin.php:2858
+#: includes/class-flipset-admin.php:2974
 msgid "Oldest or A–Z first"
 msgstr "পুরোনো বা A–Z আগে"
 
-#: includes/class-flipset-admin.php:2872
+#: includes/class-flipset-admin.php:2988
 msgid "Visitors can"
 msgstr "দর্শক যা করতে পারবেন"
 
-#: includes/class-flipset-admin.php:2874
+#: includes/class-flipset-admin.php:2990
 msgid "Change the sort order"
 msgstr "সাজানোর ক্রম বদলাতে পারবেন"
 
-#: includes/class-flipset-admin.php:2875
+#: includes/class-flipset-admin.php:2991
 msgid "Switch between grid and list"
 msgstr "গ্রিড ও তালিকার মধ্যে বদলাতে পারবেন"
 
-#: includes/class-flipset-admin.php:2887
+#: includes/class-flipset-admin.php:3003
 msgid "Preview and use it"
 msgstr "প্রিভিউ দেখুন ও ব্যবহার করুন"
 
-#: includes/class-flipset-admin.php:2888
+#: includes/class-flipset-admin.php:3004
 msgid "Opening a document works here. Search, sorting and page links work on the page itself."
 msgstr "ডকুমেন্ট খোলা এখানে কাজ করে। সার্চ, সাজানো ও পেজ লিংক পেজেই কাজ করে।"
 
-#: includes/class-flipset-admin.php:2896
+#: includes/class-flipset-admin.php:3012
 msgid "Create a page with this gallery"
 msgstr "এই গ্যালারি দিয়ে একটি পেজ তৈরি করুন"
 
-#: includes/class-flipset-admin.php:2900
+#: includes/class-flipset-admin.php:3016
 msgid "Shortcode, to paste into any page"
 msgstr "শর্টকোড, যেকোনো পেজে পেস্ট করার জন্য"
 
-#: includes/class-flipset-admin.php:2925
+#: includes/class-flipset-admin.php:3041
 msgid "That is not a gallery shortcode."
 msgstr "এটি গ্যালারি শর্টকোড নয়।"
 
-#: includes/class-flipset-admin.php:2932
+#: includes/class-flipset-admin.php:3048
 msgid "Document gallery"
 msgstr "ডকুমেন্ট গ্যালারি"
 
-#: includes/class-flipset-admin.php:3107
+#: includes/class-flipset-admin.php:3109
+msgid "Bulk action"
+msgstr "বাল্ক অ্যাকশন"
+
+#: includes/class-flipset-admin.php:3111
+msgid "Bulk actions"
+msgstr "বাল্ক অ্যাকশন"
+
+#: includes/class-flipset-admin.php:3112
+msgid "Add to category"
+msgstr "ক্যাটাগরিতে যোগ করুন"
+
+#: includes/class-flipset-admin.php:3113
+msgid "Remove from category"
+msgstr "ক্যাটাগরি থেকে সরান"
+
+#: includes/class-flipset-admin.php:3114
+msgid "Add tags"
+msgstr "ট্যাগ যোগ করুন"
+
+#: includes/class-flipset-admin.php:3115
+msgid "Remove tags"
+msgstr "ট্যাগ সরান"
+
+#: includes/class-flipset-admin.php:3116
+msgid "Hide from galleries"
+msgstr "গ্যালারিগুলো থেকে লুকান"
+
+#: includes/class-flipset-admin.php:3117
+msgid "Show in galleries"
+msgstr "গ্যালারিগুলোতে দেখান"
+
+#: includes/class-flipset-admin.php:3120
+msgid "Choose a category"
+msgstr "একটি ক্যাটাগরি বাছুন"
+
+#: includes/class-flipset-admin.php:3125
+msgid "New category…"
+msgstr "নতুন ক্যাটাগরি…"
+
+#: includes/class-flipset-admin.php:3128
+msgid "New category name"
+msgstr "নতুন ক্যাটাগরির নাম"
+
+#: includes/class-flipset-admin.php:3128
+msgid "Tags, separated by commas"
+msgstr "ট্যাগ, কমা দিয়ে আলাদা করুন"
+
+#: includes/class-flipset-admin.php:3129
+msgid "Apply"
+msgstr "প্রয়োগ করুন"
+
+#: includes/class-flipset-admin.php:3267
 msgid "Every PDF in your Media Library, ready to embed. No duplicate storage."
 msgstr "মিডিয়া লাইব্রেরির প্রতিটি পিডিএফ এমবেডের জন্য প্রস্তুত। অতিরিক্ত স্টোরেজ লাগে না।"
 
-#: includes/class-flipset-admin.php:3108
+#: includes/class-flipset-admin.php:3268
 msgid "Shortcodes, blocks, deep links and page builders, all in one reference."
 msgstr "শর্টকোড, ব্লক, ডিপ লিংক ও পেজ বিল্ডার, সব এক রেফারেন্সে।"
 
-#: includes/class-flipset-admin.php:3109
+#: includes/class-flipset-admin.php:3269
 msgid "Everything Flipset can do. Fast, local and accessible."
 msgstr "Flipset যা যা করতে পারে। দ্রুত, লোকাল ও অ্যাক্সেসিবল।"
 
-#: includes/class-flipset-admin.php:3139
+#: includes/class-flipset-admin.php:3299
 msgid "My PDFs sections"
 msgstr "আমার PDF-এর সেকশন"
 
-#: includes/class-flipset-admin.php:3142
+#: includes/class-flipset-admin.php:3302
 msgid "PDF list"
 msgstr "PDF তালিকা"
 
-#: includes/class-flipset-admin.php:3147
+#: includes/class-flipset-admin.php:3307
 msgid "User Guide"
 msgstr "ইউজার গাইড"
 
-#: includes/class-flipset-admin.php:3151
+#: includes/class-flipset-admin.php:3311
 msgid "All Features"
 msgstr "সব ফিচার"
 
-#: includes/class-flipset-admin.php:3165
+#: includes/class-flipset-admin.php:3325
 msgid "4 ways to embed your documents"
 msgstr "ডকুমেন্ট এমবেড করার ৪টি উপায়"
 
-#: includes/class-flipset-admin.php:3178
+#: includes/class-flipset-admin.php:3338
 msgid "Open Embed a PDF to choose the look (3D flip book, colors, buttons), then copy the short code it gives you."
 msgstr "দেখতে কেমন হবে (3D ফ্লিপবুক, রঙ, বাটন) বেছে নিতে PDF এমবেড করুন খুলুন, তারপর এটি যে ছোট কোড দেয় তা কপি করুন।"
 
-#: includes/class-flipset-admin.php:3184
+#: includes/class-flipset-admin.php:3344
 msgid "Copy and paste"
 msgstr "কপি ও পেস্ট"
 
-#: includes/class-flipset-admin.php:3185
+#: includes/class-flipset-admin.php:3345
 msgid "Click the copy button on any PDF below, then paste it into a page, a post or a widget."
 msgstr "নিচের যেকোনো PDF-এর কপি বাটন চাপুন, তারপর পেজ, পোস্ট বা উইজেটে পেস্ট করুন।"
 
-#: includes/class-flipset-admin.php:3191
+#: includes/class-flipset-admin.php:3351
 msgid "See it live"
 msgstr "লাইভ দেখুন"
 
-#: includes/class-flipset-admin.php:3192
+#: includes/class-flipset-admin.php:3352
 msgid "Under any PDF below, click \"Show on a page\" to see it live in a new tab."
 msgstr "নিচের যেকোনো PDF-এর নিচে \"পেজে দেখান\" চাপলে নতুন ট্যাবে লাইভ দেখা যাবে।"
 
-#: includes/class-flipset-admin.php:3198
+#: includes/class-flipset-admin.php:3358
 msgid "Block or pasted link"
 msgstr "ব্লক বা পেস্ট করা লিংক"
 
-#: includes/class-flipset-admin.php:3199
+#: includes/class-flipset-admin.php:3359
 msgid "In the page editor, add the \"Flipset Viewer\" block, or paste a link to a PDF on a line of its own."
 msgstr "পেজ এডিটরে \"Flipset ভিউয়ার\" ব্লক যোগ করুন, অথবা আলাদা লাইনে একটি PDF-এর লিংক পেস্ট করুন।"
 
-#: includes/class-flipset-admin.php:3207
+#: includes/class-flipset-admin.php:3367
 msgid "When you open this screen, Flipset makes a cover picture for each PDF, makes its text searchable on your site, and checks it for screen readers. This can take a moment."
 msgstr "এই স্ক্রিন খুললে Flipset প্রতিটি PDF-এর জন্য কভার ছবি বানায়, আপনার সাইটে তার লেখা সার্চযোগ্য করে এবং স্ক্রিন রিডারের জন্য পরীক্ষা করে। এতে কিছুটা সময় লাগতে পারে।"
 
-#: includes/class-flipset-admin.php:3209
+#: includes/class-flipset-admin.php:3369
 msgid "Open the User Guide"
 msgstr "ইউজার গাইড খুলুন"
 
-#: includes/class-flipset-admin.php:3214
+#: includes/class-flipset-admin.php:3374
 msgid "Getting your PDFs ready: covers, search and screen-reader checks. Please keep this page open."
 msgstr "আপনার PDF প্রস্তুত হচ্ছে: কভার, সার্চ ও স্ক্রিন-রিডার পরীক্ষা। অনুগ্রহ করে এই পেজ খোলা রাখুন।"
 
 #. translators: %s: number of untagged PDFs on this page.
-#: includes/class-flipset-admin.php:3223
+#: includes/class-flipset-admin.php:3383
 #, php-format, python-format
 msgid "%s PDF on this page is not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat."
 msgid_plural "%s PDFs on this page are not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat."
 msgstr[0] "এই পাতার %sটি PDF ট্যাগড নয়। স্ক্রিন রিডার কাঙ্ক্ষিত পড়ার ক্রম অনুসরণ নাও করতে পারে। Word, InDesign বা Acrobat থেকে ট্যাগড PDF এক্সপোর্ট করুন।"
 msgstr[1] "এই পাতার %sটি PDF ট্যাগড নয়। স্ক্রিন রিডার কাঙ্ক্ষিত পড়ার ক্রম অনুসরণ নাও করতে পারে। Word, InDesign বা Acrobat থেকে ট্যাগড PDF এক্সপোর্ট করুন।"
 
-#: includes/class-flipset-admin.php:3237
+#: includes/class-flipset-admin.php:3397
 msgid "Documents"
 msgstr "ডকুমেন্টস"
 
-#: includes/class-flipset-admin.php:3244 includes/class-flipset-library.php:503
+#: includes/class-flipset-admin.php:3404 includes/class-flipset-library.php:936
 msgid "Search documents"
 msgstr "ডকুমেন্ট খুঁজুন"
 
-#: includes/class-flipset-admin.php:3246 includes/class-flipset-library.php:509
+#: includes/class-flipset-admin.php:3406 includes/class-flipset-library.php:942
 msgid "Search documents…"
 msgstr "ডকুমেন্ট খুঁজুন…"
 
-#: includes/class-flipset-admin.php:3250
+#: includes/class-flipset-admin.php:3410
 msgid "Filter by status"
 msgstr "স্ট্যাটাস অনুযায়ী ফিল্টার"
 
-#: includes/class-flipset-admin.php:3253
+#: includes/class-flipset-admin.php:3413 includes/class-flipset-library.php:289
 msgid "All"
 msgstr "সব"
 
-#: includes/class-flipset-admin.php:3254
+#: includes/class-flipset-admin.php:3414
 msgid "Ready"
 msgstr "প্রস্তুত"
 
-#: includes/class-flipset-admin.php:3255
+#: includes/class-flipset-admin.php:3415
 msgid "Getting ready"
 msgstr "প্রস্তুত হচ্ছে"
 
 #. translators: %s: number of PDFs
-#: includes/class-flipset-admin.php:3284
+#: includes/class-flipset-admin.php:3444
 #, php-format, python-format
 msgid "%s document"
 msgid_plural "%s documents"
 msgstr[0] "%sটি ডকুমেন্ট"
 msgstr[1] "%sটি ডকুমেন্ট"
 
-#: includes/class-flipset-admin.php:3295
+#: includes/class-flipset-admin.php:3456
 msgid "Make a gallery from these"
 msgstr "এগুলো দিয়ে গ্যালারি বানান"
 
-#: includes/class-flipset-admin.php:3301
-msgid "Select"
-msgstr "বাছাই"
+#: includes/class-flipset-admin.php:3462
+msgid "Select all PDFs on this page"
+msgstr "এই পেজের সব PDF বাছুন"
 
-#: includes/class-flipset-admin.php:3302
+#: includes/class-flipset-admin.php:3463
 msgid "Preview"
 msgstr "প্রিভিউ"
 
-#: includes/class-flipset-admin.php:3305
+#: includes/class-flipset-admin.php:3466
 msgid "Accessibility"
 msgstr "অ্যাকসেসিবিলিটি"
 
 #. translators: %s: PDF title.
-#: includes/class-flipset-admin.php:3342
+#: includes/class-flipset-admin.php:3503
 #, php-format, python-format
 msgid "Select %s"
 msgstr "%s বাছাই করুন"
 
 #. translators: %s: Media Library ID of the PDF, as used in ids="12,34".
-#: includes/class-flipset-admin.php:3373
+#: includes/class-flipset-admin.php:3534
 #, php-format, python-format
 msgid "ID %s"
 msgstr "ID %s"
 
-#: includes/class-flipset-admin.php:3374
+#: includes/class-flipset-admin.php:3535
 msgid "Media Library ID. Use it in ids=\"…\" or exclude=\"…\" of [flipset_library]."
 msgstr "মিডিয়া লাইব্রেরি ID। [flipset_library]-এর ids=\"…\" বা exclude=\"…\"-এ ব্যবহার করুন।"
 
-#: includes/class-flipset-admin.php:3378
+#: includes/class-flipset-admin.php:3545
 msgid "Left out of galleries that show every PDF. You can still embed it on its own, or pick it by name in the Document Gallery."
 msgstr "সব PDF দেখানো গ্যালারি থেকে বাদ। আপনি এটি আলাদাভাবে এমবেড করতে পারেন, অথবা ডকুমেন্ট গ্যালারিতে নাম ধরে বেছে নিতে পারেন।"
 
-#: includes/class-flipset-admin.php:3378
+#: includes/class-flipset-admin.php:3545
 msgid "Hidden from galleries"
 msgstr "গ্যালারি থেকে লুকানো"
 
-#: includes/class-flipset-admin.php:3383
+#: assets/js/flipset-library-block.js:137 includes/class-flipset-admin.php:3550
+msgid "Categories"
+msgstr "ক্যাটাগরি"
+
+#: includes/class-flipset-admin.php:3551
 msgid "Change cover"
 msgstr "কভার পরিবর্তন করুন"
 
-#: includes/class-flipset-admin.php:3384
+#: includes/class-flipset-admin.php:3552
 msgid "Reset cover"
 msgstr "কভার রিসেট করুন"
 
-#: includes/class-flipset-admin.php:3387
+#: includes/class-flipset-admin.php:3555
 msgid "Open file"
 msgstr "ফাইল খুলুন"
 
-#: includes/class-flipset-admin.php:3396
+#: includes/class-flipset-admin.php:3564
 msgid "PDF text indexing is turned off in Settings."
 msgstr "সেটিংসে পিডিএফ টেক্সট ইনডেক্সিং বন্ধ আছে।"
 
-#: includes/class-flipset-admin.php:3398
+#: includes/class-flipset-admin.php:3566
 msgid "Getting this PDF ready for search. Please keep this page open."
 msgstr "এই PDF সার্চের জন্য প্রস্তুত করা হচ্ছে। অনুগ্রহ করে এই পেজ খোলা রাখুন।"
 
-#: includes/class-flipset-admin.php:3398 includes/class-flipset-admin.php:3412
+#: includes/class-flipset-admin.php:3566 includes/class-flipset-admin.php:3580
 msgid "Checking…"
 msgstr "পরীক্ষা হচ্ছে…"
 
-#: includes/class-flipset-admin.php:3410
+#: includes/class-flipset-admin.php:3578
 msgid "Accessibility checks are turned off in Settings."
 msgstr "সেটিংসে অ্যাক্সেসিবিলিটি চেক বন্ধ আছে।"
 
-#: includes/class-flipset-admin.php:3412
+#: includes/class-flipset-admin.php:3580
 msgid "Checking this PDF for screen readers. Please keep this page open."
 msgstr "স্ক্রিন রিডারের জন্য এই PDF পরীক্ষা করা হচ্ছে। অনুগ্রহ করে এই পেজ খোলা রাখুন।"
 
 #. translators: %s: the search term.
-#: includes/class-flipset-admin.php:3455
+#: includes/class-flipset-admin.php:3623
 #, php-format, python-format
 msgid "No documents match \"%s\""
 msgstr "\"%s\" এর সাথে মিলে এমন কোনো ডকুমেন্ট নেই"
 
-#: includes/class-flipset-admin.php:3458
+#: includes/class-flipset-admin.php:3626
 msgid "Clear search"
 msgstr "সার্চ মুছুন"
 
-#: includes/class-flipset-admin.php:3460
+#: includes/class-flipset-admin.php:3628
 msgid "No documents in this status."
 msgstr "এই স্ট্যাটাসে কোনো ডকুমেন্ট নেই।"
 
-#: includes/class-flipset-admin.php:3461
+#: includes/class-flipset-admin.php:3629
 msgid "Show all documents"
 msgstr "সব ডকুমেন্ট দেখান"
 
-#: includes/class-flipset-admin.php:3463
+#: includes/class-flipset-admin.php:3631
 msgid "No PDFs yet"
 msgstr "এখনও কোনো পিডিএফ নেই"
 
-#: includes/class-flipset-admin.php:3488
+#: includes/class-flipset-admin.php:3656
 msgid "Flipset User Guide & Complete Reference"
 msgstr "Flipset ইউজার গাইড ও সম্পূর্ণ রেফারেন্স"
 
-#: includes/class-flipset-admin.php:3489
+#: includes/class-flipset-admin.php:3657
 msgid "Learn how to easily embed PDFs, customize 3D FlipBook view modes, use shortcodes, integrate with page builders, and optimize for SEO and speed."
 msgstr "সহজে PDF এমবেড করা, 3D ফ্লিপবুক ভিউ মোড কাস্টমাইজ করা, শর্টকোড ব্যবহার, পেজ বিল্ডার ইন্টিগ্রেশন এবং SEO ও স্পিড অপ্টিমাইজেশন সম্পর্কে জানুন।"
 
-#: includes/class-flipset-admin.php:3494
+#: includes/class-flipset-admin.php:3662
 msgid "Guide sections"
 msgstr "গাইডের সেকশন"
 
-#: includes/class-flipset-admin.php:3495
+#: includes/class-flipset-admin.php:3663
 msgid "Quick Start"
 msgstr "দ্রুত শুরু"
 
-#: includes/class-flipset-admin.php:3496
+#: includes/class-flipset-admin.php:3664
 msgid "[flipset] API"
 msgstr "[flipset] API"
 
-#: includes/class-flipset-admin.php:3497
+#: includes/class-flipset-admin.php:3665
 msgid "[flipset_library]"
 msgstr "[flipset_library]"
 
-#: includes/class-flipset-admin.php:3498
+#: includes/class-flipset-admin.php:3666
 msgid "Deep Linking"
 msgstr "ডিপ লিংকিং"
 
-#: includes/class-flipset-admin.php:3499
+#: includes/class-flipset-admin.php:3667
 msgid "Page Builders"
 msgstr "পেজ বিল্ডার"
 
-#: includes/class-flipset-admin.php:3500
+#: includes/class-flipset-admin.php:3668
 msgid "FAQs & Tips"
 msgstr "FAQ ও টিপস"
 
-#: includes/class-flipset-admin.php:3510
+#: includes/class-flipset-admin.php:3678
 msgid "1. Quick Start: 3 Easy Ways to Embed"
 msgstr "১. দ্রুত শুরু: এমবেড করার ৩টি সহজ উপায়"
 
-#: includes/class-flipset-admin.php:3511
+#: includes/class-flipset-admin.php:3679
 msgid "Choose whichever workflow fits your editing style."
 msgstr "আপনার এডিটিং স্টাইলের সাথে যে ওয়ার্কফ্লো মানায় সেটি বেছে নিন।"
 
-#: includes/class-flipset-admin.php:3518
+#: includes/class-flipset-admin.php:3686
 msgid "Shortcode (Anywhere)"
 msgstr "শর্টকোড (যেকোনো জায়গায়)"
 
-#: includes/class-flipset-admin.php:3519
+#: includes/class-flipset-admin.php:3687
 msgid "Copy [flipset file=\"...\"] from My PDFs and paste it into any post, page, widget, or template."
 msgstr "আমার PDF থেকে [flipset file=\"...\"] কপি করে যেকোনো পোস্ট, পেজ, উইজেট বা টেমপ্লেটে পেস্ট করুন।"
 
-#: includes/class-flipset-admin.php:3531
+#: includes/class-flipset-admin.php:3699
 msgid "Gutenberg Native Block"
 msgstr "Gutenberg নেটিভ ব্লক"
 
-#: includes/class-flipset-admin.php:3532
+#: includes/class-flipset-admin.php:3700
 msgid "In the Block Editor, insert the \"Flipset Viewer\" block. Pick any PDF from your Media Library with instant live rendering."
 msgstr "ব্লক এডিটরে \"Flipset Viewer\" ব্লক যোগ করুন। মিডিয়া লাইব্রেরি থেকে যেকোনো PDF বেছে নিন এবং সঙ্গে সঙ্গে লাইভ রেন্ডারিং দেখুন।"
 
-#: includes/class-flipset-admin.php:3535
+#: includes/class-flipset-admin.php:3703
 msgid "Visual Editor Block"
 msgstr "ভিজ্যুয়াল এডিটর ব্লক"
 
-#: includes/class-flipset-admin.php:3542
+#: includes/class-flipset-admin.php:3710
 msgid "Auto oEmbed (Paste URL)"
 msgstr "অটো oEmbed (URL পেস্ট)"
 
-#: includes/class-flipset-admin.php:3543
+#: includes/class-flipset-admin.php:3711
 msgid "Simply paste a direct .pdf link on a new line in your editor. WordPress automatically transforms it into an interactive reader."
 msgstr "এডিটরে নতুন লাইনে সরাসরি একটি .pdf লিংক পেস্ট করুন। ওয়ার্ডপ্রেস স্বয়ংক্রিয়ভাবে এটিকে ইন্টারেক্টিভ রিডারে রূপান্তর করবে।"
 
-#: includes/class-flipset-admin.php:3546
+#: includes/class-flipset-admin.php:3714
 msgid "Zero Shortcode Required"
 msgstr "কোনো শর্টকোড লাগে না"
 
-#: includes/class-flipset-admin.php:3560
+#: includes/class-flipset-admin.php:3728
 msgid "2. [flipset] Shortcode Parameters & Attributes"
 msgstr "২. [flipset] শর্টকোডের প্যারামিটার ও অ্যাট্রিবিউট"
 
-#: includes/class-flipset-admin.php:3561
+#: includes/class-flipset-admin.php:3729
 msgid "Customize every aspect of your PDF viewer with these parameters:"
 msgstr "এই প্যারামিটারগুলো দিয়ে আপনার PDF ভিউয়ারের প্রতিটি দিক কাস্টমাইজ করুন:"
 
-#: includes/class-flipset-admin.php:3569 includes/class-flipset-admin.php:3908
+#: includes/class-flipset-admin.php:3737 includes/class-flipset-admin.php:4076
 msgid "Attribute"
 msgstr "অ্যাট্রিবিউট"
 
-#: includes/class-flipset-admin.php:3570
+#: includes/class-flipset-admin.php:3738
 msgid "Type & Default"
 msgstr "ধরন ও ডিফল্ট"
 
-#: includes/class-flipset-admin.php:3571
+#: includes/class-flipset-admin.php:3739
 msgid "Description & Options"
 msgstr "বিবরণ ও অপশন"
 
-#: includes/class-flipset-admin.php:3572
+#: includes/class-flipset-admin.php:3740
 msgid "Example"
 msgstr "উদাহরণ"
 
-#: includes/class-flipset-admin.php:3580
+#: includes/class-flipset-admin.php:3748
 msgid "Recommended"
 msgstr "প্রস্তাবিত"
 
-#: includes/class-flipset-admin.php:3585
+#: includes/class-flipset-admin.php:3753
 msgid "Saved Embed ID"
 msgstr "সংরক্ষিত এমবেড ID"
 
-#: includes/class-flipset-admin.php:3588
+#: includes/class-flipset-admin.php:3756
 msgid "Clean Saved Embed Shortcode:"
 msgstr "পরিষ্কার সংরক্ষিত এমবেড শর্টকোড:"
 
-#: includes/class-flipset-admin.php:3588
+#: includes/class-flipset-admin.php:3756
 msgid "Encapsulates all PDF settings, dimensions, themes, 3D flipbook mode, and toolbar options made on the Embed a PDF screen into a clean, short code."
 msgstr "PDF এমবেড করুন স্ক্রিনে করা সব PDF সেটিং, মাপ, থিম, 3D ফ্লিপবুক মোড ও টুলবার অপশনকে একটি পরিষ্কার ছোট কোডে রাখে।"
 
-#: includes/class-flipset-admin.php:3601
+#: includes/class-flipset-admin.php:3769
 msgid "Required unless id is set"
 msgstr "id দেওয়া না থাকলে আবশ্যক"
 
-#: includes/class-flipset-admin.php:3608
+#: includes/class-flipset-admin.php:3776
 msgid "Direct http or https URL to your PDF (local Media Library or CORS-enabled remote host). Other address types such as javascript: or data: are refused."
 msgstr "আপনার PDF-এর সরাসরি http বা https URL (লোকাল মিডিয়া লাইব্রেরি বা CORS-সক্রিয় রিমোট হোস্ট)। javascript: বা data:-এর মতো অন্য ধরনের ঠিকানা প্রত্যাখ্যাত হয়।"
 
-#: includes/class-flipset-admin.php:3621 includes/class-flipset-admin.php:3648
-#: includes/class-flipset-admin.php:3669 includes/class-flipset-admin.php:3690
-#: includes/class-flipset-admin.php:3711 includes/class-flipset-admin.php:3732
-#: includes/class-flipset-admin.php:3753 includes/class-flipset-admin.php:3774
-#: includes/class-flipset-admin.php:3794 includes/class-flipset-admin.php:3817
+#: includes/class-flipset-admin.php:3789 includes/class-flipset-admin.php:3816
+#: includes/class-flipset-admin.php:3837 includes/class-flipset-admin.php:3858
+#: includes/class-flipset-admin.php:3879 includes/class-flipset-admin.php:3900
+#: includes/class-flipset-admin.php:3921 includes/class-flipset-admin.php:3942
+#: includes/class-flipset-admin.php:3962 includes/class-flipset-admin.php:3985
 msgid "Optional"
 msgstr "ঐচ্ছিক"
 
-#: includes/class-flipset-admin.php:3629
+#: includes/class-flipset-admin.php:3797
 msgid "Reading Layout Mode:"
 msgstr "রিডিং লেআউট মোড:"
 
-#: includes/class-flipset-admin.php:3631
+#: includes/class-flipset-admin.php:3799
 msgid "3D realistic FlipBook with Web Audio page turn sound."
 msgstr "Web Audio পেজ-টার্ন সাউন্ডসহ বাস্তবসম্মত 3D ফ্লিপবুক।"
 
-#: includes/class-flipset-admin.php:3632
+#: includes/class-flipset-admin.php:3800
 msgid "Continuous vertical scrolling feed."
 msgstr "নিরবচ্ছিন্ন উল্লম্ব স্ক্রলিং ফিড।"
 
-#: includes/class-flipset-admin.php:3633
+#: includes/class-flipset-admin.php:3801
 msgid "Two-page magazine book spread."
 msgstr "দুই পাতার ম্যাগাজিন-স্টাইল বুক স্প্রেড।"
 
-#: includes/class-flipset-admin.php:3634
+#: includes/class-flipset-admin.php:3802
 msgid "Standard single page reader."
 msgstr "স্ট্যান্ডার্ড একক পাতার রিডার।"
 
-#: includes/class-flipset-admin.php:3656
+#: includes/class-flipset-admin.php:3824
 msgid "Viewer container width. Supports percentage (%), pixels (px), or viewport width (vw)."
 msgstr "ভিউয়ার কন্টেইনারের প্রস্থ। শতাংশ (%), পিক্সেল (px) বা ভিউপোর্ট প্রস্থ (vw) সমর্থিত।"
 
-#: includes/class-flipset-admin.php:3677
+#: includes/class-flipset-admin.php:3845
 msgid "Viewer container height. Supports pixels (px), viewport height (vh), or em/rem."
 msgstr "ভিউয়ার কন্টেইনারের উচ্চতা। পিক্সেল (px), ভিউপোর্ট উচ্চতা (vh) বা em/rem সমর্থিত।"
 
-#: includes/class-flipset-admin.php:3698
+#: includes/class-flipset-admin.php:3866
 msgid "Initial starting page number when the document opens."
 msgstr "ডকুমেন্ট খোলার সময় শুরুর পাতা নম্বর।"
 
-#: includes/class-flipset-admin.php:3719
+#: includes/class-flipset-admin.php:3887
 msgid "Show or hide the direct PDF download button in the toolbar."
 msgstr "টুলবারে সরাসরি PDF ডাউনলোড বাটন দেখান বা লুকান।"
 
-#: includes/class-flipset-admin.php:3740
+#: includes/class-flipset-admin.php:3908
 msgid "Show or hide the print button in the toolbar."
 msgstr "টুলবারে প্রিন্ট বাটন দেখান বা লুকান।"
 
-#: includes/class-flipset-admin.php:3761
+#: includes/class-flipset-admin.php:3929
 msgid "Enable or disable the in-document text search (Find) toolbar tool."
 msgstr "ডকুমেন্টের ভেতরের টেক্সট সার্চ (ফাইন্ড) টুলবার টুল চালু বা বন্ধ করুন।"
 
-#: includes/class-flipset-admin.php:3781
+#: includes/class-flipset-admin.php:3949
 msgid "Optional caption heading displayed directly above the viewer frame."
 msgstr "ভিউয়ার ফ্রেমের ঠিক ওপরে দেখানো ঐচ্ছিক ক্যাপশন শিরোনাম।"
 
-#: includes/class-flipset-admin.php:3801
+#: includes/class-flipset-admin.php:3969
 msgid "Hide specific toolbar buttons (comma-separated):"
 msgstr "নির্দিষ্ট টুলবার বাটন লুকান (কমা দিয়ে আলাদা করে):"
 
-#: includes/class-flipset-admin.php:3824
+#: includes/class-flipset-admin.php:3992
 msgid "Show the cover and an Open button instead of the viewer. The viewer scripts and the PDF load only when a visitor clicks. Leave it out to use the Settings default."
 msgstr "ভিউয়ারের বদলে কভার ও একটি \"খুলুন\" বাটন দেখান। ভিউয়ার স্ক্রিপ্ট ও PDF শুধু দর্শক ক্লিক করলে লোড হবে। সেটিংসের ডিফল্ট ব্যবহার করতে এটি ফাঁকা রাখুন।"
 
-#: includes/class-flipset-admin.php:3842
+#: includes/class-flipset-admin.php:4010
 msgid "Ready-to-Use Copy Presets"
 msgstr "ব্যবহারের জন্য প্রস্তুত কপি প্রিসেট"
 
-#: includes/class-flipset-admin.php:3843
+#: includes/class-flipset-admin.php:4011
 msgid "Click the copy button on any preset to copy the full shortcode:"
 msgstr "সম্পূর্ণ শর্টকোড কপি করতে যেকোনো প্রিসেটের কপি বাটনে ক্লিক করুন:"
 
-#: includes/class-flipset-admin.php:3849
+#: includes/class-flipset-admin.php:4017
 msgid "3D FlipBook Mode"
 msgstr "3D ফ্লিপবুক মোড"
 
-#: includes/class-flipset-admin.php:3850
+#: includes/class-flipset-admin.php:4018
 msgid "Realistic Sound & Perspective"
 msgstr "বাস্তবসম্মত সাউন্ড ও পার্সপেক্টিভ"
 
-#: includes/class-flipset-admin.php:3863
+#: includes/class-flipset-admin.php:4031
 msgid "Vertical Continuous Scroll"
 msgstr "উল্লম্ব কন্টিনিউয়াস স্ক্রল"
 
-#: includes/class-flipset-admin.php:3864
+#: includes/class-flipset-admin.php:4032
 msgid "Ideal for Long Reports & Ebooks"
 msgstr "দীর্ঘ রিপোর্ট ও ই-বুকের জন্য আদর্শ"
 
-#: includes/class-flipset-admin.php:3877
+#: includes/class-flipset-admin.php:4045
 msgid "Read-Only Presentation"
 msgstr "রিড-অনলি প্রেজেন্টেশন"
 
-#: includes/class-flipset-admin.php:3878
+#: includes/class-flipset-admin.php:4046
 msgid "No Direct Download or Printing"
 msgstr "সরাসরি ডাউনলোড বা প্রিন্ট নেই"
 
-#: includes/class-flipset-admin.php:3899
+#: includes/class-flipset-admin.php:4067
 msgid "3. [flipset_library] Document Gallery Shortcode"
 msgstr "৩. [flipset_library] ডকুমেন্ট গ্যালারি শর্টকোড"
 
-#: includes/class-flipset-admin.php:3900
+#: includes/class-flipset-admin.php:4068
 msgid "Display all your Media Library PDFs in a responsive, searchable grid gallery with lightbox reading modal:"
 msgstr "আপনার মিডিয়া লাইব্রেরির সব PDF রেসপন্সিভ, সার্চযোগ্য গ্রিড গ্যালারিতে লাইটবক্স রিডিং মোডালসহ দেখান:"
 
-#: includes/class-flipset-admin.php:3909
+#: includes/class-flipset-admin.php:4077
 msgid "Values / Default"
 msgstr "মান / ডিফল্ট"
 
-#: includes/class-flipset-admin.php:3910
+#: includes/class-flipset-admin.php:4078
 msgid "Description & Behavior"
 msgstr "বিবরণ ও আচরণ"
 
-#: includes/class-flipset-admin.php:3920
+#: includes/class-flipset-admin.php:4088
 msgid "Number of document grid columns on desktop viewports (automatically reflows on mobile)."
 msgstr "ডেস্কটপ ভিউপোর্টে ডকুমেন্ট গ্রিডের কলাম সংখ্যা (মোবাইলে স্বয়ংক্রিয়ভাবে সাজে)।"
 
-#: includes/class-flipset-admin.php:3928
+#: includes/class-flipset-admin.php:4096
 msgid "How many PDF cards to display per page before showing pagination controls."
 msgstr "পেজিনেশন কন্ট্রোল দেখানোর আগে প্রতি পাতায় কতটি PDF কার্ড দেখানো হবে।"
 
-#: includes/class-flipset-admin.php:3936
+#: includes/class-flipset-admin.php:4104
 msgid "Sorting order for the gallery catalog items."
 msgstr "গ্যালারির আইটেমগুলোর সাজানোর ক্রম।"
 
-#: includes/class-flipset-admin.php:3944
+#: includes/class-flipset-admin.php:4112
 msgid "Show real-time instant search input box above the document gallery."
 msgstr "ডকুমেন্ট গ্যালারির ওপরে রিয়েল-টাইম ইনস্ট্যান্ট সার্চ বক্স দেখান।"
 
-#: includes/class-flipset-admin.php:3952
+#: includes/class-flipset-admin.php:4120
 msgid "Direction of the sort set by orderby: newest first (DESC) or oldest first (ASC)."
 msgstr "orderby দিয়ে ঠিক করা সাজানোর দিক: নতুন আগে (DESC) বা পুরনো আগে (ASC)।"
 
-#: includes/class-flipset-admin.php:3960
+#: includes/class-flipset-admin.php:4128
 msgid "Show a sort menu (Newest, Oldest, Title A to Z, Title Z to A) that re-sorts the gallery in place and keeps the current search."
 msgstr "একটি সর্ট মেনু দেখান (নতুন আগে, পুরনো আগে, শিরোনাম A থেকে Z, শিরোনাম Z থেকে A), যা গ্যালারি জায়গাতেই নতুন করে সাজায় এবং বর্তমান সার্চ বজায় রাখে।"
 
-#: includes/class-flipset-admin.php:3968
+#: includes/class-flipset-admin.php:4136
+msgid "How each card looks: boxed, cover with the text below it, or text over the cover."
+msgstr "প্রতিটি কার্ড দেখতে কেমন হবে: বক্সযুক্ত, কভারের নিচে লেখাসহ কভার, অথবা কভারের ওপর লেখা।"
+
+#: includes/class-flipset-admin.php:4144
+msgid "Show each PDF's Description or Caption from the Media Library on its card."
+msgstr "মিডিয়া লাইব্রেরির বিবরণ বা ক্যাপশন প্রতিটি কার্ডে দেখান।"
+
+#: includes/class-flipset-admin.php:4152
+msgid "In search results, show the matching text from each PDF under its title."
+msgstr "সার্চ ফলাফলে প্রতিটি PDF-এর শিরোনামের নিচে সেই PDF-এর মেলানো লেখা দেখান।"
+
+#: includes/class-flipset-admin.php:4160
+msgid "How visitors reach more documents: page numbers, or a \"Load more\" button that adds them below."
+msgstr "দর্শক কীভাবে আরও ডকুমেন্টে পৌঁছাবেন: পেজ নম্বর, অথবা নিচে আরও ডকুমেন্ট যোগ করা একটি \"আরও লোড করুন\" বাটন।"
+
+#: includes/class-flipset-admin.php:4168
+msgid "List only PDFs in these PDF categories (and their subcategories). Separate several slugs with commas."
+msgstr "শুধু এই PDF ক্যাটাগরির (ও তাদের সাব-ক্যাটাগরির) PDF তালিকাভুক্ত করুন। একাধিক slug কমা দিয়ে আলাদা করুন।"
+
+#: includes/class-flipset-admin.php:4176
+msgid "List only PDFs with one of these PDF tags. Separate several slugs with commas."
+msgstr "শুধু এই PDF ট্যাগের কোনো একটি আছে এমন PDF তালিকাভুক্ত করুন। একাধিক slug কমা দিয়ে আলাদা করুন।"
+
+#: includes/class-flipset-admin.php:4184
+msgid "Show category buttons above the gallery so visitors can narrow it."
+msgstr "গ্যালারির ওপরে ক্যাটাগরি বাটন দেখান, যাতে দর্শক গ্যালারি ছোট করে নিতে পারেন।"
+
+#: includes/class-flipset-admin.php:4192
 msgid "Show documents as a card grid or as a compact list."
 msgstr "ডকুমেন্ট কার্ড-গ্রিড অথবা সংক্ষিপ্ত লিস্ট হিসেবে দেখান।"
 
-#: includes/class-flipset-admin.php:3976
+#: includes/class-flipset-admin.php:4200
 msgid "Let visitors switch between grid and list. Their choice is remembered in their own browser only."
 msgstr "দর্শকদের গ্রিড ও লিস্টের মধ্যে বদলাতে দিন। তাদের পছন্দ শুধু তাদের নিজের ব্রাউজারে মনে রাখা হয়।"
 
-#: includes/class-flipset-admin.php:3984
+#: includes/class-flipset-admin.php:4208
 msgid "List only these PDFs, by Media Library ID, for example ids=\"12,34\". Hidden PDFs are listed when you name them here. Empty lists every PDF that is not hidden."
 msgstr "শুধু এই PDF-গুলো তালিকাভুক্ত করুন, মিডিয়া লাইব্রেরি ID দিয়ে, যেমন ids=\"12,34\"। লুকানো PDF এখানে নাম দিলে তালিকাভুক্ত হবে। ফাঁকা রাখলে লুকানো নয় এমন সব PDF তালিকাভুক্ত হবে।"
 
-#: includes/class-flipset-admin.php:3992
+#: includes/class-flipset-admin.php:4216
 msgid "Leave these PDFs out, by Media Library ID, for example exclude=\"56\". To hide a PDF from every gallery, use \"Hide from gallery\" under it in My PDFs."
 msgstr "এই PDF-গুলো বাদ দিন, মিডিয়া লাইব্রেরি ID দিয়ে, যেমন exclude=\"56\"। কোনো PDF সব গ্যালারি থেকে লুকাতে আমার PDF-এ তার নিচে \"গ্যালারি থেকে লুকান\" ব্যবহার করুন।"
 
-#: includes/class-flipset-admin.php:4000
+#: includes/class-flipset-admin.php:4224
 msgid "How a document opens: page (one page), spread (two pages), flip (3D flip book) or scroll. Empty follows your Flipset settings."
 msgstr "ডকুমেন্ট কীভাবে খোলে: page (একটি পাতা), spread (দুটি পাতা), flip (3D ফ্লিপবুক) বা scroll। ফাঁকা রাখলে Flipset সেটিংস অনুসরণ করে।"
 
-#: includes/class-flipset-admin.php:4008
+#: includes/class-flipset-admin.php:4232
 msgid "Reader colors of an opened document: light, dark, sepia, contrast or auto. Empty follows your Flipset settings."
 msgstr "খোলা ডকুমেন্টের রিডার রঙ: light, dark, sepia, contrast বা auto। ফাঁকা রাখলে Flipset সেটিংস অনুসরণ করে।"
 
-#: includes/class-flipset-admin.php:4016
+#: includes/class-flipset-admin.php:4240
 msgid "Height of an opened document, for example 650px or 85vh. Empty follows your Flipset settings."
 msgstr "খোলা ডকুমেন্টের উচ্চতা, যেমন 650px বা 85vh। ফাঁকা রাখলে Flipset সেটিংস অনুসরণ করে।"
 
-#: includes/class-flipset-admin.php:4024
+#: includes/class-flipset-admin.php:4248
 msgid "Interactive Gallery Preset"
 msgstr "ইন্টারেক্টিভ গ্যালারি প্রিসেট"
 
-#: includes/class-flipset-admin.php:4025
+#: includes/class-flipset-admin.php:4249
 msgid "Searchable 4-column document directory"
 msgstr "সার্চযোগ্য ৪-কলামের ডকুমেন্ট ডিরেক্টরি"
 
-#: includes/class-flipset-admin.php:4044
+#: includes/class-flipset-admin.php:4268
 msgid "4. Deep Linking & URL Hashes (#page=X)"
 msgstr "৪. ডিপ লিংকিং ও URL হ্যাশ (#page=X)"
 
-#: includes/class-flipset-admin.php:4045
+#: includes/class-flipset-admin.php:4269
 msgid "Send visitors directly to any specific page inside an embedded document by appending hash anchors:"
 msgstr "হ্যাশ অ্যাংকর যোগ করে দর্শকদের এমবেড করা ডকুমেন্টের নির্দিষ্ট পাতায় সরাসরি পাঠান:"
 
-#: includes/class-flipset-admin.php:4053
+#: includes/class-flipset-admin.php:4277
 msgid "Loads the handbook page and automatically jumps directly to page 14 with smooth animation."
 msgstr "হ্যান্ডবুকের পাতা লোড করে মসৃণ অ্যানিমেশনসহ স্বয়ংক্রিয়ভাবে সরাসরি ১৪ নম্বর পাতায় যায়।"
 
-#: includes/class-flipset-admin.php:4059
+#: includes/class-flipset-admin.php:4283
 msgid "Alternative namespaced syntax to avoid conflicting with other on-page anchors or sliders."
 msgstr "পেজের অন্য অ্যাংকর বা স্লাইডারের সাথে সংঘাত এড়াতে বিকল্প নেমস্পেসড সিনট্যাক্স।"
 
-#: includes/class-flipset-admin.php:4071
+#: includes/class-flipset-admin.php:4295
 msgid "5. Page Builders & Compatibility"
 msgstr "৫. পেজ বিল্ডার ও সামঞ্জস্য"
 
-#: includes/class-flipset-admin.php:4072
+#: includes/class-flipset-admin.php:4296
 msgid "Native visual blocks and widgets bundled for your favorite WordPress builders:"
 msgstr "আপনার প্রিয় ওয়ার্ডপ্রেস বিল্ডারের জন্য বান্ডেল করা নেটিভ ভিজ্যুয়াল ব্লক ও উইজেট:"
 
-#: includes/class-flipset-admin.php:4079
+#: includes/class-flipset-admin.php:4303
 msgid "Gutenberg Block Editor"
 msgstr "Gutenberg ব্লক এডিটর"
 
-#: includes/class-flipset-admin.php:4081
+#: includes/class-flipset-admin.php:4305
 msgid "Search for \"Flipset Viewer\" or \"Flipset Gallery\" in the block inserter. Customize dimensions, starting page, view mode (including 3D FlipBook), and download toggles directly in the block sidebar."
 msgstr "ব্লক ইনসার্টারে \"Flipset ভিউয়ার\" বা \"Flipset গ্যালারি\" খুঁজুন। ব্লক সাইডবার থেকেই মাপ, শুরুর পাতা, ভিউ মোড (3D ফ্লিপবুকসহ) ও ডাউনলোড টগল কাস্টমাইজ করুন।"
 
-#: includes/class-flipset-admin.php:4086
+#: includes/class-flipset-admin.php:4310
 msgid "Elementor Page Builder"
 msgstr "Elementor পেজ বিল্ডার"
 
-#: includes/class-flipset-admin.php:4088
+#: includes/class-flipset-admin.php:4312
 msgid "Find \"Flipset PDF Viewer\" and \"Flipset PDF Library\" widgets in the Elementor panel. Full visual styling controls with zero extra setup."
 msgstr "Elementor প্যানেলে \"Flipset PDF Viewer\" ও \"Flipset PDF Library\" উইজেট খুঁজুন। অতিরিক্ত সেটআপ ছাড়াই পূর্ণ ভিজ্যুয়াল স্টাইলিং কন্ট্রোল।"
 
-#: includes/class-flipset-admin.php:4093
+#: includes/class-flipset-admin.php:4317
 msgid "Divi & Beaver Builder"
 msgstr "Divi ও Beaver Builder"
 
-#: includes/class-flipset-admin.php:4095
+#: includes/class-flipset-admin.php:4319
 msgid "Native Divi modules and Beaver Builder modules are bundled right in Flipset. Select your PDF directly inside their builder interfaces."
 msgstr "নেটিভ Divi মডিউল ও Beaver Builder মডিউল Flipset-তেই বান্ডেল করা আছে। তাদের বিল্ডার ইন্টারফেসের ভেতরেই সরাসরি আপনার PDF বেছে নিন।"
 
-#: includes/class-flipset-admin.php:4100
+#: includes/class-flipset-admin.php:4324
 msgid "WPML & Polylang Multi-Language"
 msgstr "WPML ও Polylang বহুভাষা"
 
-#: includes/class-flipset-admin.php:4102
+#: includes/class-flipset-admin.php:4326
 msgid "When you translate Media Library PDFs, Flipset automatically swaps the document URL for the active visitor language on that page."
 msgstr "মিডিয়া লাইব্রেরির PDF অনুবাদ করলে Flipset ওই পেজে সক্রিয় দর্শকের ভাষা অনুযায়ী স্বয়ংক্রিয়ভাবে ডকুমেন্ট URL বদলে দেয়।"
 
-#: includes/class-flipset-admin.php:4114
+#: includes/class-flipset-admin.php:4338
 msgid "6. Troubleshooting & Best Practices"
 msgstr "৬. সমস্যা সমাধান ও সেরা চর্চা"
 
-#: includes/class-flipset-admin.php:4115
+#: includes/class-flipset-admin.php:4339
 msgid "Answers to frequent configuration questions and hosting best practices:"
 msgstr "কনফিগারেশন নিয়ে সাধারণ প্রশ্নের উত্তর ও হোস্টিংয়ের সেরা চর্চা:"
 
-#: includes/class-flipset-admin.php:4135
+#: includes/class-flipset-admin.php:4359
 msgid "How do I embed a PDF in WordPress?"
 msgstr "WordPress-এ কীভাবে PDF এমবেড করব?"
 
-#: includes/class-flipset-admin.php:4136
+#: includes/class-flipset-admin.php:4360
 msgid "Add `[flipset file=\"https://example.com/document.pdf\"]` to a post or page, insert the \"Flipset Viewer\" block and pick a PDF from the Media Library, or paste a direct `.pdf` link on its own line."
 msgstr "কোনো পোস্ট বা পেজে `[flipset file=\"https://example.com/document.pdf\"]` যোগ করুন, অথবা \"Flipset ভিউয়ার\" ব্লক বসিয়ে মিডিয়া লাইব্রেরি থেকে PDF বেছে নিন, অথবা একটি সরাসরি `.pdf` লিংক আলাদা লাইনে পেস্ট করুন।"
 
-#: includes/class-flipset-admin.php:4140
+#: includes/class-flipset-admin.php:4364
 msgid "Shortcode or block - which should I use?"
 msgstr "শর্টকোড নাকি ব্লক - কোনটি ব্যবহার করব?"
 
-#: includes/class-flipset-admin.php:4141
+#: includes/class-flipset-admin.php:4365
 msgid "They render the same viewer. Use the block in the editor if you want a file picker and first-page preview. Use `[flipset file=\"...\"]` in the classic editor, widgets or PHP templates. Elementor, Divi and Beaver Builder have Flipset Viewer and Flipset Gallery widgets that use the same renderer."
 msgstr "দুটোই একই ভিউয়ার দেখায়। ফাইল বাছাই ও প্রথম পাতার প্রিভিউ চাইলে এডিটরে ব্লক ব্যবহার করুন। ক্লাসিক এডিটর, উইজেট বা PHP টেমপ্লেটে `[flipset file=\"...\"]` ব্যবহার করুন। Elementor, Divi ও Beaver Builder-এ Flipset ভিউয়ার ও Flipset গ্যালারি উইজেট আছে, যেগুলো একই রেন্ডারার ব্যবহার করে।"
 
-#: includes/class-flipset-admin.php:4145
+#: includes/class-flipset-admin.php:4369
 msgid "Can I save an embed and reuse it?"
 msgstr "একটি এমবেড সংরক্ষণ করে আবার ব্যবহার করা যায়?"
 
-#: includes/class-flipset-admin.php:4146
+#: includes/class-flipset-admin.php:4370
 msgid "Yes. Build it in Flipset → Embed a PDF, save it, and use `[flipset id=\"1\"]` or the block's saved-embed ID. Edit the saved embed later and every page that uses it updates."
 msgstr "হ্যাঁ। Flipset → PDF এমবেড করুন-এ এটি তৈরি করে সংরক্ষণ করুন, তারপর `[flipset id=\"1\"]` বা ব্লকের সংরক্ষিত-এমবেড ID ব্যবহার করুন। পরে সংরক্ষিত এমবেড বদলালে এটি ব্যবহার করা সব পেজ আপডেট হয়ে যায়।"
 
-#: includes/class-flipset-admin.php:4150
+#: includes/class-flipset-admin.php:4374
 msgid "How do I show a gallery of all my PDFs?"
 msgstr "আমার সব PDF-এর গ্যালারি কীভাবে দেখাব?"
 
-#: includes/class-flipset-admin.php:4151
+#: includes/class-flipset-admin.php:4375
 msgid "Add `[flipset_library]` to a page, or insert the Flipset Gallery block. Visitors see a grid of Media Library PDFs and can open any document in the Flipset viewer without leaving the page."
 msgstr "কোনো পেজে `[flipset_library]` যোগ করুন, অথবা Flipset গ্যালারি ব্লক বসান। দর্শকরা মিডিয়া লাইব্রেরির PDF-এর একটি গ্রিড দেখবেন এবং পেজ ছেড়ে না গিয়েই যেকোনো ডকুমেন্ট Flipset ভিউয়ারে খুলতে পারবেন।"
 
-#: includes/class-flipset-admin.php:4155
+#: includes/class-flipset-admin.php:4379
 msgid "Does this send my documents to a third-party server?"
 msgstr "এটি কি আমার ডকুমেন্ট কোনো থার্ড-পার্টি সার্ভারে পাঠায়?"
 
-#: includes/class-flipset-admin.php:4156
+#: includes/class-flipset-admin.php:4380
 msgid "No. Rendering happens in the visitor's browser with the PDF.js library bundled in this plugin. Share links open outside sites only when a visitor clicks them."
 msgstr "না। এই প্লাগিনে বান্ডল করা PDF.js লাইব্রেরি দিয়ে দর্শকের ব্রাউজারেই রেন্ডারিং হয়। শেয়ার লিংক শুধু দর্শক ক্লিক করলেই বাইরের সাইটে খোলে।"
 
-#: includes/class-flipset-admin.php:4160
+#: includes/class-flipset-admin.php:4384
 msgid "How do I resolve CORS (Cross-Origin) errors when loading remote PDFs?"
 msgstr "রিমোট PDF লোড করার সময় CORS (ক্রস-অরিজিন) ত্রুটি কীভাবে সমাধান করবো?"
 
-#: includes/class-flipset-admin.php:4161
+#: includes/class-flipset-admin.php:4385
 msgid "Browsers block scripts from reading PDFs hosted on other domains unless that remote server allows CORS. The easiest fix is uploading the PDF directly to your WordPress Media Library. If you must use a remote host, configure the header Access-Control-Allow-Origin: * on that remote server."
 msgstr "অন্য ডোমেনে হোস্ট করা PDF রিমোট সার্ভার CORS অনুমোদন না করলে ব্রাউজার স্ক্রিপ্টকে তা পড়তে দেয় না। সবচেয়ে সহজ সমাধান হলো PDF সরাসরি আপনার ওয়ার্ডপ্রেস মিডিয়া লাইব্রেরিতে আপলোড করা। রিমোট হোস্ট ব্যবহার করতেই হলে ওই সার্ভারে Access-Control-Allow-Origin: * হেডার কনফিগার করুন।"
 
-#: includes/class-flipset-admin.php:4165
+#: includes/class-flipset-admin.php:4389
 msgid "Why are PDF.js scripts excluded from cache plugins?"
 msgstr "ক্যাশ প্লাগিন থেকে PDF.js স্ক্রিপ্ট কেন বাদ দেওয়া হয়?"
 
-#: includes/class-flipset-admin.php:4166
+#: includes/class-flipset-admin.php:4390
 msgid "PDF.js requires its worker script (pdf.worker.min.js) to load in an isolated worker thread. Combining, deferring, or minifying it with other theme JS breaks web worker loading. Flipset automatically sets data-no-optimize rules for WP Rocket, LiteSpeed Cache, Autoptimize, and W3 Total Cache."
 msgstr "PDF.js-এর ওয়ার্কার স্ক্রিপ্ট (pdf.worker.min.js) আলাদা ওয়ার্কার থ্রেডে লোড হওয়া দরকার। থিমের অন্য JS-এর সাথে এটি একত্র, ডিফার বা মিনিফাই করলে ওয়েব ওয়ার্কার লোডিং ভেঙে যায়। Flipset স্বয়ংক্রিয়ভাবে WP Rocket, LiteSpeed Cache, Autoptimize ও W3 Total Cache-এর জন্য data-no-optimize নিয়ম সেট করে।"
 
-#: includes/class-flipset-admin.php:4170
+#: includes/class-flipset-admin.php:4394
 msgid "How do thumbnail generation and search indexing work?"
 msgstr "থাম্বনেইল তৈরি ও সার্চ ইনডেক্সিং কীভাবে কাজ করে?"
 
-#: includes/class-flipset-admin.php:4171
+#: includes/class-flipset-admin.php:4395
 msgid "The first time an admin opens My PDFs, the browser renders page 1 of each PDF and saves a high-quality cover thumbnail in your Media Library, while simultaneously extracting text so visitors can search for PDF contents using WordPress site search."
 msgstr "অ্যাডমিন প্রথমবার আমার PDF খুললে ব্রাউজার প্রতিটি PDF-এর প্রথম পাতা রেন্ডার করে মিডিয়া লাইব্রেরিতে একটি উচ্চমানের কভার থাম্বনেইল সংরক্ষণ করে, একই সঙ্গে লেখা বের করে নেয়, যাতে দর্শকরা WordPress সাইট সার্চে PDF-এর ভেতরের লেখা খুঁজতে পারেন।"
 
-#: includes/class-flipset-admin.php:4221
+#: includes/class-flipset-admin.php:4445
 msgid "Ways to read a PDF"
 msgstr "PDF পড়ার উপায়"
 
-#: includes/class-flipset-admin.php:4223
+#: includes/class-flipset-admin.php:4447
 msgid "3D flip book:"
 msgstr "3D ফ্লিপবুক:"
 
-#: includes/class-flipset-admin.php:4223
+#: includes/class-flipset-admin.php:4447
 msgid "Pages turn like a real book, with a cover and a stack of pages that grows and shrinks as you read."
 msgstr "পাতা সত্যিকারের বইয়ের মতো উল্টায়, কভারসহ, আর পাতার স্তূপ পড়ার সঙ্গে সঙ্গে বাড়ে ও কমে।"
 
-#: includes/class-flipset-admin.php:4224
+#: includes/class-flipset-admin.php:4448
 msgid "Page-turn sound:"
 msgstr "পাতা উল্টানোর শব্দ:"
 
-#: includes/class-flipset-admin.php:4224
+#: includes/class-flipset-admin.php:4448
 msgid "A soft paper sound when a page turns. It is made on the fly, so nothing extra is downloaded."
 msgstr "পাতা উল্টালে কাগজের মৃদু শব্দ হয়। এটি তাৎক্ষণিক তৈরি হয়, তাই বাড়তি কিছু ডাউনলোড হয় না।"
 
-#: includes/class-flipset-admin.php:4225
+#: includes/class-flipset-admin.php:4449
 msgid "Four ways to read:"
 msgstr "পড়ার চার উপায়:"
 
-#: includes/class-flipset-admin.php:4225
+#: includes/class-flipset-admin.php:4449
 msgid "One page at a time, two pages side by side, scrolling down, or the 3D flip book."
 msgstr "একবারে একটি পাতা, দুটি পাতা পাশাপাশি, নিচে স্ক্রল করে, অথবা 3D ফ্লিপবুক।"
 
-#: includes/class-flipset-admin.php:4226
+#: includes/class-flipset-admin.php:4450
 msgid "Page thumbnails:"
 msgstr "পাতার থাম্বনেইল:"
 
-#: includes/class-flipset-admin.php:4226
+#: includes/class-flipset-admin.php:4450
 msgid "A strip of small pages. Click one to jump straight to it."
 msgstr "ছোট পাতার একটি স্ট্রিপ। একটিতে ক্লিক করলে সরাসরি সেখানে যাওয়া যায়।"
 
-#: includes/class-flipset-admin.php:4227
+#: includes/class-flipset-admin.php:4451
 msgid "Works on phones:"
 msgstr "ফোনে কাজ করে:"
 
-#: includes/class-flipset-admin.php:4227
+#: includes/class-flipset-admin.php:4451
 msgid "Swipe to turn a page and pinch to zoom."
 msgstr "সোয়াইপ করে পাতা উল্টান এবং পিঞ্চ করে জুম করুন।"
 
-#: includes/class-flipset-admin.php:4228
+#: includes/class-flipset-admin.php:4452
 msgid "Reading colors:"
 msgstr "পড়ার রঙ:"
 
-#: includes/class-flipset-admin.php:4228
+#: includes/class-flipset-admin.php:4452
 msgid "Light, dark, sepia and high contrast, easy on the eyes."
 msgstr "লাইট, ডার্ক, সেপিয়া ও হাই কনট্রাস্ট, চোখের জন্য আরামদায়ক।"
 
-#: includes/class-flipset-admin.php:4234
+#: includes/class-flipset-admin.php:4458
 msgid "Embed a PDF and save it"
 msgstr "PDF এমবেড করুন ও সংরক্ষণ করুন"
 
-#: includes/class-flipset-admin.php:4236
+#: includes/class-flipset-admin.php:4460
 msgid "Short shortcodes:"
 msgstr "ছোট শর্টকোড:"
 
-#: includes/class-flipset-admin.php:4236
+#: includes/class-flipset-admin.php:4460
 msgid "Save your choices once and use a short code like [flipset id=\"1\"] anywhere."
 msgstr "আপনার পছন্দ একবার সংরক্ষণ করে যেকোনো জায়গায় [flipset id=\"1\"]-এর মতো ছোট কোড ব্যবহার করুন।"
 
-#: includes/class-flipset-admin.php:4237
+#: includes/class-flipset-admin.php:4461
 msgid "Saved embeds:"
 msgstr "সংরক্ষিত এমবেড:"
 
-#: includes/class-flipset-admin.php:4237
+#: includes/class-flipset-admin.php:4461
 msgid "Find, copy, duplicate and change your saved embeds in one place."
 msgstr "আপনার সংরক্ষিত এমবেড এক জায়গায় খুঁজুন, কপি করুন, ডুপ্লিকেট করুন ও বদলান।"
 
-#: includes/class-flipset-admin.php:4238
+#: includes/class-flipset-admin.php:4462
 msgid "Live preview:"
 msgstr "লাইভ প্রিভিউ:"
 
-#: includes/class-flipset-admin.php:4238
+#: includes/class-flipset-admin.php:4462
 msgid "See the PDF on desktop, tablet and phone while you change the settings."
 msgstr "সেটিং বদলানোর সময় ডেস্কটপ, ট্যাবলেট ও ফোনে PDF কেমন দেখায় তা দেখুন।"
 
-#: includes/class-flipset-admin.php:4239
+#: includes/class-flipset-admin.php:4463
 msgid "One-click styles:"
 msgstr "এক ক্লিকে স্টাইল:"
 
-#: includes/class-flipset-admin.php:4239
+#: includes/class-flipset-admin.php:4463
 msgid "Start from a ready-made look: 3D flip book, e-book, report, night reader or fast loading."
 msgstr "তৈরি করা চেহারা থেকে শুরু করুন: 3D ফ্লিপবুক, ই-বুক, রিপোর্ট, নাইট রিডার বা দ্রুত লোডিং।"
 
-#: includes/class-flipset-admin.php:4240
+#: includes/class-flipset-admin.php:4464
 msgid "For developers:"
 msgstr "ডেভেলপারদের জন্য:"
 
-#: includes/class-flipset-admin.php:4240
+#: includes/class-flipset-admin.php:4464
 msgid "Switch the code box to a long shortcode, a PHP snippet or block code."
 msgstr "কোড বক্স বদলে লম্বা শর্টকোড, PHP স্নিপেট বা ব্লক কোড দেখুন।"
 
-#: includes/class-flipset-admin.php:4246
+#: includes/class-flipset-admin.php:4470
 msgid "Pages and galleries"
 msgstr "পেজ ও গ্যালারি"
 
-#: includes/class-flipset-admin.php:4248
+#: includes/class-flipset-admin.php:4472
 msgid "Block editor:"
 msgstr "ব্লক এডিটর:"
 
-#: includes/class-flipset-admin.php:4248
+#: includes/class-flipset-admin.php:4472
 msgid "The Flipset Viewer block lets you pick a PDF and shows its first page right in the editor."
 msgstr "Flipset ভিউয়ার ব্লক আপনাকে একটি PDF বাছতে দেয় এবং এডিটরেই তার প্রথম পাতা দেখায়।"
 
-#: includes/class-flipset-admin.php:4249
+#: includes/class-flipset-admin.php:4473
 msgid "Paste a link:"
 msgstr "লিংক পেস্ট করুন:"
 
-#: includes/class-flipset-admin.php:4249
+#: includes/class-flipset-admin.php:4473
 msgid "Paste a link to a PDF on a line of its own and it turns into a viewer."
 msgstr "আলাদা লাইনে একটি PDF-এর লিংক পেস্ট করলে সেটি ভিউয়ারে পরিণত হয়।"
 
-#: includes/class-flipset-admin.php:4250
+#: includes/class-flipset-admin.php:4474
 msgid "Elementor, Divi and Beaver Builder:"
 msgstr "Elementor, Divi ও Beaver Builder:"
 
-#: includes/class-flipset-admin.php:4250
+#: includes/class-flipset-admin.php:4474
 msgid "Ready-made widgets. The shortcode works everywhere else."
 msgstr "তৈরি করা উইজেট। বাকি সব জায়গায় শর্টকোড কাজ করে।"
 
-#: includes/class-flipset-admin.php:4251
+#: includes/class-flipset-admin.php:4475
 msgid "Document Gallery:"
 msgstr "ডকুমেন্ট গ্যালারি:"
 
-#: includes/class-flipset-admin.php:4251
+#: includes/class-flipset-admin.php:4475
 msgid "A searchable grid of your PDFs. You choose which ones go in and how they open."
 msgstr "আপনার PDF-এর একটি সার্চযোগ্য গ্রিড। কোনগুলো থাকবে ও কীভাবে খুলবে তা আপনি ঠিক করেন।"
 
-#: includes/class-flipset-admin.php:4252
+#: includes/class-flipset-admin.php:4476
 msgid "Sort and list view:"
 msgstr "সাজানো ও তালিকা ভিউ:"
 
-#: includes/class-flipset-admin.php:4252
+#: includes/class-flipset-admin.php:4476
 msgid "Visitors can sort the gallery and switch between a grid and a list."
 msgstr "দর্শক গ্যালারি সাজাতে এবং গ্রিড ও তালিকার মধ্যে বদলাতে পারেন।"
 
-#: includes/class-flipset-admin.php:4253
+#: includes/class-flipset-admin.php:4477
 msgid "Your own covers:"
 msgstr "আপনার নিজের কভার:"
 
-#: includes/class-flipset-admin.php:4253
+#: includes/class-flipset-admin.php:4477
 msgid "Choose any picture as the cover of a PDF. It is also used when the page is shared."
 msgstr "যেকোনো ছবিকে PDF-এর কভার বানান। পেজ শেয়ার করলেও এটি ব্যবহার হয়।"
 
-#: includes/class-flipset-admin.php:4254
+#: includes/class-flipset-admin.php:4478
 msgid "Choose what is shown:"
 msgstr "কী দেখানো হবে বাছুন:"
 
-#: includes/class-flipset-admin.php:4254
+#: includes/class-flipset-admin.php:4478
 msgid "Hide a PDF from galleries, show only the PDFs you pick, or leave a few out."
 msgstr "কোনো PDF গ্যালারি থেকে লুকান, শুধু আপনার বাছাই করা PDF দেখান, অথবা কয়েকটি বাদ দিন।"
 
-#: includes/class-flipset-admin.php:4255
+#: includes/class-flipset-admin.php:4479
 msgid "PDF attachment pages:"
 msgstr "PDF অ্যাটাচমেন্ট পেজ:"
 
-#: includes/class-flipset-admin.php:4255
+#: includes/class-flipset-admin.php:4479
 msgid "WordPress shows the viewer on the page it makes for each PDF."
 msgstr "WordPress প্রতিটি PDF-এর জন্য যে পেজ বানায়, তাতে ভিউয়ার দেখায়।"
 
-#: includes/class-flipset-admin.php:4261
+#: includes/class-flipset-admin.php:4485
 msgid "Search, sharing and accessibility"
 msgstr "সার্চ, শেয়ার ও অ্যাক্সেসিবিলিটি"
 
-#: includes/class-flipset-admin.php:4263
+#: includes/class-flipset-admin.php:4487
 msgid "Search inside PDFs:"
 msgstr "PDF-এর ভেতরে সার্চ:"
 
-#: includes/class-flipset-admin.php:4263
+#: includes/class-flipset-admin.php:4487
 msgid "Your site search finds words inside your PDFs."
 msgstr "আপনার সাইট সার্চ PDF-এর ভেতরের শব্দ খুঁজে পায়।"
 
-#: includes/class-flipset-admin.php:4264
+#: includes/class-flipset-admin.php:4488
 msgid "Better Google results:"
 msgstr "ভালো গুগল ফলাফল:"
 
-#: includes/class-flipset-admin.php:4264
+#: includes/class-flipset-admin.php:4488
 msgid "Search engines can understand that the page holds a document."
 msgstr "সার্চ ইঞ্জিন বুঝতে পারে যে পেজে একটি ডকুমেন্ট আছে।"
 
-#: includes/class-flipset-admin.php:4265
+#: includes/class-flipset-admin.php:4489
 msgid "Nice share previews:"
 msgstr "সুন্দর শেয়ার প্রিভিউ:"
 
-#: includes/class-flipset-admin.php:4265
+#: includes/class-flipset-admin.php:4489
 msgid "When a page is shared, the first page of the PDF is the picture."
 msgstr "পেজ শেয়ার করলে PDF-এর প্রথম পাতা ছবি হয়।"
 
-#: includes/class-flipset-admin.php:4266
+#: includes/class-flipset-admin.php:4490
 msgid "Accessibility check:"
 msgstr "অ্যাক্সেসিবিলিটি পরীক্ষা:"
 
-#: includes/class-flipset-admin.php:4266
+#: includes/class-flipset-admin.php:4490
 msgid "Shows which PDFs blind visitors may find hard to follow, and how to fix them."
 msgstr "কোন PDF অনুসরণ করা দৃষ্টিহীন দর্শকদের জন্য কঠিন হতে পারে, এবং কীভাবে ঠিক করবেন তা দেখায়।"
 
-#: includes/class-flipset-admin.php:4267
+#: includes/class-flipset-admin.php:4491
 msgid "Private by design:"
 msgstr "ডিজাইনেই গোপনীয়তা:"
 
-#: includes/class-flipset-admin.php:4267
+#: includes/class-flipset-admin.php:4491
 msgid "Everything runs from your own website. Nothing is sent to other companies."
 msgstr "সবকিছু আপনার নিজের ওয়েবসাইট থেকে চলে। অন্য কোনো কোম্পানির কাছে কিছু পাঠানো হয় না।"
 
-#: includes/class-flipset-admin.php:4268
+#: includes/class-flipset-admin.php:4492
 msgid "Safe PDF handling:"
 msgstr "নিরাপদ PDF পরিচালনা:"
 
-#: includes/class-flipset-admin.php:4268
+#: includes/class-flipset-admin.php:4492
 msgid "PDF files cannot run code on your site, and only normal web addresses are accepted."
 msgstr "PDF ফাইল আপনার সাইটে কোড চালাতে পারে না, আর শুধু সাধারণ ওয়েব ঠিকানা গ্রহণ করা হয়।"
 
-#: includes/class-flipset-admin.php:4285
+#: includes/class-flipset-admin.php:4509
 msgid "Everything Flipset Can Do"
 msgstr "Flipset যা যা করতে পারে"
 
-#: includes/class-flipset-admin.php:4286
+#: includes/class-flipset-admin.php:4510
 msgid "A fast, accessible and locally rendered PDF reading experience with no external dependencies, plus builder widgets and SEO integration."
 msgstr "বাইরের কোনো নির্ভরতা ছাড়া দ্রুত, অ্যাক্সেসিবল ও লোকালি রেন্ডার করা পিডিএফ পড়ার অভিজ্ঞতা, সাথে বিল্ডার উইজেট ও SEO ইন্টিগ্রেশন।"
 
-#: includes/class-flipset-admin.php:4290
+#: includes/class-flipset-admin.php:4514
 msgid "reading modes"
 msgstr "রিডিং মোড"
 
-#: includes/class-flipset-admin.php:4292
+#: includes/class-flipset-admin.php:4516
 msgid "external requests"
 msgstr "বাইরের রিকোয়েস্ট"
 
-#: includes/class-flipset-admin.php:4304
+#: includes/class-flipset-admin.php:4528
 msgid "Free"
 msgstr "ফ্রি"
 
-#: includes/class-flipset-admin.php:4355
+#: includes/class-flipset-admin.php:4579
 msgid "Select a PDF first."
 msgstr "আগে একটি PDF বেছে নিন।"
 
-#: includes/class-flipset-admin.php:4362
+#: includes/class-flipset-admin.php:4586
 msgid "Only PDFs from the Media Library can be used here."
 msgstr "এখানে শুধু মিডিয়া লাইব্রেরির PDF ব্যবহার করা যায়।"
 
-#: includes/class-flipset-admin.php:4366
+#: includes/class-flipset-admin.php:4590
 msgid "That file is not a PDF."
 msgstr "ওই ফাইলটি PDF নয়।"
 
-#: includes/class-flipset-admin.php:4383
+#: includes/class-flipset-admin.php:4607
 msgid "Could not update the test page."
 msgstr "টেস্ট পেজ আপডেট করা যায়নি।"
 
-#: includes/class-flipset-admin.php:4391
+#: includes/class-flipset-admin.php:4615
 msgid "Flipset Test"
 msgstr "Flipset টেস্ট"
 
-#: includes/class-flipset-admin.php:4449
+#: includes/class-flipset-admin.php:4673
 msgid "Good to know: a Flipset gallery shows every PDF in your Media Library, unless you choose which ones."
 msgstr "জেনে রাখুন: Flipset গ্যালারি আপনার মিডিয়া লাইব্রেরির সব PDF দেখায়, যদি না আপনি কোনগুলো তা বেছে দেন।"
 
-#: includes/class-flipset-admin.php:4453
+#: includes/class-flipset-admin.php:4677
 msgid "Choose which PDFs"
 msgstr "কোন PDF বাছুন"
 
-#: includes/class-flipset-admin.php:4455
+#: includes/class-flipset-admin.php:4679
 msgid "Got it"
 msgstr "বুঝেছি"
 
-#: includes/class-flipset-block.php:132
+#: includes/class-flipset-block.php:151
 msgid "Flipset Documents"
 msgstr "Flipset ডকুমেন্টস"
 
-#: includes/class-flipset-block.php:139
+#: includes/class-flipset-block.php:158
+msgid "Brochure"
+msgstr "ব্রোশিওর"
+
+#: includes/class-flipset-block.php:159
+msgid "A heading, a short line and your brochure as a flip book."
+msgstr "একটি শিরোনাম, একটি ছোট লাইন ও আপনার ব্রোশিওর ফ্লিপ বুক হিসেবে।"
+
+#: includes/class-flipset-block.php:163
+msgid "Our Brochure"
+msgstr "আমাদের ব্রোশিওর"
+
+#: includes/class-flipset-block.php:167
+msgid "Flip through our products and services."
+msgstr "আমাদের পণ্য ও সেবার পাতা উল্টে দেখুন।"
+
+#: includes/class-flipset-block.php:178
+msgid "Menu"
+msgstr "মেনু"
+
+#: includes/class-flipset-block.php:179
+msgid "A restaurant or price menu that visitors scroll through."
+msgstr "রেস্টুরেন্ট বা মূল্য তালিকার মেনু, যা দর্শক স্ক্রল করে দেখেন।"
+
+#: includes/class-flipset-block.php:183
+msgid "Our Menu"
+msgstr "আমাদের মেনু"
+
+#: includes/class-flipset-block.php:187
+msgid "Add your opening hours or a short note here."
+msgstr "এখানে আপনার খোলা থাকার সময় বা একটি ছোট নোট যোগ করুন।"
+
+#: includes/class-flipset-block.php:198
 msgid "Whitepaper / Lead Magnet"
 msgstr "হোয়াইটপেপার / লিড ম্যাগনেট"
 
-#: includes/class-flipset-block.php:140
+#: includes/class-flipset-block.php:199
 msgid "Two-column document showcase with title, summary, and PDF viewer."
 msgstr "শিরোনাম, সারসংক্ষেপ ও PDF ভিউয়ারসহ দুই কলামের ডকুমেন্ট শোকেস।"
 
-#: includes/class-flipset-block.php:145
+#: includes/class-flipset-block.php:204
 msgid "Free Research Report"
 msgstr "বিনামূল্যে গবেষণা প্রতিবেদন"
 
-#: includes/class-flipset-block.php:149
+#: includes/class-flipset-block.php:208
 msgid "Explore key insights, comprehensive findings, and actionable recommendations in our latest publication."
 msgstr "আমাদের সর্বশেষ প্রকাশনায় মূল অন্তর্দৃষ্টি, বিস্তৃত ফলাফল ও কার্যকর সুপারিশ জানুন।"
 
-#: includes/class-flipset-block.php:154
+#: includes/class-flipset-block.php:213
 msgid "Download PDF"
 msgstr "PDF ডাউনলোড"
 
-#: includes/class-flipset-block.php:169
+#: includes/class-flipset-block.php:228
 msgid "Academic / Research Document"
 msgstr "একাডেমিক / গবেষণা ডকুমেন্ট"
 
-#: includes/class-flipset-block.php:170
+#: includes/class-flipset-block.php:229
 msgid "Formal document layout with metadata, abstract callout, and full-width PDF viewer."
 msgstr "মেটাডেটা, অ্যাবস্ট্রাক্ট কলআউট ও ফুল-উইডথ PDF ভিউয়ারসহ আনুষ্ঠানিক ডকুমেন্ট লেআউট।"
 
-#: includes/class-flipset-block.php:174
+#: includes/class-flipset-block.php:233
 msgid "Document Title & Research Paper"
 msgstr "ডকুমেন্টের শিরোনাম ও গবেষণাপত্র"
 
-#: includes/class-flipset-block.php:178
+#: includes/class-flipset-block.php:237
 msgid "Published by Author / Institution — Last Updated: 2026"
 msgstr "প্রকাশক: লেখক / প্রতিষ্ঠান — সর্বশেষ আপডেট: ২০২৬"
 
-#: includes/class-flipset-block.php:182
+#: includes/class-flipset-block.php:241
 msgid "Abstract:"
 msgstr "অ্যাবস্ট্রাক্ট:"
 
-#: includes/class-flipset-block.php:182
+#: includes/class-flipset-block.php:241
 msgid "This publication examines core methodologies, experimental data, and concluding outcomes."
 msgstr "এই প্রকাশনা মূল পদ্ধতি, পরীক্ষামূলক তথ্য ও সমাপ্তিমূলক ফলাফল পর্যালোচনা করে।"
 
-#: includes/class-flipset-block.php:193
+#: includes/class-flipset-block.php:252
 msgid "Annual Report / Catalog Hero"
 msgstr "বার্ষিক প্রতিবেদন / ক্যাটালগ হিরো"
 
-#: includes/class-flipset-block.php:194
+#: includes/class-flipset-block.php:253
 msgid "Wide annual report showcase with key metrics and wide-format PDF reader."
 msgstr "মূল মেট্রিক্স ও ওয়াইড-ফরম্যাট PDF রিডারসহ প্রশস্ত বার্ষিক প্রতিবেদন শোকেস।"
 
-#: includes/class-flipset-block.php:198
+#: includes/class-flipset-block.php:257
 msgid "Annual Report & Highlights"
 msgstr "বার্ষিক প্রতিবেদন ও হাইলাইট"
 
-#: includes/class-flipset-block.php:202
+#: includes/class-flipset-block.php:261
 msgid "Browse through our full annual review, financial statistics, and milestones."
 msgstr "আমাদের পূর্ণাঙ্গ বার্ষিক পর্যালোচনা, আর্থিক পরিসংখ্যান ও মাইলফলক ব্রাউজ করুন।"
 
 #: includes/class-flipset-builders.php:138
-#: includes/class-flipset-library.php:412
+#: includes/class-flipset-library.php:855
 msgid "PDF"
 msgstr "PDF"
 
@@ -2883,116 +3123,269 @@ msgstr "একটি মিডিয়া লাইব্রেরি PDF URL �
 msgid "Library"
 msgstr "লাইব্রেরি"
 
-#: includes/class-flipset-embeds.php:46
+#: includes/class-flipset-bulk.php:64
+msgid "None of the selected files can be changed."
+msgstr "নির্বাচিত কোনো ফাইল পরিবর্তন করা যাচ্ছে না।"
+
+#: includes/class-flipset-bulk.php:90
+msgid "Choose a category."
+msgstr "একটি ক্যাটাগরি বাছুন।"
+
+#: includes/class-flipset-bulk.php:101
+msgid "Type at least one tag."
+msgstr "কমপক্ষে একটি ট্যাগ লিখুন।"
+
+#: includes/class-flipset-bulk.php:106
+msgid "Choose an action."
+msgstr "একটি অ্যাকশন বাছুন।"
+
+#. translators: %s: number of PDFs.
+#: includes/class-flipset-bulk.php:145
+#, php-format, python-format
+msgid "%s PDF updated."
+msgid_plural "%s PDFs updated."
+msgstr[0] "%s টি PDF আপডেট হয়েছে।"
+msgstr[1] "%s টি PDF আপডেট হয়েছে।"
+
+#: includes/class-flipset-bulk.php:172
+msgid "Type a name for the new category."
+msgstr "নতুন ক্যাটাগরির জন্য একটি নাম লিখুন।"
+
+#: includes/class-flipset-bulk.php:176
+msgid "You are not allowed to create categories."
+msgstr "আপনার ক্যাটাগরি তৈরির অনুমতি নেই।"
+
+#: includes/class-flipset-embeds.php:57
 msgid "Flipset Embeds"
 msgstr "Flipset এমবেড"
 
-#: includes/class-flipset-embeds.php:47
+#: includes/class-flipset-embeds.php:58
 msgid "Flipset Embed"
 msgstr "Flipset এমবেড"
 
-#: includes/class-flipset-embeds.php:151
+#: includes/class-flipset-embeds.php:164
 msgid "PDF Embed"
 msgstr "PDF এমবেড"
 
-#: includes/class-flipset-embeds.php:164
+#: includes/class-flipset-embeds.php:177
 msgid "Invalid embed ID."
 msgstr "অবৈধ এমবেড ID।"
 
-#: includes/class-flipset-embeds.php:239
+#: includes/class-flipset-embeds.php:257
 msgid "Embed not found."
 msgstr "এমবেড পাওয়া যায়নি।"
 
 #. translators: %s: original embed title/name.
-#: includes/class-flipset-embeds.php:244
+#: includes/class-flipset-embeds.php:262
 #, php-format, python-format
 msgid "%s (Copy)"
 msgstr "%s (কপি)"
 
-#: includes/class-flipset-embeds.php:256 includes/class-flipset-embeds.php:318
-#: includes/class-flipset-embeds.php:336 includes/class-flipset-embeds.php:360
+#: includes/class-flipset-embeds.php:396 includes/class-flipset-embeds.php:459
+#: includes/class-flipset-embeds.php:477 includes/class-flipset-embeds.php:501
 msgid "Permission denied."
 msgstr "অনুমতি নেই।"
 
-#: includes/class-flipset-embeds.php:306
+#: includes/class-flipset-embeds.php:447
 msgid "Embed updated successfully!"
 msgstr "এমবেড সফলভাবে আপডেট হয়েছে!"
 
-#: includes/class-flipset-embeds.php:306
+#: includes/class-flipset-embeds.php:447
 msgid "Embed saved successfully!"
 msgstr "এমবেড সফলভাবে সংরক্ষিত হয়েছে!"
 
-#: includes/class-flipset-library.php:515
-msgid "Sort documents"
-msgstr "ডকুমেন্ট সাজান"
+#: includes/class-flipset-health.php:38
+msgid "PDF uploads"
+msgstr "PDF আপলোড"
 
-#: includes/class-flipset-library.php:538
-msgid "Grid view"
-msgstr "গ্রিড ভিউ"
+#: includes/class-flipset-health.php:42
+msgid "PDF upload size"
+msgstr "PDF আপলোডের আকার"
 
-#: includes/class-flipset-library.php:542
-msgid "List view"
-msgstr "লিস্ট ভিউ"
+#: includes/class-flipset-health.php:46
+msgid "PDF viewer and optimizer plugins"
+msgstr "PDF ভিউয়ার ও অপটিমাইজার প্লাগিন"
+
+#: includes/class-flipset-health.php:50
+msgid "PDF range requests"
+msgstr "PDF রেঞ্জ অনুরোধ"
+
+#: includes/class-flipset-health.php:84
+msgid "PDF files can be uploaded"
+msgstr "PDF ফাইল আপলোড করা যায়"
+
+#: includes/class-flipset-health.php:84
+msgid "You can add PDF files to the Media Library and show them with Flipset."
+msgstr "আপনি মিডিয়া লাইব্রেরিতে PDF ফাইল যোগ করতে ও Flipset দিয়ে দেখাতে পারেন।"
+
+#: includes/class-flipset-health.php:86
+msgid "PDF files cannot be uploaded"
+msgstr "PDF ফাইল আপলোড করা যায় না"
+
+#: includes/class-flipset-health.php:86
+msgid "Something on this site has removed PDF from the allowed file types, often a security plugin or custom code. Allow PDF again, or host your PDFs elsewhere and paste their address into Flipset."
+msgstr "এই সাইটের কিছু একটি (প্রায়ই সিকিউরিটি প্লাগিন বা কাস্টম কোড) অনুমোদিত ফাইলের ধরন থেকে PDF সরিয়ে দিয়েছে। PDF আবার অনুমোদন করুন, অথবা PDF অন্য কোথাও হোস্ট করে তার ঠিকানা Flipset-এ পেস্ট করুন।"
+
+#. translators: %s: a file size such as "64 MB".
+#: includes/class-flipset-health.php:97
+#, php-format, python-format
+msgid "The largest file you can upload is %s."
+msgstr "আপলোড করা যায় এমন সবচেয়ে বড় ফাইল %s।"
+
+#: includes/class-flipset-health.php:99
+msgid "The upload limit suits PDF files"
+msgstr "আপলোডের সীমা PDF ফাইলের জন্য যথেষ্ট"
+
+#: includes/class-flipset-health.php:101
+msgid "The upload limit is small for PDF files"
+msgstr "PDF ফাইলের জন্য আপলোডের সীমা ছোট"
+
+#: includes/class-flipset-health.php:101
+msgid "Ask your host to raise upload_max_filesize and post_max_size, or make your PDFs smaller."
+msgstr "আপনার হোস্টকে upload_max_filesize ও post_max_size বাড়াতে বলুন, অথবা PDF ছোট করুন।"
+
+#: includes/class-flipset-health.php:115
+msgid "An optimizer plugin may need a setting for the PDF viewer"
+msgstr "PDF ভিউয়ারের জন্য একটি অপটিমাইজার প্লাগিনে সেটিং লাগতে পারে"
+
+#. translators: 1: plugin names, 2: a folder path.
+#: includes/class-flipset-health.php:118
+#, php-format
+msgid "Flipset cannot set this for %1$s. If a viewer stays empty, exclude %2$s from JavaScript minify, combine and delay."
+msgstr "Flipset %1$s-এর জন্য এটি সেট করতে পারে না। ভিউয়ার ফাঁকা থাকলে JavaScript minify, combine ও delay থেকে %2$s বাদ দিন।"
+
+#. translators: %s: plugin names.
+#: includes/class-flipset-health.php:126
+#, php-format, python-format
+msgid "Flipset tells %s to leave the viewer scripts as they are."
+msgstr "Flipset %s-কে ভিউয়ারের স্ক্রিপ্ট যেমন আছে তেমন রাখতে বলে।"
+
+#: includes/class-flipset-health.php:127
+msgid "No optimizer plugin that could change the viewer scripts was found."
+msgstr "ভিউয়ার স্ক্রিপ্ট বদলে দিতে পারে এমন কোনো অপটিমাইজার প্লাগিন পাওয়া যায়নি।"
+
+#: includes/class-flipset-health.php:128
+msgid "The PDF viewer scripts are safe from optimizers"
+msgstr "PDF ভিউয়ারের স্ক্রিপ্ট অপটিমাইজার থেকে নিরাপদ"
+
+#: includes/class-flipset-health.php:187
+msgid "Your server can send PDFs in parts"
+msgstr "আপনার সার্ভার PDF অংশে অংশে পাঠাতে পারে"
+
+#: includes/class-flipset-health.php:187
+msgid "Readers see the first page without waiting for the whole file."
+msgstr "পাঠকরা পুরো ফাইলের জন্য অপেক্ষা না করেই প্রথম পাতা দেখেন।"
+
+#: includes/class-flipset-health.php:190
+msgid "Your server sends the whole PDF at once"
+msgstr "আপনার সার্ভার পুরো PDF একসাথে পাঠায়"
+
+#: includes/class-flipset-health.php:190
+msgid "A request for part of a PDF returned the whole file, so large documents take longer to open. Ask your host to turn on HTTP range requests (Accept-Ranges: bytes) for PDF files."
+msgstr "PDF-এর একটি অংশ চাইলে পুরো ফাইল ফেরত এসেছে, তাই বড় ডকুমেন্ট খুলতে বেশি সময় লাগে। আপনার হোস্টকে PDF ফাইলের জন্য HTTP range অনুরোধ (Accept-Ranges: bytes) চালু করতে বলুন।"
+
+#: includes/class-flipset-health.php:192
+msgid "Range requests could not be checked"
+msgstr "রেঞ্জ অনুরোধ যাচাই করা যায়নি"
+
+#: includes/class-flipset-health.php:192
+msgid "This site could not request one of its own PDF files. PDFs may still work; check that loopback requests are allowed and run this test again."
+msgstr "এই সাইট নিজের কোনো PDF ফাইল অনুরোধ করতে পারেনি। PDF তবুও কাজ করতে পারে; লুপব্যাক অনুরোধ অনুমোদিত কি না দেখে এই টেস্ট আবার চালান।"
+
+#: includes/class-flipset-library.php:294
+msgid "Filter by category"
+msgstr "ক্যাটাগরি অনুযায়ী ফিল্টার"
 
 #. translators: %s: number of documents.
-#: includes/class-flipset-library.php:568
+#: includes/class-flipset-library.php:435
+#: includes/class-flipset-library.php:1003
 #, php-format, python-format
 msgid "%s document found."
 msgid_plural "%s documents found."
 msgstr[0] "%sটি ডকুমেন্ট পাওয়া গেছে।"
 msgstr[1] "%sটি ডকুমেন্ট পাওয়া গেছে।"
 
+#: includes/class-flipset-library.php:948
+msgid "Sort documents"
+msgstr "ডকুমেন্ট সাজান"
+
+#: includes/class-flipset-library.php:971
+msgid "Grid view"
+msgstr "গ্রিড ভিউ"
+
+#: includes/class-flipset-library.php:975
+msgid "List view"
+msgstr "লিস্ট ভিউ"
+
 #. translators: %s: name of the selected sort order, for example "Newest".
-#: includes/class-flipset-library.php:573
+#: includes/class-flipset-library.php:1008
 #, php-format, python-format
 msgid "Sorted by %s."
 msgstr "%s অনুযায়ী সাজানো হয়েছে।"
 
-#: includes/class-flipset-library.php:607
+#. translators: 1: current page number, 2: number of pages.
+#: includes/class-flipset-library.php:1013
+#, php-format
+msgid "Page %1$s of %2$s."
+msgstr "পেজ %1$s / %2$s।"
+
+#: includes/class-flipset-library.php:1047
 msgid "Previous"
 msgstr "আগের"
 
-#: includes/class-flipset-library.php:608
+#: includes/class-flipset-library.php:1048
 msgid "Next"
 msgstr "পরের"
 
-#: includes/class-flipset-library.php:616
+#: includes/class-flipset-library.php:1056
 msgid "Document library pages"
 msgstr "ডকুমেন্ট লাইব্রেরির পাতা"
 
-#: includes/class-flipset-library.php:627
+#. translators: %s: number of documents just added to the list.
+#: includes/class-flipset-library.php:1077
+#, php-format, python-format
+msgid "%s more document loaded."
+msgid_plural "%s more documents loaded."
+msgstr[0] "আরও %s টি ডকুমেন্ট লোড হয়েছে।"
+msgstr[1] "আরও %s টি ডকুমেন্ট লোড হয়েছে।"
+
+#: includes/class-flipset-library.php:1084
+msgid "Load more"
+msgstr "আরও লোড করুন"
+
+#: includes/class-flipset-library.php:1097
 msgid "No documents matched that search."
 msgstr "সার্চের সাথে মেলে এমন কোনো ডকুমেন্ট পাওয়া যায়নি।"
 
-#: includes/class-flipset-library.php:628
+#: includes/class-flipset-library.php:1098
 msgid "No documents found."
 msgstr "কোনো ডকুমেন্ট পাওয়া যায়নি।"
 
 #. translators: %s: number of pages in the PDF.
-#: includes/class-flipset-library.php:751
+#: includes/class-flipset-library.php:1221
 #, php-format, python-format
 msgid "%s page"
 msgid_plural "%s pages"
 msgstr[0] "%s পাতা"
 msgstr[1] "%s পাতা"
 
-#: includes/class-flipset-library.php:763
+#: includes/class-flipset-library.php:1233
 msgid "Newest"
 msgstr "নতুনগুলো আগে"
 
-#: includes/class-flipset-library.php:768
+#: includes/class-flipset-library.php:1238
 msgid "Oldest"
 msgstr "পুরনোগুলো আগে"
 
-#: includes/class-flipset-library.php:773
+#: includes/class-flipset-library.php:1243
 msgid "Title A–Z"
 msgstr "শিরোনাম A–Z"
 
-#: includes/class-flipset-library.php:778
+#: includes/class-flipset-library.php:1248
 msgid "Title Z–A"
 msgstr "শিরোনাম Z–A"
 
-#: includes/class-flipset-library.php:796
+#: includes/class-flipset-library.php:1266
 msgid "Default order"
 msgstr "ডিফল্ট ক্রম"
 
@@ -3064,7 +3457,7 @@ msgid "Write a review"
 msgstr "রিভিউ লিখুন"
 
 #: includes/class-flipset-review.php:163 includes/class-flipset-review.php:171
-#: includes/class-flipset-welcome.php:151
+#: includes/class-flipset-switch.php:844 includes/class-flipset-welcome.php:151
 msgid "(opens in a new tab)"
 msgstr "(নতুন ট্যাবে খুলবে)"
 
@@ -3084,35 +3477,342 @@ msgstr "কিছু কাজ করছে না? সাপোর্ট ফো
 msgid "PDF text indexing is turned off."
 msgstr "PDF টেক্সট ইনডেক্সিং বন্ধ আছে।"
 
-#: includes/class-flipset-thumbnails.php:136
-#: includes/class-flipset-thumbnails.php:141
-#: includes/class-flipset-thumbnails.php:151
-#: includes/class-flipset-thumbnails.php:160
-#: includes/class-flipset-thumbnails.php:169
-#: includes/class-flipset-thumbnails.php:194
+#: includes/class-flipset-setup.php:50 includes/class-flipset-welcome.php:320
+msgid "One page"
+msgstr "একটি পাতা"
+
+#: includes/class-flipset-setup.php:50
+msgid "One page at a time. Good for most documents."
+msgstr "একবারে একটি পাতা। বেশিরভাগ ডকুমেন্টের জন্য ভালো।"
+
+#: includes/class-flipset-setup.php:51
+msgid "All pages in one column, like a web page."
+msgstr "সব পাতা এক কলামে, ওয়েব পেজের মতো।"
+
+#: includes/class-flipset-setup.php:52 includes/class-flipset-welcome.php:322
+msgid "Two pages"
+msgstr "দুটি পাতা"
+
+#: includes/class-flipset-setup.php:52
+msgid "Side by side, like an open magazine."
+msgstr "পাশাপাশি, খোলা ম্যাগাজিনের মতো।"
+
+#: includes/class-flipset-setup.php:53
+msgid "Pages that turn. Good for brochures and catalogues."
+msgstr "পাতা উল্টানো যায়। ব্রোশিওর ও ক্যাটালগের জন্য ভালো।"
+
+#: includes/class-flipset-setup.php:78
+msgid "The sample PDF is missing from the plugin folder."
+msgstr "নমুনা PDF প্লাগিন ফোল্ডারে নেই।"
+
+#: includes/class-flipset-setup.php:89
+msgid "Flipset sample"
+msgstr "Flipset নমুনা"
+
+#: includes/class-flipset-setup.php:119
+msgid "Choose a PDF."
+msgstr "একটি PDF বাছুন।"
+
+#: includes/class-flipset-setup.php:134
+msgid "My PDF"
+msgstr "আমার PDF"
+
+#: includes/class-flipset-setup.php:149
+msgid "You are not allowed to upload files."
+msgstr "আপনার ফাইল আপলোডের অনুমতি নেই।"
+
+#: includes/class-flipset-setup.php:186
+msgid "Choose a PDF file to upload."
+msgstr "আপলোড করার জন্য একটি PDF ফাইল বাছুন।"
+
+#: includes/class-flipset-setup.php:224
+msgid "Put your first PDF on a page"
+msgstr "আপনার প্রথম PDF একটি পেজে বসান"
+
+#: includes/class-flipset-setup.php:236
+msgid "1. Pick a PDF"
+msgstr "১. একটি PDF বাছুন"
+
+#: includes/class-flipset-setup.php:239
+msgid "Try it with our four-page sample"
+msgstr "আমাদের চার পাতার নমুনা দিয়ে চেষ্টা করুন"
+
+#: includes/class-flipset-setup.php:244
+msgid "One from your Media Library"
+msgstr "মিডিয়া লাইব্রেরি থেকে একটি"
+
+#: includes/class-flipset-setup.php:246
+msgid "PDF from your Media Library"
+msgstr "মিডিয়া লাইব্রেরির PDF"
+
+#: includes/class-flipset-setup.php:255
+msgid "Upload one now"
+msgstr "এখনই একটি আপলোড করুন"
+
+#: includes/class-flipset-setup.php:257
+msgid "PDF file to upload"
+msgstr "আপলোড করার PDF ফাইল"
+
+#: includes/class-flipset-setup.php:262
+msgid "2. Choose how it reads"
+msgstr "২. কীভাবে পড়া হবে বাছুন"
+
+#: includes/class-flipset-setup.php:272
+msgid "3. Get your page"
+msgstr "৩. আপনার পেজ নিন"
+
+#: includes/class-flipset-setup.php:273
+msgid "A draft page is created. Nothing is public until you publish it."
+msgstr "একটি ড্রাফট পেজ তৈরি হয়। আপনি প্রকাশ না করা পর্যন্ত কিছুই পাবলিক হয় না।"
+
+#: includes/class-flipset-setup.php:274
+msgid "Create the page"
+msgstr "পেজ তৈরি করুন"
+
+#: includes/class-flipset-setup.php:293
+msgid "Your page is ready as a draft."
+msgstr "আপনার পেজ ড্রাফট হিসেবে তৈরি।"
+
+#: includes/class-flipset-setup.php:296
+msgid "Edit and publish"
+msgstr "সম্পাদনা ও প্রকাশ করুন"
+
+#: includes/class-flipset-switch.php:350
+msgid "This PDF is locked or scheduled in EmbedPress. Switching would show it to everyone, so replace it by hand."
+msgstr "এই PDF EmbedPress-এ লক করা বা শিডিউল করা। সুইচ করলে এটি সবাইকে দেখানো হবে, তাই হাতে বদলে নিন।"
+
+#: includes/class-flipset-switch.php:444 includes/class-flipset-switch.php:486
+msgid "This shows several books at once. Replace it with a Flipset gallery by hand."
+msgstr "এটি একসাথে কয়েকটি বই দেখায়। হাতে একটি Flipset গ্যালারি দিয়ে বদলে নিন।"
+
+#: includes/class-flipset-switch.php:450
+msgid "DearFlip does not show this book to visitors (hidden, draft, private or password protected). Switching would make the PDF public, so replace it by hand."
+msgstr "DearFlip এই বইটি দর্শকদের দেখায় না (লুকানো, ড্রাফট, প্রাইভেট বা পাসওয়ার্ড-সুরক্ষিত)। সুইচ করলে PDF পাবলিক হয়ে যাবে, তাই হাতে বদলে নিন।"
+
+#: includes/class-flipset-switch.php:457 includes/class-flipset-switch.php:495
+msgid "This book is made of images, not a PDF file. Upload it as a PDF, then add it with Flipset."
+msgstr "এই বইটি ছবি দিয়ে তৈরি, PDF ফাইল নয়। এটি PDF হিসেবে আপলোড করুন, তারপর Flipset দিয়ে যোগ করুন।"
+
+#: includes/class-flipset-switch.php:524
+msgid "No PDF file was found for this one. Replace it by hand."
+msgstr "এটির জন্য কোনো PDF ফাইল পাওয়া যায়নি। হাতে বদলে নিন।"
+
+#: includes/class-flipset-switch.php:651 includes/class-flipset-switch.php:689
+msgid "You are not allowed to change that page."
+msgstr "আপনার ওই পেজ পরিবর্তনের অনুমতি নেই।"
+
+#: includes/class-flipset-switch.php:654
+msgid "That page is built with a page builder. Change it in the builder."
+msgstr "ওই পেজ একটি পেজ বিল্ডারে তৈরি। বিল্ডারে গিয়ে বদলান।"
+
+#: includes/class-flipset-switch.php:658
+msgid "Nothing on that page can be converted."
+msgstr "ওই পেজে রূপান্তর করার মতো কিছু নেই।"
+
+#: includes/class-flipset-switch.php:692
+msgid "There is nothing to undo for that page."
+msgstr "ওই পেজের জন্য আগের অবস্থায় ফেরানোর মতো কিছু নেই।"
+
+#: includes/class-flipset-switch.php:695
+msgid "That page was edited after the switch. Use its revisions instead, so your edits are not lost."
+msgstr "সুইচের পর ওই পেজ সম্পাদনা করা হয়েছে। আপনার সম্পাদনা যাতে হারিয়ে না যায়, তাই বদলে এর রিভিশন ব্যবহার করুন।"
+
+#: includes/class-flipset-switch.php:728 includes/class-flipset-switch.php:729
+#: includes/class-flipset-switch.php:784
+msgid "Switch to Flipset"
+msgstr "Flipset-এ সুইচ করুন"
+
+#: includes/class-flipset-switch.php:785
+msgid "Finds PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook and PDF.js Viewer, and shows what each would become. Only the pages you tick are changed. The original is kept, so you can undo. The other plugin and its data are not touched."
+msgstr "DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook ও PDF.js Viewer দিয়ে যোগ করা PDF খুঁজে বের করে এবং প্রতিটি কী হয়ে যাবে তা দেখায়। শুধু আপনি যে পেজে টিক দেবেন সেগুলোই বদলায়। আসলটি রাখা থাকে, তাই আগের অবস্থায় ফেরানো যায়। অন্য প্লাগিন ও তার ডেটায় হাত দেওয়া হয় না।"
+
+#: includes/class-flipset-switch.php:786
+msgid "Not searched: widgets, theme files and page builder layouts."
+msgstr "খোঁজা হয় না: উইজেট, থিম ফাইল ও পেজ বিল্ডারের লেআউট।"
+
+#: includes/class-flipset-switch.php:790
+msgid "Your account cannot save unfiltered HTML, so converting is turned off to protect your pages. Ask a network administrator."
+msgstr "আপনার অ্যাকাউন্ট আনফিল্টার্ড HTML সংরক্ষণ করতে পারে না, তাই আপনার পেজ রক্ষায় রূপান্তর বন্ধ আছে। নেটওয়ার্ক অ্যাডমিনিস্ট্রেটরকে বলুন।"
+
+#: includes/class-flipset-switch.php:800
+msgid "Nothing to switch: no embeds from those plugins were found."
+msgstr "সুইচ করার কিছু নেই: ওই প্লাগিনগুলোর কোনো এমবেড পাওয়া যায়নি।"
+
+#. translators: %d: number of pages.
+#: includes/class-flipset-switch.php:822
+#, php-format, python-format
+msgid "%d page switched to Flipset. Check it, then you can deactivate the other plugin."
+msgid_plural "%d pages switched to Flipset. Check them, then you can deactivate the other plugin."
+msgstr[0] "%d টি পেজ Flipset-এ সুইচ হয়েছে। দেখে নিন, তারপর অন্য প্লাগিনটি নিষ্ক্রিয় করতে পারেন।"
+msgstr[1] "%d টি পেজ Flipset-এ সুইচ হয়েছে। সেগুলো দেখে নিন, তারপর অন্য প্লাগিনটি নিষ্ক্রিয় করতে পারেন।"
+
+#: includes/class-flipset-switch.php:825
+msgid "The page is back as it was."
+msgstr "পেজটি আগের অবস্থায় ফিরে এসেছে।"
+
+#: includes/class-flipset-switch.php:842
+msgid "Switching guides:"
+msgstr "সুইচের গাইড:"
+
+#: includes/class-flipset-switch.php:850
+msgid "Select"
+msgstr "বাছাই"
+
+#: includes/class-flipset-switch.php:851 includes/class-flipset-viewer.php:626
+msgid "Page"
+msgstr "পাতা"
+
+#: includes/class-flipset-switch.php:852
+msgid "What changes"
+msgstr "কী বদলাবে"
+
+#: includes/class-flipset-switch.php:859 includes/class-flipset-switch.php:938
+msgid "(no title)"
+msgstr "(শিরোনাম নেই)"
+
+#. translators: %s: page builder name.
+#: includes/class-flipset-switch.php:872
+#, php-format, python-format
+msgid "Built with %s: change this one in the builder."
+msgstr "%s দিয়ে তৈরি: এটি বিল্ডারে গিয়ে বদলান।"
+
+#: includes/class-flipset-switch.php:881
+msgid "becomes"
+msgstr "হবে"
+
+#: includes/class-flipset-switch.php:894
+msgid "Only the newest pages are listed. Switch these, then reload to see the rest."
+msgstr "শুধু সবচেয়ে নতুন পেজগুলো তালিকায় আছে। এগুলো সুইচ করুন, তারপর বাকিগুলো দেখতে রিলোড করুন।"
+
+#: includes/class-flipset-switch.php:897
+msgid "Switch the ticked pages"
+msgstr "টিক দেওয়া পেজগুলো সুইচ করুন"
+
+#: includes/class-flipset-switch.php:934
+msgid "Already switched"
+msgstr "ইতিমধ্যে সুইচ করা"
+
+#: includes/class-flipset-switch.php:939
+msgid "Undo"
+msgstr "আগের অবস্থায় ফেরান"
+
+#: includes/class-flipset-terms.php:50 includes/class-flipset-terms.php:52
+msgid "PDF Categories"
+msgstr "PDF ক্যাটাগরি"
+
+#: includes/class-flipset-terms.php:51
+msgid "PDF Category"
+msgstr "PDF ক্যাটাগরি"
+
+#: includes/class-flipset-terms.php:53
+msgid "All PDF Categories"
+msgstr "সব PDF ক্যাটাগরি"
+
+#: includes/class-flipset-terms.php:54
+msgid "Edit PDF Category"
+msgstr "PDF ক্যাটাগরি সম্পাদনা"
+
+#: includes/class-flipset-terms.php:55
+msgid "Add New PDF Category"
+msgstr "নতুন PDF ক্যাটাগরি যোগ করুন"
+
+#: includes/class-flipset-terms.php:56
+msgid "Search PDF Categories"
+msgstr "PDF ক্যাটাগরি খুঁজুন"
+
+#: includes/class-flipset-terms.php:57
+msgid "No PDF categories found."
+msgstr "কোনো PDF ক্যাটাগরি পাওয়া যায়নি।"
+
+#: includes/class-flipset-terms.php:71 includes/class-flipset-terms.php:73
+msgid "PDF Tags"
+msgstr "PDF ট্যাগ"
+
+#: includes/class-flipset-terms.php:72
+msgid "PDF Tag"
+msgstr "PDF ট্যাগ"
+
+#: includes/class-flipset-terms.php:74
+msgid "All PDF Tags"
+msgstr "সব PDF ট্যাগ"
+
+#: includes/class-flipset-terms.php:75
+msgid "Edit PDF Tag"
+msgstr "PDF ট্যাগ সম্পাদনা"
+
+#: includes/class-flipset-terms.php:76
+msgid "Add New PDF Tag"
+msgstr "নতুন PDF ট্যাগ যোগ করুন"
+
+#: includes/class-flipset-terms.php:77
+msgid "Search PDF Tags"
+msgstr "PDF ট্যাগ খুঁজুন"
+
+#: includes/class-flipset-terms.php:78
+msgid "No PDF tags found."
+msgstr "কোনো PDF ট্যাগ পাওয়া যায়নি।"
+
+#: includes/class-flipset-thumbnails.php:142
+#: includes/class-flipset-thumbnails.php:147
+#: includes/class-flipset-thumbnails.php:157
+#: includes/class-flipset-thumbnails.php:166
+#: includes/class-flipset-thumbnails.php:175
+#: includes/class-flipset-thumbnails.php:200
 msgid "Invalid thumbnail data."
 msgstr "থাম্বনেইল ডেটা অবৈধ।"
 
-#: includes/class-flipset-thumbnails.php:146
-#: includes/class-flipset-thumbnails.php:155
+#: includes/class-flipset-thumbnails.php:152
+#: includes/class-flipset-thumbnails.php:161
 msgid "Thumbnail is too large."
 msgstr "থাম্বনেইল খুব বড়।"
 
-#: includes/class-flipset-thumbnails.php:183
-#: includes/class-flipset-thumbnails.php:188
-#: includes/class-flipset-thumbnails.php:222
+#: includes/class-flipset-thumbnails.php:189
+#: includes/class-flipset-thumbnails.php:194
+#: includes/class-flipset-thumbnails.php:228
 msgid "Could not save the thumbnail."
 msgstr "থাম্বনেইল সেভ করা যায়নি।"
 
 #. translators: %s: PDF title.
-#: includes/class-flipset-thumbnails.php:210
+#: includes/class-flipset-thumbnails.php:216
 #, php-format, python-format
 msgid "Flipset thumbnail: %s"
 msgstr "Flipset থাম্বনেইল: %s"
 
-#: includes/class-flipset-thumbnails.php:271
+#: includes/class-flipset-thumbnails.php:322
 msgid "Pick an image from the Media Library."
 msgstr "মিডিয়া লাইব্রেরি থেকে একটি ছবি বেছে নিন।"
+
+#: includes/class-flipset-transfer.php:62
+msgid "That is not a Flipset settings file."
+msgstr "এটি Flipset সেটিংস ফাইল নয়।"
+
+#: includes/class-flipset-transfer.php:134
+msgid "Settings imported."
+msgstr "সেটিংস ইমপোর্ট হয়েছে।"
+
+#: includes/class-flipset-transfer.php:136
+msgid "Nothing was imported. Choose a settings file exported by Flipset."
+msgstr "কিছুই ইমপোর্ট হয়নি। Flipset থেকে এক্সপোর্ট করা একটি সেটিংস ফাইল বাছুন।"
+
+#: includes/class-flipset-transfer.php:152
+msgid "Move settings to another site"
+msgstr "সেটিংস অন্য সাইটে নিয়ে যান"
+
+#: includes/class-flipset-transfer.php:156
+msgid "Download these settings as a file, or load a file saved on another site. PDFs and saved embeds are not included."
+msgstr "এই সেটিংস একটি ফাইল হিসেবে ডাউনলোড করুন, অথবা অন্য সাইটে সংরক্ষিত একটি ফাইল লোড করুন। PDF ও সংরক্ষিত এমবেড এতে থাকে না।"
+
+#: includes/class-flipset-transfer.php:158
+msgid "Export settings"
+msgstr "সেটিংস এক্সপোর্ট"
+
+#: includes/class-flipset-transfer.php:162
+msgid "Settings file"
+msgstr "সেটিংস ফাইল"
+
+#: includes/class-flipset-transfer.php:164
+msgid "Import settings"
+msgstr "সেটিংস ইমপোর্ট"
 
 #. translators: %d: embed ID number.
 #: includes/class-flipset-viewer.php:240
@@ -3144,16 +3844,17 @@ msgstr "PDF ভিউয়ার"
 msgid "Open document: %s"
 msgstr "ডকুমেন্ট খুলুন: %s"
 
-#: includes/class-flipset-viewer.php:549 includes/class-flipset-viewer.php:1486
+#: assets/js/flipset-block.js:288 includes/class-flipset-viewer.php:549
+#: includes/class-flipset-viewer.php:1487
 msgid "Open document"
 msgstr "ডকুমেন্ট খুলুন"
 
-#: includes/class-flipset-viewer.php:613 includes/class-flipset-viewer.php:1320
+#: includes/class-flipset-viewer.php:613 includes/class-flipset-viewer.php:1321
 msgid "Table of contents"
 msgstr "সূচিপত্র"
 
-#: includes/class-flipset-viewer.php:616 includes/class-flipset-viewer.php:1321
-#: includes/class-flipset-viewer.php:1323
+#: includes/class-flipset-viewer.php:616 includes/class-flipset-viewer.php:1322
+#: includes/class-flipset-viewer.php:1324
 msgid "Page thumbnails"
 msgstr "পাতার থাম্বনেইল"
 
@@ -3164,10 +3865,6 @@ msgstr "আগের পাতা (←)"
 #: includes/class-flipset-viewer.php:622 includes/class-flipset-viewer.php:761
 msgid "Previous page"
 msgstr "আগের পাতা"
-
-#: includes/class-flipset-viewer.php:626
-msgid "Page"
-msgstr "পাতা"
 
 #: includes/class-flipset-viewer.php:630
 msgid "Next page (→)"
@@ -3197,7 +3894,7 @@ msgstr "জুম ইন"
 msgid "Fit page (0)"
 msgstr "পাতা ফিট (0)"
 
-#: includes/class-flipset-viewer.php:646 includes/class-flipset-viewer.php:1325
+#: includes/class-flipset-viewer.php:646 includes/class-flipset-viewer.php:1326
 msgid "Fit page"
 msgstr "পাতায় ফিট"
 
@@ -3225,7 +3922,7 @@ msgstr "ফুল স্ক্রিন (F)"
 msgid "Full screen"
 msgstr "ফুল স্ক্রিন"
 
-#: includes/class-flipset-viewer.php:678 includes/class-flipset-viewer.php:1336
+#: includes/class-flipset-viewer.php:678 includes/class-flipset-viewer.php:1337
 msgid "More tools"
 msgstr "আরও টুল"
 
@@ -3318,7 +4015,7 @@ msgid "Keyboard Shortcuts"
 msgstr "কীবোর্ড শর্টকাট"
 
 #: includes/class-flipset-viewer.php:806 includes/class-flipset-viewer.php:842
-#: includes/class-flipset-viewer.php:1502
+#: includes/class-flipset-viewer.php:1503
 msgid "Close"
 msgstr "বন্ধ করুন"
 
@@ -3330,203 +4027,203 @@ msgstr "ডকুমেন্ট শেয়ার করুন"
 msgid "Link to current page (page "
 msgstr "বর্তমান পাতার লিংক (পাতা "
 
-#: includes/class-flipset-viewer.php:1306
-#: includes/class-flipset-viewer.php:1501
-#: includes/class-flipset-viewer.php:1938
+#: includes/class-flipset-viewer.php:1307
+#: includes/class-flipset-viewer.php:1502
+#: includes/class-flipset-viewer.php:1939
 msgid "Loading document…"
 msgstr "ডকুমেন্ট লোড হচ্ছে…"
 
 #. translators: %s: percent loaded.
-#: includes/class-flipset-viewer.php:1308
+#: includes/class-flipset-viewer.php:1309
 #, php-format, python-format
 msgid "Loading %s…"
 msgstr "%s লোড হচ্ছে…"
 
 #. translators: 1: amount downloaded, 2: file size, for example "1.2 MB of 3.4
 #. MB".
-#: includes/class-flipset-viewer.php:1310
+#: includes/class-flipset-viewer.php:1311
 #, php-format
 msgctxt "download progress"
 msgid "%1$s of %2$s"
 msgstr "%2$s-এর মধ্যে %1$s"
 
-#: includes/class-flipset-viewer.php:1311
+#: includes/class-flipset-viewer.php:1312
 msgid "Still loading… this file is large or the connection is slow."
 msgstr "এখনও লোড হচ্ছে… ফাইলটি বড় অথবা কানেকশন ধীর।"
 
-#: includes/class-flipset-viewer.php:1312
+#: includes/class-flipset-viewer.php:1313
 msgid "This document could not be loaded."
 msgstr "এই ডকুমেন্ট লোড করা যায়নি।"
 
 #. translators: 1: current page number, 2: total pages.
-#: includes/class-flipset-viewer.php:1314
+#: includes/class-flipset-viewer.php:1315
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "পাতা %1$s / %2$s"
 
-#: includes/class-flipset-viewer.php:1315
+#: includes/class-flipset-viewer.php:1316
 msgid "Go to page"
 msgstr "পাতায় যান"
 
-#: includes/class-flipset-viewer.php:1316
+#: includes/class-flipset-viewer.php:1317
 msgid "This document is password-protected."
 msgstr "এই ডকুমেন্ট পাসওয়ার্ড-সুরক্ষিত।"
 
-#: includes/class-flipset-viewer.php:1317
+#: includes/class-flipset-viewer.php:1318
 msgid "Incorrect password."
 msgstr "পাসওয়ার্ড ভুল।"
 
-#: includes/class-flipset-viewer.php:1318
+#: includes/class-flipset-viewer.php:1319
 msgid "Unlock"
 msgstr "আনলক"
 
-#: includes/class-flipset-viewer.php:1319
+#: includes/class-flipset-viewer.php:1320
 msgid "Password"
 msgstr "পাসওয়ার্ড"
 
-#: includes/class-flipset-viewer.php:1322
+#: includes/class-flipset-viewer.php:1323
 msgid "Document outline"
 msgstr "ডকুমেন্ট আউটলাইন"
 
-#: includes/class-flipset-viewer.php:1324
+#: includes/class-flipset-viewer.php:1325
 msgid "Close panel"
 msgstr "প্যানেল বন্ধ করুন"
 
-#: includes/class-flipset-viewer.php:1326
+#: includes/class-flipset-viewer.php:1327
 msgid "Fit width"
 msgstr "প্রস্থে ফিট"
 
 #. translators: 1: current match, 2: total matches.
-#: includes/class-flipset-viewer.php:1328
+#: includes/class-flipset-viewer.php:1329
 #, php-format
 msgid "%1$s of %2$s"
 msgstr "%2$s-এর মধ্যে %1$s"
 
-#: includes/class-flipset-viewer.php:1329
+#: includes/class-flipset-viewer.php:1330
 msgid "No matches"
 msgstr "কোনো মিল পাওয়া যায়নি"
 
-#: includes/class-flipset-viewer.php:1330
+#: includes/class-flipset-viewer.php:1331
 msgid "Single page"
 msgstr "একক পাতা"
 
-#: includes/class-flipset-viewer.php:1331
+#: includes/class-flipset-viewer.php:1332
 msgid "Continuous scroll"
 msgstr "কন্টিনিউয়াস স্ক্রল"
 
-#: includes/class-flipset-viewer.php:1332
+#: includes/class-flipset-viewer.php:1333
 msgid "Two-page spread"
 msgstr "দুই পাতার স্প্রেড"
 
-#: includes/class-flipset-viewer.php:1334
+#: includes/class-flipset-viewer.php:1335
 msgid "Hand tool"
 msgstr "হ্যান্ড টুল"
 
-#: includes/class-flipset-viewer.php:1335
+#: includes/class-flipset-viewer.php:1336
 msgid "Text select"
 msgstr "টেক্সট সিলেক্ট"
 
-#: includes/class-flipset-viewer.php:1337
+#: includes/class-flipset-viewer.php:1338
 msgid "Presentation"
 msgstr "প্রেজেন্টেশন"
 
-#: includes/class-flipset-viewer.php:1338
+#: includes/class-flipset-viewer.php:1339
 msgid "Slideshow playing"
 msgstr "স্লাইডশো চলছে"
 
-#: includes/class-flipset-viewer.php:1339
+#: includes/class-flipset-viewer.php:1340
 msgid "Slideshow paused"
 msgstr "স্লাইডশো থেমে আছে"
 
-#: includes/class-flipset-viewer.php:1340
+#: includes/class-flipset-viewer.php:1341
 msgid "Slideshow finished"
 msgstr "স্লাইডশো শেষ হয়েছে"
 
-#: includes/class-flipset-viewer.php:1341
+#: includes/class-flipset-viewer.php:1342
 msgid "Link copied!"
 msgstr "লিংক কপি হয়েছে!"
 
-#: includes/class-flipset-viewer.php:1342
+#: includes/class-flipset-viewer.php:1343
 msgid "Click to load document"
 msgstr "ডকুমেন্ট লোড করতে ক্লিক করুন"
 
-#: includes/class-flipset-viewer.php:1343
+#: includes/class-flipset-viewer.php:1344
 msgid "Try again"
 msgstr "আবার চেষ্টা করুন"
 
-#: includes/class-flipset-viewer.php:1344
+#: includes/class-flipset-viewer.php:1345
 msgid "This PDF was not found"
 msgstr "এই PDF পাওয়া যায়নি"
 
-#: includes/class-flipset-viewer.php:1345
+#: includes/class-flipset-viewer.php:1346
 msgid "The file may have been moved or deleted. Try again, or let the site owner know."
 msgstr "ফাইলটি সরানো বা মুছে ফেলা হতে পারে। আবার চেষ্টা করুন, অথবা সাইটের মালিককে জানান।"
 
-#: includes/class-flipset-viewer.php:1346
+#: includes/class-flipset-viewer.php:1347
 msgid "This file is not a readable PDF"
 msgstr "এই ফাইলটি পড়ার মতো PDF নয়"
 
-#: includes/class-flipset-viewer.php:1347
+#: includes/class-flipset-viewer.php:1348
 msgid "It may be damaged, or only part of it was uploaded."
 msgstr "এটি নষ্ট হতে পারে, অথবা এর শুধু একটি অংশ আপলোড হয়েছে।"
 
-#: includes/class-flipset-viewer.php:1348
+#: includes/class-flipset-viewer.php:1349
 msgid "You do not have access to this PDF"
 msgstr "এই PDF-এ আপনার অ্যাক্সেস নেই"
 
-#: includes/class-flipset-viewer.php:1349
+#: includes/class-flipset-viewer.php:1350
 msgid "The server refused the request. You may need to sign in first."
 msgstr "সার্ভার অনুরোধটি প্রত্যাখ্যান করেছে। আপনাকে হয়তো আগে সাইন ইন করতে হবে।"
 
-#: includes/class-flipset-viewer.php:1350
+#: includes/class-flipset-viewer.php:1351
 msgid "The server had a problem"
 msgstr "সার্ভারে সমস্যা হয়েছে"
 
-#: includes/class-flipset-viewer.php:1351
+#: includes/class-flipset-viewer.php:1352
 msgid "This is usually short-lived. Try again in a moment."
 msgstr "এটি সাধারণত অল্পক্ষণের সমস্যা। একটু পরে আবার চেষ্টা করুন।"
 
-#: includes/class-flipset-viewer.php:1352
+#: includes/class-flipset-viewer.php:1353
 msgid "Could not reach the file"
 msgstr "ফাইলটি পাওয়া যাচ্ছে না"
 
-#: includes/class-flipset-viewer.php:1353
+#: includes/class-flipset-viewer.php:1354
 msgid "Check your connection and try again."
 msgstr "আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
 
-#: includes/class-flipset-viewer.php:1354
+#: includes/class-flipset-viewer.php:1355
 msgid "Try again, or open the PDF directly."
 msgstr "আবার চেষ্টা করুন, অথবা PDF সরাসরি খুলুন।"
 
-#: includes/class-flipset-viewer.php:1355
+#: includes/class-flipset-viewer.php:1356
 msgid "This page could not be shown"
 msgstr "এই পাতাটি দেখানো যায়নি"
 
-#: includes/class-flipset-viewer.php:1356
+#: includes/class-flipset-viewer.php:1357
 msgid "The page did not draw. Try again, or open the PDF directly."
 msgstr "পাতাটি আঁকা হয়নি। আবার চেষ্টা করুন, অথবা PDF সরাসরি খুলুন।"
 
-#: includes/class-flipset-viewer.php:1357
+#: includes/class-flipset-viewer.php:1358
 msgid "Unable to load document (Cross-Origin Restriction)"
 msgstr "ডকুমেন্ট লোড করা যায়নি (ক্রস-অরিজিন নিষেধাজ্ঞা)"
 
 #. translators: %s: remote host name
-#: includes/class-flipset-viewer.php:1359
+#: includes/class-flipset-viewer.php:1360
 #, php-format, python-format
 msgid "This PDF is hosted on an external domain (%s) which restricts cross-origin access (CORS)."
 msgstr "এই PDF-টি একটি বাহ্যিক ডোমেনে (%s) হোস্ট করা, যা ক্রস-অরিজিন অ্যাক্সেস (CORS) সীমাবদ্ধ করে।"
 
-#: includes/class-flipset-viewer.php:1360
+#: includes/class-flipset-viewer.php:1361
 msgid "Open / Download PDF directly"
 msgstr "সরাসরি PDF খুলুন / ডাউনলোড করুন"
 
-#: includes/class-flipset-viewer.php:1361
+#: includes/class-flipset-viewer.php:1362
 msgid "Site Admin: To enable direct embedding, configure Access-Control-Allow-Origin headers on the host server or upload the PDF to your WordPress Media Library."
 msgstr "সাইট অ্যাডমিন: সরাসরি এমবেডিং চালু করতে হোস্ট সার্ভারে Access-Control-Allow-Origin হেডার কনফিগার করুন অথবা PDF আপনার ওয়ার্ডপ্রেস মিডিয়া লাইব্রেরিতে আপলোড করুন।"
 
 #. translators: %s: document title.
-#: includes/class-flipset-viewer.php:1500
-#: includes/class-flipset-viewer.php:1584
+#: includes/class-flipset-viewer.php:1501
+#: includes/class-flipset-viewer.php:1585
 #, php-format, python-format
 msgid "Document: %s"
 msgstr "ডকুমেন্ট: %s"
@@ -3622,14 +4319,6 @@ msgstr "লাইভ ডেমো"
 #: includes/class-flipset-welcome.php:257
 msgid "Video on YouTube"
 msgstr "YouTube-এ ভিডিও"
-
-#: includes/class-flipset-welcome.php:320
-msgid "One page"
-msgstr "একটি পাতা"
-
-#: includes/class-flipset-welcome.php:322
-msgid "Two pages"
-msgstr "দুটি পাতা"
 
 #: includes/class-flipset-welcome.php:335
 msgid "Show your PDFs on your website as a page-turning book, or as a gallery your visitors can search. Works with the WordPress editor, Elementor, Divi and Beaver Builder."
@@ -3800,225 +4489,233 @@ msgstr "%1$d %2$s"
 msgid "Full changelog on WordPress.org"
 msgstr "WordPress.org-এ সম্পূর্ণ চেঞ্জলগ"
 
-#: assets/js/flipset-block.js:266
-msgid "PDF settings"
-msgstr "PDF সেটিংস"
-
 #. translators: %d: saved embed ID number.
-#: assets/js/flipset-block.js:268
+#: assets/js/flipset-block.js:385
 #, js-format, python-format
 msgid "Using saved embed #%d. Anything you change below replaces that saved setting."
 msgstr "সংরক্ষিত এমবেড #%d ব্যবহার হচ্ছে। নিচে যা বদলাবেন তা ওই সংরক্ষিত সেটিংকে প্রতিস্থাপন করবে।"
 
-#: assets/js/flipset-block.js:272
+#: assets/js/flipset-block.js:389
+msgid "Shown above the PDF (optional)."
+msgstr "PDF-এর ওপরে দেখানো হয় (ঐচ্ছিক)।"
+
+#: assets/js/flipset-block.js:396
+msgid "Open on page"
+msgstr "যে পাতায় খুলবে"
+
+#: assets/js/flipset-block.js:405
+msgid "Reading direction"
+msgstr "পড়ার দিক"
+
+#: assets/js/flipset-block.js:406
+msgid "Right to left is for Arabic, Hebrew, Persian and Urdu books: the first page is on the right. Automatic follows the PDF."
+msgstr "ডান থেকে বামে আরবি, হিব্রু, ফার্সি ও উর্দু বইয়ের জন্য: প্রথম পাতা ডানদিকে থাকে। \"স্বয়ংক্রিয়\" PDF-কে অনুসরণ করে।"
+
+#: assets/js/flipset-block.js:409
+msgid "Automatic (follow the PDF)"
+msgstr "স্বয়ংক্রিয় (PDF অনুসরণ করুন)"
+
+#: assets/js/flipset-block.js:410
+msgid "Left to right"
+msgstr "বাম থেকে ডানে"
+
+#: assets/js/flipset-block.js:411
+msgid "Right to left"
+msgstr "ডান থেকে বামে"
+
+#: assets/js/flipset-block.js:420
+msgid "Reading"
+msgstr "পড়া"
+
+#: assets/js/flipset-block.js:435
+msgid "Turn pages by itself every (seconds)"
+msgstr "প্রতি কত সেকেন্ডে নিজে থেকে পাতা উল্টাবে"
+
+#: assets/js/flipset-block.js:436
+msgid "0 keeps it off. A visitor who asks their device for less motion has to press play."
+msgstr "০ দিলে বন্ধ থাকে। যে দর্শক নিজের ডিভাইসে কম মোশন চেয়েছেন, তাকে প্লে চাপতে হবে।"
+
+#: assets/js/flipset-block.js:446
+msgid "Start over after the last page"
+msgstr "শেষ পাতার পর আবার শুরু করুন"
+
+#: assets/js/flipset-block.js:466
 #, python-format
 msgid "For example 100% or 720px."
 msgstr "যেমন 100% বা 720px।"
 
-#: assets/js/flipset-block.js:279
+#: assets/js/flipset-block.js:473
 msgid "Shape"
 msgstr "আকৃতি"
 
-#: assets/js/flipset-block.js:280
+#: assets/js/flipset-block.js:474
 msgid "A fixed shape keeps the PDF in proportion on every screen. \"Fit to the book\" makes the viewer exactly as tall as the open pages, with no empty space."
 msgstr "নির্দিষ্ট আকৃতি প্রতিটি স্ক্রিনে PDF-কে সঠিক অনুপাতে রাখে। \"বইয়ের মাপে\" ভিউয়ারকে খোলা পাতার ঠিক সমান উচ্চতা দেয়, কোনো ফাঁকা জায়গা থাকে না।"
 
-#: assets/js/flipset-block.js:283
+#: assets/js/flipset-block.js:477
 msgid "Fixed height"
 msgstr "নির্দিষ্ট উচ্চতা"
 
-#: assets/js/flipset-block.js:284
+#: assets/js/flipset-block.js:478
 msgid "Fit to the book"
 msgstr "বইয়ের মাপে"
 
-#: assets/js/flipset-block.js:285
+#: assets/js/flipset-block.js:479
 msgid "Widescreen 16:9"
 msgstr "ওয়াইডস্ক্রিন 16:9"
 
-#: assets/js/flipset-block.js:286
+#: assets/js/flipset-block.js:480
 msgid "Landscape 4:3"
 msgstr "ল্যান্ডস্কেপ 4:3"
 
-#: assets/js/flipset-block.js:287
+#: assets/js/flipset-block.js:481
 msgid "Square 1:1"
 msgstr "স্কয়ার 1:1"
 
-#: assets/js/flipset-block.js:288
+#: assets/js/flipset-block.js:482
 msgid "Portrait 3:4"
 msgstr "পোর্ট্রেট 3:4"
 
-#: assets/js/flipset-block.js:289
+#: assets/js/flipset-block.js:483
 msgid "A4 page"
 msgstr "A4 পাতা"
 
-#: assets/js/flipset-block.js:312
+#: assets/js/flipset-block.js:506
 msgid "Maximum height"
 msgstr "সর্বোচ্চ উচ্চতা"
 
-#: assets/js/flipset-block.js:313
+#: assets/js/flipset-block.js:507
 #, python-format
 msgid "Optional. For example 900px, or 80vh for 80% of the screen height."
 msgstr "ঐচ্ছিক। যেমন 900px, অথবা স্ক্রিনের উচ্চতার ৮০% বোঝাতে 80vh।"
 
-#: assets/js/flipset-block.js:320
+#: assets/js/flipset-block.js:514
 msgid "Keep the buttons in view"
 msgstr "বাটনগুলো স্ক্রিনে ধরে রাখুন"
 
-#: assets/js/flipset-block.js:321
+#: assets/js/flipset-block.js:515
 msgid "The buttons stay on screen while visitors scroll past a tall PDF."
 msgstr "দর্শক লম্বা PDF-এর পাশ দিয়ে স্ক্রল করলেও বাটনগুলো স্ক্রিনে থাকে।"
 
-#: assets/js/flipset-block.js:329
-msgid "Shown above the PDF (optional)."
-msgstr "PDF-এর ওপরে দেখানো হয় (ঐচ্ছিক)।"
+#: assets/js/flipset-block.js:524
+msgid "Colors"
+msgstr "রঙ"
 
-#: assets/js/flipset-block.js:336
-msgid "Open on page"
-msgstr "যে পাতায় খুলবে"
-
-#: assets/js/flipset-block.js:358
-msgid "Reading direction"
-msgstr "পড়ার দিক"
-
-#: assets/js/flipset-block.js:359
-msgid "Right to left is for Arabic, Hebrew, Persian and Urdu books: the first page is on the right. Automatic follows the PDF."
-msgstr "ডান থেকে বামে আরবি, হিব্রু, ফার্সি ও উর্দু বইয়ের জন্য: প্রথম পাতা ডানদিকে থাকে। \"স্বয়ংক্রিয়\" PDF-কে অনুসরণ করে।"
-
-#: assets/js/flipset-block.js:362
-msgid "Automatic (follow the PDF)"
-msgstr "স্বয়ংক্রিয় (PDF অনুসরণ করুন)"
-
-#: assets/js/flipset-block.js:363
-msgid "Left to right"
-msgstr "বাম থেকে ডানে"
-
-#: assets/js/flipset-block.js:364
-msgid "Right to left"
-msgstr "ডান থেকে বামে"
-
-#: assets/js/flipset-block.js:372
+#: assets/js/flipset-block.js:527
 msgid "Auto follows whether the visitor prefers light or dark."
 msgstr "দর্শক লাইট না ডার্ক পছন্দ করেন, \"অটো\" তা অনুসরণ করে।"
 
-#: assets/js/flipset-block.js:388
+#: assets/js/flipset-block.js:543
 msgid "Accent color"
 msgstr "অ্যাকসেন্ট রঙ"
 
-#: assets/js/flipset-block.js:388
+#: assets/js/flipset-block.js:543
 msgid "For this PDF only. Clear it to use the site color."
 msgstr "শুধু এই PDF-এর জন্য। সাইটের রঙ ব্যবহার করতে মুছে দিন।"
 
-#: assets/js/flipset-block.js:391
+#: assets/js/flipset-block.js:546
 msgid "Blue"
 msgstr "নীল"
 
-#: assets/js/flipset-block.js:392
+#: assets/js/flipset-block.js:547
 msgid "Green"
 msgstr "সবুজ"
 
-#: assets/js/flipset-block.js:393
+#: assets/js/flipset-block.js:548
 msgid "Red"
 msgstr "লাল"
 
-#: assets/js/flipset-block.js:394
+#: assets/js/flipset-block.js:549
 msgid "Purple"
 msgstr "বেগুনি"
 
-#: assets/js/flipset-block.js:403
+#: assets/js/flipset-block.js:558
 msgid "Button bar style"
 msgstr "বাটন বারের স্টাইল"
 
-#: assets/js/flipset-block.js:416
+#: assets/js/flipset-block.js:573
+msgid "Pop-up, cover and buttons"
+msgstr "পপ-আপ, কভার ও বাটন"
+
+#: assets/js/flipset-block.js:575
 msgid "Where to show it"
 msgstr "কোথায় দেখাবে"
 
-#: assets/js/flipset-block.js:417
+#: assets/js/flipset-block.js:576
 msgid "In the page, or in a pop-up that a visitor opens from a button, the cover or a text link."
 msgstr "পেজের ভেতরে, অথবা পপ-আপে, যা দর্শক বাটন, কভার বা টেক্সট লিংক থেকে খোলেন।"
 
-#: assets/js/flipset-block.js:420
+#: assets/js/flipset-block.js:579
 msgid "In the page"
 msgstr "পেজের ভেতরে"
 
-#: assets/js/flipset-block.js:421
+#: assets/js/flipset-block.js:580
 msgid "In a pop-up, from a button"
 msgstr "পপ-আপে, বাটন থেকে"
 
-#: assets/js/flipset-block.js:422
+#: assets/js/flipset-block.js:581
 msgid "In a pop-up, from the cover"
 msgstr "পপ-আপে, কভার থেকে"
 
-#: assets/js/flipset-block.js:423
+#: assets/js/flipset-block.js:582
 msgid "In a pop-up, from a text link"
 msgstr "পপ-আপে, টেক্সট লিংক থেকে"
 
-#: assets/js/flipset-block.js:431
+#: assets/js/flipset-block.js:590
 msgid "Button or link text"
 msgstr "বাটন বা লিংকের লেখা"
 
-#: assets/js/flipset-block.js:432
+#: assets/js/flipset-block.js:591
 msgid "Leave empty for \"Open document\", or the title for a text link."
 msgstr "ফাঁকা রাখলে \"ডকুমেন্ট খুলুন\" দেখাবে, টেক্সট লিংকের ক্ষেত্রে শিরোনাম।"
 
-#: assets/js/flipset-block.js:440
-msgid "Turn pages by itself every (seconds)"
-msgstr "প্রতি কত সেকেন্ডে নিজে থেকে পাতা উল্টাবে"
-
-#: assets/js/flipset-block.js:441
-msgid "0 keeps it off. A visitor who asks their device for less motion has to press play."
-msgstr "০ দিলে বন্ধ থাকে। যে দর্শক নিজের ডিভাইসে কম মোশন চেয়েছেন, তাকে প্লে চাপতে হবে।"
-
-#: assets/js/flipset-block.js:451
-msgid "Start over after the last page"
-msgstr "শেষ পাতার পর আবার শুরু করুন"
-
-#: assets/js/flipset-block.js:460
+#: assets/js/flipset-block.js:600
 msgid "Shows the cover with an Open button. The PDF loads only when a visitor clicks."
 msgstr "কভার ও একটি \"খুলুন\" বাটন দেখায়। দর্শক ক্লিক করলে তবেই PDF লোড হয়।"
 
-#: assets/js/flipset-block.js:479
+#: assets/js/flipset-block.js:612
 msgid "Show a download button"
 msgstr "ডাউনলোড বাটন দেখান"
 
-#: assets/js/flipset-block.js:486
+#: assets/js/flipset-block.js:619
 msgid "Show a print button"
 msgstr "প্রিন্ট বাটন দেখান"
 
 #. translators: %d: saved embed ID number.
-#: assets/js/flipset-block.js:528
+#: assets/js/flipset-block.js:661
 #, js-format, python-format
 msgid "Saved embed #%d"
 msgstr "সংরক্ষিত এমবেড #%d"
 
-#: assets/js/flipset-block.js:536
+#: assets/js/flipset-block.js:669
 msgid "Set up in Flipset → Embed a PDF. Visitors will see the full viewer."
 msgstr "Flipset → PDF এমবেড করুন-এ সেট করুন। দর্শকরা পূর্ণ ভিউয়ার দেখবেন।"
 
-#: assets/js/flipset-block.js:566
+#: assets/js/flipset-block.js:699
 msgid "Replace PDF"
 msgstr "PDF বদলান"
 
-#: assets/js/flipset-block.js:585
+#: assets/js/flipset-block.js:718
 msgid "Select a PDF to see its first page here. Visitors will see the full viewer."
 msgstr "এখানে প্রথম পাতা দেখতে একটি PDF বাছুন। দর্শকরা পূর্ণ ভিউয়ার দেখবেন।"
 
-#: assets/js/flipset-block.js:614
+#: assets/js/flipset-block.js:747
 msgid "A PDF in the page, one page at a time."
 msgstr "পেজের ভেতরে একটি PDF, একবারে একটি পাতা।"
 
-#: assets/js/flipset-block.js:625
+#: assets/js/flipset-block.js:758
 msgid "Flipset Flipbook"
 msgstr "Flipset ফ্লিপবুক"
 
-#: assets/js/flipset-block.js:626
+#: assets/js/flipset-block.js:759
 msgid "A PDF as a 3D book that turns its pages."
 msgstr "পাতা উল্টানো 3D বই হিসেবে একটি PDF।"
 
-#: assets/js/flipset-block.js:637
+#: assets/js/flipset-block.js:770
 msgid "Flipset Lightbox Button"
 msgstr "Flipset লাইটবক্স বাটন"
 
-#: assets/js/flipset-block.js:638
+#: assets/js/flipset-block.js:771
 msgid "A button that opens the PDF in a pop-up."
 msgstr "একটি বাটন, যা PDF-কে পপ-আপে খোলে।"
 
@@ -4046,31 +4743,55 @@ msgstr "শুধু এই PDF-গুলো…"
 msgid "List every PDF"
 msgstr "সব PDF তালিকাভুক্ত করুন"
 
-#: assets/js/flipset-library-block.js:141
+#: assets/js/flipset-library-block.js:142
+msgid "No PDF categories yet. Add them under Media → PDF Categories, then give your PDFs a category."
+msgstr "এখনও কোনো PDF ক্যাটাগরি নেই। মিডিয়া → PDF ক্যাটাগরিতে যোগ করুন, তারপর আপনার PDF-কে একটি ক্যাটাগরি দিন।"
+
+#: assets/js/flipset-library-block.js:146
+msgid "List only this category"
+msgstr "শুধু এই ক্যাটাগরি তালিকাভুক্ত করুন"
+
+#: assets/js/flipset-library-block.js:154
+msgid "Show category filter"
+msgstr "ক্যাটাগরি ফিল্টার দেখান"
+
+#: assets/js/flipset-library-block.js:155
+msgid "Visitors can narrow the gallery to one category."
+msgstr "দর্শক গ্যালারি একটি ক্যাটাগরিতে ছোট করে নিতে পারেন।"
+
+#: assets/js/flipset-library-block.js:191
 msgid "Theme"
 msgstr "থিম"
 
-#: assets/js/flipset-library-block.js:218
+#: assets/js/flipset-library-block.js:271
 msgid "Gallery settings"
 msgstr "গ্যালারি সেটিংস"
 
-#: assets/js/flipset-library-block.js:229
+#: assets/js/flipset-library-block.js:282
 msgid "Documents per page"
 msgstr "প্রতি পাতায় ডকুমেন্ট"
 
-#: assets/js/flipset-library-block.js:243
+#: assets/js/flipset-library-block.js:296
 msgid "Last modified"
 msgstr "সর্বশেষ পরিবর্তিত"
 
-#: assets/js/flipset-library-block.js:261
+#: assets/js/flipset-library-block.js:314
+msgid "More documents"
+msgstr "আরও ডকুমেন্ট"
+
+#: assets/js/flipset-library-block.js:325
 msgid "Show search"
 msgstr "সার্চ দেখান"
 
-#: assets/js/flipset-library-block.js:268
+#: assets/js/flipset-library-block.js:341
 msgid "Show sort menu"
 msgstr "সর্ট মেনু দেখান"
 
-#: assets/js/flipset-library-block.js:286
+#: assets/js/flipset-library-block.js:372
+msgid "Taken from the Description or Caption in the Media Library."
+msgstr "মিডিয়া লাইব্রেরির বিবরণ বা ক্যাপশন থেকে নেওয়া।"
+
+#: assets/js/flipset-library-block.js:379
 msgid "Show grid / list switch"
 msgstr "গ্রিড / লিস্ট বদলের বোতাম দেখান"
 
