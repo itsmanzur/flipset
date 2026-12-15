@@ -4,6 +4,8 @@ Flipset (free) is a complete PDF viewer with no locked features, no upsell UI, a
 
 You can build your own companion extension with this public contract. You do not need undocumented internals.
 
+The front-end JavaScript API (`Flipset.get()`) and the `flipset:*` browser events are at the end of this file. Entries marked **Since: 1.4.0** are new in that release.
+
 Hook names use a slash namespace (`flipset/did_thing`) by design. All live PHP hooks follow that style.
 
 **Viewer pipeline (in order):** saved-embed merge (`id`) → `shortcode_atts()` → `flipset/viewer_atts` → empty-file check → `flipset/pre_render_viewer` → `flipset/before_viewer` → toolbar (`flipset/download_url`) → `flipset/show_branding` → `flipset/viewer_file_url` → `flipset/viewer_html`.
@@ -501,12 +503,6 @@ The Schema.org `DigitalDocument` array printed as JSON-LD for each PDF embedded 
 
 ---
 
-## Related: JavaScript API and DOM events
-
-These are **not** WordPress hooks. `Flipset.get( el ).goTo( 5 )`, the viewer's `flipset:*` events and the other front-end globals are documented in [JS-API.md](JS-API.md).
-
----
-
 ## `flipset/extracted_text`
 
 **Type:** filter
@@ -573,26 +569,37 @@ Default `80000`. Return a positive integer.
 ## `flipset/library_snippet`
 
 **Type:** filter
+**Since:** 1.4.0
 **Fired from:** `Flipset_Library::search_snippet()` in `includes/class-flipset-library.php`
 
-The matching text shown under a `[flipset_library]` search result. Return an empty string to show none. Only `<mark>` tags are kept.
+The matching text shown under a `[flipset_library]` search result. It runs only when the PDF's own text contains a searched word, so a title-only match or a PDF whose text was never read has no snippet and the filter is not called. Switch snippets off for one gallery with `snippets="false"`. When a gallery shows descriptions (`description="true"`), the description takes the snippet's place if the snippet is empty.
 
 **Parameters**
 
 | Name | Type | Meaning |
 |------|------|---------|
-| `$html` | `string` | Escaped snippet, searched words in `<mark>` |
+| `$html` | `string` | Escaped snippet, searched words wrapped in `<mark>` |
 | `$id` | `int` | PDF attachment ID |
-| `$terms` | `string[]` | Searched words |
+| `$terms` | `string[]` | Searched words, longest first |
+
+**Returns** `string`. Return `''` to show no snippet. The output is passed through `wp_kses()` that keeps only `<mark>`, so any other tag is dropped. Escape what you add.
+
+```php
+// Never show a snippet for PDFs in the "Contracts" category.
+add_filter( 'flipset/library_snippet', function ( $html, $id, $terms ) {
+	return has_term( 'contracts', 'flipset_category', $id ) ? '' : $html;
+}, 10, 3 );
+```
 
 ---
 
 ## `flipset/cover_webp`
 
 **Type:** filter
+**Since:** 1.4.0
 **Fired from:** `Flipset_Thumbnails::generate_metadata()` in `includes/class-flipset-thumbnails.php`
 
-Where the server can write WebP, a generated PDF cover is shown as WebP. The PNG original is kept and used for social cards. Return `false` to keep PNG only.
+Runs when the first-page cover of a PDF is generated and saved. Where the server can write WebP, the smaller copies of the cover (used by the library cards) are saved as WebP. The PNG original is always kept and is used for social cards. Covers that already exist are not changed.
 
 **Parameters**
 
@@ -601,14 +608,30 @@ Where the server can write WebP, a generated PDF cover is shown as WebP. The PNG
 | `$webp` | `bool` | Default `true` |
 | `$attach_id` | `int` | Cover attachment ID |
 
+**Returns** `bool`. `false` keeps the copies as PNG. `true` writes WebP only if the server's image library supports it; the filter cannot force WebP on a server that cannot write it.
+
+```php
+// Some hosts serve WebP badly; keep covers as PNG.
+add_filter( 'flipset/cover_webp', '__return_false' );
+```
+
 ---
 
 ## `flipset/rest_library`
 
 **Type:** filter
-**Fired from:** `Flipset_REST::register_routes()` in `includes/class-flipset-rest.php`
+**Since:** 1.4.0
+**Fired from:** `Flipset_REST::register_routes()` in `includes/class-flipset-rest.php`, on `rest_api_init`
 
-Return `true` to publish `GET /wp-json/flipset/v1/library`, a read-only JSON list of the site's PDFs. Off by default.
+Return `true` to publish `GET /wp-json/flipset/v1/library`, a read-only JSON list of the site's PDFs. Off by default: without this filter the route does not exist. Add your filter before `rest_api_init` runs (in a plugin, or in `functions.php`).
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$enabled` | `bool` | Default `false` |
+
+**Returns** `bool`.
 
 ```php
 add_filter( 'flipset/rest_library', '__return_true' );
@@ -630,14 +653,28 @@ Each item has `id`, `title`, `url`, `thumbnail`, `pages`, `size`, `description`,
 ## `flipset/rest_library_item`
 
 **Type:** filter
+**Since:** 1.4.0
 **Fired from:** `Flipset_Library::public_item()` in `includes/class-flipset-library.php`
 
-One PDF in the REST response. Anything added here is public.
+One PDF in the REST response, after Flipset has built it. Runs for every listed PDF, only when the route is on (see `flipset/rest_library`). **Anything you add is public**, because the route needs no login.
+
+**Parameters**
 
 | Name | Type | Meaning |
 |------|------|---------|
-| `$item` | `array` | The item |
+| `$item` | `array` | `id`, `title`, `url`, `thumbnail`, `pages`, `size`, `description`, `date`, `modified`, `categories`, `tags` |
 | `$id` | `int` | PDF attachment ID |
+
+**Returns** `array`. A value that is not an array is cast to one.
+
+```php
+// Add the PDF's file name and take out the size.
+add_filter( 'flipset/rest_library_item', function ( $item, $id ) {
+	$item['filename'] = wp_basename( get_attached_file( $id ) );
+	unset( $item['size'] );
+	return $item;
+}, 10, 2 );
+```
 
 ---
 
@@ -812,6 +849,7 @@ The "More from The Readscope" list at the end of the Welcome screen. The list sh
 ## `flipset/health/optimizers`
 
 **Type:** filter
+**Since:** 1.4.0
 **Fired from:** `Flipset_Health::optimizers()` in `includes/class-flipset-health.php`
 
 The optimizer plugins named by the Site Health check. `handled` lists the ones Flipset protects its scripts from itself; `manual` lists the ones where the site owner has to add an exclusion, which turns the check to "recommended".
@@ -824,5 +862,63 @@ The optimizer plugins named by the Site Health check. `handled` lists the ones F
 add_filter( 'flipset/health/optimizers', function ( $found ) {
 	$found['manual'][] = 'My optimizer';
 	return $found;
+} );
+```
+
+---
+
+## JavaScript API and DOM events
+
+**Since:** 1.4.0
+**Defined in:** `assets/js/flipset-viewer.js` (`window.Flipset`) and `assets/js/flipset-poster.js` (the lightbox events)
+
+These are **not** WordPress hooks: they run in the visitor's browser. A longer guide with a button example is in [JS-API.md](JS-API.md).
+
+### `Flipset.get( target )`
+
+`target` is an element, an element id or a CSS selector: the `.flipset-viewer` itself, something inside it, or a wrapper around it (the first viewer inside is used). It returns a handle, or `null` when there is no viewer there or the viewer belongs to a lightbox that has not been opened yet. A viewer still waiting to be scrolled into view is started by the call.
+
+| Member | Returns | What it does |
+|--------|---------|--------------|
+| `goTo( page )` | `Promise` | Show a page. A number outside the document is brought inside it |
+| `next()`, `prev()` | `Promise` | Turn forward or back. In two-page and flip views this moves a spread |
+| `zoom( value )` | `Promise` | A number from `0.4` to `3`, or `'page'` or `'width'` to fit |
+| `getPage()` | `number` | The current page |
+| `getNumPages()` | `number` | Pages in the document, `0` until it has loaded |
+| `ready()` | `Promise` | Resolves when the document has loaded |
+| `element` | `Element` | The `.flipset-viewer` element |
+
+The promises resolve with no value. `goTo`, `next`, `prev` and `zoom` can be called straight away: a call made while the file is loading runs when it arrives. If the file never loads, the promise stays pending; listen for `flipset:error`. These are the only public members of the handle. `goToPage` and `goToDestination` exist inside the script only as part of the link service handed to PDF.js, so links inside a PDF work; do not use them.
+
+```js
+document.addEventListener( 'DOMContentLoaded', function () {
+	var book = Flipset.get( '#catalogue .flipset-viewer' );
+	if ( book ) {
+		book.goTo( 5 );
+	}
+} );
+```
+
+**Other globals:** `window.FlipsetViewer.bind( element )` binds a `.flipset-viewer` added to the page after load; `window.FlipsetViewer.rebind( element )` rebuilds one after you change its `data-*` attributes (call `Flipset.get` again afterwards); `window.FlipsetPoster.init()` binds `.flipset-poster` elements added after load.
+
+### DOM events
+
+The viewer dispatches bubbling `CustomEvent`s on the `.flipset-viewer` element. `event.detail` always has `fileUrl` (string) plus the fields below.
+
+| Event | Extra `detail` fields |
+|-------|----------------------|
+| `flipset:ready` | `numPages` (number), `viewMode` (`page`, `scroll`, `spread` or `flip`) |
+| `flipset:pagechange` | `page`, `numPages` |
+| `flipset:zoom` | `zoom` (number), `fitMode` (`page`, `width` or `none`) |
+| `flipset:search` | `query`, `hitsCount`, `currentHit` (1-based; absent when there are no hits) |
+| `flipset:autoflip` | `playing` (boolean), `seconds` |
+| `flipset:print` | `page`, `pages` (the page numbers sent to the print window) |
+| `flipset:download` | none beyond `fileUrl` |
+| `flipset:error` | `stage` (`load` or `render`), `kind`, `error`. For `load` also `isCors` (the file is on another site) and `url`. `kind` is `notfound`, `damaged`, `denied`, `server`, `network`, `cors` or `other` for `load`, and `render` for `render` |
+| `flipset:lightbox-open`, `flipset:lightbox-close` | Dispatched on `document`, not on a viewer. `detail.dialog` is the dialog element; there is no `fileUrl` |
+
+```js
+document.addEventListener( 'flipset:pagechange', function ( event ) {
+	console.log( event.detail.page, 'of', event.detail.numPages );
 } );
 ```
