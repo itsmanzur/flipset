@@ -4,7 +4,7 @@ Tags: pdf, pdf viewer, pdf embed, flipbook, document library
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -533,6 +533,9 @@ Flipset is developed and maintained by itsmanzur.
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+The viewer remembers the last page again when the PDF is served from a signed address, and frees memory when it is rebuilt. Adds a rotate event and a filter for add-ons. No settings change needed.
 
 = 1.4.0 =
 PDF categories, bulk actions and switching from other PDF plugins. Gallery search results now show matching text from each PDF; snippets="false" turns that off.

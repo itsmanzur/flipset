@@ -1,11 +1,11 @@
-# Flipset 1.4.0 — manual release checklist
+# Flipset 1.4.1 — manual release checklist
 
 CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
 
 ## Version
 
-- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 1.4.0.
-- [ ] `readme.txt` has a `= 1.4.0 =` changelog entry and upgrade notice.
+- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 1.4.1.
+- [ ] `readme.txt` has a `= 1.4.1 =` changelog entry and upgrade notice.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
 
@@ -21,9 +21,9 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 - [ ] Upload a PDF, click **Embed**, paste the shortcode into a page. It renders on the front end.
 - [ ] No "Powered by Flipset" link under any viewer unless Settings → Credit link is ticked.
 
-## Upgrade from 1.3.1
+## Upgrade from 1.4.0
 
-- [ ] On a site with 1.3.1, saved embeds and settings, upload the 1.4.0 zip and choose **Replace current with uploaded**.
+- [ ] On a site with 1.4.0, saved embeds and settings, upload the 1.4.1 zip and choose **Replace current with uploaded**.
 - [ ] Settings, saved embeds, hidden-from-library flags and pages look as before.
 - [ ] No redirect to the Welcome screen and nothing new in `debug.log`.
 - [ ] Pages with Flipset blocks open in the editor without a "block contains unexpected content" message.
@@ -34,7 +34,13 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 - [ ] Block editor: insert **Flipset Viewer**, pick a PDF, preview shows page 1. Insert it with a saved embed.
 - [ ] A core File block with a PDF turns into Flipset Viewer from the block switcher. The Viewer, Flipbook and Lightbox Button variations insert.
 
-## New in 1.4.0
+## New in 1.4.1
+
+- [ ] **Last page remembered with a signed file address**: with an add-on (or the `flipset/viewer_file_url` filter) that serves the PDF from an address that changes, read to page 5, reload a while later: the viewer opens on page 5 at the same zoom.
+- [ ] **Rotate event**: in the browser console, `document.addEventListener('flipset:rotate', e => console.log(e.detail))`, press R in a viewer: the event shows the new angle, and `Flipset.get(viewer).getRotation()` returns it.
+- [ ] **Gallery text exclusion**: a snippet that adds a PDF ID with `flipset/library_text_excluded_ids` stops that PDF matching words from inside it; its title still finds it.
+
+## From 1.4.0
 
 - [ ] **Categories and tags**: add them under Media, give some PDFs a category, then `[flipset_library filter="true"]`. Filtering, Back and Forward keep the right documents.
 - [ ] **Load more** and **search snippets**: `pagination="load_more"`; a search shows matching text under results. `snippets="false"` hides it.
@@ -91,10 +97,10 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 
 - [ ] Plugin Check on the uploaded zip shows 0 errors.
 - [ ] `readme.txt` passes the WordPress.org readme validator.
-- [ ] SVN: `trunk/` matches the zip, `tags/1.4.0/` copied from it.
+- [ ] SVN: `trunk/` matches the zip, `tags/1.4.1/` copied from it.
 - [ ] SVN `assets/` matches `.wordpress-org/`, including `blueprints/blueprint.json`. Live Preview opens the demo.
-- [ ] The plugin page shows 1.4.0 and an update appears on a 1.3.1 site.
-- [ ] `git tag 1.4.0` on the released commit and push the tag.
+- [ ] The plugin page shows 1.4.1 and an update appears on a 1.4.0 site.
+- [ ] `git tag 1.4.1` on the released commit and push the tag.
 
 ## What Print should produce
 

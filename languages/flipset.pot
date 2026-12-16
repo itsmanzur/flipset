@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library 1.4.0\n"
+"Project-Id-Version: Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flipset\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T13:32:02+00:00\n"
+"POT-Creation-Date: 2026-12-16T05:14:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flipset\n"
@@ -209,7 +209,7 @@ msgstr ""
 #: includes/class-flipset-admin.php:973
 #: includes/class-flipset-admin.php:981
 #: includes/class-flipset-builders.php:296
-#: includes/class-flipset-viewer.php:767
+#: includes/class-flipset-viewer.php:772
 #: assets/js/flipset-library-block.js:177
 msgid "View"
 msgstr ""
@@ -1163,7 +1163,7 @@ msgstr ""
 #: includes/class-flipset-admin.php:4038
 #: includes/class-flipset-admin.php:4052
 #: includes/class-flipset-admin.php:4255
-#: includes/class-flipset-viewer.php:850
+#: includes/class-flipset-viewer.php:855
 msgid "Copy"
 msgstr ""
 
@@ -1575,7 +1575,7 @@ msgid "3D realistic FlipBook with Web Audio page turn sound"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2136
-#: includes/class-flipset-viewer.php:1334
+#: includes/class-flipset-viewer.php:1339
 msgid "3D FlipBook"
 msgstr ""
 
@@ -1759,7 +1759,7 @@ msgid "Uncheck any button you want to hide from the viewer toolbar:"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2405
-#: includes/class-flipset-viewer.php:668
+#: includes/class-flipset-viewer.php:673
 msgid "Download"
 msgstr ""
 
@@ -1798,7 +1798,7 @@ msgid "Full Screen"
 msgstr ""
 
 #: includes/class-flipset-admin.php:2440
-#: includes/class-flipset-viewer.php:733
+#: includes/class-flipset-viewer.php:738
 msgid "Presentation Mode"
 msgstr ""
 
@@ -3821,7 +3821,7 @@ msgid "Select"
 msgstr ""
 
 #: includes/class-flipset-switch.php:851
-#: includes/class-flipset-viewer.php:626
+#: includes/class-flipset-viewer.php:631
 msgid "Page"
 msgstr ""
 
@@ -3995,413 +3995,413 @@ msgid "Powered by Flipset"
 msgstr ""
 
 #. translators: %s: document title or fallback
-#: includes/class-flipset-viewer.php:404
+#: includes/class-flipset-viewer.php:409
 #, php-format
 msgid "Open document: %s (PDF)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:425
-#: includes/class-flipset-viewer.php:611
+#: includes/class-flipset-viewer.php:430
+#: includes/class-flipset-viewer.php:616
 msgid "PDF viewer"
 msgstr ""
 
 #. translators: %s: document title.
-#: includes/class-flipset-viewer.php:546
+#: includes/class-flipset-viewer.php:551
 #, php-format
 msgid "Open document: %s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:549
-#: includes/class-flipset-viewer.php:1487
+#: includes/class-flipset-viewer.php:554
+#: includes/class-flipset-viewer.php:1492
 #: assets/js/flipset-block.js:288
 msgid "Open document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:613
-#: includes/class-flipset-viewer.php:1321
+#: includes/class-flipset-viewer.php:618
+#: includes/class-flipset-viewer.php:1326
 msgid "Table of contents"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:616
-#: includes/class-flipset-viewer.php:1322
-#: includes/class-flipset-viewer.php:1324
+#: includes/class-flipset-viewer.php:621
+#: includes/class-flipset-viewer.php:1327
+#: includes/class-flipset-viewer.php:1329
 msgid "Page thumbnails"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:622
+#: includes/class-flipset-viewer.php:627
 msgid "Previous page (←)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:622
-#: includes/class-flipset-viewer.php:761
+#: includes/class-flipset-viewer.php:627
+#: includes/class-flipset-viewer.php:766
 msgid "Previous page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:630
+#: includes/class-flipset-viewer.php:635
 msgid "Next page (→)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:630
-#: includes/class-flipset-viewer.php:760
+#: includes/class-flipset-viewer.php:635
+#: includes/class-flipset-viewer.php:765
 msgid "Next page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:637
+#: includes/class-flipset-viewer.php:642
 msgid "Zoom out (-)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:637
+#: includes/class-flipset-viewer.php:642
 msgid "Zoom out"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:641
+#: includes/class-flipset-viewer.php:646
 msgid "Zoom in (+)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:641
+#: includes/class-flipset-viewer.php:646
 msgid "Zoom in"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:646
+#: includes/class-flipset-viewer.php:651
 msgid "Fit page (0)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:646
-#: includes/class-flipset-viewer.php:1326
+#: includes/class-flipset-viewer.php:651
+#: includes/class-flipset-viewer.php:1331
 msgid "Fit page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:655
+#: includes/class-flipset-viewer.php:660
 msgid "Find"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:655
-#: includes/class-flipset-viewer.php:780
+#: includes/class-flipset-viewer.php:660
+#: includes/class-flipset-viewer.php:785
 msgid "Find in document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:658
+#: includes/class-flipset-viewer.php:663
 msgid "Previous match"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:661
+#: includes/class-flipset-viewer.php:666
 msgid "Next match"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:673
+#: includes/class-flipset-viewer.php:678
 msgid "Full screen (F)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:673
-#: includes/class-flipset-viewer.php:773
+#: includes/class-flipset-viewer.php:678
+#: includes/class-flipset-viewer.php:778
 msgid "Full screen"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:678
-#: includes/class-flipset-viewer.php:1337
+#: includes/class-flipset-viewer.php:683
+#: includes/class-flipset-viewer.php:1342
 msgid "More tools"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:685
-#: includes/class-flipset-viewer.php:771
+#: includes/class-flipset-viewer.php:690
+#: includes/class-flipset-viewer.php:776
 msgid "Rotate"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:691
+#: includes/class-flipset-viewer.php:696
 msgid "View Mode"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:697
+#: includes/class-flipset-viewer.php:702
 msgid "Hand Tool"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:703
+#: includes/class-flipset-viewer.php:708
 msgid "Switch Theme"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:709
-#: includes/class-flipset-viewer.php:841
+#: includes/class-flipset-viewer.php:714
+#: includes/class-flipset-viewer.php:846
 msgid "Share Document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:715
+#: includes/class-flipset-viewer.php:720
 msgid "Shortcuts Guide"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:721
+#: includes/class-flipset-viewer.php:726
 msgid "Print Document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:727
+#: includes/class-flipset-viewer.php:732
 msgid "Auto-flip slideshow"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:740
+#: includes/class-flipset-viewer.php:745
 msgid "Keyboard: arrows or Page Up and Page Down change page, plus and minus zoom, R rotates, Home and End jump to first or last page, Ctrl or Command F finds text, D toggles reading theme, ? opens shortcuts guide."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:758
+#: includes/class-flipset-viewer.php:763
 msgid "Turn pages"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:762
+#: includes/class-flipset-viewer.php:767
 msgid "First / last page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:763
+#: includes/class-flipset-viewer.php:768
 msgid "Next / previous in presentation"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:769
+#: includes/class-flipset-viewer.php:774
 msgid "Zoom in / out"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:770
+#: includes/class-flipset-viewer.php:775
 msgid "Fit page / fit width"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:772
+#: includes/class-flipset-viewer.php:777
 msgid "Reading theme (light, dark, sepia, high contrast)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:774
+#: includes/class-flipset-viewer.php:779
 msgid "Presentation mode"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:778
+#: includes/class-flipset-viewer.php:783
 msgid "Tools"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:781
+#: includes/class-flipset-viewer.php:786
 msgid "Hand (drag to pan)"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:782
+#: includes/class-flipset-viewer.php:787
 msgid "Play or pause the auto-flip slideshow"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:783
+#: includes/class-flipset-viewer.php:788
 msgid "This guide"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:784
+#: includes/class-flipset-viewer.php:789
 msgid "Close a panel or clear the search"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:805
+#: includes/class-flipset-viewer.php:810
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:806
-#: includes/class-flipset-viewer.php:842
-#: includes/class-flipset-viewer.php:1503
+#: includes/class-flipset-viewer.php:811
+#: includes/class-flipset-viewer.php:847
+#: includes/class-flipset-viewer.php:1508
 msgid "Close"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:837
+#: includes/class-flipset-viewer.php:842
 msgid "Share document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:854
+#: includes/class-flipset-viewer.php:859
 msgid "Link to current page (page "
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1307
-#: includes/class-flipset-viewer.php:1502
-#: includes/class-flipset-viewer.php:1939
+#: includes/class-flipset-viewer.php:1312
+#: includes/class-flipset-viewer.php:1507
+#: includes/class-flipset-viewer.php:1944
 msgid "Loading document…"
 msgstr ""
 
 #. translators: %s: percent loaded.
-#: includes/class-flipset-viewer.php:1309
+#: includes/class-flipset-viewer.php:1314
 #, php-format
 msgid "Loading %s…"
 msgstr ""
 
 #. translators: 1: amount downloaded, 2: file size, for example "1.2 MB of 3.4 MB".
-#: includes/class-flipset-viewer.php:1311
+#: includes/class-flipset-viewer.php:1316
 #, php-format
 msgctxt "download progress"
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1312
+#: includes/class-flipset-viewer.php:1317
 msgid "Still loading… this file is large or the connection is slow."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1313
+#: includes/class-flipset-viewer.php:1318
 msgid "This document could not be loaded."
 msgstr ""
 
 #. translators: 1: current page number, 2: total pages.
-#: includes/class-flipset-viewer.php:1315
+#: includes/class-flipset-viewer.php:1320
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1316
+#: includes/class-flipset-viewer.php:1321
 msgid "Go to page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1317
+#: includes/class-flipset-viewer.php:1322
 msgid "This document is password-protected."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1318
+#: includes/class-flipset-viewer.php:1323
 msgid "Incorrect password."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1319
+#: includes/class-flipset-viewer.php:1324
 msgid "Unlock"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1320
+#: includes/class-flipset-viewer.php:1325
 msgid "Password"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1323
+#: includes/class-flipset-viewer.php:1328
 msgid "Document outline"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1325
+#: includes/class-flipset-viewer.php:1330
 msgid "Close panel"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1327
+#: includes/class-flipset-viewer.php:1332
 msgid "Fit width"
 msgstr ""
 
 #. translators: 1: current match, 2: total matches.
-#: includes/class-flipset-viewer.php:1329
+#: includes/class-flipset-viewer.php:1334
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1330
+#: includes/class-flipset-viewer.php:1335
 msgid "No matches"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1331
+#: includes/class-flipset-viewer.php:1336
 msgid "Single page"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1332
+#: includes/class-flipset-viewer.php:1337
 msgid "Continuous scroll"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1333
+#: includes/class-flipset-viewer.php:1338
 msgid "Two-page spread"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1335
+#: includes/class-flipset-viewer.php:1340
 msgid "Hand tool"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1336
+#: includes/class-flipset-viewer.php:1341
 msgid "Text select"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1338
+#: includes/class-flipset-viewer.php:1343
 msgid "Presentation"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1339
+#: includes/class-flipset-viewer.php:1344
 msgid "Slideshow playing"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1340
+#: includes/class-flipset-viewer.php:1345
 msgid "Slideshow paused"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1341
+#: includes/class-flipset-viewer.php:1346
 msgid "Slideshow finished"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1342
+#: includes/class-flipset-viewer.php:1347
 msgid "Link copied!"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1343
+#: includes/class-flipset-viewer.php:1348
 msgid "Click to load document"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1344
+#: includes/class-flipset-viewer.php:1349
 msgid "Try again"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1345
+#: includes/class-flipset-viewer.php:1350
 msgid "This PDF was not found"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1346
+#: includes/class-flipset-viewer.php:1351
 msgid "The file may have been moved or deleted. Try again, or let the site owner know."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1347
+#: includes/class-flipset-viewer.php:1352
 msgid "This file is not a readable PDF"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1348
+#: includes/class-flipset-viewer.php:1353
 msgid "It may be damaged, or only part of it was uploaded."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1349
+#: includes/class-flipset-viewer.php:1354
 msgid "You do not have access to this PDF"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1350
+#: includes/class-flipset-viewer.php:1355
 msgid "The server refused the request. You may need to sign in first."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1351
+#: includes/class-flipset-viewer.php:1356
 msgid "The server had a problem"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1352
+#: includes/class-flipset-viewer.php:1357
 msgid "This is usually short-lived. Try again in a moment."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1353
+#: includes/class-flipset-viewer.php:1358
 msgid "Could not reach the file"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1354
+#: includes/class-flipset-viewer.php:1359
 msgid "Check your connection and try again."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1355
+#: includes/class-flipset-viewer.php:1360
 msgid "Try again, or open the PDF directly."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1356
+#: includes/class-flipset-viewer.php:1361
 msgid "This page could not be shown"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1357
+#: includes/class-flipset-viewer.php:1362
 msgid "The page did not draw. Try again, or open the PDF directly."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1358
+#: includes/class-flipset-viewer.php:1363
 msgid "Unable to load document (Cross-Origin Restriction)"
 msgstr ""
 
 #. translators: %s: remote host name
-#: includes/class-flipset-viewer.php:1360
+#: includes/class-flipset-viewer.php:1365
 #, php-format
 msgid "This PDF is hosted on an external domain (%s) which restricts cross-origin access (CORS)."
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1361
+#: includes/class-flipset-viewer.php:1366
 msgid "Open / Download PDF directly"
 msgstr ""
 
-#: includes/class-flipset-viewer.php:1362
+#: includes/class-flipset-viewer.php:1367
 msgid "Site Admin: To enable direct embedding, configure Access-Control-Allow-Origin headers on the host server or upload the PDF to your WordPress Media Library."
 msgstr ""
 
 #. translators: %s: document title.
-#: includes/class-flipset-viewer.php:1501
-#: includes/class-flipset-viewer.php:1585
+#: includes/class-flipset-viewer.php:1506
+#: includes/class-flipset-viewer.php:1590
 #, php-format
 msgid "Document: %s"
 msgstr ""
