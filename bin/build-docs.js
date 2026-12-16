@@ -17,6 +17,9 @@ const PAGES = [
 	{ source: 'HOOKS.md', file: 'hooks.html', description: 'Every filter and action of the Flipset PDF viewer for WordPress, with parameters and examples.' },
 	{ source: 'JS-API.md', file: 'js-api.html', description: 'Control a Flipset PDF viewer from JavaScript: Flipset.get, page and zoom methods, and flipset:* events.' },
 	{ source: 'switch/index.md', file: 'index.html', description: 'Documentation for the Flipset PDF viewer and flipbook plugin for WordPress.' },
+	{ source: 'ACCESSIBILITY.md', file: 'accessibility.html', description: 'Accessibility statement for the Flipset PDF viewer: the WCAG 2.2 AA target, what works, known gaps and how to report a problem.' },
+	{ source: 'ACCESSIBILITY-AUDIT.md', file: 'accessibility-review.html', description: 'The WCAG 2.2 AA review of the Flipset PDF viewer, gallery and admin: how it was checked, what was found and fixed.' },
+	{ source: 'KEYBOARD.md', file: 'keyboard.html', description: 'Keyboard shortcuts of the Flipset PDF viewer for WordPress.' },
 ];
 
 for ( const [ key, name ] of [

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility statement | Flipset docs</title>
+<meta name="description" content="Accessibility statement for the Flipset PDF viewer: the WCAG 2.2 AA target, what works, known gaps and how to report a problem.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
+<main>
+<h1>Accessibility statement</h1>
+<p>Flipset is a PDF viewer, flipbook and document gallery for WordPress. We want everyone who visits a site that uses it to be able to read its documents, whatever way they use the web, and everyone who runs the site to be able to manage them.</p>
+<p>This statement covers Flipset 1.5.0 and was written on 16 December 2026.</p>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#standard-and-status">Standard and status</a></li><li><a href="#what-this-covers">What this covers</a></li><li><a href="#what-works-today">What works today</a></li><li><a href="#how-we-keep-it-working">How we keep it working</a></li><li><a href="#known-gaps">Known gaps</a></li><li><a href="#what-site-owners-can-do">What site owners can do</a></li><li><a href="#report-a-problem">Report a problem</a></li></ul></nav>
+<h2 id="standard-and-status">Standard and status</h2>
+<p>We aim for the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+<p>We do <strong>not</strong> yet claim conformance. Our own review checked Flipset against the level A and AA criteria and fixed what it found, but it was done by the developers, without a test by people who use a screen reader. The parts we know fall short are listed under <a href="#known-gaps">Known gaps</a>. The full record is in the <a href="accessibility-review.html">accessibility review</a>.</p>
+<h2 id="what-this-covers">What this covers</h2>
+<ul><li><strong>The viewer</strong> on your site: every view (page, flipbook, scroll), the toolbar and More tools menu, the reading themes, search, thumbnails, outline, dialogs, the lightbox, the poster and the error messages.</li><li><strong>The document gallery</strong> made by the library shortcode or block.</li><li><strong>The admin screens</strong> Flipset adds: Dashboard, Embed a PDF, Document Gallery, My PDFs, Settings, Welcome and Switch to Flipset.</li></ul>
+<p>It does not cover your theme, other plugins, or the PDFs themselves: what is inside a PDF is up to whoever made it. See <a href="#what-site-owners-can-do">What site owners can do</a>.</p>
+<h2 id="what-works-today">What works today</h2>
+<ul><li><strong>Keyboard.</strong> Every control can be reached and used with the keyboard, with a visible focus indicator. Shortcuts work only while the viewer has focus, and <code>?</code> lists them. The full table is in the <a href="keyboard.html">keyboard guide</a>.</li><li><strong>Text View.</strong> More tools → Text View, or <code>T</code>, shows the page as text that wraps, in reading order. In a tagged PDF it keeps the headings, lists, tables, image descriptions and language. It follows page turns and zoom, and uses the reading theme's colours.</li><li><strong>Screen reader support.</strong> Buttons, menus and dialogs have names, roles and states. Page changes, search results and &quot;Copied!&quot; are announced. Each page image is named &quot;Page N of M&quot;.</li><li><strong>Links inside a PDF</strong> are named after the words they cover. Internal links say which page they go to, and links to other sites say they open a new tab. After a jump, a Back button or <code>Alt</code> + <code>←</code> returns to the earlier page.</li><li><strong>Seeing the page.</strong> Light, dark, sepia and high-contrast reading themes, Windows contrast themes (forced colours) respected, zoom in the viewer up to 300 percent, and no sideways scrolling at 320 CSS pixels wide (the same as 400 percent browser zoom on a 1280 pixel screen).</li><li><strong>Motion.</strong> If the visitor asks for reduced motion, page turns are not animated and the slideshow does not start by itself. The slideshow can always be paused with its button or <code>S</code>.</li><li><strong>Without JavaScript</strong> a plain link to the PDF is shown.</li><li><strong>For editors.</strong> Flipset → My PDFs marks PDFs that are not tagged for accessibility, so they can be fixed at the source.</li></ul>
+<h2 id="how-we-keep-it-working">How we keep it working</h2>
+<ul><li>Every change to Flipset runs automated checks with axe-core on 25 states of the viewer, gallery and admin, plus scripted keyboard, focus and small-screen checks. The build fails on any serious or critical result.</li><li>The review is repeated for releases that change the viewer, and the <a href="accessibility-review.html">accessibility review</a> is updated with what it found.</li><li>The automated tests run in Chrome. Other browsers are checked by hand from time to time, not on every change.</li></ul>
+<h2 id="known-gaps">Known gaps</h2>
+<ul><li><strong>Not tested with a screen reader.</strong> Names, roles and states were checked in the browser's accessibility tree, not by listening with NVDA, JAWS, VoiceOver or TalkBack. Reports from people who use one are especially welcome.</li><li><strong>Untagged and scanned PDFs.</strong> A PDF without tags has no reading order: Text View shows the text in the order the file stores it and says so. A scanned PDF has no text to show at all.</li><li><strong>Link names are approximate.</strong> They come from the words under the link's area on the page, which can include a neighbouring word or miss part of a hyphenated one.</li><li><strong>PDF forms cannot be filled in.</strong> Form fields are shown, but the viewer does not let you type into them.</li><li><strong>Colours inside the page</strong> belong to the PDF. The dark and sepia themes invert or tint the page image, which can change how its colours look. Text View shows the words in the theme's own colours.</li><li><strong>Admin screens</strong> had automated checks and a keyboard check of the controls we changed, not a full manual review.</li></ul>
+<h2 id="what-site-owners-can-do">What site owners can do</h2>
+<p>Flipset can only pass on what the PDF contains.</p>
+<ul><li>Publish <strong>tagged PDFs</strong>. Word, Google Docs, InDesign and Acrobat can all export them. Give images alternative text and set the document's language and title.</li><li>Avoid scanned pages. If a PDF must be a scan, run OCR on it first.</li><li>Keep <strong>Text View</strong> and <strong>Download</strong> available. Some readers prefer to open the file in their own PDF reader or assistive software. (Both can be hidden with the <code>hide</code> attribute; we suggest leaving them on.)</li><li>Give each viewer a <strong>title</strong> (the <code>title</code> attribute or the block's Title field), so it has a clear name on a page with more than one.</li><li>Check Flipset → My PDFs for files marked untagged.</li></ul>
+<h2 id="report-a-problem">Report a problem</h2>
+<p>If something in Flipset is hard or impossible to use, please tell us. Accessibility problems are treated as bugs.</p>
+<ul><li><strong>GitHub:</strong> open an issue at <a href="https://github.com/itsmanzur/flipset/issues">github.com/itsmanzur/flipset/issues</a> and put &quot;Accessibility&quot; in the title.</li><li><strong>WordPress.org:</strong> post in the <a href="https://wordpress.org/support/plugin/flipset/">support forum</a></li></ul>
+<p>It helps to include:</p>
+<ul><li>the address of the page, or a PDF we can test with (only one you are happy to share in public);</li><li>your browser and device, and any assistive technology with its version;</li><li>what you tried to do, what happened, and what you expected.</li></ul>
+<p>If the problem is a security issue, do not post it in public. Use the <a href="https://github.com/itsmanzur/flipset/security/policy">private security report</a>.</p>
+<p>If you visit a site that uses Flipset and cannot read a document there, the site's owner can also help: they can send you the PDF or its content in another format.</p>
+</main>
+</body>
+</html>

@@ -81,6 +81,7 @@ The FAQ below describes each of these in detail.
 * Text View (More tools menu, or `T`) shows the page as HTML text in reading order, with the PDF's own headings, lists and tables when the file is tagged. The text wraps, so it can be zoomed and read on a phone.
 * Links inside a PDF are named after the words they cover, and a Back button (or `Alt` + `←`) returns to where the reader was.
 * Flipset → My PDFs marks PDFs that are not tagged for accessibility.
+* Accessibility statement, with known gaps and how to report a problem: https://flipset.thereadscope.com/docs/accessibility.html
 
 **Security**
 
@@ -343,6 +344,10 @@ Flipset accepts only `http` and `https` addresses and site-relative paths such a
 
 Use the support forum at https://wordpress.org/support/plugin/flipset/ or open an issue on GitHub: https://github.com/itsmanzur/flipset/issues
 
+= How do I report an accessibility problem? =
+
+Open an issue on GitHub with "Accessibility" in the title (https://github.com/itsmanzur/flipset/issues) or post in the support forum. Say which page, browser and assistive technology you used and what happened. The accessibility statement lists what is covered and the known gaps: https://flipset.thereadscope.com/docs/accessibility.html
+
 = How do I report a security problem? =
 
 Please do not post it in the public forum. Use GitHub's private reporting: https://github.com/itsmanzur/flipset/security/policy
@@ -416,6 +421,7 @@ Flipset is developed and maintained by itsmanzur.
 * New: Text View in the More tools menu (`T`): the page as HTML text in reading order, built from the PDF's tags (headings, lists, tables, image descriptions, language) when it has them. It follows the page, grows with zoom and takes the reading theme. Hide it with `hide="textview"`. Developers: `setTextView()`, `isTextView()` and the `flipset:textview` event.
 * New: links inside a PDF go to the exact spot they point at, are named after the words they cover (links to other sites also say they open a new tab), and a Back button or `Alt` + `←` returns to the page you came from.
 * Improved: selecting text across a page no longer jumps to the top of the page when the pointer crosses empty space, and copied text has plain letters instead of PDF ligatures and soft hyphens.
+* New: an accessibility statement (docs/ACCESSIBILITY.md, also on the docs site) says what is covered, lists the known gaps and explains how to report a problem.
 * Accessibility (WCAG 2.2 AA review): when a page is bigger than the view, the arrow keys move around it before they turn the page; switched-on items in the More tools menu show a check mark; Hand Tool keeps its name when it is on. The review and its results are in docs/ACCESSIBILITY-AUDIT.md.
 
 = 1.4.0 =

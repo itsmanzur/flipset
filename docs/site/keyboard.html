@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcuts | Flipset docs</title>
+<meta name="description" content="Keyboard shortcuts of the Flipset PDF viewer for WordPress.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
+<main>
+<h1>Keyboard shortcuts</h1>
+<p>Click the viewer (or Tab to it) so it has focus, then press <code>?</code> to open the guide inside the viewer. The same list is under <strong>More tools → Shortcuts Guide</strong>. Press <code>?</code> or <code>Esc</code> again to close it. Keys are ignored while you type in the page box or the search box.</p>
+<div class="table"><table><thead><tr><th>Action</th><th>Keys</th></tr></thead><tbody><tr><td>Next page</td><td><code>→</code>, <code>↓</code>, <code>J</code>, <code>Page Down</code></td></tr><tr><td>Previous page</td><td><code>←</code>, <code>↑</code>, <code>K</code>, <code>Page Up</code></td></tr><tr><td>First / last page</td><td><code>Home</code>, <code>End</code></td></tr><tr><td>Next / previous page in presentation mode</td><td><code>Space</code>, <code>Shift</code> + <code>Space</code></td></tr><tr><td>Zoom in / out</td><td><code>+</code> (or <code>=</code>), <code>-</code></td></tr><tr><td>Fit page / fit width</td><td><code>0</code></td></tr><tr><td>Rotate</td><td><code>R</code></td></tr><tr><td>Reading theme (light, dark, sepia, high contrast)</td><td><code>D</code></td></tr><tr><td>Full screen</td><td><code>F</code></td></tr><tr><td>Presentation mode</td><td><code>P</code></td></tr><tr><td>Find in document</td><td><code>/</code>, <code>Ctrl</code> + <code>F</code> (<code>⌘</code> + <code>F</code> on a Mac)</td></tr><tr><td>Back to the page you were on after following a link inside the PDF</td><td><code>Alt</code> + <code>←</code></td></tr><tr><td>Text view: the page as text that wraps, in reading order</td><td><code>T</code></td></tr><tr><td>Hand tool (drag to pan)</td><td><code>H</code></td></tr><tr><td>Play or pause the auto-flip slideshow (when the embed has one)</td><td><code>S</code></td></tr><tr><td>Shortcuts guide</td><td><code>?</code></td></tr><tr><td>Close a panel, the guide or presentation mode; clear the search</td><td><code>Esc</code></td></tr></tbody></table></div>
+<p>In scroll view <code>↑</code> and <code>↓</code> scroll the page as usual; the arrows turn pages in the other views.</p>
+<p>On the page slider (the bar under the toolbar), <code>←</code> and <code>→</code> turn pages one at a time.</p>
+<p>In the page box you can type a page number, or the page's own label when the PDF has one (<code>iv</code>, <code>A-3</code>), and press <code>Enter</code>.</p>
+<h2 id="more-tools-menu">More tools menu</h2>
+<p>Open it with <code>Enter</code>, <code>Space</code>, <code>↓</code> or <code>↑</code> on its button. <code>↑</code>, <code>↓</code>, <code>Home</code> and <code>End</code> move between the items, <code>Esc</code> returns to the button, and tabbing past the menu closes it.</p>
+<h2 id="lightbox">Lightbox</h2>
+<p>Focus moves into the dialog and <code>Tab</code> stays inside it. <code>Esc</code> closes whatever is open on top first (the More tools menu, the guide, the Share window, a side panel, a search, presentation mode) and the lightbox when nothing is. Focus then goes back to what opened it.</p>
+<h2 id="hiding-the-menu-item">Hiding the menu item</h2>
+<p>The <strong>Keyboard shortcuts guide</strong> switch under Flipset → Settings, or <code>shortcuts=&quot;false&quot;</code> on one embed, removes the *Shortcuts Guide* item from the More tools menu. The keys, including <code>?</code>, keep working.</p>
+<h2 id="for-developers">For developers</h2>
+<p>The rows of the guide come from <code>Flipset_Viewer::shortcut_groups()</code>. The keys are handled in the <code>keydown</code> listener in <code>assets/js/flipset-viewer.js</code>. Change them together.</p>
+</main>
+</body>
+</html>
