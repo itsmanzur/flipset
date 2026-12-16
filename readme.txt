@@ -4,7 +4,7 @@ Tags: pdf, pdf viewer, pdf embed, flipbook, document library
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -410,22 +410,24 @@ Flipset is developed and maintained by itsmanzur.
 
 == Changelog ==
 
-= 1.4.1 =
-* Fix: when a site or add-on serves the PDF from a signed address that changes over time, the viewer now still remembers the reader's last page and zoom.
-* Fix: a viewer that is rebuilt (for example by `FlipsetViewer.rebind()`) now frees the previous PDF instead of keeping it in memory.
-* New for developers: a `flipset:rotate` event and `getRotation()` on `Flipset.get()`, so page scripts know when a reader turns the pages.
-* New for developers: the `flipset/library_text_excluded_ids` filter keeps chosen PDFs' text out of gallery search, and `Flipset_SEO::reindex_pdf()` refreshes site search after an add-on changes who may read a PDF.
-* Accessibility: Hand Tool, Auto-flip and Presentation Mode in the More tools menu now say whether they are on (`menuitemcheckbox`), each page image is named after its own page from the moment it appears, the View Mode item's name starts with the words it shows, and the poster's Open link is named by its title and "Open document" as on screen.
-* Accessibility: the page slider and the My PDFs row actions are at least 24 pixels high, the shortcode box on Embed a PDF has a label, the Settings tab counts have enough contrast, and the Recent PDFs on the dashboard are a labelled group.
-* Security: the build checks the bundled PDF.js byte for byte against its recorded checksums and stops if a file was changed.
-* Tests: CI now runs axe-core accessibility scans of the viewer, lightbox, gallery and admin screens; serious or critical issues fail the build.
+= 1.5.0 =
 * New: Text View in the More tools menu (`T`): the page as HTML text in reading order, built from the PDF's tags (headings, lists, tables, image descriptions, language) when it has them. It follows the page, grows with zoom and takes the reading theme. Hide it with `hide="textview"`. Developers: `setTextView()`, `isTextView()` and the `flipset:textview` event.
 * New: links inside a PDF go to the exact spot they point at, are named after the words they cover (links to other sites also say they open a new tab), and a Back button or `Alt` + `←` returns to the page you came from.
-* Improved: selecting text across a page no longer jumps to the top of the page when the pointer crosses empty space, and copied text has plain letters instead of PDF ligatures and soft hyphens.
-* New: a compatibility promise for developers in docs/HOOKS.md: which hooks, events, routes and attributes are public, what patch, minor and major releases may change, and how something is deprecated before it is removed. Every hook now says in which version it was added, and a test fails when the code and the docs disagree.
 * New: REST API v1 for developers. `/wp-json/flipset/v1/embeds` creates, reads, changes and deletes saved embeds (administrators), and `/wp-json/flipset/v1/documents` lists the site's PDFs with Flipset's data and changes their gallery visibility, categories and tags (users who may edit them). Sign in with an application password or a REST nonce. See docs/REST-API.md.
 * New: an accessibility statement (docs/ACCESSIBILITY.md, also on the docs site) says what is covered, lists the known gaps and explains how to report a problem.
+* New: a compatibility promise for developers in docs/HOOKS.md: which hooks, events, routes and attributes are public, what patch, minor and major releases may change, and how something is deprecated before it is removed. Every hook now says in which version it was added, and a test fails when the code and the docs disagree.
+* New for developers: a `flipset:rotate` event and `getRotation()` on `Flipset.get()`, so page scripts know when a reader turns the pages.
+* New for developers: the `flipset/library_text_excluded_ids` filter keeps chosen PDFs' text out of gallery search, and `Flipset_SEO::reindex_pdf()` refreshes site search after an add-on changes who may read a PDF.
+* Improved: selecting text across a page no longer jumps to the top of the page when the pointer crosses empty space, and copied text has plain letters instead of PDF ligatures and soft hyphens.
 * Accessibility (WCAG 2.2 AA review): when a page is bigger than the view, the arrow keys move around it before they turn the page; switched-on items in the More tools menu show a check mark; Hand Tool keeps its name when it is on. The review and its results are in docs/ACCESSIBILITY-AUDIT.md.
+* Accessibility: Hand Tool, Auto-flip and Presentation Mode in the More tools menu now say whether they are on (`menuitemcheckbox`), each page image is named after its own page from the moment it appears, the View Mode item's name starts with the words it shows, and the poster's Open link is named by its title and "Open document" as on screen.
+* Accessibility: the page slider and the My PDFs row actions are at least 24 pixels high, the shortcode box on Embed a PDF has a label, the Settings tab counts have enough contrast, and the Recent PDFs on the dashboard are a labelled group.
+* Fix: when a site or add-on serves the PDF from a signed address that changes over time, the viewer now still remembers the reader's last page and zoom.
+* Fix: a viewer that is rebuilt (for example by `FlipsetViewer.rebind()`) now frees the previous PDF instead of keeping it in memory.
+* Fix: on WordPress 6.0, the gallery ignored its `columns` setting.
+* Security: the build checks the bundled PDF.js byte for byte against its recorded checksums and stops if a file was changed.
+* Tests: CI now runs axe-core accessibility scans of the viewer, lightbox, gallery and admin screens; serious or critical issues fail the build.
+* Tests: once a week CI also runs the PHP tests on every PHP from 7.4 to 8.5 and WordPress from 6.0 to the newest, reports code coverage, and compares screenshots of the viewer in every reading theme on a desktop and a phone.
 
 = 1.4.0 =
 * New: PDF categories and tags, under Media. The gallery can list only some of them (`category`, `tag`) and can show category buttons (`filter="true"`).
@@ -553,8 +555,8 @@ Flipset is developed and maintained by itsmanzur.
 
 == Upgrade Notice ==
 
-= 1.4.1 =
-The viewer remembers the last page again when the PDF is served from a signed address, and frees memory when it is rebuilt. Adds a rotate event and a filter for add-ons. No settings change needed.
+= 1.5.0 =
+Text View, PDF links that go to the exact spot, a REST API for developers and a WCAG 2.2 AA review. The last page is remembered again when a PDF is served from a signed address. No settings change needed.
 
 = 1.4.0 =
 PDF categories, bulk actions and switching from other PDF plugins. Gallery search results now show matching text from each PDF; snippets="false" turns that off.

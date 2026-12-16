@@ -25,7 +25,7 @@ book.goTo( 5 );
 | `zoom( value )` | A number from `0.4` to `3`, or `'page'` or `'width'` to fit |
 | `getPage()` | The current page number |
 | `getNumPages()` | Pages in the document, `0` until it has loaded |
-| `getRotation()` | How far the pages are turned with Rotate: `0`, `90`, `180` or `270` (since 1.4.1) |
+| `getRotation()` | How far the pages are turned with Rotate: `0`, `90`, `180` or `270` (since 1.5.0) |
 | `setTextView( on )` | Show the page as text that wraps, in reading order (`true`), or as the page again (`false`). Returns a promise (since 1.5.0) |
 | `isTextView()` | `true` while the text view is shown (since 1.5.0) |
 | `ready()` | A promise that resolves when the document has loaded |
@@ -63,7 +63,7 @@ The viewer dispatches bubbling `CustomEvent`s on the `.flipset-viewer` element. 
 | `flipset:search` | `query`, `hitsCount`, `currentHit` (absent when there are no hits) |
 | `flipset:print` | `page`, `pages` (the page numbers actually sent to the print window) |
 | `flipset:download` | — |
-| `flipset:rotate` | `rotation` (`0`, `90`, `180` or `270`), `page` (since 1.4.1) |
+| `flipset:rotate` | `rotation` (`0`, `90`, `180` or `270`), `page` (since 1.5.0) |
 | `flipset:textview` | `on` (boolean): the text view was switched on or off (since 1.5.0) |
 | `flipset:error` | `stage` (`load` or `render`), `kind`, `error`; for `load` also `isCors` (the file is on another site) and `url`. `kind` is `notfound`, `damaged`, `denied`, `server`, `network`, `cors` or `other` for `load`, and `render` for `render` |
 

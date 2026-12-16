@@ -182,7 +182,7 @@ class Flipset_SEO {
 			 * look at, for example documents they are not allowed to open. They
 			 * can still be found by title.
 			 *
-			 * @since 1.4.1
+			 * @since 1.5.0
 			 *
 			 * @param int[]    $ids   Attachment IDs. Default empty.
 			 * @param WP_Query $query The library query.
@@ -203,7 +203,7 @@ class Flipset_SEO {
 	 * Rebuild the site-search text of every post that embeds a PDF, for an
 	 * add-on that changed who may read it.
 	 *
-	 * @since 1.4.1
+	 * @since 1.5.0
 	 *
 	 * @param int $attachment_id PDF attachment ID.
 	 * @return void

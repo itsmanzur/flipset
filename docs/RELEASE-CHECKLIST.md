@@ -1,11 +1,11 @@
-# Flipset 1.4.1 — manual release checklist
+# Flipset 1.5.0 — manual release checklist
 
 CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.5 and WordPress from 6.0 to the newest, with multisite, once a week), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
 
 ## Version
 
-- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 1.4.1.
-- [ ] `readme.txt` has a `= 1.4.1 =` changelog entry and upgrade notice.
+- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 1.5.0.
+- [ ] `readme.txt` has a `= 1.5.0 =` changelog entry and upgrade notice.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
 - [ ] The full matrix is green on that commit: Actions → CI → Run workflow on `main`, then check every PHPUnit job and the coverage summary. (PHP 8.5 may be red without blocking; read why.)
@@ -25,7 +25,7 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 
 ## Upgrade from 1.4.0
 
-- [ ] On a site with 1.4.0, saved embeds and settings, upload the 1.4.1 zip and choose **Replace current with uploaded**.
+- [ ] On a site with 1.4.0, saved embeds and settings, upload the 1.5.0 zip and choose **Replace current with uploaded**.
 - [ ] Settings, saved embeds, hidden-from-library flags and pages look as before.
 - [ ] No redirect to the Welcome screen and nothing new in `debug.log`.
 - [ ] Pages with Flipset blocks open in the editor without a "block contains unexpected content" message.
@@ -36,7 +36,18 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 - [ ] Block editor: insert **Flipset Viewer**, pick a PDF, preview shows page 1. Insert it with a saved embed.
 - [ ] A core File block with a PDF turns into Flipset Viewer from the block switcher. The Viewer, Flipbook and Lightbox Button variations insert.
 
-## New in 1.4.1
+## New in 1.5.0
+
+- [ ] **Text View**: More tools → Text View (or `T`) on a tagged PDF shows headings, lists and tables; on an untagged one a note says the order is the file's. It follows page changes, grows with zoom, takes each reading theme, and `hide="textview"` removes it.
+- [ ] **Text View with a screen reader** (NVDA or VoiceOver): headings and lists are announced as such; the document language is used.
+- [ ] **PDF links**: a link to another page lands on the exact spot; Back (or `Alt` + `←`) returns. A link to another site says it opens a new tab.
+- [ ] **Text selection**: drag across a page with gaps; the selection does not jump to the top, and pasted text has no ligatures or soft hyphens.
+- [ ] **Arrow keys** on a zoomed page move around the page before turning it. Switched-on items in More tools show a check mark.
+- [ ] **REST API**: with an application password, `GET /wp-json/flipset/v1/embeds` and `/documents` answer; without one they answer 401. Create, change and delete a saved embed; hide a PDF from galleries and show it again.
+- [ ] **Docs**: the readme's links to the accessibility statement and REST API pages open on the docs site.
+- [ ] **WordPress 6.0** (if you keep such a site): `[flipset_library columns="2"]` shows two columns.
+
+## From 1.4.1 (never released on its own)
 
 - [ ] **Last page remembered with a signed file address**: with an add-on (or the `flipset/viewer_file_url` filter) that serves the PDF from an address that changes, read to page 5, reload a while later: the viewer opens on page 5 at the same zoom.
 - [ ] **Rotate event**: in the browser console, `document.addEventListener('flipset:rotate', e => console.log(e.detail))`, press R in a viewer: the event shows the new angle, and `Flipset.get(viewer).getRotation()` returns it.
@@ -83,7 +94,7 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 
 ## Languages
 
-- [ ] Site Language = **বাংলা**: note which new 1.4.0 strings are still English until translate.wordpress.org has them.
+- [ ] Site Language = **বাংলা**: note which new 1.5.0 strings are still English until translate.wordpress.org has them.
 - [ ] Upload the drafts in `translations-src/` to translate.wordpress.org for review (they are not in the zip).
 
 ## Uninstall (disposable site)
@@ -99,10 +110,10 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 
 - [ ] Plugin Check on the uploaded zip shows 0 errors.
 - [ ] `readme.txt` passes the WordPress.org readme validator.
-- [ ] SVN: `trunk/` matches the zip, `tags/1.4.1/` copied from it.
+- [ ] SVN: `trunk/` matches the zip, `tags/1.5.0/` copied from it.
 - [ ] SVN `assets/` matches `.wordpress-org/`, including `blueprints/blueprint.json`. Live Preview opens the demo.
-- [ ] The plugin page shows 1.4.1 and an update appears on a 1.4.0 site.
-- [ ] `git tag 1.4.1` on the released commit and push the tag.
+- [ ] The plugin page shows 1.5.0 and an update appears on a 1.4.0 site.
+- [ ] `git tag 1.5.0` on the released commit and push the tag.
 
 ## What Print should produce
 
