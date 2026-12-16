@@ -9,7 +9,8 @@
 	convertDeprecatedToExceptions="false"
 	>
 	<testsuites>
-		<testsuite name="Flipset">
+		<!-- Not named after a class: PHPUnit on PHP 8.0 tries to print that class and dies. -->
+		<testsuite name="flipset-tests">
 			<directory prefix="test-" suffix=".php">./tests/php</directory>
 		</testsuite>
 	</testsuites>

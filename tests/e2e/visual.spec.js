@@ -113,8 +113,12 @@ test.describe( 'Viewer on a desktop: toolbars and states', () => {
 
 	test( 'More tools menu open', async ( { page } ) => {
 		const embed = await openViewer( page, 'light' );
+		// Scroll first and park the mouse outside the embed afterwards: the screenshot would
+		// otherwise scroll the page under the pointer and catch a menu item in its hover state.
+		await embed.scrollIntoViewIfNeeded();
 		await page.locator( '.flipset-more' ).click();
 		await expect( page.locator( '.flipset-more-menu' ) ).toBeVisible();
+		await page.mouse.move( 0, 0 );
 		await matches( embed, 'desktop-more-menu.png' );
 	} );
 } );

@@ -1016,14 +1016,14 @@ class Flipset_Viewer {
 	}
 
 	/**
-	 * Let the inline styles of a viewer through wp_kses(): aspect-ratio needs this before
-	 * WordPress 6.2, custom properties before 6.1.
+	 * Let the inline styles of a viewer and the library grid through wp_kses(): aspect-ratio
+	 * needs this before WordPress 6.2, custom properties before 6.1.
 	 *
 	 * @param string[] $properties Allowed CSS properties.
 	 * @return string[]
 	 */
 	public static function allow_shell_css( $properties ) {
-		$ours = array( 'aspect-ratio', '--flipset-accent', '--flipset-accent-hover', '--flipset-accent-contrast', '--flipset-accent-light' );
+		$ours = array( 'aspect-ratio', '--flipset-accent', '--flipset-accent-hover', '--flipset-accent-contrast', '--flipset-accent-light', '--flipset-cols' );
 		return array_values( array_unique( array_merge( $properties, $ours ) ) );
 	}
 
