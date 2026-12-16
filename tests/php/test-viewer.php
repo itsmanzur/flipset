@@ -46,10 +46,11 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 
 	public function test_text_view_item_is_a_checkbox_item_and_can_be_hidden() {
 		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
-		$this->assertMatchesRegularExpression( '/class="flipset-more-item flipset-textview" role="menuitemcheckbox" aria-checked="false" aria-keyshortcuts="T"/', $html );
+		// XPath, not a regex: newer WordPress versions write the attributes in their own order.
+		$this->assertElement( '//button[contains(@class,"flipset-textview") and @role="menuitemcheckbox" and @aria-checked="false" and @aria-keyshortcuts="T"]', $html );
 		// Switches in the menu report their state with aria-checked, which must survive kses.
-		$this->assertMatchesRegularExpression( '/class="flipset-more-item flipset-pan" role="menuitemcheckbox" aria-checked="false"/', $html );
-		$this->assertStringNotContainsString( 'aria-pressed="false" aria-keyshortcuts="S"', $html );
+		$this->assertElement( '//button[contains(@class,"flipset-pan") and @role="menuitemcheckbox" and @aria-checked="false"]', $html );
+		$this->assertStringNotContainsString( 'aria-pressed', $this->more_menu( $html ) );
 
 		$hidden = Flipset::instance()->viewer->render_shortcode(
 			array(
@@ -59,6 +60,19 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		);
 		$this->assertStringNotContainsString( 'flipset-textview', $hidden );
 		$this->assertSame( 'textview,pan', Flipset_Viewer::sanitize_hide_list( 'textview, pan, nonsense' ) );
+	}
+
+	/**
+	 * The More tools menu's markup, from its opening tag to the end of the toolbar.
+	 *
+	 * @param string $html Viewer HTML.
+	 * @return string
+	 */
+	private function more_menu( $html ) {
+		$start = strpos( $html, 'flipset-more-menu' );
+		$this->assertNotFalse( $start );
+		$end = strpos( $html, 'flipset-page-live', $start );
+		return substr( $html, $start, false === $end ? null : $end - $start );
 	}
 
 	public function test_branding_credit_is_off_by_default() {

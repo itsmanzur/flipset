@@ -1218,19 +1218,29 @@
 			} );
 		}
 
+		// The spot a link pointed at, kept until the reader moves on, so a later re-render (resize,
+		// zoom, pages arriving in scroll view) shows that spot instead of the top of the page.
+		var linkSpot = null;
+		[ 'wheel', 'touchstart', 'pointerdown' ].forEach( function ( type ) {
+			pagesEl.addEventListener( type, function () {
+				linkSpot = null;
+			}, { passive: true } );
+		} );
+
 		// After a jump, bring the target spot to the top when the page is taller than the view.
 		function scrollToSpot( pageNum, top ) {
 			if ( top === null || top === undefined || state.rotation % 360 !== 0 ) {
-				return;
+				return false;
 			}
 			var slot = slots.filter( function ( s ) {
 				return s.pageNum === pageNum;
 			} )[ 0 ];
 			if ( ! slot || pagesEl.scrollHeight <= pagesEl.clientHeight + 2 ) {
-				return;
+				return false;
 			}
 			var slotTop = slot.wrap.getBoundingClientRect().top - pagesEl.getBoundingClientRect().top + pagesEl.scrollTop;
 			pagesEl.scrollTop = Math.max( 0, slotTop + top * slot.wrap.offsetHeight - 16 );
+			return true;
 		}
 
 		function goToDest( dest ) {
@@ -1238,6 +1248,7 @@
 				if ( ! target ) {
 					return;
 				}
+				linkSpot = target.top === null ? null : target;
 				return goTo( target.page ).then( function () {
 					scrollToSpot( target.page, target.top );
 				} );
@@ -1279,6 +1290,7 @@
 					}
 				}
 				keepFocusAfterJump();
+				linkSpot = target.top === null ? null : target;
 				return goTo( target.page ).then( function () {
 					scrollToSpot( target.page, target.top );
 					updateBackButton();
@@ -2523,6 +2535,9 @@
 		}
 
 		function scrollSlotIntoView( pageNum ) {
+			if ( linkSpot && linkSpot.page === pageNum && scrollToSpot( pageNum, linkSpot.top ) ) {
+				return;
+			}
 			var slot = slots.filter( function ( s ) {
 				return s.pageNum === pageNum;
 			} )[ 0 ];
@@ -2643,6 +2658,9 @@
 			page = clamp( parseInt( page, 10 ) || 1, 1, state.numPages );
 			var changed = page !== state.page;
 			var prevPage = state.page;
+			if ( linkSpot && linkSpot.page !== page ) {
+				linkSpot = null;
+			}
 			state.page = page;
 			var mode = viewMode();
 			var flipCtx = null;

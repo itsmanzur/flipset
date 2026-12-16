@@ -64,17 +64,18 @@ test.describe( 'Flipset right-to-left book', () => {
 		await expect( shell ).toHaveClass( /is-rtl/ );
 		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
 
-		const sides = await page.evaluate( () => {
-			const x = ( sel ) => document.querySelector( sel ).getBoundingClientRect().left;
-			const v = document.querySelector( '.flipset-viewer' ).getBoundingClientRect();
-			const cover = document.querySelector( '.flipset-page-wrap' ).getBoundingClientRect();
-			return {
-				prevIsRightOfNext: x( '.flipset-prev' ) > x( '.flipset-next' ),
-				coverInLeftHalf: cover.left + cover.width / 2 < v.left + v.width / 2,
-			};
-		} );
-		expect( sides.prevIsRightOfNext ).toBe( true );
-		expect( sides.coverInLeftHalf ).toBe( true );
+		// The cover is moved to its side once every page of the spread has drawn, so wait for it.
+		await expect.poll( () =>
+			page.evaluate( () => {
+				const x = ( sel ) => document.querySelector( sel ).getBoundingClientRect().left;
+				const v = document.querySelector( '.flipset-viewer' ).getBoundingClientRect();
+				const cover = document.querySelector( '.flipset-page-wrap' ).getBoundingClientRect();
+				return {
+					prevIsRightOfNext: x( '.flipset-prev' ) > x( '.flipset-next' ),
+					coverInLeftHalf: cover.left + cover.width / 2 < v.left + v.width / 2,
+				};
+			} )
+		).toEqual( { prevIsRightOfNext: true, coverInLeftHalf: true } );
 
 		await page.locator( '.flipset-viewer' ).focus();
 		await page.keyboard.press( 'ArrowRight' );
