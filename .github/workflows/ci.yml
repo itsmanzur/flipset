@@ -3,15 +3,62 @@ name: CI
 on:
   push:
   pull_request:
+  # The full PHP and WordPress matrix and the coverage report run once a week and on demand
+  # (Actions -> CI -> Run workflow), so an ordinary push stays quick.
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # The event is part of the group, so a push never cancels the weekly run or the other way round.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  plan:
+    name: Plan the PHPUnit matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+        # Each push: the oldest PHP, and the newest WordPress on its own and on multisite.
+        # Weekly and on demand: every PHP from 7.4 to 8.5, WordPress from 6.0 (the readme's
+        # "Requires at least") to the newest, and multisite at both ends.
+        run: |
+          if [ "$EVENT" = "schedule" ] || [ "$EVENT" = "workflow_dispatch" ]; then
+            cat > matrix.json <<'JSON'
+          {"include":[
+            {"php":"7.4","wp":"6.0"},
+            {"php":"7.4","wp":"6.0","multisite":"1"},
+            {"php":"7.4","wp":"6.7.2"},
+            {"php":"8.0","wp":"6.2"},
+            {"php":"8.1","wp":"6.4"},
+            {"php":"8.2","wp":"6.6"},
+            {"php":"8.2","wp":"latest"},
+            {"php":"8.2","wp":"latest","multisite":"1"},
+            {"php":"8.3","wp":"latest"},
+            {"php":"8.4","wp":"latest"},
+            {"php":"8.4","wp":"latest","multisite":"1"},
+            {"php":"8.5","wp":"latest","experimental":true}
+          ]}
+          JSON
+          else
+            cat > matrix.json <<'JSON'
+          {"include":[
+            {"php":"7.4","wp":"6.7.2"},
+            {"php":"8.2","wp":"latest"},
+            {"php":"8.2","wp":"latest","multisite":"1"}
+          ]}
+          JSON
+          fi
+          echo "matrix=$(tr -d ' \n' < matrix.json)" >> "$GITHUB_OUTPUT"
+
   phpcs:
     name: PHPCS
     runs-on: ubuntu-latest
@@ -82,19 +129,14 @@ jobs:
 
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }} / WP ${{ matrix.wp }}${{ matrix.multisite && ' multisite' || '' }})
+    needs: plan
     # Pinned: the 26.04 image has no subversion and apt cannot find it.
     runs-on: ubuntu-24.04
+    # The newest PHP is reported but does not fail the build until WordPress supports it fully.
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - php: '7.4'
-            wp: '6.7.2'
-          - php: '8.2'
-            wp: 'latest'
-          - php: '8.2'
-            wp: 'latest'
-            multisite: '1'
+      matrix: ${{ fromJSON( needs.plan.outputs.matrix ) }}
     services:
       mysql:
         image: mysql:8.0
@@ -147,6 +189,64 @@ jobs:
           WP_TESTS_DIR: /tmp/wordpress-tests-lib
           WP_MULTISITE: ${{ matrix.multisite || '0' }}
         run: vendor/bin/phpunit --configuration phpunit.xml.dist
+
+  coverage:
+    name: PHPUnit coverage (report)
+    # Weekly and on demand only: collecting coverage makes the run several times slower.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: pcov
+          tools: composer
+          extensions: mysqli, xml, mbstring
+      - name: Install SVN and MySQL client
+        run: |
+          NEED=""
+          command -v svn >/dev/null 2>&1 || NEED="$NEED subversion"
+          command -v mysqladmin >/dev/null 2>&1 || NEED="$NEED mysql-client"
+          if [ -n "$NEED" ]; then
+            sudo apt-get update -o Acquire::Retries=3 || echo "apt-get update failed, continuing"
+            sudo apt-get install -y --no-install-recommends $NEED
+          fi
+      - run: composer install --no-interaction --prefer-dist
+      - name: Install WordPress test suite
+        env:
+          WP_TESTS_DIR: /tmp/wordpress-tests-lib
+          WP_CORE_DIR: /tmp/wordpress
+        run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 latest
+      - name: Run PHPUnit with coverage
+        env:
+          WP_TESTS_DIR: /tmp/wordpress-tests-lib
+        run: vendor/bin/phpunit --configuration phpunit.xml.dist --coverage-clover build/clover.xml
+      # Writes a table to the run's summary page. Set the repository variable COVERAGE_MIN
+      # (for example 70) to fail the job when the core classes fall below it.
+      - name: Coverage of the core classes
+        env:
+          COVERAGE_MIN: ${{ vars.COVERAGE_MIN }}
+        run: node bin/coverage-report.js build/clover.xml >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-clover
+          path: build/clover.xml
+          retention-days: 14
 
   e2e:
     name: Playwright

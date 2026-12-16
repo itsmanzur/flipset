@@ -1,6 +1,6 @@
 # Flipset 1.4.1 — manual release checklist
 
-CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
+CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.5 and WordPress from 6.0 to the newest, with multisite, once a week), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
 
 ## Version
 
@@ -8,6 +8,7 @@ CI already runs PHPUnit (PHP 7.4 and 8.2), PHPCS, Plugin Check, Playwright and t
 - [ ] `readme.txt` has a `= 1.4.1 =` changelog entry and upgrade notice.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
+- [ ] The full matrix is green on that commit: Actions → CI → Run workflow on `main`, then check every PHPUnit job and the coverage summary. (PHP 8.5 may be red without blocking; read why.)
 
 ## Build the zip
 

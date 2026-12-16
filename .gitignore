@@ -24,3 +24,6 @@ composer.phar
 /assets/css/*.min.css
 /assets/css/*.min.css.map
 /.lighthouseci
+
+# PHPUnit coverage written by CI (bin/coverage-report.js reads it).
+/build/
