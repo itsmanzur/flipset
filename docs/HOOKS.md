@@ -644,7 +644,7 @@ add_filter( 'flipset/cover_webp', '__return_false' );
 **Since:** 1.4.0
 **Fired from:** `Flipset_REST::register_routes()` in `includes/class-flipset-rest.php`, on `rest_api_init`
 
-Return `true` to publish `GET /wp-json/flipset/v1/library`, a read-only JSON list of the site's PDFs. Off by default: without this filter the route does not exist. Add your filter before `rest_api_init` runs (in a plugin, or in `functions.php`).
+Return `true` to publish `GET /wp-json/flipset/v1/library`, a read-only JSON list of the site's PDFs. (The other `flipset/v1` routes, for saved embeds and documents, are always there and need a signed-in user; see [REST-API.md](REST-API.md).) Off by default: without this filter the route does not exist. Add your filter before `rest_api_init` runs (in a plugin, or in `functions.php`).
 
 **Parameters**
 

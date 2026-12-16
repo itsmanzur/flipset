@@ -279,7 +279,7 @@ add_filter( 'flipset/cover_webp', '__return_false' );</code></pre>
 <hr>
 <h2 id="flipset-rest-library"><code>flipset/rest_library</code></h2>
 <p><strong>Type:</strong> filter <strong>Since:</strong> 1.4.0 <strong>Fired from:</strong> <code>Flipset_REST::register_routes()</code> in <code>includes/class-flipset-rest.php</code>, on <code>rest_api_init</code></p>
-<p>Return <code>true</code> to publish <code>GET /wp-json/flipset/v1/library</code>, a read-only JSON list of the site's PDFs. Off by default: without this filter the route does not exist. Add your filter before <code>rest_api_init</code> runs (in a plugin, or in <code>functions.php</code>).</p>
+<p>Return <code>true</code> to publish <code>GET /wp-json/flipset/v1/library</code>, a read-only JSON list of the site's PDFs. (The other <code>flipset/v1</code> routes, for saved embeds and documents, are always there and need a signed-in user; see <a href="rest-api.html">REST-API.md</a>.) Off by default: without this filter the route does not exist. Add your filter before <code>rest_api_init</code> runs (in a plugin, or in <code>functions.php</code>).</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$enabled</code></td><td><code>bool</code></td><td>Default <code>false</code></td></tr></tbody></table></div>
 <p><strong>Returns</strong> <code>bool</code>.</p>

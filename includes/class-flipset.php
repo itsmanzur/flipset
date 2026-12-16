@@ -90,6 +90,13 @@ class Flipset {
 	public $rest;
 
 	/**
+	 * REST routes for saved embeds and PDF documents.
+	 *
+	 * @var Flipset_REST_Admin
+	 */
+	public $rest_admin;
+
+	/**
 	 * Bulk actions on My PDFs.
 	 *
 	 * @var Flipset_Bulk
@@ -214,6 +221,7 @@ class Flipset {
 		$this->library    = new Flipset_Library();
 		$this->terms      = new Flipset_Terms();
 		$this->rest       = new Flipset_REST();
+		$this->rest_admin = new Flipset_REST_Admin();
 		$this->bulk       = new Flipset_Bulk();
 		$this->transfer   = new Flipset_Transfer();
 		$this->setup      = new Flipset_Setup();
@@ -244,6 +252,7 @@ class Flipset {
 		$this->terms->init();
 		$this->library->init();
 		$this->rest->init();
+		$this->rest_admin->init();
 		$this->bulk->init();
 		$this->transfer->init();
 		$this->setup->init();

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T06:48:11+00:00\n"
+"POT-Creation-Date: 2026-12-16T07:30:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flipset\n"
@@ -3606,6 +3606,62 @@ msgstr ""
 
 #: includes/class-flipset-readscope-plugins.php:245
 msgid "Install"
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:100
+msgid "Only PDFs hidden from the gallery (true) or shown in it (false)."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:145
+msgid "Hide the PDF from galleries that list every PDF, or show it again."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:154
+msgid "PDF category IDs. Replaces the current list."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:163
+msgid "PDF tag IDs. Replaces the current list."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:203
+msgid "No PDF with that ID."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:248
+#: includes/class-flipset-rest-admin.php:286
+#: includes/class-flipset-rest-admin.php:310
+msgid "No saved embed with that ID."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:315
+msgid "The embed could not be deleted."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:411
+msgid "true, false, or an empty string to use the site setting."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:422
+msgid "Address of the PDF: http, https or a path on this site."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:453
+msgid "Seconds per page for the slideshow, 2 to 120; empty for none."
+msgstr ""
+
+#. translators: %d: a term ID.
+#: includes/class-flipset-rest-admin.php:564
+#, php-format
+msgid "There is no PDF category or tag with the ID %d."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:716
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/class-flipset-rest-admin.php:737
+msgid "The file must be an http or https address, or a path on this site, of a PDF."
 msgstr ""
 
 #: includes/class-flipset-review.php:157

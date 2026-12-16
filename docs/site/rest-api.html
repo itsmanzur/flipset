@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipset REST API | Flipset docs</title>
+<meta name="description" content="The Flipset REST API: manage saved PDF embeds and documents from a script, an app or another site.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
+<main>
+<h1>Flipset REST API</h1>
+<p>Since 1.5.0. Version 1 of the REST API lets a script, an app or another site manage saved embeds and the site's PDFs. Everything is under the <code>flipset/v1</code> namespace:</p>
+<pre><code>https://example.com/wp-json/flipset/v1/</code></pre>
+<p>On a site without pretty permalinks the address is <code>https://example.com/?rest_route=/flipset/v1/</code>.</p>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#signing-in">Signing in</a></li><li><a href="#lists">Lists</a></li><li><a href="#saved-embeds">Saved embeds</a></li><li><a href="#documents">Documents</a></li><li><a href="#errors">Errors</a></li><li><a href="#versions">Versions</a></li></ul></nav>
+<h2 id="signing-in">Signing in</h2>
+<p>The routes for embeds and documents need a signed-in user, the same as the rest of the WordPress REST API:</p>
+<ul><li><strong>From another program or site:</strong> use an <a href="https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/#application-passwords">application password</a> (Users → Profile → Application Passwords) with HTTP Basic authentication over HTTPS.</li><li><strong>From JavaScript on the same site:</strong> send the cookie and a REST nonce in the <code>X-WP-Nonce</code> header. In the admin, <code>wp.apiFetch</code> does this for you.</li></ul>
+<p>Without signing in these routes answer <code>401</code>. Signed in without the capability they answer <code>403</code>.</p>
+<div class="table"><table><thead><tr><th>Route</th><th>Who may use it</th></tr></thead><tbody><tr><td><code>/embeds</code>, <code>/embeds/{id}</code></td><td>Users who can <code>manage_options</code> (administrators), the same people who use the Saved Embeds screen</td></tr><tr><td><code>GET /documents</code></td><td>Users who can <code>upload_files</code> (authors, editors, administrators), the same people who can open the Media Library</td></tr><tr><td><code>/documents/{id}</code></td><td>Users who can edit that attachment (<code>edit_post</code>). Changing categories or tags also needs the taxonomy's assign capability, which is <code>upload_files</code></td></tr><tr><td><code>GET /library</code></td><td>Anyone, but only when the site turns it on. See <a href="hooks.html"><code>flipset/rest_library</code></a></td></tr></tbody></table></div>
+<h2 id="lists">Lists</h2>
+<p><code>GET /embeds</code> and <code>GET /documents</code> take the same paging parameters as core's endpoints and send the same headers:</p>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>page</code></td><td><code>1</code></td><td>Page number</td></tr><tr><td><code>per_page</code></td><td><code>20</code></td><td>1 to 100</td></tr><tr><td><code>search</code></td><td>empty</td><td>Words in the title, up to 100 characters</td></tr><tr><td><code>orderby</code></td><td><code>date</code></td><td><code>date</code>, <code>title</code> or <code>modified</code></td></tr><tr><td><code>order</code></td><td><code>desc</code></td><td><code>asc</code> or <code>desc</code></td></tr></tbody></table></div>
+<p>The number of matching items is in the <code>X-WP-Total</code> header and the number of pages in <code>X-WP-TotalPages</code>. Dates are ISO 8601 in UTC.</p>
+<h2 id="saved-embeds">Saved embeds</h2>
+<p>A saved embed is a set of viewer settings with a name, shown with <code>[flipset id=&quot;…&quot;]</code> or the block.</p>
+<h3 id="get-embeds"><code>GET /embeds</code></h3>
+<p>A list of saved embeds, each as below.</p>
+<h3 id="get-embeds-id"><code>GET /embeds/{id}</code></h3>
+<pre><code>{
+  &quot;id&quot;: 12,
+  &quot;name&quot;: &quot;Annual report&quot;,
+  &quot;tags&quot;: [ &quot;Reports&quot;, &quot;2026&quot; ],
+  &quot;settings&quot;: {
+    &quot;file&quot;: &quot;https://example.com/wp-content/uploads/report.pdf&quot;,
+    &quot;title&quot;: &quot;&quot;,
+    &quot;width&quot;: &quot;100%&quot;,
+    &quot;height&quot;: &quot;520px&quot;,
+    &quot;theme&quot;: &quot;light&quot;,
+    &quot;page&quot;: 1,
+    &quot;view&quot;: &quot;flip&quot;,
+    &quot;hide&quot;: &quot;&quot;,
+    &quot;loading&quot;: &quot;eager&quot;,
+    &quot;hash&quot;: &quot;true&quot;,
+    &quot;resume&quot;: &quot;true&quot;,
+    &quot;poster&quot;: &quot;&quot;,
+    &quot;direction&quot;: &quot;auto&quot;,
+    &quot;autoflip&quot;: &quot;&quot;,
+    &quot;lightbox&quot;: &quot;&quot;,
+    &quot;label&quot;: &quot;&quot;,
+    &quot;autoflip_loop&quot;: &quot;&quot;,
+    &quot;download&quot;: &quot;false&quot;,
+    &quot;print&quot;: &quot;&quot;,
+    &quot;search&quot;: &quot;&quot;,
+    &quot;theme_btn&quot;: &quot;&quot;,
+    &quot;share&quot;: &quot;&quot;,
+    &quot;shortcuts&quot;: &quot;&quot;,
+    &quot;presentation&quot;: &quot;&quot;,
+    &quot;fullscreen&quot;: &quot;&quot;
+  },
+  &quot;shortcode&quot;: &quot;[flipset id=\&quot;12\&quot;]&quot;,
+  &quot;block&quot;: &quot;&lt;!-- wp:flipset/viewer {\&quot;id\&quot;:12} /--&gt;&quot;,
+  &quot;used_in&quot;: { &quot;posts&quot;: [ 45, 51 ], &quot;widgets&quot;: 0 },
+  &quot;date&quot;: &quot;2026-12-16T09:30:00+00:00&quot;,
+  &quot;modified&quot;: &quot;2026-12-16T09:42:10+00:00&quot;
+}</code></pre>
+<p><code>used_in</code> lists the posts, pages and templates that show the embed, and how many widgets do. It is worked out from content and cached for up to five minutes.</p>
+<p>The settings mean the same as the <a href="https://wordpress.org/plugins/flipset/#description">shortcode attributes</a>. On/off settings (<code>poster</code>, <code>autoflip_loop</code>, <code>download</code>, <code>print</code>, <code>search</code>, <code>theme_btn</code>, <code>share</code>, <code>shortcuts</code>, <code>presentation</code>, <code>fullscreen</code>) are <code>&quot;true&quot;</code>, <code>&quot;false&quot;</code>, or <code>&quot;&quot;</code> to follow Flipset → Settings.</p>
+<h3 id="post-embeds"><code>POST /embeds</code></h3>
+<p>Creates an embed and answers <code>201</code> with it, and its address in the <code>Location</code> header. Send JSON with <code>file</code> and any of the settings above, plus <code>name</code> and <code>tags</code> (an array, or text separated by commas; up to ten). For on/off settings you may send <code>true</code> and <code>false</code> as JSON booleans.</p>
+<pre><code>curl -u &quot;editor:abcd efgh ijkl mnop qrst uvwx&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{ &quot;name&quot;: &quot;Menu&quot;, &quot;file&quot;: &quot;https://example.com/menu.pdf&quot;, &quot;view&quot;: &quot;flip&quot;, &quot;download&quot;: false }' \
+  https://example.com/wp-json/flipset/v1/embeds</code></pre>
+<p><code>file</code> must be an <code>http</code> or <code>https</code> address, or a path on the site. Anything else, such as <code>javascript:</code> or <code>data:</code>, is refused with <code>400</code>.</p>
+<h3 id="put-or-patch-embeds-id"><code>PUT</code> or <code>PATCH /embeds/{id}</code></h3>
+<p>Changes the settings you send and keeps the rest. Answers <code>200</code> with the embed.</p>
+<pre><code>wp.apiFetch( { path: '/flipset/v1/embeds/12', method: 'PATCH', data: { theme: 'dark' } } );</code></pre>
+<h3 id="delete-embeds-id"><code>DELETE /embeds/{id}</code></h3>
+<p>Deletes the embed for good (saved embeds have no trash). Answers <code>{ &quot;deleted&quot;: true, &quot;previous&quot;: { … } }</code>. Pages that still show <code>[flipset id=&quot;12&quot;]</code> then show nothing to visitors (and an &quot;Embed ID not found&quot; note to editors), so check <code>used_in</code> first.</p>
+<h2 id="documents">Documents</h2>
+<p>Documents are the PDFs in the Media Library, with what Flipset knows about them.</p>
+<h3 id="get-documents"><code>GET /documents</code></h3>
+<p>The list parameters above, plus:</p>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td><code>hidden</code></td><td><code>true</code> for PDFs hidden from the gallery, <code>false</code> for the ones shown in it</td></tr><tr><td><code>category</code></td><td>A PDF category ID</td></tr><tr><td><code>tag</code></td><td>A PDF tag ID</td></tr></tbody></table></div>
+<h3 id="get-documents-id"><code>GET /documents/{id}</code></h3>
+<pre><code>{
+  &quot;id&quot;: 87,
+  &quot;title&quot;: &quot;Handbook&quot;,
+  &quot;url&quot;: &quot;https://example.com/wp-content/uploads/handbook.pdf&quot;,
+  &quot;filename&quot;: &quot;handbook.pdf&quot;,
+  &quot;size&quot;: 482113,
+  &quot;pages&quot;: 24,
+  &quot;parent&quot;: 0,
+  &quot;hidden&quot;: false,
+  &quot;tagged&quot;: true,
+  &quot;indexed&quot;: true,
+  &quot;thumbnail&quot;: &quot;https://example.com/wp-content/uploads/handbook-pdf-300x424.png&quot;,
+  &quot;cover_id&quot;: 0,
+  &quot;categories&quot;: [ { &quot;id&quot;: 7, &quot;slug&quot;: &quot;guides&quot;, &quot;name&quot;: &quot;Guides&quot; } ],
+  &quot;tags&quot;: [],
+  &quot;shortcode&quot;: &quot;[flipset file=\&quot;https://example.com/wp-content/uploads/handbook.pdf\&quot;]&quot;,
+  &quot;date&quot;: &quot;2026-12-01T08:00:00+00:00&quot;,
+  &quot;modified&quot;: &quot;2026-12-01T08:00:00+00:00&quot;
+}</code></pre>
+<div class="table"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>pages</code></td><td>Page count, <code>0</code> until the text has been read</td></tr><tr><td><code>hidden</code></td><td>Hidden from galleries that list every PDF</td></tr><tr><td><code>tagged</code></td><td>Whether the PDF has accessibility tags; <code>null</code> until it has been checked</td></tr><tr><td><code>indexed</code></td><td>Whether its text is in the site search</td></tr><tr><td><code>thumbnail</code></td><td>The cover image address, or empty</td></tr><tr><td><code>cover_id</code></td><td>A cover image chosen by hand, or <code>0</code></td></tr></tbody></table></div>
+<p>An ID that is not a PDF answers <code>404</code>.</p>
+<h3 id="put-or-patch-documents-id"><code>PUT</code> or <code>PATCH /documents/{id}</code></h3>
+<p>Changes only what you send:</p>
+<div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>hidden</code></td><td>boolean</td><td>Hide the PDF from galleries that list every PDF, or show it again</td></tr><tr><td><code>categories</code></td><td>array of IDs</td><td>PDF categories. Replaces the current list; <code>[]</code> removes them all</td></tr><tr><td><code>tags</code></td><td>array of IDs</td><td>PDF tags. Replaces the current list</td></tr></tbody></table></div>
+<p>An ID that is not a PDF category or tag is refused with <code>400</code>, and then nothing is changed. Create categories and tags with core's routes: <code>/wp/v2/flipset_category</code> and <code>/wp/v2/flipset_tag</code>.</p>
+<pre><code>wp.apiFetch( {
+	path: '/flipset/v1/documents/87',
+	method: 'PATCH',
+	data: { hidden: true, categories: [ 7 ] },
+} );</code></pre>
+<p>Uploading, renaming and deleting PDFs is done with core's <code>/wp/v2/media</code> route.</p>
+<h2 id="errors">Errors</h2>
+<p>Errors are JSON with a <code>code</code>, a <code>message</code> and the HTTP status in <code>data.status</code>:</p>
+<div class="table"><table><thead><tr><th>Code</th><th>Status</th><th>When</th></tr></thead><tbody><tr><td><code>flipset_rest_forbidden</code></td><td>401 or 403</td><td>Not signed in, or without the capability</td></tr><tr><td><code>flipset_rest_not_found</code></td><td>404</td><td>No saved embed or PDF with that ID</td></tr><tr><td><code>flipset_rest_invalid_file</code></td><td>400</td><td>The embed's <code>file</code> is missing or not allowed</td></tr><tr><td><code>flipset_rest_invalid_term</code></td><td>400</td><td>A category or tag ID that does not exist</td></tr><tr><td><code>rest_invalid_param</code>, <code>rest_missing_callback_param</code></td><td>400</td><td>A parameter of the wrong type or value, or <code>file</code> missing on create</td></tr></tbody></table></div>
+<h2 id="versions">Versions</h2>
+<p>Routes under <code>flipset/v1</code> keep their fields and meaning. New fields may be added. Anything that would break a caller goes into a new namespace (<code>flipset/v2</code>), and <code>v1</code> stays for at least one major release after that.</p>
+</main>
+</body>
+</html>

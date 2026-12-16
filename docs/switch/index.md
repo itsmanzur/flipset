@@ -20,3 +20,4 @@ Flipset is a PDF viewer and flipbook plugin for WordPress.
 
 - [Hooks: every filter and action](hooks.html)
 - [JavaScript API and events](js-api.html)
+- [REST API](rest-api.html)
