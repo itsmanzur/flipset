@@ -159,7 +159,7 @@ test.describe( 'Flipset auto-flip slideshow', () => {
 		await page.locator( '.flipset-more' ).click();
 		await page.locator( '.flipset-autoflip' ).click();
 		await page.mouse.move( 0, 0 ); // A pointer resting on the book holds the slideshow.
-		await expect( page.locator( '.flipset-autoflip' ) ).toHaveAttribute( 'aria-pressed', 'true' );
+		await expect( page.locator( '.flipset-autoflip' ) ).toHaveAttribute( 'aria-checked', 'true' );
 		await expect( page.locator( '.flipset-page-input' ) ).not.toHaveValue( '1', { timeout: 8000 } );
 	} );
 } );

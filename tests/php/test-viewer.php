@@ -559,7 +559,9 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( 'data-flipset-defer="1"', $html );
 		$this->assertStringContainsString( 'data-flipset-poster="1"', $html );
 		$this->assertElement( '//a[@class="flipset-poster-open" and @href="' . $url . '"]', $html );
-		$this->assertStringContainsString( 'aria-label="Open document: Spring Catalogue"', $html );
+		// Named by its visible text (title, then Open document), so speech matches the screen.
+		$this->assertElement( '//a[@class="flipset-poster-open" and not(@aria-label)]', $html );
+		$this->assertStringContainsString( 'flipset-poster-btn">Open document<', $html );
 		$this->assertStringContainsString( 'flipset-poster-title">Spring Catalogue<', $html );
 		$this->assertStringContainsString( 'flipset-poster-icon', $html );
 

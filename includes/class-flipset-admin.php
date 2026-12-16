@@ -1116,13 +1116,12 @@ class Flipset_Admin {
 						</div>
 
 						<?php if ( $recent ) : ?>
-							<div class="fa-subhead"><h3><?php esc_html_e( 'Recent', 'flipset' ); ?></h3></div>
-							<div class="fa-covers" role="list">
+							<div class="fa-subhead"><h3 id="flipset-recent-title"><?php esc_html_e( 'Recent', 'flipset' ); ?></h3></div>
+							<div class="fa-covers" role="group" aria-labelledby="flipset-recent-title">
 								<?php foreach ( $recent as $index => $item ) : ?>
 									<button
 										type="button"
 										class="fa-cover flipset-recent-item<?php echo ( 0 === $index ) ? ' is-selected' : ''; ?>"
-										role="listitem"
 										data-id="<?php echo esc_attr( (string) $item['id'] ); ?>"
 										data-url="<?php echo esc_url( $item['url'] ); ?>"
 										data-title="<?php echo esc_attr( $item['title'] ); ?>"
@@ -2541,6 +2540,7 @@ class Flipset_Admin {
 								</div>
 
 								<div class="flipset-output-box">
+									<label class="screen-reader-text" for="flipset-builder-output"><?php esc_html_e( 'Code to copy', 'flipset' ); ?></label>
 									<textarea id="flipset-builder-output" class="flipset-builder-textarea" readonly rows="3"><?php echo $editing_id ? esc_textarea( sprintf( '[flipset id="%d"]', $editing_id ) ) : ''; ?></textarea>
 								</div>
 

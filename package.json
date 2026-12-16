@@ -12,6 +12,7 @@
 		"phpcs": "phpcs -n"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
 		"@lhci/cli": "0.15.1",
 		"@playwright/test": "^1.49.0",
 		"@wordpress/env": "^10.17.0",

@@ -894,7 +894,9 @@
 			}
 			var label = viewLabel();
 			viewBtn.setAttribute( 'title', label );
-			viewBtn.setAttribute( 'aria-label', label );
+			// Start with the words on the button (View Mode), so speech and voice control match the screen.
+			var shown = viewBtn.querySelector( 'span' );
+			viewBtn.setAttribute( 'aria-label', shown && shown.textContent.trim() ? shown.textContent.trim() + ': ' + label : label );
 			viewBtn.classList.toggle( 'is-active', preferredView() !== 'page' );
 		}
 
@@ -1013,10 +1015,11 @@
 				var label = tpl.replace( '%1$s', labelFor( state.page ) ).replace( '%2$s', String( state.numPages ) );
 				pageLive.textContent = label;
 				container.setAttribute( 'aria-label', label );
-				slots.forEach( function ( slot ) {
-					slot.canvas.setAttribute( 'aria-label', label );
-				} );
 			}
+			// Each page image is named after its own page (a spread shows two).
+			slots.forEach( function ( slot ) {
+				slot.canvas.setAttribute( 'aria-label', pageImageLabel( slot.pageNum ) );
+			} );
 			updateViewButton();
 			updateFindStatus();
 			highlightCurrentThumb();
@@ -1208,6 +1211,11 @@
 			} );
 		}
 
+		function pageImageLabel( pageNum ) {
+			var tpl = i18n.pageStatus || 'Page %1$s of %2$s';
+			return tpl.replace( '%1$s', labelFor( pageNum ) ).replace( '%2$s', String( state.numPages || '' ) );
+		}
+
 		function makeSlot( pageNum ) {
 			var wrap = document.createElement( 'div' );
 			wrap.className = 'flipset-page-wrap';
@@ -1215,6 +1223,8 @@
 			var canvas = document.createElement( 'canvas' );
 			canvas.className = 'flipset-page';
 			canvas.setAttribute( 'role', 'img' );
+			// Named from the start: an image role without a name is an error for screen readers.
+			canvas.setAttribute( 'aria-label', pageImageLabel( pageNum ) );
 			var textLayer = document.createElement( 'div' );
 			textLayer.className = 'flipset-text-layer';
 			var annotLayer = document.createElement( 'div' );
@@ -2234,7 +2244,7 @@
 			container.classList.toggle( 'is-pan', state.tool === 'pan' );
 			if ( panBtn ) {
 				panBtn.classList.toggle( 'is-active', state.tool === 'pan' );
-				panBtn.setAttribute( 'aria-pressed', state.tool === 'pan' ? 'true' : 'false' );
+				panBtn.setAttribute( 'aria-checked', state.tool === 'pan' ? 'true' : 'false' );
 				var label = state.tool === 'pan' ? ( i18n.select || 'Text select' ) : ( i18n.pan || 'Hand tool' );
 				panBtn.setAttribute( 'title', label );
 				panBtn.setAttribute( 'aria-label', label );
@@ -2282,7 +2292,7 @@
 			}
 			if ( presentBtn ) {
 				presentBtn.classList.toggle( 'is-active', state.presentation );
-				presentBtn.setAttribute( 'aria-pressed', state.presentation ? 'true' : 'false' );
+				presentBtn.setAttribute( 'aria-checked', state.presentation ? 'true' : 'false' );
 			}
 			var node = shell || container;
 			if ( state.presentation ) {
@@ -2356,7 +2366,7 @@
 			}
 			if ( autoflipBtn ) {
 				autoflipBtn.classList.toggle( 'is-active', on );
-				autoflipBtn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+				autoflipBtn.setAttribute( 'aria-checked', on ? 'true' : 'false' );
 			}
 			if ( shell ) {
 				shell.classList.toggle( 'is-autoflip', on );
@@ -3981,7 +3991,7 @@
 				}
 				if ( presentBtn ) {
 					presentBtn.classList.remove( 'is-active' );
-					presentBtn.setAttribute( 'aria-pressed', 'false' );
+					presentBtn.setAttribute( 'aria-checked', 'false' );
 				}
 			}
 			if ( state.pdf ) {

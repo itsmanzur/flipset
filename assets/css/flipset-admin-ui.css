@@ -543,8 +543,9 @@
 	box-shadow: none;
 }
 
+/* A darker tint keeps the white count readable on the accent (4.5:1). */
 .fa-segmented__btn.is-active .fa-pill {
-	background: rgba(255, 255, 255, 0.22);
+	background: rgba(0, 0, 0, 0.2);
 }
 
 /* ---- Pill --------------------------------------------------------------- */

@@ -36,10 +36,6 @@
 	font-weight: 600;
 }
 
-.fa-settings-tabs .fa-segmented__btn.is-active .fa-pill {
-	background: rgba(255, 255, 255, 0.22);
-}
-
 /* ---- Two-column layout -------------------------------------------------- */
 .fa-settings {
 	display: grid;

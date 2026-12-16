@@ -13,7 +13,7 @@ test.describe( 'Flipset poster mode', () => {
 		const open = page.locator( '.flipset-poster-open' );
 		await expect( open ).toBeVisible();
 		await expect( open ).toHaveAttribute( 'role', 'button' );
-		await expect( open ).toHaveAccessibleName( 'Open document: Poster sample' );
+		await expect( open ).toHaveAccessibleName( 'Poster sample Open document' );
 		await expect( page.locator( '.flipset-toolbar' ) ).toBeHidden();
 		expect( pdfjsRequests ).toHaveLength( 0 );
 

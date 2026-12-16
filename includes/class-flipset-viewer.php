@@ -545,10 +545,9 @@ class Flipset_Viewer {
 		$title = $cover['title'];
 
 		return sprintf(
-			'<div class="flipset-poster"><a class="flipset-poster-open" href="%1$s" aria-label="%2$s"><span class="flipset-poster-cover">%3$s</span><span class="flipset-poster-title">%4$s</span><span class="flipset-poster-btn">%5$s</span></a></div>',
+			// The link is named by what it shows (title, then Open document), so speech matches the screen.
+			'<div class="flipset-poster"><a class="flipset-poster-open" href="%1$s"><span class="flipset-poster-cover">%2$s</span><span class="flipset-poster-title">%3$s</span><span class="flipset-poster-btn">%4$s</span></a></div>',
 			esc_url( $file_src ),
-			/* translators: %s: document title. */
-			esc_attr( sprintf( __( 'Open document: %s', 'flipset' ), $title ) ),
 			$image,
 			esc_html( $title ),
 			esc_html__( 'Open document', 'flipset' )
@@ -697,7 +696,7 @@ class Flipset_Viewer {
 						</button>
 						<?php endif; ?>
 						<?php if ( $show_pan ) : ?>
-						<button type="button" class="flipset-more-item flipset-pan" role="menuitem" aria-pressed="false">
+						<button type="button" class="flipset-more-item flipset-pan" role="menuitemcheckbox" aria-checked="false">
 							<?php $this->the_icon( 'pan' ); ?>
 							<span><?php esc_html_e( 'Hand Tool', 'flipset' ); ?></span>
 						</button>
@@ -727,13 +726,13 @@ class Flipset_Viewer {
 						</button>
 						<?php endif; ?>
 						<?php if ( $show_auto ) : ?>
-						<button type="button" class="flipset-more-item flipset-autoflip" role="menuitem" aria-pressed="false" aria-keyshortcuts="S">
+						<button type="button" class="flipset-more-item flipset-autoflip" role="menuitemcheckbox" aria-checked="false" aria-keyshortcuts="S">
 							<?php $this->the_icon( 'autoflip' ); ?>
 							<span><?php esc_html_e( 'Auto-flip slideshow', 'flipset' ); ?></span>
 						</button>
 						<?php endif; ?>
 						<?php if ( $present ) : ?>
-						<button type="button" class="flipset-more-item flipset-present" role="menuitem" aria-pressed="false">
+						<button type="button" class="flipset-more-item flipset-present" role="menuitemcheckbox" aria-checked="false">
 							<?php $this->the_icon( 'present' ); ?>
 							<span><?php esc_html_e( 'Presentation Mode', 'flipset' ); ?></span>
 						</button>
@@ -1088,6 +1087,7 @@ class Flipset_Viewer {
 			'aria-busy'         => true,
 			'aria-expanded'     => true,
 			'aria-pressed'      => true,
+			'aria-checked'      => true,
 			'aria-controls'     => true,
 			'aria-haspopup'     => true,
 			'aria-keyshortcuts' => true,

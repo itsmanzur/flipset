@@ -172,6 +172,14 @@
 	margin-block-start: 6px;
 }
 
+/* At least 24px high, so each action is easy to hit (WCAG 2.2 target size). */
+.fa-row-actions > a,
+.fa-row-actions > button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 24px;
+}
+
 .fa-row-actions .fa-link {
 	font-size: var(--fa-text-sm);
 	font-weight: 500;

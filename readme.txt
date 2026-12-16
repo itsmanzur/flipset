@@ -407,6 +407,10 @@ Flipset is developed and maintained by itsmanzur.
 * Fix: a viewer that is rebuilt (for example by `FlipsetViewer.rebind()`) now frees the previous PDF instead of keeping it in memory.
 * New for developers: a `flipset:rotate` event and `getRotation()` on `Flipset.get()`, so page scripts know when a reader turns the pages.
 * New for developers: the `flipset/library_text_excluded_ids` filter keeps chosen PDFs' text out of gallery search, and `Flipset_SEO::reindex_pdf()` refreshes site search after an add-on changes who may read a PDF.
+* Accessibility: Hand Tool, Auto-flip and Presentation Mode in the More tools menu now say whether they are on (`menuitemcheckbox`), each page image is named after its own page from the moment it appears, the View Mode item's name starts with the words it shows, and the poster's Open link is named by its title and "Open document" as on screen.
+* Accessibility: the page slider and the My PDFs row actions are at least 24 pixels high, the shortcode box on Embed a PDF has a label, the Settings tab counts have enough contrast, and the Recent PDFs on the dashboard are a labelled group.
+* Security: the build checks the bundled PDF.js byte for byte against its recorded checksums and stops if a file was changed.
+* Tests: CI now runs axe-core accessibility scans of the viewer, lightbox, gallery and admin screens; serious or critical issues fail the build.
 
 = 1.4.0 =
 * New: PDF categories and tags, under Media. The gallery can list only some of them (`category`, `tag`) and can show category buttons (`filter="true"`).
