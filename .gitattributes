@@ -7,3 +7,6 @@
 *.mo binary
 *.pdf binary
 *.zip binary
+
+# Bundled libraries are checked byte for byte (bin/verify-vendor.js): never rewrite them.
+assets/vendor/** -text

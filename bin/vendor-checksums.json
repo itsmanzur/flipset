@@ -1,0 +1,14 @@
+{
+	"package": "pdfjs-dist",
+	"version": "3.11.174",
+	"files": {
+		"assets/vendor/pdfjs/pdf.min.js": {
+			"upstream": "legacy/build/pdf.min.js",
+			"sha256": "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c"
+		},
+		"assets/vendor/pdfjs/pdf.worker.min.js": {
+			"upstream": "legacy/build/pdf.worker.min.js",
+			"sha256": "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2"
+		}
+	}
+}

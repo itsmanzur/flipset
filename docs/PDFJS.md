@@ -4,10 +4,20 @@ Flipset renders PDFs with Mozilla PDF.js, shipped inside the plugin (no CDN).
 
 | Item | Value |
 |---|---|
-| Version | 3.11.174 (`pdfjs-dist`, minified build) |
+| Version | 3.11.174 (`pdfjs-dist`, minified legacy build: `legacy/build/`) |
 | Files | `assets/vendor/pdfjs/pdf.min.js`, `assets/vendor/pdfjs/pdf.worker.min.js` |
 | Licence | Apache-2.0 (see `assets/vendor/pdfjs/LICENSE-NOTICE.txt`) |
 | Listed in | `readme.txt` → Third-party libraries |
+| Checksums | `bin/vendor-checksums.json` (SHA-256 of each file) |
+
+## Integrity check
+
+`npm run build` first checks every script under `assets/vendor` against `bin/vendor-checksums.json` and stops if a file differs, is missing, or is not listed. CI builds the plugin in the Plugin Check, Playwright and Lighthouse jobs, so a tampered or half-updated PDF.js fails the build. `.gitattributes` keeps Git from changing line endings in these files.
+
+- `npm run verify:vendor` runs the check on its own.
+- `npm run verify:vendor -- --upstream` also downloads the release from the npm registry and compares it byte for byte. Use it when upgrading: copy the new files in, update the version and hashes in `bin/vendor-checksums.json`, then run it.
+
+The current files were checked against `pdfjs-dist@3.11.174` on the npm registry on 2026-12-16 and match exactly.
 
 ## Why 3.11.174
 

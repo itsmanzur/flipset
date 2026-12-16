@@ -4,6 +4,7 @@
 	"description": "Dev tooling for Flipset. Not shipped in the WP.org zip.",
 	"scripts": {
 		"build": "node bin/build-assets.js",
+		"verify:vendor": "node bin/verify-vendor.js",
 		"wp-env": "wp-env",
 		"build:zip": "node bin/build-assets.js && node bin/build-zip.js",
 		"test:php": "phpunit",

@@ -5,7 +5,8 @@
  * and a source map NAME.min.js.map next to it. The readable files stay the source of
  * truth and ship in the release zip too, so the code on WordPress.org stays readable.
  * PHP picks the .min file when it exists (Flipset::asset_url()), or the readable one
- * when SCRIPT_DEBUG is on. The bundled PDF.js in assets/vendor is left alone.
+ * when SCRIPT_DEBUG is on. The bundled PDF.js in assets/vendor is left alone, but its
+ * checksums are verified first (bin/verify-vendor.js) and a mismatch stops the build.
  *
  * Usage: npm run build          Build every file.
  *        npm run build -- --clean   Remove the built files instead.
@@ -84,5 +85,11 @@ function build() {
 if ( process.argv.includes( '--clean' ) ) {
 	clean();
 } else {
+	const problems = require( './verify-vendor' ).verify( require( './vendor-checksums.json' ) );
+	if ( problems.length ) {
+		console.error( 'Bundled library check failed (see bin/verify-vendor.js):' );
+		problems.forEach( ( p ) => console.error( `  - ${ p }` ) );
+		process.exit( 1 );
+	}
 	build();
 }
