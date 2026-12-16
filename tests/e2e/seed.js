@@ -74,6 +74,15 @@ function seed() {
 	upsertPage( 'flipset-e2e-tagged', 'Flipset E2E Tagged', `[flipset file="${ taggedUrl }" view="page" resume="false"]` );
 	upsertPage( 'flipset-e2e-tagged-scroll', 'Flipset E2E Tagged Scroll', `[flipset file="${ taggedUrl }" view="scroll" resume="false"]` );
 	upsertPage( 'flipset-e2e-library', 'Flipset E2E Library', '[flipset_library]' );
+
+	// One page per reading theme and toolbar style, for the screenshots in visual.spec.js.
+	const visual = ( atts ) => `[flipset file="${ taggedUrl }" view="page" resume="false" hash="false" ${ atts }]`;
+	for ( const theme of [ 'light', 'dark', 'sepia', 'contrast' ] ) {
+		upsertPage( `flipset-e2e-visual-${ theme }`, `Flipset E2E Visual ${ theme }`, visual( `theme="${ theme }" toolbar="dark"` ) );
+	}
+	for ( const toolbar of [ 'light', 'glass' ] ) {
+		upsertPage( `flipset-e2e-visual-toolbar-${ toolbar }`, `Flipset E2E Visual toolbar ${ toolbar }`, visual( `theme="light" toolbar="${ toolbar }"` ) );
+	}
 	upsertPage( 'flipset-e2e-plain', 'Flipset E2E Plain', '<!-- wp:paragraph --><p>A page with no PDF.</p><!-- /wp:paragraph -->' );
 	upsertPage( 'flipset-e2e-poster', 'Flipset E2E Poster', `[flipset file="${ url }" poster="true" title="Poster sample"]` );
 	wp( 'rewrite structure "/%postname%/" --hard' );

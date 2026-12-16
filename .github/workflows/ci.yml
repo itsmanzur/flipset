@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '17 3 * * 1'
   workflow_dispatch:
+    inputs:
+      update_visual:
+        description: 'Update the visual baselines (commits new screenshots to this branch)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -273,6 +278,48 @@ jobs:
           path: |
             playwright-report
             test-results
+          retention-days: 7
+
+  # Makes the screenshots tests/e2e/visual.spec.js compares with, on the same Linux and
+  # Chromium as the e2e job, and commits them. Only when asked for by hand.
+  visual-baselines:
+    name: Update visual baselines
+    if: github.event_name == 'workflow_dispatch' && inputs.update_visual
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Start wp-env
+        run: npx wp-env start
+      - name: Take the screenshots
+        env:
+          WP_BASE_URL: http://localhost:8888
+          FLIPSET_VISUAL_UPDATE: '1'
+        run: npx playwright test tests/e2e/visual.spec.js --update-snapshots=all --retries=0
+      - name: Commit them
+        run: |
+          git add tests/e2e/visual.spec.js-snapshots
+          if git diff --cached --quiet; then
+            echo 'The baselines did not change.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'test: update the visual baselines'
+          git push
+          echo 'Committed new visual baselines.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-baselines
+          path: tests/e2e/visual.spec.js-snapshots
           retention-days: 7
 
   lighthouse:

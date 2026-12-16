@@ -27,3 +27,7 @@ composer.phar
 
 # PHPUnit coverage written by CI (bin/coverage-report.js reads it).
 /build/
+
+# Visual baselines are made on Linux in CI; ones made elsewhere stay local.
+/tests/e2e/visual.spec.js-snapshots/*-win32.png
+/tests/e2e/visual.spec.js-snapshots/*-darwin.png
