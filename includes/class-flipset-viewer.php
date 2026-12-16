@@ -574,6 +574,7 @@ class Flipset_Viewer {
 		$show_rotate = ! in_array( 'rotate', $hide_list, true );
 		$show_view   = ! in_array( 'view', $hide_list, true );
 		$show_pan    = ! in_array( 'pan', $hide_list, true );
+		$show_text   = ! in_array( 'textview', $hide_list, true );
 		$show_auto   = ! in_array( 'autoflip', $hide_list, true ) && self::autoflip_seconds( $atts ) > 0;
 
 		$download   = ! in_array( 'download', $hide_list, true ) && $this->att_flag(
@@ -695,6 +696,12 @@ class Flipset_Viewer {
 							<span><?php esc_html_e( 'View Mode', 'flipset' ); ?></span>
 						</button>
 						<?php endif; ?>
+						<?php if ( $show_text ) : ?>
+						<button type="button" class="flipset-more-item flipset-textview" role="menuitemcheckbox" aria-checked="false" aria-keyshortcuts="T">
+							<?php $this->the_icon( 'textview' ); ?>
+							<span><?php esc_html_e( 'Text View', 'flipset' ); ?></span>
+						</button>
+						<?php endif; ?>
 						<?php if ( $show_pan ) : ?>
 						<button type="button" class="flipset-more-item flipset-pan" role="menuitemcheckbox" aria-checked="false">
 							<?php $this->the_icon( 'pan' ); ?>
@@ -741,7 +748,7 @@ class Flipset_Viewer {
 				</div>
 			</div>
 			<span class="flipset-sr-only flipset-page-live" aria-live="polite"></span>
-			<span class="flipset-sr-only"><?php esc_html_e( 'Keyboard: arrows or Page Up and Page Down change page, plus and minus zoom, R rotates, Home and End jump to first or last page, Ctrl or Command F finds text, D toggles reading theme, ? opens shortcuts guide.', 'flipset' ); ?></span>
+			<span class="flipset-sr-only"><?php esc_html_e( 'Keyboard: arrows or Page Up and Page Down change page, plus and minus zoom, R rotates, Home and End jump to first or last page, Ctrl or Command F finds text, D toggles reading theme, T shows the page as text, ? opens shortcuts guide.', 'flipset' ); ?></span>
 		</div>
 		<?php
 		return ob_get_clean();
@@ -782,6 +789,8 @@ class Flipset_Viewer {
 				'title' => __( 'Tools', 'flipset' ),
 				'rows'  => array(
 					array( __( 'Find in document', 'flipset' ), array( array( '/' ), array( 'Ctrl', 'F' ) ) ),
+					array( __( 'Back after following a link in the PDF', 'flipset' ), array( array( 'Alt', '←' ) ) ),
+					array( __( 'Text view (the page as text that wraps)', 'flipset' ), array( array( 'T' ) ) ),
 					array( __( 'Hand (drag to pan)', 'flipset' ), array( array( 'H' ) ) ),
 					array( __( 'Play or pause the auto-flip slideshow', 'flipset' ), array( array( 'S' ) ) ),
 					array( __( 'This guide', 'flipset' ), array( array( '?' ) ) ),
@@ -851,7 +860,7 @@ class Flipset_Viewer {
 					<div class="flipset-share-link-group">
 						<input type="text" class="flipset-share-input" readonly value="" />
 						<button type="button" class="flipset-btn flipset-share-copy">
-							<span class="flipset-share-copy-text"><?php esc_html_e( 'Copy', 'flipset' ); ?></span>
+							<span class="flipset-share-copy-text" aria-live="polite"><?php esc_html_e( 'Copy', 'flipset' ); ?></span>
 						</button>
 					</div>
 					<label class="flipset-share-page-option">
@@ -1025,7 +1034,7 @@ class Flipset_Viewer {
 	 * @return string
 	 */
 	public static function sanitize_hide_list( $value ) {
-		$known = array( 'nav', 'zoom', 'fit', 'rotate', 'view', 'pan', 'download', 'print', 'search', 'theme', 'share', 'shortcuts', 'presentation', 'fullscreen', 'autoflip' );
+		$known = array( 'nav', 'zoom', 'fit', 'rotate', 'view', 'textview', 'pan', 'download', 'print', 'search', 'theme', 'share', 'shortcuts', 'presentation', 'fullscreen', 'autoflip' );
 
 		/**
 		 * Filter: flipset/hide_tokens
@@ -1287,6 +1296,7 @@ class Flipset_Viewer {
 			'toc'       => '<line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />',
 			'thumbs'    => '<rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />',
 			'view'      => '<rect x="3" y="3" width="7" height="18" /><rect x="14" y="3" width="7" height="18" />',
+			'textview'  => '<line x1="21" y1="6" x2="3" y2="6" /><line x1="15" y1="12" x2="3" y2="12" /><line x1="17" y1="18" x2="3" y2="18" />',
 			'pan'       => '<path d="M18 11V6a2 2 0 0 0-4 0v5" /><path d="M14 10V4a2 2 0 0 0-4 0v8" /><path d="M10 11V6a2 2 0 0 0-4 0v7" /><path d="M6 13v3a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0" />',
 			'more'      => '<circle cx="12" cy="5" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="12" cy="19" r="1.5" />',
 			'present'   => '<rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />',
@@ -1319,6 +1329,11 @@ class Flipset_Viewer {
 			/* translators: 1: current page number, 2: total pages. */
 			'pageStatus'       => __( 'Page %1$s of %2$s', 'flipset' ),
 			'pageSlider'       => __( 'Go to page', 'flipset' ),
+			/* translators: %s: page number or label. */
+			'goToPage'         => __( 'Go to page %s', 'flipset' ),
+			/* translators: %s: page number or label. */
+			'backToPage'       => __( 'Back to page %s', 'flipset' ),
+			'newTab'           => __( '(opens in a new tab)', 'flipset' ),
 			'passwordPrompt'   => __( 'This document is password-protected.', 'flipset' ),
 			'passwordWrong'    => __( 'Incorrect password.', 'flipset' ),
 			'passwordUnlock'   => __( 'Unlock', 'flipset' ),
@@ -1338,7 +1353,14 @@ class Flipset_Viewer {
 			'viewSpread'       => __( 'Two-page spread', 'flipset' ),
 			'viewFlip'         => __( '3D FlipBook', 'flipset' ),
 			'pan'              => __( 'Hand tool', 'flipset' ),
-			'select'           => __( 'Text select', 'flipset' ),
+			'textViewRegion'   => __( 'Text view', 'flipset' ),
+			/* translators: %s: page number or label. */
+			'textViewPage'     => __( 'Page %s', 'flipset' ),
+			/* translators: %s: the image's description, from the PDF. */
+			'textViewImage'    => __( 'Image: %s', 'flipset' ),
+			'textViewUntagged' => __( 'This PDF has no tags, so the text is shown in the order it is stored in the file.', 'flipset' ),
+			'textViewEmpty'    => __( 'There is no text on this page. It may be a scanned image.', 'flipset' ),
+			'textViewError'    => __( 'The text of this page could not be read.', 'flipset' ),
 			'more'             => __( 'More tools', 'flipset' ),
 			'present'          => __( 'Presentation', 'flipset' ),
 			'autoflipOn'       => __( 'Slideshow playing', 'flipset' ),

@@ -2450,6 +2450,11 @@ class Flipset_Admin {
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
+											<input type="checkbox" class="flipset-tool-toggle" data-tool="textview" <?php checked( ! in_array( 'textview', $default_hide, true ) ); ?> />
+											<span class="flipset-switch-label">📝 <?php esc_html_e( 'Text View', 'flipset' ); ?></span>
+											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
+										</label>
+										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="pan" <?php checked( ! in_array( 'pan', $default_hide, true ) ); ?> />
 											<span class="flipset-switch-label">✋ <?php esc_html_e( 'Hand / Pan Tool', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>

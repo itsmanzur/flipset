@@ -138,7 +138,7 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | `view` | `page` (default), `scroll`, `spread`, `flip` (3D flipbook). Anything else falls back to `page`; `spread` and `flip` fall back to `page` in containers narrower than 640px |
 | `download`, `print`, `search`, `share`, `shortcuts`, `presentation`, `fullscreen`, `autoflip` | `true` / `false` / `''` (Settings default) |
 | `theme_btn` | `true` / `false` / `''` — the reading theme toggle button |
-| `hide` | Comma list of controls to hide: `nav`, `zoom`, `fit`, `rotate`, `view`, `pan`, `download`, `print`, `search`, `theme`, `share`, `shortcuts`, `presentation`, `fullscreen` |
+| `hide` | Comma list of controls to hide: `nav`, `zoom`, `fit`, `rotate`, `view`, `textview`, `pan`, `download`, `print`, `search`, `theme`, `share`, `shortcuts`, `presentation`, `fullscreen` |
 | `loading` | `eager` (default) or `lazy` |
 | `hash` | `true` (default) — sync `#page=N` in the URL |
 | `resume` | `true` (default) — remember the last page in `localStorage` |
@@ -767,7 +767,7 @@ Control names accepted in the `hide="..."` list of a saved embed. Unknown names 
 
 | Name | Type | Meaning |
 |------|------|---------|
-| `$known` | `string[]` | Allowed names (`nav`, `zoom`, `fit`, `rotate`, `view`, `pan`, `download`, `print`, `search`, `theme`, `share`, `shortcuts`, `presentation`, `fullscreen`) |
+| `$known` | `string[]` | Allowed names (`nav`, `zoom`, `fit`, `rotate`, `view`, `textview`, `pan`, `download`, `print`, `search`, `theme`, `share`, `shortcuts`, `presentation`, `fullscreen`) |
 
 ---
 
@@ -907,6 +907,8 @@ These are **not** WordPress hooks: they run in the visitor's browser. A longer g
 | `getPage()` | `number` | The current page |
 | `getNumPages()` | `number` | Pages in the document, `0` until it has loaded |
 | `getRotation()` | `number` | How far the reader turned the pages with Rotate: `0`, `90`, `180` or `270` degrees clockwise (since 1.4.1) |
+| `setTextView( on )` | `Promise` | Show the page as text in reading order (`true`) or as the page again (`false`). Since 1.5.0 |
+| `isTextView()` | `boolean` | Whether the text view is shown. Since 1.5.0 |
 | `ready()` | `Promise` | Resolves when the document has loaded |
 | `element` | `Element` | The `.flipset-viewer` element |
 
@@ -937,6 +939,7 @@ The viewer dispatches bubbling `CustomEvent`s on the `.flipset-viewer` element. 
 | `flipset:print` | `page`, `pages` (the page numbers sent to the print window) |
 | `flipset:download` | none beyond `fileUrl` |
 | `flipset:rotate` | `rotation` (`0`, `90`, `180` or `270`), `page`. Since 1.4.1 |
+| `flipset:textview` | `on` (boolean). Since 1.5.0 |
 | `flipset:error` | `stage` (`load` or `render`), `kind`, `error`. For `load` also `isCors` (the file is on another site) and `url`. `kind` is `notfound`, `damaged`, `denied`, `server`, `network`, `cors` or `other` for `load`, and `render` for `render` |
 | `flipset:lightbox-open`, `flipset:lightbox-close` | Dispatched on `document`, not on a viewer. `detail.dialog` is the dialog element; there is no `fileUrl` |
 

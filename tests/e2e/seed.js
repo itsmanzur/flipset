@@ -40,6 +40,14 @@ function seed() {
 	}
 	const multiUrl = wp( `post get ${ multiId } --field=guid` );
 
+	// Tags, an internal link, a list and a table: for jump links and the text view.
+	const taggedPdf = '/var/www/html/wp-content/plugins/flipset/tests/fixtures/tagged.pdf';
+	const taggedId = wp( `media import ${ taggedPdf } --porcelain` );
+	if ( ! /^\d+$/.test( taggedId ) ) {
+		throw new Error( `Could not import tagged PDF (got: ${ taggedId })` );
+	}
+	const taggedUrl = wp( `post get ${ taggedId } --field=guid` );
+
 	function upsertPage( slug, title, content ) {
 		const existing = wp( `post list --post_type=page --name=${ slug } --field=ID --format=ids` );
 		const id = ( existing.match( /\d+/ ) || [] )[ 0 ];
@@ -63,6 +71,8 @@ function seed() {
 		`<div class="in-content"><p><a href="${ multiUrl }">Read the report</a></p></div><p><a id="plain-link" href="${ multiUrl }?plain=1">Plain link</a></p>`
 	);
 	upsertPage( 'flipset-e2e-missing', 'Flipset E2E Missing', `[flipset file="${ url.replace( /[^/]+$/, 'flipset-e2e-no-such-file.pdf' ) }"]` );
+	upsertPage( 'flipset-e2e-tagged', 'Flipset E2E Tagged', `[flipset file="${ taggedUrl }" view="page" resume="false"]` );
+	upsertPage( 'flipset-e2e-tagged-scroll', 'Flipset E2E Tagged Scroll', `[flipset file="${ taggedUrl }" view="scroll" resume="false"]` );
 	upsertPage( 'flipset-e2e-library', 'Flipset E2E Library', '[flipset_library]' );
 	upsertPage( 'flipset-e2e-plain', 'Flipset E2E Plain', '<!-- wp:paragraph --><p>A page with no PDF.</p><!-- /wp:paragraph -->' );
 	upsertPage( 'flipset-e2e-poster', 'Flipset E2E Poster', `[flipset file="${ url }" poster="true" title="Poster sample"]` );

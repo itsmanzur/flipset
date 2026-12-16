@@ -30,6 +30,15 @@ function describe( violations ) {
  * @param {string[]} [exclude] Selectors to leave out.
  */
 async function expectNoSeriousIssues( page, include, exclude = [] ) {
+	// Colours are only final once fades and slides have ended; a looping spinner never ends, so skip those.
+	await page.evaluate( () =>
+		Promise.all(
+			document
+				.getAnimations()
+				.filter( ( a ) => a.playState === 'running' && a.effect && isFinite( a.effect.getComputedTiming().endTime ) )
+				.map( ( a ) => a.finished.catch( () => undefined ) )
+		)
+	);
 	let builder = new AxeBuilder( { page } ).withTags( TAGS ).include( include );
 	exclude.forEach( ( sel ) => {
 		builder = builder.exclude( sel );
@@ -104,6 +113,129 @@ test.describe( 'Accessibility: viewer', () => {
 		const dialog = page.getByRole( 'dialog' );
 		await expect( dialog.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
 		await expectNoSeriousIssues( page, '.flipset-lightbox' );
+	} );
+} );
+
+test.describe( 'Accessibility: reading themes, text view and links', () => {
+	// D steps through the reading themes: light, dark, sepia, high contrast.
+	[ [ 'dark', 1 ], [ 'sepia', 2 ], [ 'contrast', 3 ] ].forEach( ( [ theme, presses ] ) => {
+		test( `viewer in the ${ theme } theme`, async ( { page } ) => {
+			await page.goto( '/flipset-e2e-multipage/' );
+			await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+			await page.locator( '.flipset-viewer' ).focus();
+			for ( let i = 0; i < presses; i++ ) {
+				await page.keyboard.press( 'd' );
+			}
+			await expect( page.locator( '.flipset-shell' ) ).toHaveClass( new RegExp( `flipset-theme-${ theme }` ) );
+			await page.locator( '.flipset-more' ).click();
+			await expectNoSeriousIssues( page, '.flipset-wrap' );
+		} );
+	} );
+
+	test( 'links inside the PDF and the Back button', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-tagged/' );
+		await expect( page.locator( '.flipset-annotation-layer a' ).first() ).toBeAttached();
+		await expectNoSeriousIssues( page, '.flipset-wrap' );
+		await page.locator( '.flipset-annotation-layer a' ).first().click();
+		await expect( page.locator( '.flipset-jump-back' ) ).toBeVisible();
+		await expectNoSeriousIssues( page, '.flipset-wrap' );
+	} );
+
+	[ [ 'light', 0 ], [ 'dark', 1 ], [ 'sepia', 2 ], [ 'contrast', 3 ] ].forEach( ( [ theme, presses ] ) => {
+		test( `text view in the ${ theme } theme`, async ( { page } ) => {
+			await page.goto( '/flipset-e2e-tagged/' );
+			await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+			await page.locator( '.flipset-viewer' ).focus();
+			for ( let i = 0; i < presses; i++ ) {
+				await page.keyboard.press( 'd' );
+			}
+			await page.keyboard.press( 't' );
+			await expect( page.locator( '.flipset-textview-panel h3' ) ).toBeVisible();
+			await expectNoSeriousIssues( page, '.flipset-wrap' );
+		} );
+	} );
+
+	test( 'phone width: 320 CSS pixels, nothing scrolls sideways (WCAG 1.4.10)', async ( { page } ) => {
+		await page.setViewportSize( { width: 320, height: 640 } );
+		await page.goto( '/flipset-e2e-multipage/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		const overflow = await page.evaluate( () => {
+			const wrap = document.querySelector( '.flipset-wrap' );
+			return { wrap: wrap.scrollWidth - wrap.clientWidth, chrome: document.querySelector( '.flipset-chrome' ).scrollWidth - document.querySelector( '.flipset-chrome' ).clientWidth };
+		} );
+		expect( overflow.wrap ).toBeLessThanOrEqual( 1 );
+		expect( overflow.chrome ).toBeLessThanOrEqual( 1 );
+		await expectNoSeriousIssues( page, '.flipset-wrap' );
+	} );
+} );
+
+test.describe( 'Accessibility: keyboard', () => {
+	// WCAG 2.4.7: every control reached with Tab shows a focus indicator.
+	test( 'every control in the viewer shows where focus is', async ( { page } ) => {
+		await page.setViewportSize( { width: 1100, height: 800 } );
+		await page.goto( '/flipset-e2e-tagged/' );
+		await expect( page.locator( '.flipset-annotation-layer a' ).first() ).toBeAttached();
+		await page.locator( '.flipset-wrap' ).evaluate( ( el ) => {
+			const start = document.createElement( 'button' );
+			start.id = 'a11y-start';
+			start.textContent = 'start';
+			el.parentNode.insertBefore( start, el );
+		} );
+		await page.locator( '#a11y-start' ).focus();
+		const missing = [];
+		const seen = new Set();
+		for ( let i = 0; i < 40; i++ ) {
+			await page.keyboard.press( 'Tab' );
+			const info = await page.evaluate( () => {
+				const el = document.activeElement;
+				if ( ! el || ! el.closest( '.flipset-wrap' ) ) {
+					return null;
+				}
+				const cs = getComputedStyle( el );
+				const shown = ( cs.outlineStyle !== 'none' && parseFloat( cs.outlineWidth ) > 0 ) || ( cs.boxShadow && cs.boxShadow !== 'none' );
+				const name = el.getAttribute( 'aria-label' ) || el.getAttribute( 'title' ) || el.textContent.trim().slice( 0, 30 ) || el.className;
+				return { name: el.tagName.toLowerCase() + ': ' + name, shown };
+			} );
+			if ( ! info ) {
+				break;
+			}
+			if ( seen.has( info.name ) ) {
+				continue;
+			}
+			seen.add( info.name );
+			if ( ! info.shown ) {
+				missing.push( info.name );
+			}
+		}
+		expect( seen.size ).toBeGreaterThan( 8 );
+		expect( missing, 'Controls without a visible focus indicator' ).toEqual( [] );
+	} );
+} );
+
+test.describe( 'Accessibility: keyboard alternatives', () => {
+	// WCAG 2.1.1: a page bigger than the view can be moved without a mouse.
+	test( 'the arrow keys move around a zoomed page before they turn it', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-multipage/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		const viewer = page.locator( '.flipset-viewer' );
+		await viewer.focus();
+		for ( let i = 0; i < 4; i++ ) {
+			await page.keyboard.press( '+' );
+		}
+		await expect.poll( () => page.locator( '.flipset-pages' ).evaluate( ( el ) => el.scrollHeight - el.clientHeight ) ).toBeGreaterThan( 100 );
+		await page.keyboard.press( 'ArrowDown' );
+		await expect.poll( () => page.locator( '.flipset-pages' ).evaluate( ( el ) => el.scrollTop ) ).toBeGreaterThan( 0 );
+		await expect( page.locator( '.flipset-page-input' ) ).toHaveValue( '1' );
+	} );
+
+	// WCAG 2.5.3 and 4.1.2: a switch keeps its visible name and reports its state.
+	test( 'Hand Tool keeps its name and says when it is on', async ( { page } ) => {
+		await page.goto( '/flipset-e2e-multipage/' );
+		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
+		await page.locator( '.flipset-more' ).click();
+		await page.getByRole( 'menuitemcheckbox', { name: 'Hand Tool' } ).click();
+		await page.locator( '.flipset-more' ).click();
+		await expect( page.getByRole( 'menuitemcheckbox', { name: 'Hand Tool' } ) ).toHaveAttribute( 'aria-checked', 'true' );
 	} );
 } );
 

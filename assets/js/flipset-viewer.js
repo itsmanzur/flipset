@@ -165,13 +165,22 @@
 		layerEl.style.width = viewport.width + 'px';
 		layerEl.style.height = viewport.height + 'px';
 
+		// PDF.js's own trick: an unselectable block after the text. While a selection is being
+		// dragged it covers the whole layer, so the pointer over empty space ends the selection at
+		// the end of this page's text instead of jumping back to its start.
+		var addEnd = function () {
+			var end = document.createElement( 'div' );
+			end.className = 'endOfContent';
+			layerEl.appendChild( end );
+		};
+
 		if ( typeof pdfjs.TextLayer === 'function' && page.streamTextContent ) {
 			var layer = new pdfjs.TextLayer( {
 				textContentSource: page.streamTextContent(),
 				container: layerEl,
 				viewport: viewport,
 			} );
-			return Promise.resolve( layer.render() ).catch( function () {
+			return Promise.resolve( layer.render() ).then( addEnd ).catch( function () {
 				return undefined;
 			} );
 		}
@@ -187,7 +196,7 @@
 				container: layerEl,
 				viewport: viewport,
 			} );
-			return task && task.promise ? task.promise : task;
+			return Promise.resolve( task && task.promise ? task.promise : task ).then( addEnd );
 		} ).catch( function () {
 			return undefined;
 		} );
@@ -370,6 +379,61 @@
 
 		container.appendChild( pagesEl );
 
+		// Back after following a link inside the PDF (see followLink).
+		var backBtn = document.createElement( 'button' );
+		backBtn.type = 'button';
+		backBtn.className = 'flipset-jump-back';
+		backBtn.hidden = true;
+		backBtn.setAttribute( 'aria-keyshortcuts', 'Alt+ArrowLeft' );
+		backBtn.addEventListener( 'click', function () {
+			goBackFromJump();
+		} );
+		container.appendChild( backBtn );
+
+		// Text view: the page's words as HTML in reading order (from the PDF's tags when it has them),
+		// for screen readers, for zooming text that reflows, and for phones.
+		var textViewBtn = toolbar ? $( '.flipset-textview', toolbar ) : null;
+		var textPanel = document.createElement( 'div' );
+		textPanel.className = 'flipset-textview-panel';
+		textPanel.hidden = true;
+		textPanel.tabIndex = 0;
+		textPanel.setAttribute( 'role', 'region' );
+		textPanel.setAttribute( 'aria-label', i18n.textViewRegion || 'Text view' );
+		container.appendChild( textPanel );
+
+		// While a selection is dragged, every page's end marker covers its page (see renderTextLayer).
+		pagesEl.addEventListener( 'pointerdown', function ( e ) {
+			if ( e.button === 0 && e.target && e.target.closest && e.target.closest( '.flipset-text-layer' ) ) {
+				container.classList.add( 'is-selecting' );
+			}
+		} );
+		var endSelecting = function () {
+			container.classList.remove( 'is-selecting' );
+		};
+		document.addEventListener( 'pointerup', endSelecting );
+		document.addEventListener( 'pointercancel', endSelecting );
+
+		// Copy plain words: PDF ligatures (fi, fl), soft hyphens and stray NUL characters are fixed.
+		var LIGATURES = { '\ufb00': 'ff', '\ufb01': 'fi', '\ufb02': 'fl', '\ufb03': 'ffi', '\ufb04': 'ffl', '\ufb05': 'st', '\ufb06': 'st' };
+		container.addEventListener( 'copy', function ( e ) {
+			var sel = window.getSelection ? window.getSelection() : null;
+			if ( ! sel || sel.isCollapsed || ! e.clipboardData || ! pagesEl.contains( sel.anchorNode ) ) {
+				return;
+			}
+			var text = sel.toString()
+				.replace( /[\u0000\u00ad]/g, '' )
+				.replace( /[\ufb00-\ufb06]/g, function ( ch ) {
+					return LIGATURES[ ch ];
+				} )
+				.replace( /[ \t]+\n/g, '\n' )
+				.replace( /\n{3,}/g, '\n\n' );
+			if ( ! text ) {
+				return;
+			}
+			e.clipboardData.setData( 'text/plain', text );
+			e.preventDefault();
+		} );
+
 		var side = document.createElement( 'aside' );
 		side.className = 'flipset-side';
 		side.hidden = true;
@@ -429,6 +493,7 @@
 			tool: 'select',
 			presentation: false,
 			autoflip: false, // The slideshow is playing.
+			textView: false, // The page is shown as text (see setTextView).
 			slotSize: null,
 		};
 
@@ -1023,6 +1088,7 @@
 			updateViewButton();
 			updateFindStatus();
 			highlightCurrentThumb();
+			renderTextView();
 		}
 
 		function pageText( n ) {
@@ -1113,21 +1179,470 @@
 			return scale;
 		}
 
-		function goToDest( dest ) {
+		// A destination as { page, top }: top is how far down the page the target is (0 to 1),
+		// or null when the destination names only the page.
+		function resolveDest( dest ) {
 			if ( ! dest || ! state.pdf ) {
-				return Promise.resolve();
+				return Promise.resolve( null );
 			}
 			var ready = typeof dest === 'string' ? state.pdf.getDestination( dest ) : Promise.resolve( dest );
 			return ready.then( function ( destArray ) {
-				if ( ! destArray || ! destArray[ 0 ] ) {
+				if ( ! Array.isArray( destArray ) || destArray[ 0 ] === undefined || destArray[ 0 ] === null ) {
+					return null;
+				}
+				var first = destArray[ 0 ];
+				// A page reference, or (in some files) a zero-based page number.
+				var index = typeof first === 'number' ? Promise.resolve( first ) : state.pdf.getPageIndex( first );
+				return index.then( function ( i ) {
+					var page = clamp( i + 1, 1, state.numPages );
+					var kind = destArray[ 1 ] && destArray[ 1 ].name;
+					var y = null;
+					if ( kind === 'XYZ' ) {
+						y = destArray[ 3 ];
+					} else if ( kind === 'FitH' || kind === 'FitBH' ) {
+						y = destArray[ 2 ];
+					} else if ( kind === 'FitR' ) {
+						y = destArray[ 5 ];
+					}
+					if ( typeof y !== 'number' ) {
+						return { page: page, top: null };
+					}
+					return state.pdf.getPage( page ).then( function ( pdfPage ) {
+						var v = pdfPage.view || [ 0, 0, 0, 0 ];
+						var h = v[ 3 ] - v[ 1 ];
+						return { page: page, top: h > 0 ? clamp( ( v[ 3 ] - y ) / h, 0, 1 ) : null };
+					} );
+				} );
+			} ).catch( function () {
+				return null;
+			} );
+		}
+
+		// After a jump, bring the target spot to the top when the page is taller than the view.
+		function scrollToSpot( pageNum, top ) {
+			if ( top === null || top === undefined || state.rotation % 360 !== 0 ) {
+				return;
+			}
+			var slot = slots.filter( function ( s ) {
+				return s.pageNum === pageNum;
+			} )[ 0 ];
+			if ( ! slot || pagesEl.scrollHeight <= pagesEl.clientHeight + 2 ) {
+				return;
+			}
+			var slotTop = slot.wrap.getBoundingClientRect().top - pagesEl.getBoundingClientRect().top + pagesEl.scrollTop;
+			pagesEl.scrollTop = Math.max( 0, slotTop + top * slot.wrap.offsetHeight - 16 );
+		}
+
+		function goToDest( dest ) {
+			return resolveDest( dest ).then( function ( target ) {
+				if ( ! target ) {
 					return;
 				}
-				return state.pdf.getPageIndex( destArray[ 0 ] ).then( function ( index ) {
-					return goTo( index + 1 );
+				return goTo( target.page ).then( function () {
+					scrollToSpot( target.page, target.top );
 				} );
+			} );
+		}
+
+		// Pages left by following a link inside the PDF, newest last, for the Back control.
+		var jumpBack = [];
+
+		function updateBackButton() {
+			var last = jumpBack[ jumpBack.length - 1 ];
+			backBtn.hidden = ! last;
+			if ( last ) {
+				var arrow = document.createElement( 'span' );
+				arrow.setAttribute( 'aria-hidden', 'true' );
+				arrow.textContent = state.rtl ? '\u2192' : '\u2190';
+				backBtn.replaceChildren( arrow, document.createTextNode( ' ' + ( i18n.backToPage || 'Back to page %s' ).replace( '%s', labelFor( last ) ) ) );
+			}
+		}
+
+		// Following a link moves focus off the page that is going away, so keep it in the viewer.
+		function keepFocusAfterJump() {
+			var active = document.activeElement;
+			if ( active && active !== container && container.contains( active ) && active.closest && active.closest( '.flipset-annotation-layer' ) ) {
+				container.focus( { preventScroll: true } );
+			}
+		}
+
+		function followLink( dest ) {
+			var from = state.page;
+			return resolveDest( dest ).then( function ( target ) {
+				if ( ! target ) {
+					return;
+				}
+				if ( target.page !== from ) {
+					jumpBack.push( from );
+					if ( jumpBack.length > 20 ) {
+						jumpBack.shift();
+					}
+				}
+				keepFocusAfterJump();
+				return goTo( target.page ).then( function () {
+					scrollToSpot( target.page, target.top );
+					updateBackButton();
+				} );
+			} );
+		}
+
+		function goBackFromJump() {
+			var page = jumpBack.pop();
+			updateBackButton();
+			if ( page ) {
+				if ( backBtn.hidden && document.activeElement === backBtn ) {
+					container.focus( { preventScroll: true } );
+				}
+				goTo( page );
+			}
+		}
+
+		// Name each link from the words it covers, so a screen reader says where it goes.
+		function linkWords( annot, items ) {
+			var r = annot.rect;
+			if ( ! r || r.length < 4 ) {
+				return '';
+			}
+			var x1 = Math.min( r[ 0 ], r[ 2 ] );
+			var x2 = Math.max( r[ 0 ], r[ 2 ] );
+			var y1 = Math.min( r[ 1 ], r[ 3 ] );
+			var y2 = Math.max( r[ 1 ], r[ 3 ] );
+			var words = [];
+			( items || [] ).forEach( function ( it ) {
+				if ( ! it || ! it.str || ! it.transform ) {
+					return;
+				}
+				var x = it.transform[ 4 ];
+				var y = it.transform[ 5 ] + ( it.height || 0 ) / 3;
+				var w = it.width || 0;
+				if ( y >= y1 - 1 && y <= y2 + 1 && x < x2 && x + w > x1 ) {
+					words.push( it.str );
+				}
+			} );
+			return words.join( ' ' ).replace( /\s+/g, ' ' ).trim();
+		}
+
+		function hostOf( url ) {
+			try {
+				return new URL( url, window.location.href ).host || url;
+			} catch ( e ) {
+				return url;
+			}
+		}
+
+		function nameLinks( page, annotations, layerEl ) {
+			var links = annotations.filter( function ( a ) {
+				return a && a.subtype === 'Link' && ( a.url || a.dest );
+			} );
+			if ( ! links.length ) {
+				return Promise.resolve();
+			}
+			return page.getTextContent().then( function ( content ) {
+				var items = content && content.items;
+				return Promise.all( links.map( function ( a ) {
+					var id = String( a.id );
+					var section = layerEl.querySelector( '[data-annotation-id="' + ( window.CSS && CSS.escape ? CSS.escape( id ) : id ) + '"]' );
+					var link = section ? section.querySelector( 'a' ) : null;
+					if ( ! link ) {
+						return undefined;
+					}
+					var words = ( a.contentsObj && a.contentsObj.str ) || linkWords( a, items );
+					if ( a.url ) {
+						link.setAttribute( 'aria-label', ( words || hostOf( a.url ) ) + ' ' + ( i18n.newTab || '(opens in a new tab)' ) );
+						link.setAttribute( 'title', a.url );
+						return undefined;
+					}
+					return resolveDest( a.dest ).then( function ( target ) {
+						if ( ! target ) {
+							return;
+						}
+						var where = ( i18n.goToPage || 'Go to page %s' ).replace( '%s', labelFor( target.page ) );
+						link.setAttribute( 'aria-label', words || where );
+						link.setAttribute( 'title', where );
+					} );
+				} ) );
 			} ).catch( function () {
 				return undefined;
 			} );
+		}
+
+		// PDF structure types to HTML. Page names are h2, so the PDF's own headings start at h3.
+		var TEXT_TAGS = {
+			P: 'p',
+			H: 'h3',
+			H1: 'h3',
+			H2: 'h4',
+			H3: 'h5',
+			H4: 'h6',
+			H5: 'h6',
+			H6: 'h6',
+			L: 'ul',
+			LI: 'li',
+			TOC: 'ul',
+			TOCI: 'li',
+			Table: 'table',
+			THead: 'thead',
+			TBody: 'tbody',
+			TFoot: 'tfoot',
+			TR: 'tr',
+			TH: 'th',
+			TD: 'td',
+			BlockQuote: 'blockquote',
+			Quote: 'q',
+			Code: 'code',
+			Caption: 'p',
+			Note: 'p',
+			Em: 'em',
+			Strong: 'strong',
+			Span: 'span',
+			Link: 'span',
+			Lbl: 'span',
+			LBody: 'span',
+			Reference: 'span',
+			Formula: 'span',
+		};
+		var textViewKey = '';
+		var textViewSeq = 0;
+		var docLang = null;
+
+		// Text of each marked-content run, by the id the structure tree uses for it.
+		function markedText( items ) {
+			var byId = {};
+			var open = [];
+			( items || [] ).forEach( function ( it ) {
+				if ( it.type === 'beginMarkedContentProps' || it.type === 'beginMarkedContent' ) {
+					open.push( it.id || null );
+					return;
+				}
+				if ( it.type === 'endMarkedContent' ) {
+					open.pop();
+					return;
+				}
+				if ( typeof it.str !== 'string' ) {
+					return;
+				}
+				var id = null;
+				for ( var i = open.length - 1; i >= 0; i-- ) {
+					if ( open[ i ] ) {
+						id = open[ i ];
+						break;
+					}
+				}
+				if ( id ) {
+					byId[ id ] = ( byId[ id ] || '' ) + it.str + ( it.hasEOL ? ' ' : '' );
+				}
+			} );
+			return byId;
+		}
+
+		function fromStructTree( tree, items ) {
+			var byId = markedText( items );
+			var out = document.createElement( 'div' );
+			var walk = function ( node, parent ) {
+				( node.children || [] ).forEach( function ( kid ) {
+					if ( kid.type === 'content' ) {
+						if ( byId[ kid.id ] ) {
+							parent.appendChild( document.createTextNode( ' ' + byId[ kid.id ] ) );
+						}
+						return;
+					}
+					if ( kid.type ) {
+						return; // A link or form field object: its words are in the content around it.
+					}
+					if ( kid.role === 'Figure' || kid.role === 'Artifact' ) {
+						if ( kid.alt ) {
+							var fig = document.createElement( 'p' );
+							fig.className = 'flipset-textview-figure';
+							fig.textContent = ( i18n.textViewImage || 'Image: %s' ).replace( '%s', kid.alt );
+							parent.appendChild( fig );
+						}
+						return;
+					}
+					var el = document.createElement( TEXT_TAGS[ kid.role ] || 'div' );
+					if ( kid.lang ) {
+						el.lang = kid.lang;
+					}
+					walk( kid, el );
+					if ( el.textContent.trim() ) {
+						parent.appendChild( el );
+					}
+				} );
+			};
+			walk( tree, out );
+			return out;
+		}
+
+		// No tags: lines in the order the file stores them, a wide gap starts a new paragraph.
+		function fromTextItems( items ) {
+			var out = document.createElement( 'div' );
+			var para = [];
+			var line = '';
+			var lastY = null;
+			var lastH = 0;
+			var endLine = function () {
+				if ( line.trim() ) {
+					para.push( line.trim() );
+				}
+				line = '';
+			};
+			var endPara = function () {
+				endLine();
+				if ( para.length ) {
+					var p = document.createElement( 'p' );
+					p.textContent = para.join( ' ' );
+					out.appendChild( p );
+				}
+				para = [];
+			};
+			( items || [] ).forEach( function ( it ) {
+				if ( typeof it.str !== 'string' ) {
+					return;
+				}
+				var y = it.transform ? it.transform[ 5 ] : null;
+				var h = it.height || ( it.transform ? Math.abs( it.transform[ 3 ] ) : 0 );
+				if ( it.str.trim() && y !== null && lastY !== null ) {
+					var gap = Math.abs( lastY - y );
+					var size = Math.max( h, lastH ) || 10;
+					if ( gap > size * 1.8 ) {
+						endPara();
+					} else if ( gap > size * 0.5 ) {
+						endLine();
+					}
+				}
+				line += it.str;
+				if ( it.hasEOL ) {
+					endLine();
+				}
+				if ( it.str.trim() && y !== null ) {
+					lastY = y;
+					lastH = h;
+				}
+			} );
+			endPara();
+			return out;
+		}
+
+		function textViewNote( text, kind ) {
+			var p = document.createElement( 'p' );
+			p.className = 'flipset-textview-note' + ( kind ? ' is-' + kind : '' );
+			p.textContent = text;
+			return p;
+		}
+
+		function buildPageText( n ) {
+			var section = document.createElement( 'section' );
+			section.className = 'flipset-textview-page';
+			var head = document.createElement( 'h2' );
+			head.className = 'flipset-textview-label';
+			head.id = ( container.id || 'flipset' ) + '-text-' + n;
+			head.textContent = ( i18n.textViewPage || 'Page %s' ).replace( '%s', labelFor( n ) );
+			section.setAttribute( 'aria-labelledby', head.id );
+			section.appendChild( head );
+			return state.pdf.getPage( n ).then( function ( page ) {
+				var tree = page.getStructTree ? page.getStructTree().catch( function () {
+					return null;
+				} ) : null;
+				return Promise.all( [ tree, page.getTextContent( { includeMarkedContent: true } ) ] );
+			} ).then( function ( res ) {
+				var items = res[ 1 ] && res[ 1 ].items;
+				var body = res[ 0 ] && res[ 0 ].children && res[ 0 ].children.length ? fromStructTree( res[ 0 ], items ) : null;
+				var tagged = !! ( body && body.textContent.trim() );
+				if ( ! tagged ) {
+					body = fromTextItems( items );
+				}
+				if ( body.textContent.trim() ) {
+					while ( body.firstChild ) {
+						section.appendChild( body.firstChild );
+					}
+				} else {
+					section.appendChild( textViewNote( i18n.textViewEmpty || 'There is no text on this page. It may be a scanned image.' ) );
+					tagged = true; // Nothing to put in order.
+				}
+				return { el: section, tagged: tagged };
+			} ).catch( function () {
+				section.appendChild( textViewNote( i18n.textViewError || 'The text of this page could not be read.', 'error' ) );
+				return { el: section, tagged: true };
+			} );
+		}
+
+		function textViewPages() {
+			var mode = viewMode();
+			if ( mode === 'spread' || mode === 'flip' ) {
+				return spreadPages( state.page );
+			}
+			return [ state.page ];
+		}
+
+		function renderTextView() {
+			if ( ! state.textView || ! state.pdf ) {
+				return Promise.resolve();
+			}
+			// Zoom makes the words bigger here, and they wrap to fit.
+			textPanel.style.fontSize = ( state.fitMode === 'none' ? Math.round( state.zoom * 100 ) : 100 ) + '%';
+			var nums = textViewPages();
+			var key = nums.join( ',' );
+			if ( key === textViewKey ) {
+				return Promise.resolve();
+			}
+			textViewKey = key;
+			var seq = ++textViewSeq;
+			textPanel.setAttribute( 'aria-busy', 'true' );
+			var lang = docLang ? Promise.resolve( docLang ) : ( state.pdf.getMetadata ? state.pdf.getMetadata().then( function ( meta ) {
+				docLang = ( meta && meta.info && meta.info.Language ) || '';
+				return docLang;
+			} ).catch( function () {
+				return '';
+			} ) : Promise.resolve( '' ) );
+			return Promise.all( [ lang, Promise.all( nums.map( buildPageText ) ) ] ).then( function ( res ) {
+				if ( seq !== textViewSeq ) {
+					return;
+				}
+				if ( res[ 0 ] ) {
+					textPanel.lang = res[ 0 ];
+				}
+				var parts = res[ 1 ].map( function ( r ) {
+					return r.el;
+				} );
+				var untagged = res[ 1 ].some( function ( r ) {
+					return ! r.tagged;
+				} );
+				if ( untagged ) {
+					parts.unshift( textViewNote( i18n.textViewUntagged || 'This PDF has no tags, so the text is shown in the order it is stored in the file.' ) );
+				}
+				textPanel.replaceChildren.apply( textPanel, parts );
+				textPanel.scrollTop = 0;
+				textPanel.setAttribute( 'aria-busy', 'false' );
+			} );
+		}
+
+		function setTextView( on, moveFocus ) {
+			on = !! on;
+			if ( on === state.textView ) {
+				return Promise.resolve();
+			}
+			state.textView = on;
+			endFlip();
+			container.classList.toggle( 'is-textview', on );
+			textPanel.hidden = ! on;
+			if ( textViewBtn ) {
+				textViewBtn.classList.toggle( 'is-active', on );
+				textViewBtn.setAttribute( 'aria-checked', on ? 'true' : 'false' );
+			}
+			dispatchEvent( 'flipset:textview', { on: on } );
+			if ( on ) {
+				textViewKey = '';
+				return renderTextView().then( function () {
+					if ( moveFocus ) {
+						textPanel.focus( { preventScroll: true } );
+					}
+				} );
+			}
+			if ( textPanel.contains( document.activeElement ) ) {
+				container.focus( { preventScroll: true } );
+			}
+			clearChildren( textPanel );
+			textViewKey = '';
+			return renderCurrent();
 		}
 
 		var linkService = {
@@ -1150,10 +1665,11 @@
 				return hash || '#';
 			},
 			goToDestination: function ( dest ) {
-				return goToDest( dest );
+				return followLink( dest );
 			},
 			goToPage: function ( pageNumber ) {
-				return goTo( pageNumber );
+				// A link to a page number: PDF.js counts from 1 here.
+				return followLink( [ Math.max( 0, ( parseInt( pageNumber, 10 ) || 1 ) - 1 ) ] );
 			},
 			executeNamedAction: function ( action ) {
 				var a = String( action || '' ).toLowerCase();
@@ -1199,12 +1715,14 @@
 					accessibilityManager: null,
 					annotationCanvasMap: null,
 				} );
-				return layer.render( {
+				return Promise.resolve( layer.render( {
 					annotations: annotations,
 					linkService: linkService,
 					downloadManager: null,
 					renderForms: false,
 					enableScripting: false,
+				} ) ).then( function () {
+					return nameLinks( page, annotations, layerEl );
 				} );
 			} ).catch( function () {
 				return undefined;
@@ -2074,6 +2592,10 @@
 			if ( ! state.pdf ) {
 				return Promise.resolve();
 			}
+			if ( state.textView ) {
+				updateToolbar();
+				return Promise.resolve();
+			}
 			container.classList.toggle( 'is-narrow', isNarrow() );
 			fitShellToBook();
 			var mode = viewMode();
@@ -2124,7 +2646,7 @@
 			state.page = page;
 			var mode = viewMode();
 			var flipCtx = null;
-			if ( mode === 'flip' && changed && ! silent && state.fitMode !== 'none' && ! reducedMotion() && ! slotsMatch( visibleNums() ) ) {
+			if ( mode === 'flip' && changed && ! silent && ! state.textView && state.fitMode !== 'none' && ! reducedMotion() && ! slotsMatch( visibleNums() ) ) {
 				// beginFlip() thinks in screen terms: +1 turns the right-hand leaf over to the left.
 				var turn = page > prevPage ? 1 : -1;
 				flipCtx = beginFlip( state.rtl ? -turn : turn );
@@ -2142,6 +2664,11 @@
 					dispatchPage();
 				}
 			};
+			if ( state.textView ) {
+				updateToolbar();
+				after();
+				return Promise.resolve();
+			}
 			if ( mode === 'scroll' && slots.length === state.numPages ) {
 				var slot = slots.filter( function ( s ) {
 					return s.pageNum === page;
@@ -2228,6 +2755,22 @@
 			dispatchEvent( 'flipset:rotate', { rotation: state.rotation, page: state.page } );
 		}
 
+		function scrollPageByKey( key ) {
+			var step = 60;
+			var dx = key === 'ArrowRight' ? step : ( key === 'ArrowLeft' ? -step : 0 );
+			var dy = key === 'ArrowDown' ? step : ( key === 'ArrowUp' ? -step : 0 );
+			if ( ! dx && ! dy ) {
+				return false;
+			}
+			var before = dx ? pagesEl.scrollLeft : pagesEl.scrollTop;
+			if ( dx ) {
+				pagesEl.scrollLeft += dx;
+				return pagesEl.scrollLeft !== before;
+			}
+			pagesEl.scrollTop += dy;
+			return pagesEl.scrollTop !== before;
+		}
+
 		function cycleView() {
 			endFlip();
 			var i = VIEW_MODES.indexOf( preferredView() );
@@ -2244,10 +2787,8 @@
 			container.classList.toggle( 'is-pan', state.tool === 'pan' );
 			if ( panBtn ) {
 				panBtn.classList.toggle( 'is-active', state.tool === 'pan' );
+				// The item keeps the name it shows (Hand Tool); aria-checked says whether it is on.
 				panBtn.setAttribute( 'aria-checked', state.tool === 'pan' ? 'true' : 'false' );
-				var label = state.tool === 'pan' ? ( i18n.select || 'Text select' ) : ( i18n.pan || 'Hand tool' );
-				panBtn.setAttribute( 'title', label );
-				panBtn.setAttribute( 'aria-label', label );
 			}
 			pagesEl.style.overflow = ( viewMode() === 'scroll' || state.fitMode === 'none' || state.tool === 'pan' ) ? 'auto' : 'hidden';
 		}
@@ -2317,7 +2858,7 @@
 		var autoSeen = typeof window.IntersectionObserver !== 'function';
 
 		function autoBlocked() {
-			if ( autoHover || ! autoSeen || document.hidden || flipBusy ) {
+			if ( autoHover || ! autoSeen || document.hidden || flipBusy || state.textView ) {
 				return true;
 			}
 			if ( state.fitMode === 'none' ) {
@@ -3314,6 +3855,11 @@
 				setTool( state.tool === 'pan' ? 'select' : 'pan' );
 			} );
 		}
+		if ( textViewBtn ) {
+			textViewBtn.addEventListener( 'click', function () {
+				setTextView( ! state.textView, true );
+			} );
+		}
 		if ( printBtn ) {
 			printBtn.addEventListener( 'click', printCurrent );
 		}
@@ -3889,6 +4435,19 @@
 				}
 				return;
 			}
+			if ( state.textView && textPanel.contains( e.target ) && [ 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ' ].indexOf( e.key ) !== -1 && ! e.altKey ) {
+				return; // Let the browser scroll the text.
+			}
+			if ( ( e.key === 't' || e.key === 'T' ) && ! e.ctrlKey && ! e.metaKey && ! e.altKey ) {
+				e.preventDefault();
+				setTextView( ! state.textView, true );
+				return;
+			}
+			if ( e.altKey && e.key === 'ArrowLeft' && jumpBack.length ) {
+				e.preventDefault();
+				goBackFromJump();
+				return;
+			}
 			if ( e.key === '?' ) {
 				e.preventDefault();
 				if ( shortcutsModal ) {
@@ -3932,6 +4491,12 @@
 				} else {
 					nextPage();
 				}
+				return;
+			}
+			// A page bigger than the view (zoomed in, or fit to width): the arrows move around it
+			// first, and turn the page once that edge is reached. The hand tool does this by drag.
+			if ( mode !== 'scroll' && ! e.altKey && ! e.ctrlKey && ! e.metaKey && scrollPageByKey( e.key ) ) {
+				e.preventDefault();
 				return;
 			}
 			if ( e.key === 'PageDown' || e.key === 'j' || e.key === 'J' ) {
@@ -4313,6 +4878,14 @@
 				},
 				getRotation: function () {
 					return state.rotation;
+				},
+				setTextView: function ( on ) {
+					return whenReady( function () {
+						return setTextView( on, false );
+					} );
+				},
+				isTextView: function () {
+					return state.textView;
 				},
 				ready: function () {
 					return ready;

@@ -15,6 +15,8 @@ Click the viewer (or Tab to it) so it has focus, then press `?` to open the guid
 | Full screen | `F` |
 | Presentation mode | `P` |
 | Find in document | `/`, `Ctrl` + `F` (`⌘` + `F` on a Mac) |
+| Back to the page you were on after following a link inside the PDF | `Alt` + `←` |
+| Text view: the page as text that wraps, in reading order | `T` |
 | Hand tool (drag to pan) | `H` |
 | Play or pause the auto-flip slideshow (when the embed has one) | `S` |
 | Shortcuts guide | `?` |

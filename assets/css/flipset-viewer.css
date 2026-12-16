@@ -556,6 +556,66 @@
 	font-size: 1em;
 }
 
+.flipset-annotation-layer a:focus-visible {
+	outline: 2px solid var(--flipset-accent-light, var(--flipset-accent, #72aee6));
+	outline-offset: 1px;
+	background: rgba(114, 174, 230, 0.18);
+}
+
+/* Kept after the text in each layer (see renderTextLayer): it covers the whole page only while a
+   selection is dragged, so the selection does not jump back to the top of the page. */
+.flipset-text-layer .endOfContent {
+	position: absolute;
+	inset: 100% 0 0;
+	z-index: -1;
+	display: block;
+	cursor: default;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.flipset-viewer.is-selecting .flipset-text-layer .endOfContent {
+	top: 0;
+}
+
+/* Back to where the reader was before following a link inside the PDF. */
+.flipset-wrap .flipset-jump-back {
+	position: absolute;
+	left: 12px;
+	bottom: 12px;
+	z-index: 6;
+	min-height: 32px;
+	padding: 6px 12px;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(20, 24, 28, 0.88);
+	color: #fff;
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.3;
+	cursor: pointer;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.flipset-wrap .flipset-jump-back[hidden] {
+	display: none;
+}
+
+.flipset-wrap .flipset-jump-back:hover {
+	background: #000;
+}
+
+.flipset-wrap .flipset-jump-back:focus-visible {
+	outline: 2px solid var(--flipset-accent-light, var(--flipset-accent, #72aee6));
+	outline-offset: 2px;
+}
+
+[dir="rtl"] .flipset-wrap .flipset-jump-back,
+.flipset-wrap .flipset-shell.is-rtl .flipset-jump-back {
+	left: auto;
+	right: 12px;
+}
+
 .flipset-annotation-layer .linkAnnotation > a:hover,
 .flipset-annotation-layer .buttonWidgetAnnotation.pushButton > a:hover {
 	background: rgba(255, 255, 0, 0.18);
@@ -1879,6 +1939,23 @@
 	transition: background-color 0.12s ease, color 0.12s ease;
 }
 
+/* Items that switch something on (Hand Tool, Text View, Auto-flip, Presentation Mode) show a
+   check mark when they are on, so the state is not told by colour alone. */
+.flipset-wrap .flipset-more-item[role="menuitemcheckbox"]::after {
+	content: "";
+	flex: 0 0 auto;
+	width: 9px;
+	height: 5px;
+	margin-inline-start: auto;
+	margin-bottom: 3px;
+}
+
+.flipset-wrap .flipset-more-item[aria-checked="true"]::after {
+	border: solid currentColor;
+	border-width: 0 0 2px 2px;
+	transform: rotate(-45deg);
+}
+
 .flipset-more-item:hover,
 .flipset-more-item:focus {
 	background: var(--flipset-menu-hover-bg, rgba(255, 255, 255, 0.1));
@@ -2606,5 +2683,146 @@ html.flipset-lightbox-open body {
 	.flipset-scrub-input::-moz-range-thumb {
 		border: 2px solid Canvas;
 		background: CanvasText;
+	}
+}
+
+/* ===================================================================
+   Text view: the page's words as HTML that wraps (see setTextView).
+   ========================================================================== */
+.flipset-viewer.is-textview .flipset-pages {
+	display: none !important;
+}
+
+.flipset-wrap .flipset-textview-panel {
+	--flipset-textview-bg: #fff;
+	--flipset-textview-ink: #1d2327;
+	--flipset-textview-muted: #50575e;
+	--flipset-textview-line: #dcdcde;
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: auto;
+	box-sizing: border-box;
+	padding: 24px clamp(16px, 5%, 48px) 48px;
+	background: var(--flipset-textview-bg);
+	color: var(--flipset-textview-ink);
+	font-family: inherit;
+	line-height: 1.6;
+	text-align: start;
+	overflow-wrap: break-word;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.flipset-wrap .flipset-textview-panel[hidden] {
+	display: none;
+}
+
+.flipset-wrap .flipset-textview-panel:focus-visible {
+	outline: 2px solid var(--flipset-accent-light, var(--flipset-accent, #72aee6));
+	outline-offset: -4px;
+}
+
+.flipset-wrap .flipset-textview-panel > * {
+	max-width: 70ch;
+	margin-inline: auto;
+}
+
+.flipset-wrap .flipset-textview-page + .flipset-textview-page {
+	margin-top: 2em;
+	padding-top: 1.5em;
+	border-top: 1px solid var(--flipset-textview-line);
+}
+
+.flipset-wrap .flipset-textview-panel .flipset-textview-label {
+	margin: 0 0 0.75em;
+	font-size: 0.8em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--flipset-textview-muted);
+}
+
+.flipset-wrap .flipset-textview-panel :is(h3, h4, h5, h6) {
+	margin: 1.2em 0 0.5em;
+	line-height: 1.25;
+	color: inherit;
+}
+
+.flipset-wrap .flipset-textview-panel h3 {
+	font-size: 1.5em;
+}
+
+.flipset-wrap .flipset-textview-panel h4 {
+	font-size: 1.25em;
+}
+
+.flipset-wrap .flipset-textview-panel :is(h5, h6) {
+	font-size: 1.1em;
+}
+
+.flipset-wrap .flipset-textview-panel :is(p, ul, table, blockquote) {
+	margin: 0 0 1em;
+	color: inherit;
+}
+
+.flipset-wrap .flipset-textview-panel ul {
+	padding-inline-start: 1.5em;
+}
+
+.flipset-wrap .flipset-textview-panel table {
+	border-collapse: collapse;
+}
+
+.flipset-wrap .flipset-textview-panel :is(th, td) {
+	padding: 0.35em 0.75em;
+	border: 1px solid var(--flipset-textview-line);
+	text-align: start;
+	vertical-align: top;
+}
+
+.flipset-wrap .flipset-textview-panel .flipset-textview-figure,
+.flipset-wrap .flipset-textview-panel .flipset-textview-note {
+	color: var(--flipset-textview-muted);
+	font-style: italic;
+}
+
+.flipset-wrap .flipset-textview-panel .flipset-textview-note.is-error {
+	color: var(--flipset-viewer-error, #b32d2e);
+	font-style: normal;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-dark .flipset-textview-panel {
+	--flipset-textview-bg: #1d2125;
+	--flipset-textview-ink: #e6e8ea;
+	--flipset-textview-muted: #b4bac0;
+	--flipset-textview-line: #3a4046;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-sepia .flipset-textview-panel {
+	--flipset-textview-bg: #f4ecd8;
+	--flipset-textview-ink: #3c3124;
+	--flipset-textview-muted: #5e4f3c;
+	--flipset-textview-line: #d6c9aa;
+}
+
+.flipset-wrap .flipset-shell.flipset-theme-contrast .flipset-textview-panel {
+	--flipset-textview-bg: #000;
+	--flipset-textview-ink: #fff;
+	--flipset-textview-muted: #fff;
+	--flipset-textview-line: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+	.flipset-wrap .flipset-shell.flipset-theme-auto .flipset-textview-panel {
+		--flipset-textview-bg: #1d2125;
+		--flipset-textview-ink: #e6e8ea;
+		--flipset-textview-muted: #b4bac0;
+		--flipset-textview-line: #3a4046;
+	}
+}
+
+@media print {
+	.flipset-wrap .flipset-jump-back {
+		display: none;
 	}
 }

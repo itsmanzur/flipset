@@ -44,6 +44,23 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( 'flipset-present', $html );
 	}
 
+	public function test_text_view_item_is_a_checkbox_item_and_can_be_hidden() {
+		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );
+		$this->assertMatchesRegularExpression( '/class="flipset-more-item flipset-textview" role="menuitemcheckbox" aria-checked="false" aria-keyshortcuts="T"/', $html );
+		// Switches in the menu report their state with aria-checked, which must survive kses.
+		$this->assertMatchesRegularExpression( '/class="flipset-more-item flipset-pan" role="menuitemcheckbox" aria-checked="false"/', $html );
+		$this->assertStringNotContainsString( 'aria-pressed="false" aria-keyshortcuts="S"', $html );
+
+		$hidden = Flipset::instance()->viewer->render_shortcode(
+			array(
+				'file' => 'https://example.com/a.pdf',
+				'hide' => 'textview',
+			)
+		);
+		$this->assertStringNotContainsString( 'flipset-textview', $hidden );
+		$this->assertSame( 'textview,pan', Flipset_Viewer::sanitize_hide_list( 'textview, pan, nonsense' ) );
+	}
+
 	public function test_branding_credit_is_off_by_default() {
 		delete_option( 'flipset_settings' );
 		$html = Flipset::instance()->viewer->render_shortcode( array( 'file' => 'https://example.com/a.pdf' ) );

@@ -1106,6 +1106,8 @@
 					}
 					var ro = $( '.flipset-rotate', toolbar );
 					if ( ro ) { ro.style.display = hideTools.indexOf( 'rotate' ) !== -1 ? 'none' : ''; }
+					var tv = $( '.flipset-textview', toolbar );
+					if ( tv ) { tv.style.display = hideTools.indexOf( 'textview' ) !== -1 ? 'none' : ''; }
 					var pa = $( '.flipset-pan', toolbar );
 					if ( pa ) { pa.style.display = hideTools.indexOf( 'pan' ) !== -1 ? 'none' : ''; }
 				}

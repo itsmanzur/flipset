@@ -28,7 +28,7 @@ https://youtu.be/RGBoQxO4mUM
 * **Privacy:** no CDN, no external requests, no cookies, no tracking. PDF.js is bundled.
 * **Security:** only `http` and `https` PDF addresses are accepted, PDF-embedded font code is not run, and there is a private way to report vulnerabilities.
 * **SEO:** PDF text is searchable in WordPress search; Open Graph / Twitter cover image; Schema.org `DigitalDocument`; plain PDF link when JavaScript is off.
-* **Accessibility:** full keyboard control, screen reader page announcements, reduced-motion support, untagged-PDF check.
+* **Accessibility:** a text view that shows the page as text in reading order, full keyboard control, screen reader page announcements, reduced-motion support, untagged-PDF check. Checked against WCAG 2.2 AA with axe-core on every change.
 * **Requirements:** WordPress 6.0+, PHP 7.4+.
 
 **Quick start**
@@ -78,6 +78,8 @@ The FAQ below describes each of these in detail.
 
 * Labelled toolbar buttons, visible keyboard focus and full keyboard control.
 * Page changes are announced to screen readers; reduced-motion preference is respected.
+* Text View (More tools menu, or `T`) shows the page as HTML text in reading order, with the PDF's own headings, lists and tables when the file is tagged. The text wraps, so it can be zoomed and read on a phone.
+* Links inside a PDF are named after the words they cover, and a Back button (or `Alt` + `←`) returns to where the reader was.
 * Flipset → My PDFs marks PDFs that are not tagged for accessibility.
 
 **Security**
@@ -245,7 +247,7 @@ Use `[flipset file="https://example.com/document.pdf" view="flip"]`, choose "3D 
 
 = Which keyboard shortcuts does the viewer have? =
 
-Click the viewer (or Tab to it) and press `?` to see the list, or choose "Shortcuts Guide" in the More tools menu. In short: `→` `↓` `J` or Page Down for the next page and `←` `↑` `K` or Page Up for the previous one; `Home` and `End` for the first and last page; `+` and `-` zoom and `0` fits the page or the width; `R` rotates; `D` changes the reading theme; `F` is full screen; `P` is presentation mode (`Space` and `Shift+Space` turn pages there); `/` or `Ctrl+F` (`⌘F` on a Mac) finds text; `H` is the hand tool; `Esc` closes a panel or clears the search. The full table is in the [keyboard guide](https://github.com/itsmanzur/flipset/blob/main/docs/KEYBOARD.md).
+Click the viewer (or Tab to it) and press `?` to see the list, or choose "Shortcuts Guide" in the More tools menu. In short: `→` `↓` `J` or Page Down for the next page and `←` `↑` `K` or Page Up for the previous one; `Home` and `End` for the first and last page; `+` and `-` zoom and `0` fits the page or the width; `R` rotates; `D` changes the reading theme; `F` is full screen; `P` is presentation mode (`Space` and `Shift+Space` turn pages there); `/` or `Ctrl+F` (`⌘F` on a Mac) finds text; `T` shows the page as text; `Alt+←` goes back after following a link inside the PDF; `H` is the hand tool; `Esc` closes a panel or clears the search. The full table is in the [keyboard guide](https://github.com/itsmanzur/flipset/blob/main/docs/KEYBOARD.md).
 
 = Can I make a PDF flipbook in WordPress? =
 
@@ -411,6 +413,10 @@ Flipset is developed and maintained by itsmanzur.
 * Accessibility: the page slider and the My PDFs row actions are at least 24 pixels high, the shortcode box on Embed a PDF has a label, the Settings tab counts have enough contrast, and the Recent PDFs on the dashboard are a labelled group.
 * Security: the build checks the bundled PDF.js byte for byte against its recorded checksums and stops if a file was changed.
 * Tests: CI now runs axe-core accessibility scans of the viewer, lightbox, gallery and admin screens; serious or critical issues fail the build.
+* New: Text View in the More tools menu (`T`): the page as HTML text in reading order, built from the PDF's tags (headings, lists, tables, image descriptions, language) when it has them. It follows the page, grows with zoom and takes the reading theme. Hide it with `hide="textview"`. Developers: `setTextView()`, `isTextView()` and the `flipset:textview` event.
+* New: links inside a PDF go to the exact spot they point at, are named after the words they cover (links to other sites also say they open a new tab), and a Back button or `Alt` + `←` returns to the page you came from.
+* Improved: selecting text across a page no longer jumps to the top of the page when the pointer crosses empty space, and copied text has plain letters instead of PDF ligatures and soft hyphens.
+* Accessibility (WCAG 2.2 AA review): when a page is bigger than the view, the arrow keys move around it before they turn the page; switched-on items in the More tools menu show a check mark; Hand Tool keeps its name when it is on. The review and its results are in docs/ACCESSIBILITY-AUDIT.md.
 
 = 1.4.0 =
 * New: PDF categories and tags, under Media. The gallery can list only some of them (`category`, `tag`) and can show category buttons (`filter="true"`).
