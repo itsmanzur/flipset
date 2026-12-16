@@ -230,7 +230,7 @@ Every attribute is listed under "Which attributes do the shortcodes accept?".
 * Works on multisite: each site gets its own settings, and uninstall cleans every site.
 * A REST API (`flipset/v1`) to list, create, change and delete saved embeds, and to list PDFs and set their gallery visibility, categories and tags. Every route checks the user's capability; see the [REST API guide](https://github.com/itsmanzur/flipset/blob/main/docs/REST-API.md).
 * An optional read-only REST endpoint for the public PDF list, off until you turn it on with a filter.
-* Public filters and actions, and DOM events such as `flipset:ready` and `flipset:pagechange`, documented in the [hooks reference](https://github.com/itsmanzur/flipset/blob/main/docs/HOOKS.md).
+* Public filters and actions, and DOM events such as `flipset:ready` and `flipset:pagechange`, documented in the [hooks reference](https://github.com/itsmanzur/flipset/blob/main/docs/HOOKS.md), with a written compatibility promise: what is public, what each kind of release may change, and how a hook is retired.
 * Turn a core File block that points at a PDF into a Flipset from the block switcher.
 * WP-CLI: `wp flipset status`, `wp flipset reindex`, `wp flipset clear_cache`.
 * Clean uninstall: settings and Flipset data are removed, your media is kept.
@@ -422,6 +422,7 @@ Flipset is developed and maintained by itsmanzur.
 * New: Text View in the More tools menu (`T`): the page as HTML text in reading order, built from the PDF's tags (headings, lists, tables, image descriptions, language) when it has them. It follows the page, grows with zoom and takes the reading theme. Hide it with `hide="textview"`. Developers: `setTextView()`, `isTextView()` and the `flipset:textview` event.
 * New: links inside a PDF go to the exact spot they point at, are named after the words they cover (links to other sites also say they open a new tab), and a Back button or `Alt` + `←` returns to the page you came from.
 * Improved: selecting text across a page no longer jumps to the top of the page when the pointer crosses empty space, and copied text has plain letters instead of PDF ligatures and soft hyphens.
+* New: a compatibility promise for developers in docs/HOOKS.md: which hooks, events, routes and attributes are public, what patch, minor and major releases may change, and how something is deprecated before it is removed. Every hook now says in which version it was added, and a test fails when the code and the docs disagree.
 * New: REST API v1 for developers. `/wp-json/flipset/v1/embeds` creates, reads, changes and deletes saved embeds (administrators), and `/wp-json/flipset/v1/documents` lists the site's PDFs with Flipset's data and changes their gallery visibility, categories and tags (users who may edit them). Sign in with an application password or a REST nonce. See docs/REST-API.md.
 * New: an accessibility statement (docs/ACCESSIBILITY.md, also on the docs site) says what is covered, lists the known gaps and explains how to report a problem.
 * Accessibility (WCAG 2.2 AA review): when a page is bigger than the view, the arrow keys move around it before they turn the page; switched-on items in the More tools menu show a check mark; Hand Tool keeps its name when it is on. The review and its results are in docs/ACCESSIBILITY-AUDIT.md.

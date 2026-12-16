@@ -121,7 +121,7 @@
 <p>Errors are JSON with a <code>code</code>, a <code>message</code> and the HTTP status in <code>data.status</code>:</p>
 <div class="table"><table><thead><tr><th>Code</th><th>Status</th><th>When</th></tr></thead><tbody><tr><td><code>flipset_rest_forbidden</code></td><td>401 or 403</td><td>Not signed in, or without the capability</td></tr><tr><td><code>flipset_rest_not_found</code></td><td>404</td><td>No saved embed or PDF with that ID</td></tr><tr><td><code>flipset_rest_invalid_file</code></td><td>400</td><td>The embed's <code>file</code> is missing or not allowed</td></tr><tr><td><code>flipset_rest_invalid_term</code></td><td>400</td><td>A category or tag ID that does not exist</td></tr><tr><td><code>rest_invalid_param</code>, <code>rest_missing_callback_param</code></td><td>400</td><td>A parameter of the wrong type or value, or <code>file</code> missing on create</td></tr></tbody></table></div>
 <h2 id="versions">Versions</h2>
-<p>Routes under <code>flipset/v1</code> keep their fields and meaning. New fields may be added. Anything that would break a caller goes into a new namespace (<code>flipset/v2</code>), and <code>v1</code> stays for at least one major release after that.</p>
+<p>Routes under <code>flipset/v1</code> keep their fields and meaning. New fields may be added. Anything that would break a caller goes into a new namespace (<code>flipset/v2</code>), and <code>v1</code> stays for at least one major release after that, following the <a href="hooks.html#compatibility-promise">compatibility promise</a>.</p>
 </main>
 </body>
 </html>

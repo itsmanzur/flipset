@@ -42,9 +42,10 @@ const escape = ( text ) => text.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' )
 const slug = ( text ) => text.toLowerCase().replace( /`/g, '' ).replace( /[^a-z0-9]+/g, '-' ).replace( /^-|-$/g, '' );
 
 function link( href ) {
-	const page = PAGES.find( ( item ) => item.source === href );
+	const [ file, anchor ] = href.split( '#' );
+	const page = PAGES.find( ( item ) => item.source === file );
 	if ( page ) {
-		return page.file;
+		return page.file + ( anchor ? '#' + anchor : '' );
 	}
 	return /^(https?:|#)|\.html$/.test( href ) ? href : REPO + href;
 }

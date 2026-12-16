@@ -202,4 +202,4 @@ Errors are JSON with a `code`, a `message` and the HTTP status in `data.status`:
 
 ## Versions
 
-Routes under `flipset/v1` keep their fields and meaning. New fields may be added. Anything that would break a caller goes into a new namespace (`flipset/v2`), and `v1` stays for at least one major release after that.
+Routes under `flipset/v1` keep their fields and meaning. New fields may be added. Anything that would break a caller goes into a new namespace (`flipset/v2`), and `v1` stays for at least one major release after that, following the [compatibility promise](HOOKS.md#compatibility-promise).

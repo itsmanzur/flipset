@@ -13,13 +13,31 @@
 <h1>Flipset developer hooks</h1>
 <p>Flipset (free) is a complete PDF viewer with no locked features, no upsell UI, and no bundled paid features. It exposes WordPress filters and actions so a separate add-on or theme can replace rendering, inject a toolbar, change the credit link, or extend functionality without modifying this plugin.</p>
 <p>You can build your own companion extension with this public contract. You do not need undocumented internals.</p>
-<p>The front-end JavaScript API (<code>Flipset.get()</code>) and the <code>flipset:*</code> browser events are at the end of this file. Entries marked <strong>Since: 1.4.0</strong> are new in that release.</p>
+<p>The front-end JavaScript API (<code>Flipset.get()</code>) and the <code>flipset:*</code> browser events are at the end of this file. Every entry says in which version it was added. What Flipset promises about these hooks, and how one is retired, is in <a href="#compatibility-promise">Compatibility promise</a>.</p>
 <p>Hook names use a slash namespace (<code>flipset/did_thing</code>) by design. All live PHP hooks follow that style.</p>
 <p><strong>Viewer pipeline (in order):</strong> saved-embed merge (<code>id</code>) → <code>shortcode_atts()</code> → <code>flipset/viewer_atts</code> → empty-file check → <code>flipset/pre_render_viewer</code> → <code>flipset/before_viewer</code> → toolbar (<code>flipset/download_url</code>) → <code>flipset/show_branding</code> → <code>flipset/viewer_file_url</code> → <code>flipset/viewer_html</code>.</p>
 <hr>
-<nav class="toc" aria-label="On this page"><ul><li><a href="#flipset-loaded"><code>flipset/loaded</code></a></li><li><a href="#flipset-pro-loaded"><code>flipset/pro_loaded</code></a></li><li><a href="#flipset-is-pro-active"><code>flipset/is_pro_active</code></a></li><li><a href="#flipset-feature-enabled"><code>flipset/feature_enabled</code></a></li><li><a href="#flipset-viewer-atts"><code>flipset/viewer_atts</code></a></li><li><a href="#flipset-translate-attachment-id"><code>flipset/translate_attachment_id</code></a></li><li><a href="#flipset-pre-render-viewer"><code>flipset/pre_render_viewer</code></a></li><li><a href="#flipset-before-viewer"><code>flipset/before_viewer</code></a></li><li><a href="#flipset-show-branding"><code>flipset/show_branding</code></a></li><li><a href="#flipset-viewer-html"><code>flipset/viewer_html</code></a></li><li><a href="#flipset-viewer-file-url"><code>flipset/viewer_file_url</code></a></li><li><a href="#flipset-poster-image-id"><code>flipset/poster_image_id</code></a></li><li><a href="#flipset-link-lightbox-rules"><code>flipset/link_lightbox_rules</code></a></li><li><a href="#flipset-progressive-loading"><code>flipset/progressive_loading</code></a></li><li><a href="#flipset-resource-hints"><code>flipset/resource_hints</code></a></li><li><a href="#flipset-head-styles"><code>flipset/head_styles</code></a></li><li><a href="#flipset-mobile-toolbar"><code>flipset/mobile_toolbar</code></a></li><li><a href="#flipset-book-direction"><code>flipset/book_direction</code></a></li><li><a href="#flipset-page-scrubber"><code>flipset/page_scrubber</code></a></li><li><a href="#flipset-download-url"><code>flipset/download_url</code></a></li><li><a href="#flipset-schema-digital-document"><code>flipset/schema_digital_document</code></a></li><li><a href="#flipset-extracted-text"><code>flipset/extracted_text</code></a></li><li><a href="#flipset-search-index"><code>flipset/search_index</code></a></li><li><a href="#flipset-og-image"><code>flipset/og_image</code></a></li><li><a href="#flipset-extracted-text-max-chars"><code>flipset/extracted_text_max_chars</code></a></li><li><a href="#flipset-library-snippet"><code>flipset/library_snippet</code></a></li><li><a href="#flipset-library-text-excluded-ids"><code>flipset/library_text_excluded_ids</code></a></li><li><a href="#flipset-cover-webp"><code>flipset/cover_webp</code></a></li><li><a href="#flipset-rest-library"><code>flipset/rest_library</code></a></li><li><a href="#flipset-rest-library-item"><code>flipset/rest_library_item</code></a></li><li><a href="#naming">Naming</a></li><li><a href="#flipset-pdf-tagged"><code>flipset/pdf_tagged</code></a></li><li><a href="#flipset-allowed-html"><code>flipset/allowed_html</code></a></li><li><a href="#flipset-hide-tokens"><code>flipset/hide_tokens</code></a></li><li><a href="#flipset-review-notice"><code>flipset/review_notice</code></a></li><li><a href="#flipset-welcome-sections"><code>flipset/welcome/sections</code></a></li><li><a href="#flipset-welcome-hero-actions"><code>flipset/welcome/hero_actions</code></a></li><li><a href="#flipset-welcome-after-hero"><code>flipset/welcome/after_hero</code></a></li><li><a href="#flipset-faq-items"><code>flipset/faq_items</code></a></li><li><a href="#flipset-welcome-readscope-plugins"><code>flipset/welcome/readscope_plugins</code></a></li><li><a href="#flipset-health-optimizers"><code>flipset/health/optimizers</code></a></li><li><a href="#javascript-api-and-dom-events">JavaScript API and DOM events</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#compatibility-promise">Compatibility promise</a></li><li><a href="#flipset-loaded"><code>flipset/loaded</code></a></li><li><a href="#flipset-pro-loaded"><code>flipset/pro_loaded</code></a></li><li><a href="#flipset-is-pro-active"><code>flipset/is_pro_active</code></a></li><li><a href="#flipset-feature-enabled"><code>flipset/feature_enabled</code></a></li><li><a href="#flipset-viewer-atts"><code>flipset/viewer_atts</code></a></li><li><a href="#flipset-translate-attachment-id"><code>flipset/translate_attachment_id</code></a></li><li><a href="#flipset-pre-render-viewer"><code>flipset/pre_render_viewer</code></a></li><li><a href="#flipset-before-viewer"><code>flipset/before_viewer</code></a></li><li><a href="#flipset-show-branding"><code>flipset/show_branding</code></a></li><li><a href="#flipset-viewer-html"><code>flipset/viewer_html</code></a></li><li><a href="#flipset-viewer-file-url"><code>flipset/viewer_file_url</code></a></li><li><a href="#flipset-poster-image-id"><code>flipset/poster_image_id</code></a></li><li><a href="#flipset-link-lightbox-rules"><code>flipset/link_lightbox_rules</code></a></li><li><a href="#flipset-progressive-loading"><code>flipset/progressive_loading</code></a></li><li><a href="#flipset-resource-hints"><code>flipset/resource_hints</code></a></li><li><a href="#flipset-head-styles"><code>flipset/head_styles</code></a></li><li><a href="#flipset-mobile-toolbar"><code>flipset/mobile_toolbar</code></a></li><li><a href="#flipset-book-direction"><code>flipset/book_direction</code></a></li><li><a href="#flipset-page-scrubber"><code>flipset/page_scrubber</code></a></li><li><a href="#flipset-download-url"><code>flipset/download_url</code></a></li><li><a href="#flipset-schema-digital-document"><code>flipset/schema_digital_document</code></a></li><li><a href="#flipset-extracted-text"><code>flipset/extracted_text</code></a></li><li><a href="#flipset-search-index"><code>flipset/search_index</code></a></li><li><a href="#flipset-og-image"><code>flipset/og_image</code></a></li><li><a href="#flipset-extracted-text-max-chars"><code>flipset/extracted_text_max_chars</code></a></li><li><a href="#flipset-library-snippet"><code>flipset/library_snippet</code></a></li><li><a href="#flipset-library-text-excluded-ids"><code>flipset/library_text_excluded_ids</code></a></li><li><a href="#flipset-cover-webp"><code>flipset/cover_webp</code></a></li><li><a href="#flipset-rest-library"><code>flipset/rest_library</code></a></li><li><a href="#flipset-rest-library-item"><code>flipset/rest_library_item</code></a></li><li><a href="#naming">Naming</a></li><li><a href="#flipset-pdf-tagged"><code>flipset/pdf_tagged</code></a></li><li><a href="#flipset-allowed-html"><code>flipset/allowed_html</code></a></li><li><a href="#flipset-hide-tokens"><code>flipset/hide_tokens</code></a></li><li><a href="#flipset-review-notice"><code>flipset/review_notice</code></a></li><li><a href="#flipset-welcome-sections"><code>flipset/welcome/sections</code></a></li><li><a href="#flipset-welcome-hero-actions"><code>flipset/welcome/hero_actions</code></a></li><li><a href="#flipset-welcome-after-hero"><code>flipset/welcome/after_hero</code></a></li><li><a href="#flipset-faq-items"><code>flipset/faq_items</code></a></li><li><a href="#flipset-welcome-readscope-plugins"><code>flipset/welcome/readscope_plugins</code></a></li><li><a href="#flipset-health-optimizers"><code>flipset/health/optimizers</code></a></li><li><a href="#javascript-api-and-dom-events">JavaScript API and DOM events</a></li></ul></nav>
+<h2 id="compatibility-promise">Compatibility promise</h2>
+<p>Since 1.5.0. Flipset's version numbers follow <a href="https://semver.org/">semantic versioning</a>: MAJOR.MINOR.PATCH.</p>
+<h3 id="what-is-public">What is public</h3>
+<p>These are the public contract. Code that uses only them keeps working across minor and patch releases:</p>
+<ul><li>Every filter and action in this file: its name, its parameters (order, type and meaning), what it returns, and when it runs where this file says so.</li><li>The JavaScript API and the <code>flipset:*</code> events in <a href="js-api.html">JS-API.md</a>, with the <code>detail</code> fields listed there.</li><li>The REST routes under <code>flipset/v1</code> in <a href="rest-api.html">REST-API.md</a>.</li><li>The shortcode attributes, the block attributes, the <code>hide</code> names and the CSS custom properties in <a href="https://github.com/itsmanzur/flipset/blob/main/docs/THEMING.md">THEMING.md</a>.</li></ul>
+<h3 id="what-is-not">What is not</h3>
+<p>These may change in any release, without notice:</p>
+<ul><li>PHP classes, their methods and properties, even when they are <code>public</code> in PHP. Use a hook instead; if none fits, ask for one.</li><li>The viewer's HTML and CSS class names, apart from <code>.flipset-viewer</code>, the element the JavaScript API and events use.</li><li>AJAX actions, nonces, option names, post meta keys and the database.</li><li>Anything in the JavaScript that <code>Flipset.get()</code> does not return, and the bundled PDF.js (use <code>window.Flipset.pdfjsLib</code> as JS-API.md explains).</li><li>Admin screens, their markup and their wording.</li></ul>
+<h3 id="what-each-kind-of-release-may-do">What each kind of release may do</h3>
+<div class="table"><table><thead><tr><th>Release</th><th>May</th><th>May not</th></tr></thead><tbody><tr><td>Patch (1.5.1)</td><td>Fix bugs and security problems</td><td>Add, change or remove anything public</td></tr><tr><td>Minor (1.6.0)</td><td>Add hooks, events, routes, attributes and fields. Add a parameter at the end of a hook, which existing callbacks can ignore. Deprecate something</td><td>Remove or rename anything public, change its parameters or what it returns</td></tr><tr><td>Major (2.0.0)</td><td>Remove what was deprecated. Change a hook when there is no other way, said in the upgrade notice</td><td>Remove something that was never deprecated, without a note in the upgrade notice</td></tr></tbody></table></div>
+<p>A security fix may break this promise when there is no safe alternative. The changelog then says so.</p>
+<h3 id="how-a-hook-is-retired">How a hook is retired</h3>
+<ol><li>In a minor release it is marked <strong>Deprecated since X.Y.0</strong>, with what to use instead, here and in the changelog.</li><li>It keeps working. Flipset calls it through <code>apply_filters_deprecated()</code> or <code>do_action_deprecated()</code>, so with <code>WP_DEBUG</code> on WordPress logs a notice, but only on sites that actually use it.</li><li>It is removed no earlier than the next major release, and at least six months after it was deprecated.</li></ol>
+<p>The same steps apply to JavaScript API members, events and their fields, REST fields and routes (a new namespace, <code>flipset/v2</code>, replaces <code>flipset/v1</code> instead of changing it), shortcode attributes and CSS custom properties.</p>
+<p>No hook is deprecated today.</p>
+<h3 id="kept-honest-by-tests">Kept honest by tests</h3>
+<p><code>tests/php/test-hooks-contract.php</code> fails the build when a <code>flipset/</code> hook in the code is missing from this file, when this file lists a hook the code does not have, when an entry has no <strong>Since</strong>, or when an event the viewer dispatches is missing from <a href="js-api.html">JS-API.md</a>.</p>
+<hr>
 <h2 id="flipset-loaded"><code>flipset/loaded</code></h2>
-<p><strong>Type:</strong> action <strong>Fired from:</strong> <code>Flipset::run()</code> in <code>includes/class-flipset.php</code></p>
+<p><strong>Type:</strong> action <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset::run()</code> in <code>includes/class-flipset.php</code></p>
 <p>Runs once after every free-plugin component (saved embeds, viewer, thumbnails, SEO, accessibility, compat, builders, library, block, auto-embed and, on admin screens, the admin classes) has run its <code>init()</code>.</p>
 <p><strong>Parameters</strong></p>
 <p>None.</p>
@@ -31,7 +49,7 @@
 } );</code></pre>
 <hr>
 <h2 id="flipset-pro-loaded"><code>flipset/pro_loaded</code></h2>
-<p><strong>Type:</strong> action (fired by the add-on, <strong>consumed</strong> by free) <strong>Consumed in:</strong> <code>Flipset_Loader::is_pro_active()</code> via <code>did_action( 'flipset/pro_loaded' )</code></p>
+<p><strong>Type:</strong> action (fired by the add-on, <strong>consumed</strong> by free) <strong>Since:</strong> 1.1.0 <strong>Consumed in:</strong> <code>Flipset_Loader::is_pro_active()</code> via <code>did_action( 'flipset/pro_loaded' )</code></p>
 <p>The free plugin does <strong>not</strong> fire this. An add-on must fire it on <code>plugins_loaded</code> <strong>before</strong> Flipset boots (Flipset free runs at priority <code>20</code>). Also define <code>FLIPSET_PRO_VERSION</code>. Both are required for <code>Flipset_Loader::is_pro_active()</code> to return true (unless overridden by <code>flipset/is_pro_active</code>).</p>
 <pre><code>add_action( 'plugins_loaded', function () {
 	if ( ! defined( 'FLIPSET_PRO_VERSION' ) ) {
@@ -41,7 +59,7 @@
 }, 5 );</code></pre>
 <hr>
 <h2 id="flipset-is-pro-active"><code>flipset/is_pro_active</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Loader::is_pro_active()</code> in <code>includes/class-flipset-loader.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Loader::is_pro_active()</code> in <code>includes/class-flipset-loader.php</code></p>
 <p>Overrides add-on active detection. The default is <code>defined( 'FLIPSET_PRO_VERSION' ) &amp;&amp; did_action( 'flipset/pro_loaded' )</code>.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$pro_confirmed</code></td><td><code>bool</code></td><td>Built-in detection result</td></tr></tbody></table></div>
@@ -55,7 +73,7 @@
 } );</code></pre>
 <hr>
 <h2 id="flipset-feature-enabled"><code>flipset/feature_enabled</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Loader::is_feature_enabled()</code> in <code>includes/class-flipset-loader.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Loader::is_feature_enabled()</code> in <code>includes/class-flipset-loader.php</code></p>
 <p>Per-feature extension gate. Flipset free has no bundled paid features. If an add-on is not active, this filter never runs — the method returns <code>false</code>. If an add-on <strong>is</strong> active, the default passed in is <code>true</code> for <strong>every</strong> key; return <code>false</code> for any feature the add-on does not enable.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$enabled</code></td><td><code>bool</code></td><td>Default <code>true</code> when an add-on is active</td></tr><tr><td><code>$feature_key</code></td><td><code>string</code></td><td>The feature key your add-on asks about. Free defines none, sells no paid features, and shows no locked or upsell UI</td></tr></tbody></table></div>
@@ -65,7 +83,7 @@
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-viewer-atts"><code>flipset/viewer_atts</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Runs immediately after <code>shortcode_atts()</code>, which fills defaults from Flipset → Settings (width, height, theme, lazy loading) and, when <code>id</code> is set, after the saved embed's configuration has been merged (explicit attributes win). Swap <code>file</code>, <code>width</code>, <code>height</code>, <code>mode</code>, <code>view</code> and so on without replacing the whole viewer. The empty-file check runs <strong>after</strong> this filter, so you can inject a missing file URL.</p>
 <p>Used by <code>[flipset]</code> and by anything that calls <code>render_shortcode()</code> (the viewer block, the library’s in-place embeds).</p>
 <p><strong>Parameters</strong></p>
@@ -82,13 +100,13 @@
 <p>The free plugin already swaps Media Library attachments to the current WPML / Polylang translation (priority <code>5</code> on this same filter). Hook at <code>10</code> or later to override that.</p>
 <hr>
 <h2 id="flipset-translate-attachment-id"><code>flipset/translate_attachment_id</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Compat::translate_attachment_id()</code> in <code>includes/class-flipset-compat.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Compat::translate_attachment_id()</code> in <code>includes/class-flipset-compat.php</code></p>
 <p>Last chance to pick a different PDF attachment for the current language.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$attachment_id</code></td><td><code>int</code></td><td>ID after WPML / Polylang</td></tr><tr><td><code>$original</code></td><td><code>int</code></td><td>ID parsed from the file URL</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-pre-render-viewer"><code>flipset/pre_render_viewer</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Return any non-<code>null</code> value to <strong>replace</strong> the default PDF.js markup entirely (EPUB viewer, a custom canvas, etc.). Returning <code>null</code> (the default) lets the free plugin render.</p>
 <p>If you only need to change the file URL or wrap the HTML, use <code>flipset/viewer_atts</code> or <code>flipset/viewer_html</code> instead.</p>
 <p><strong>Parameters</strong></p>
@@ -102,7 +120,7 @@
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-before-viewer"><code>flipset/before_viewer</code></h2>
-<p><strong>Type:</strong> action <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> action <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Fires only on the free PDF path (skipped when <code>pre_render_viewer</code> short-circuits). Echo markup; it is captured and inserted into <code>.flipset-chrome</code> <strong>before</strong> the free toolbar. Free already ships its own reading theme button (<code>theme_btn</code>); do not add a second one.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$instance_id</code></td><td><code>string</code></td><td>Unique viewer element id (<code>flipset-viewer-{n}</code>)</td></tr><tr><td><code>$atts</code></td><td><code>array</code></td><td>Resolved attributes</td></tr></tbody></table></div>
@@ -113,7 +131,7 @@
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-show-branding"><code>flipset/show_branding</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Whether to print the “Powered by Flipset” credit under the viewer. The default is the <strong>Credit link</strong> checkbox under Flipset → Settings, which is <strong>off</strong> until an administrator turns it on. Return <code>true</code> or <code>false</code> to override the setting for a site, a page or a single viewer.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$show</code></td><td><code>bool</code></td><td>Default: the saved <code>show_branding</code> setting (<code>false</code> unless enabled)</td></tr></tbody></table></div>
@@ -123,7 +141,7 @@
 } );</code></pre>
 <hr>
 <h2 id="flipset-viewer-html"><code>flipset/viewer_html</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Last chance to wrap or post-process the finished viewer HTML. Applied to the free plugin’s container <strong>and</strong> to any non-<code>null</code> <code>flipset/pre_render_viewer</code> return. Not applied to the editor-only notices (no file URL, unknown saved-embed ID).</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$html</code></td><td><code>string</code></td><td>Rendered markup</td></tr><tr><td><code>$atts</code></td><td><code>array</code></td><td>Resolved attributes</td></tr></tbody></table></div>
@@ -134,20 +152,20 @@
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-viewer-file-url"><code>flipset/viewer_file_url</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_shortcode()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>The URL the front-end viewer loads (<code>data-file</code>) and the no-JavaScript fallback link uses. Use it for signed or proxied URLs. It runs only on the free PDF path. Since 1.4.1, when the filter changes the address, the viewer gets <code>data-resume-key</code> with the original one, so the last page and zoom a reader saw are remembered even when the signed address changes.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$file_url</code></td><td><code>string</code></td><td><code>$atts['file']</code></td></tr><tr><td><code>$atts</code></td><td><code>array</code></td><td>Resolved attributes</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-poster-image-id"><code>flipset/poster_image_id</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::render_poster()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_poster()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Image attachment shown on the poster in poster mode. By default it is the PDF's custom cover or its generated first page, when the file is in the Media Library. Return <code>0</code> to show the plain document icon.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$image_id</code></td><td><code>int</code></td><td>Cover image attachment ID, or <code>0</code></td></tr><tr><td><code>$attachment_id</code></td><td><code>int</code></td><td>PDF attachment ID, or <code>0</code> when the file is not in the Media Library</td></tr><tr><td><code>$atts</code></td><td><code>array</code></td><td>Resolved attributes</td></tr></tbody></table></div>
 <p>The first poster on a page gets its cover with <code>fetchpriority=&quot;high&quot;</code>; the rest are lazy-loaded.</p>
 <hr>
 <h2 id="flipset-link-lightbox-rules"><code>flipset/link_lightbox_rules</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::link_lightbox_rules()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.3.0 <strong>Fired from:</strong> <code>Flipset_Viewer::link_lightbox_rules()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Which links to PDFs already in the page open the viewer in a lightbox. The feature is opt-in: it is on only when &quot;Open PDF links in a lightbox&quot; is switched on under Flipset → Settings → Viewer defaults → Links to PDFs, or when this filter returns rules. Nothing else on the page changes.</p>
 <p>A link opens in the lightbox when it points at an <code>http</code> or <code>https</code> address ending in <code>.pdf</code>, has no <code>download</code> attribute, is not part of a Flipset viewer, and either carries <code>class=&quot;flipset-pdf-link&quot;</code> (or <code>data-flipset-lightbox</code>), matches the CSS <code>selector</code>, or points at a listed domain. Modified clicks (new tab, new window) and visitors without JavaScript get the PDF as before.</p>
 <p><strong>Parameters</strong></p>
@@ -162,20 +180,20 @@
 <p>The viewer loads on the first click, so a page of PDF links stays light. A PDF on another domain still has to allow cross-origin requests, or the viewer shows its load error.</p>
 <hr>
 <h2 id="flipset-progressive-loading"><code>flipset/progressive_loading</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::progressive_loading()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Viewer::progressive_loading()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Whether the viewer downloads only the parts of a PDF it needs (PDF.js <code>disableStream</code> and <code>disableAutoFetch</code>, using HTTP range requests), so page 1 shows before the whole file has arrived. Defaults to <code>true</code>. PDF.js already falls back to a full download when the server does not support ranges; return <code>false</code> only for a server or CDN that answers range requests wrongly.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$progressive</code></td><td><code>bool</code></td><td>Default <code>true</code></td></tr></tbody></table></div>
 <pre><code>add_filter( 'flipset/progressive_loading', '__return_false' );</code></pre>
 <hr>
 <h2 id="flipset-resource-hints"><code>flipset/resource_hints</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::print_resource_hints()</code> in <code>includes/class-flipset-viewer.php</code> (on <code>wp_head</code>)</p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Viewer::print_resource_hints()</code> in <code>includes/class-flipset-viewer.php</code> (on <code>wp_head</code>)</p>
 <p>Whether to print <code>&lt;link rel=&quot;preload&quot;&gt;</code> for the bundled PDF.js and <code>&lt;link rel=&quot;prefetch&quot;&gt;</code> for its worker in the page head. Defaults to <code>true</code> on a single post or page whose content holds a <code>[flipset]</code> shortcode or Flipset Viewer block that loads straight away (not a poster, not <code>loading=&quot;lazy&quot;</code>). Viewers in widgets or templates are not detected; return <code>true</code> to add the hints there, or <code>false</code> to turn them off.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$print</code></td><td><code>bool</code></td><td>Whether the post content shows a viewer that loads straight away</td></tr><tr><td><code>$post</code></td><td><code>WP_Post</code></td><td>The post being viewed</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-head-styles"><code>flipset/head_styles</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::enqueue_head_styles()</code> in <code>includes/class-flipset-viewer.php</code> (on <code>wp_enqueue_scripts</code>)</p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Viewer::enqueue_head_styles()</code> in <code>includes/class-flipset-viewer.php</code> (on <code>wp_enqueue_scripts</code>)</p>
 <p>Which Flipset stylesheets to load in the page head. A shortcode or widget enqueues its files while it renders, which in a classic theme is after the head, so without this the stylesheet would print in the footer and the page would jump once it arrives. By default, on a single post or page, the viewer stylesheet is loaded when the content (or the page's Elementor data) holds a <code>[flipset]</code> shortcode, a Flipset Viewer block or widget, poster or not, and the library stylesheet when it holds a library. Viewers in widgets or templates are not detected; set a key to <code>true</code> to load the stylesheet there.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$found</code></td><td><code>array</code></td><td><code>viewer</code> and <code>library</code>, each <code>bool</code>: what the post shows</td></tr><tr><td><code>$post</code></td><td><code>WP_Post</code></td><td>The post being viewed</td></tr></tbody></table></div>
@@ -187,7 +205,7 @@
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-mobile-toolbar"><code>flipset/mobile_toolbar</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::bottom_bar()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.3.0 <strong>Fired from:</strong> <code>Flipset_Viewer::bottom_bar()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Where the viewer toolbar sits on a phone (a screen up to 720px wide). The default, <code>'bottom'</code>, puts the toolbar over the bottom edge of the viewer, within reach of a thumb. It slides away a few seconds after the reader starts using the page; a tap on the page brings it back, and keyboard focus, an open menu, the search box or an open side panel keep it up. Return <code>'top'</code> for the toolbar above the page, always visible, as before. Wider screens are not affected.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$position</code></td><td><code>string</code></td><td><code>'bottom'</code> (default) or <code>'top'</code></td></tr><tr><td><code>$atts</code></td><td><code>array</code></td><td>Resolved viewer attributes</td></tr></tbody></table></div>
@@ -197,7 +215,7 @@ add_filter( 'flipset/mobile_toolbar', function ( $position, $atts ) {
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-book-direction"><code>flipset/book_direction</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::book_direction()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.3.0 <strong>Fired from:</strong> <code>Flipset_Viewer::book_direction()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Which way a book reads, after the <code>direction</code> attribute is read. <code>'rtl'</code> puts the first page on the right, turns pages from left to right, swaps the left and right arrow keys and swipes, runs the page slider right to left and mirrors the toolbar and side panel. <code>'auto'</code> (the default) lets the PDF decide through its &quot;Direction&quot; viewer preference and otherwise reads left to right. Anything other than <code>auto</code>, <code>ltr</code> or <code>rtl</code> is treated as <code>auto</code>.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$direction</code></td><td><code>string</code></td><td><code>'auto'</code>, <code>'ltr'</code> or <code>'rtl'</code></td></tr><tr><td><code>$atts</code></td><td><code>array</code></td><td>Resolved viewer attributes</td></tr></tbody></table></div>
@@ -207,26 +225,26 @@ add_filter( 'flipset/book_direction', function ( $direction, $atts ) {
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-page-scrubber"><code>flipset/page_scrubber</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::page_scrubber()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.3.0 <strong>Fired from:</strong> <code>Flipset_Viewer::page_scrubber()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Whether the viewer shows the page slider under the toolbar. Dragging the handle shows a small preview of the page with its label; the page turns when the handle is let go, and the arrow keys turn pages at once. It appears for documents of three pages or more. Return <code>false</code> to hide it on the whole site.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$show</code></td><td><code>bool</code></td><td><code>true</code> (default) to show the slider</td></tr></tbody></table></div>
 <pre><code>add_filter( 'flipset/page_scrubber', '__return_false' );</code></pre>
 <hr>
 <h2 id="flipset-download-url"><code>flipset/download_url</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::render_toolbar()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::render_toolbar()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>The <code>href</code> of the toolbar Download button. Defaults to the file URL; change it to send downloads through a tracked or protected endpoint without changing what the viewer renders.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$download_url</code></td><td><code>string</code></td><td>The PDF URL</td></tr><tr><td><code>$atts</code></td><td><code>array</code></td><td>Resolved attributes</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-schema-digital-document"><code>flipset/schema_digital_document</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_SEO::output_schema_jsonld()</code> in <code>includes/class-flipset-seo.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_SEO::output_schema_jsonld()</code> in <code>includes/class-flipset-seo.php</code></p>
 <p>The Schema.org <code>DigitalDocument</code> array printed as JSON-LD for each PDF embedded on a singular post or shown on a PDF attachment page. Return an array to print it; any other value drops that document.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$doc</code></td><td><code>array</code></td><td><code>@context</code>, <code>@type</code>, <code>name</code>, <code>url</code>, <code>encodingFormat</code>, and when known <code>numberOfPages</code>, <code>thumbnailUrl</code>, <code>description</code></td></tr><tr><td><code>$pdf_id</code></td><td><code>int</code></td><td>PDF attachment ID</td></tr><tr><td><code>$post_id</code></td><td><code>int</code></td><td>Singular post ID that embeds the PDF</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-extracted-text"><code>flipset/extracted_text</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_SEO::ajax_save_extracted_text()</code> in <code>includes/class-flipset-seo.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_SEO::ajax_save_extracted_text()</code> in <code>includes/class-flipset-seo.php</code></p>
 <p>Alters plain text extracted from a PDF before it is stored on the attachment. Runs after sanitizing and clipping to <code>flipset/extracted_text_max_chars</code> (default 80,000).</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$text</code></td><td><code>string</code></td><td>Sanitized PDF text</td></tr><tr><td><code>$pdf_id</code></td><td><code>int</code></td><td>Attachment ID</td></tr></tbody></table></div>
@@ -235,18 +253,18 @@ add_filter( 'flipset/book_direction', function ( $direction, $atts ) {
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-search-index"><code>flipset/search_index</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_SEO</code> when rebuilding <code>_flipset_search_index</code> on a post/page</p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_SEO</code> when rebuilding <code>_flipset_search_index</code> on a post/page</p>
 <p>Combined text copied onto a host post so core search can match PDF contents.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$blob</code></td><td><code>string</code></td><td>Combined extracted text</td></tr><tr><td><code>$post_id</code></td><td><code>int</code></td><td>Host post ID</td></tr><tr><td><code>$ids</code></td><td><code>int[]</code></td><td>Embedded PDF attachment IDs</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-og-image"><code>flipset/og_image</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_SEO</code> when resolving a social-card image</p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_SEO</code> when resolving a social-card image</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$url</code></td><td><code>string</code></td><td>First-page thumbnail URL, or empty</td></tr><tr><td><code>$post_id</code></td><td><code>int</code></td><td>Host post ID</td></tr><tr><td><code>$pdf_id</code></td><td><code>int</code></td><td>First embedded PDF attachment ID</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-extracted-text-max-chars"><code>flipset/extracted_text_max_chars</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_SEO</code> when clipping extracted text</p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_SEO</code> when clipping extracted text</p>
 <p>Default <code>80000</code>. Return a positive integer.</p>
 <hr>
 <h2 id="flipset-library-snippet"><code>flipset/library_snippet</code></h2>
@@ -306,7 +324,7 @@ add_filter( 'flipset/rest_library_item', function ( $item, $id ) {
 <p>The library shortcode (<code>[flipset_library]</code>) still goes through the viewer hooks above when it renders an embed. Thumbnail and text-index AJAX have no additional PHP filters beyond <code>flipset/extracted_text</code> and <code>flipset/extracted_text_max_chars</code>. Tagged-PDF detection is stored via <code>flipset_save_a11y</code> and can be overridden with <code>flipset/pdf_tagged</code>.</p>
 <hr>
 <h2 id="flipset-pdf-tagged"><code>flipset/pdf_tagged</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_A11y::is_tagged()</code> in <code>includes/class-flipset-a11y.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_A11y::is_tagged()</code> in <code>includes/class-flipset-a11y.php</code></p>
 <p>Overrides whether an attachment is treated as a tagged (accessible) PDF. The default is the MarkInfo <code>/Marked</code> flag stored when the Flipset → Docs &amp; Features → Documents tab is opened.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$tagged</code></td><td><code>bool</code></td><td>Stored MarkInfo result</td></tr><tr><td><code>$attachment_id</code></td><td><code>int</code></td><td>PDF attachment ID</td></tr></tbody></table></div>
@@ -318,7 +336,7 @@ add_filter( 'flipset/rest_library_item', function ( $item, $id ) {
 }, 10, 2 );</code></pre>
 <hr>
 <h2 id="flipset-allowed-html"><code>flipset/allowed_html</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::allowed_html()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::allowed_html()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Viewer and library markup is passed through <code>wp_kses()</code> with this tag/attribute list: the output of <code>[flipset]</code>, <code>[flipset_library]</code> and both blocks is escaped at the point it is returned (after <code>flipset/viewer_html</code>), the output of <code>flipset/before_viewer</code> is escaped before it is added, and page-builder widgets, the library grid and the admin previews escape it again when they print it. If an add-on prints extra markup through <code>flipset/before_viewer</code> or <code>flipset/viewer_html</code>, extend the list so it is kept.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$allowed</code></td><td><code>array</code></td><td><code>wp_kses()</code> allowed-HTML array</td></tr></tbody></table></div>
@@ -328,20 +346,20 @@ add_filter( 'flipset/rest_library_item', function ( $item, $id ) {
 } );</code></pre>
 <hr>
 <h2 id="flipset-hide-tokens"><code>flipset/hide_tokens</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Viewer::sanitize_hide_list()</code> in <code>includes/class-flipset-viewer.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Viewer::sanitize_hide_list()</code> in <code>includes/class-flipset-viewer.php</code></p>
 <p>Control names accepted in the <code>hide=&quot;...&quot;</code> list of a saved embed. Unknown names are dropped when an embed is saved. Add-ons that print their own controls add their names here.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$known</code></td><td><code>string[]</code></td><td>Allowed names (<code>nav</code>, <code>zoom</code>, <code>fit</code>, <code>rotate</code>, <code>view</code>, <code>textview</code>, <code>pan</code>, <code>download</code>, <code>print</code>, <code>search</code>, <code>theme</code>, <code>share</code>, <code>shortcuts</code>, <code>presentation</code>, <code>fullscreen</code>)</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-review-notice"><code>flipset/review_notice</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Review::render_notice()</code> in <code>includes/class-flipset-review.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.3.0 <strong>Fired from:</strong> <code>Flipset_Review::render_notice()</code> in <code>includes/class-flipset-review.php</code></p>
 <p>Whether Flipset may ask an administrator for a WordPress.org review. The question appears only on Flipset's own admin screens, no sooner than 14 days after Flipset was first seen, only once three published posts or pages use it, and at most once every 90 days.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$ask</code></td><td><code>bool</code></td><td><code>true</code> by default</td></tr></tbody></table></div>
 <pre><code>add_filter( 'flipset/review_notice', '__return_false' );</code></pre>
 <hr>
 <h2 id="flipset-welcome-sections"><code>flipset/welcome/sections</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Welcome::sections()</code> in <code>includes/class-flipset-welcome.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Welcome::sections()</code> in <code>includes/class-flipset-welcome.php</code></p>
 <p>Sections of the Welcome screen (Flipset → Welcome), below the hero. Add, reorder or remove them. Flipset prints each section's <code>h2</code> from <code>title</code>; the callback prints the body. Sections whose callback is not callable are skipped.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$sections</code></td><td><code>array</code></td><td><code>id =&gt; [ 'kicker', 'title', 'sub', 'priority', 'callback' ]</code>. Built-in ids and priorities: <code>start</code> 10, <code>features</code> 20, <code>changelog</code> 30, <code>faq</code> 40, <code>help</code> 50. <code>kicker</code> is the short name in the page menu</td></tr></tbody></table></div>
@@ -358,21 +376,21 @@ add_filter( 'flipset/rest_library_item', function ( $item, $id ) {
 } );</code></pre>
 <hr>
 <h2 id="flipset-welcome-hero-actions"><code>flipset/welcome/hero_actions</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Welcome::render()</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Welcome::render()</code></p>
 <p>The button and links in the Welcome screen hero. <code>primary</code> and <code>ghost-dark</code> items are buttons; <code>link</code> items are shown as a row of text links.</p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$actions</code></td><td><code>array[]</code></td><td>Each: <code>label</code>, <code>url</code>, <code>style</code> (<code>primary</code>, <code>ghost-dark</code> or <code>link</code>), <code>icon</code> (dashicon name without <code>dashicons-</code>), <code>external</code> (bool, opens in a new tab)</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-welcome-after-hero"><code>flipset/welcome/after_hero</code></h2>
-<p><strong>Type:</strong> action <strong>Fired from:</strong> <code>Flipset_Welcome::render()</code></p>
+<p><strong>Type:</strong> action <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Welcome::render()</code></p>
 <p>Print content right under the Welcome screen hero. No parameters.</p>
 <hr>
 <h2 id="flipset-faq-items"><code>flipset/faq_items</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Admin::faq_items()</code> in <code>includes/class-flipset-admin.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Admin::faq_items()</code> in <code>includes/class-flipset-admin.php</code></p>
 <p>Questions shown on Docs &amp; Features → Docs (all items) and on the Welcome screen (items with <code>welcome</code> set). Text between backticks in an answer is shown as code; everything else is escaped.</p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$items</code></td><td><code>array[]</code></td><td>Each: <code>q</code> (question), <code>a</code> (answer), <code>welcome</code> (bool)</td></tr></tbody></table></div>
 <hr>
 <h2 id="flipset-welcome-readscope-plugins"><code>flipset/welcome/readscope_plugins</code></h2>
-<p><strong>Type:</strong> filter <strong>Fired from:</strong> <code>Flipset_Readscope_Plugins::plugins()</code> in <code>includes/class-flipset-readscope-plugins.php</code></p>
+<p><strong>Type:</strong> filter <strong>Since:</strong> 1.3.0 <strong>Fired from:</strong> <code>Flipset_Readscope_Plugins::plugins()</code> in <code>includes/class-flipset-readscope-plugins.php</code></p>
 <p>The &quot;More from The Readscope&quot; list at the end of the Welcome screen. The list ships with the plugin; install state is read from <code>get_plugins()</code>. Flipset itself is always left out.</p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$plugins</code></td><td><code>array[]</code></td><td>Each: <code>slug</code> (WordPress.org slug), <code>file</code> (main plugin file name), <code>name</code>, <code>text</code>, <code>icon</code> (dashicon name without <code>dashicons-</code>)</td></tr></tbody></table></div>
 <hr>

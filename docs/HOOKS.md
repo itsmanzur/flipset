@@ -4,7 +4,7 @@ Flipset (free) is a complete PDF viewer with no locked features, no upsell UI, a
 
 You can build your own companion extension with this public contract. You do not need undocumented internals.
 
-The front-end JavaScript API (`Flipset.get()`) and the `flipset:*` browser events are at the end of this file. Entries marked **Since: 1.4.0** are new in that release.
+The front-end JavaScript API (`Flipset.get()`) and the `flipset:*` browser events are at the end of this file. Every entry says in which version it was added. What Flipset promises about these hooks, and how one is retired, is in [Compatibility promise](#compatibility-promise).
 
 Hook names use a slash namespace (`flipset/did_thing`) by design. All live PHP hooks follow that style.
 
@@ -12,9 +12,59 @@ Hook names use a slash namespace (`flipset/did_thing`) by design. All live PHP h
 
 ---
 
+## Compatibility promise
+
+Since 1.5.0. Flipset's version numbers follow [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH.
+
+### What is public
+
+These are the public contract. Code that uses only them keeps working across minor and patch releases:
+
+- Every filter and action in this file: its name, its parameters (order, type and meaning), what it returns, and when it runs where this file says so.
+- The JavaScript API and the `flipset:*` events in [JS-API.md](JS-API.md), with the `detail` fields listed there.
+- The REST routes under `flipset/v1` in [REST-API.md](REST-API.md).
+- The shortcode attributes, the block attributes, the `hide` names and the CSS custom properties in [THEMING.md](THEMING.md).
+
+### What is not
+
+These may change in any release, without notice:
+
+- PHP classes, their methods and properties, even when they are `public` in PHP. Use a hook instead; if none fits, ask for one.
+- The viewer's HTML and CSS class names, apart from `.flipset-viewer`, the element the JavaScript API and events use.
+- AJAX actions, nonces, option names, post meta keys and the database.
+- Anything in the JavaScript that `Flipset.get()` does not return, and the bundled PDF.js (use `window.Flipset.pdfjsLib` as JS-API.md explains).
+- Admin screens, their markup and their wording.
+
+### What each kind of release may do
+
+| Release | May | May not |
+|---------|-----|---------|
+| Patch (1.5.1) | Fix bugs and security problems | Add, change or remove anything public |
+| Minor (1.6.0) | Add hooks, events, routes, attributes and fields. Add a parameter at the end of a hook, which existing callbacks can ignore. Deprecate something | Remove or rename anything public, change its parameters or what it returns |
+| Major (2.0.0) | Remove what was deprecated. Change a hook when there is no other way, said in the upgrade notice | Remove something that was never deprecated, without a note in the upgrade notice |
+
+A security fix may break this promise when there is no safe alternative. The changelog then says so.
+
+### How a hook is retired
+
+1. In a minor release it is marked **Deprecated since X.Y.0**, with what to use instead, here and in the changelog.
+2. It keeps working. Flipset calls it through `apply_filters_deprecated()` or `do_action_deprecated()`, so with `WP_DEBUG` on WordPress logs a notice, but only on sites that actually use it.
+3. It is removed no earlier than the next major release, and at least six months after it was deprecated.
+
+The same steps apply to JavaScript API members, events and their fields, REST fields and routes (a new namespace, `flipset/v2`, replaces `flipset/v1` instead of changing it), shortcode attributes and CSS custom properties.
+
+No hook is deprecated today.
+
+### Kept honest by tests
+
+`tests/php/test-hooks-contract.php` fails the build when a `flipset/` hook in the code is missing from this file, when this file lists a hook the code does not have, when an entry has no **Since**, or when an event the viewer dispatches is missing from [JS-API.md](JS-API.md).
+
+---
+
 ## `flipset/loaded`
 
 **Type:** action
+**Since:** 1.1.0
 **Fired from:** `Flipset::run()` in `includes/class-flipset.php`
 
 Runs once after every free-plugin component (saved embeds, viewer, thumbnails, SEO, accessibility, compat, builders, library, block, auto-embed and, on admin screens, the admin classes) has run its `init()`.
@@ -38,6 +88,7 @@ add_action( 'flipset/loaded', function () {
 ## `flipset/pro_loaded`
 
 **Type:** action (fired by the add-on, **consumed** by free)
+**Since:** 1.1.0
 **Consumed in:** `Flipset_Loader::is_pro_active()` via `did_action( 'flipset/pro_loaded' )`
 
 The free plugin does **not** fire this. An add-on must fire it on `plugins_loaded` **before** Flipset boots (Flipset free runs at priority `20`). Also define `FLIPSET_PRO_VERSION`. Both are required for `Flipset_Loader::is_pro_active()` to return true (unless overridden by `flipset/is_pro_active`).
@@ -56,6 +107,7 @@ add_action( 'plugins_loaded', function () {
 ## `flipset/is_pro_active`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Loader::is_pro_active()` in `includes/class-flipset-loader.php`
 
 Overrides add-on active detection. The default is `defined( 'FLIPSET_PRO_VERSION' ) && did_action( 'flipset/pro_loaded' )`.
@@ -83,6 +135,7 @@ add_filter( 'flipset/is_pro_active', function ( $pro_confirmed ) {
 ## `flipset/feature_enabled`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Loader::is_feature_enabled()` in `includes/class-flipset-loader.php`
 
 Per-feature extension gate. Flipset free has no bundled paid features. If an add-on is not active, this filter never runs — the method returns `false`. If an add-on **is** active, the default passed in is `true` for **every** key; return `false` for any feature the add-on does not enable.
@@ -106,6 +159,7 @@ add_filter( 'flipset/feature_enabled', function ( $enabled, $feature_key ) {
 ## `flipset/viewer_atts`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
 Runs immediately after `shortcode_atts()`, which fills defaults from Flipset → Settings (width, height, theme, lazy loading) and, when `id` is set, after the saved embed's configuration has been merged (explicit attributes win). Swap `file`, `width`, `height`, `mode`, `view` and so on without replacing the whole viewer. The empty-file check runs **after** this filter, so you can inject a missing file URL.
@@ -167,6 +221,7 @@ The free plugin already swaps Media Library attachments to the current WPML / Po
 ## `flipset/translate_attachment_id`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Compat::translate_attachment_id()` in `includes/class-flipset-compat.php`
 
 Last chance to pick a different PDF attachment for the current language.
@@ -183,6 +238,7 @@ Last chance to pick a different PDF attachment for the current language.
 ## `flipset/pre_render_viewer`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
 Return any non-`null` value to **replace** the default PDF.js markup entirely (EPUB viewer, a custom canvas, etc.). Returning `null` (the default) lets the free plugin render.
@@ -212,6 +268,7 @@ add_filter( 'flipset/pre_render_viewer', function ( $output, $atts ) {
 ## `flipset/before_viewer`
 
 **Type:** action
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
 Fires only on the free PDF path (skipped when `pre_render_viewer` short-circuits). Echo markup; it is captured and inserted into `.flipset-chrome` **before** the free toolbar. Free already ships its own reading theme button (`theme_btn`); do not add a second one.
@@ -236,6 +293,7 @@ add_action( 'flipset/before_viewer', function ( $instance_id, $atts ) {
 ## `flipset/show_branding`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
 Whether to print the “Powered by Flipset” credit under the viewer. The default is the **Credit link** checkbox under Flipset → Settings, which is **off** until an administrator turns it on. Return `true` or `false` to override the setting for a site, a page or a single viewer.
@@ -258,6 +316,7 @@ add_filter( 'flipset/show_branding', function ( $show ) {
 ## `flipset/viewer_html`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
 Last chance to wrap or post-process the finished viewer HTML. Applied to the free plugin’s container **and** to any non-`null` `flipset/pre_render_viewer` return. Not applied to the editor-only notices (no file URL, unknown saved-embed ID).
@@ -283,6 +342,7 @@ add_filter( 'flipset/viewer_html', function ( $html, $atts ) {
 ## `flipset/viewer_file_url`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::render_shortcode()` in `includes/class-flipset-viewer.php`
 
 The URL the front-end viewer loads (`data-file`) and the no-JavaScript fallback link uses. Use it for signed or proxied URLs. It runs only on the free PDF path. Since 1.4.1, when the filter changes the address, the viewer gets `data-resume-key` with the original one, so the last page and zoom a reader saw are remembered even when the signed address changes.
@@ -299,6 +359,7 @@ The URL the front-end viewer loads (`data-file`) and the no-JavaScript fallback 
 ## `flipset/poster_image_id`
 
 **Type:** filter
+**Since:** 1.2.0
 **Fired from:** `Flipset_Viewer::render_poster()` in `includes/class-flipset-viewer.php`
 
 Image attachment shown on the poster in poster mode. By default it is the PDF's custom cover or its generated first page, when the file is in the Media Library. Return `0` to show the plain document icon.
@@ -318,6 +379,7 @@ The first poster on a page gets its cover with `fetchpriority="high"`; the rest 
 ## `flipset/link_lightbox_rules`
 
 **Type:** filter
+**Since:** 1.3.0
 **Fired from:** `Flipset_Viewer::link_lightbox_rules()` in `includes/class-flipset-viewer.php`
 
 Which links to PDFs already in the page open the viewer in a lightbox. The feature is opt-in: it is on only when "Open PDF links in a lightbox" is switched on under Flipset → Settings → Viewer defaults → Links to PDFs, or when this filter returns rules. Nothing else on the page changes.
@@ -348,6 +410,7 @@ The viewer loads on the first click, so a page of PDF links stays light. A PDF o
 ## `flipset/progressive_loading`
 
 **Type:** filter
+**Since:** 1.2.0
 **Fired from:** `Flipset_Viewer::progressive_loading()` in `includes/class-flipset-viewer.php`
 
 Whether the viewer downloads only the parts of a PDF it needs (PDF.js `disableStream` and `disableAutoFetch`, using HTTP range requests), so page 1 shows before the whole file has arrived. Defaults to `true`. PDF.js already falls back to a full download when the server does not support ranges; return `false` only for a server or CDN that answers range requests wrongly.
@@ -367,6 +430,7 @@ add_filter( 'flipset/progressive_loading', '__return_false' );
 ## `flipset/resource_hints`
 
 **Type:** filter
+**Since:** 1.2.0
 **Fired from:** `Flipset_Viewer::print_resource_hints()` in `includes/class-flipset-viewer.php` (on `wp_head`)
 
 Whether to print `<link rel="preload">` for the bundled PDF.js and `<link rel="prefetch">` for its worker in the page head. Defaults to `true` on a single post or page whose content holds a `[flipset]` shortcode or Flipset Viewer block that loads straight away (not a poster, not `loading="lazy"`). Viewers in widgets or templates are not detected; return `true` to add the hints there, or `false` to turn them off.
@@ -383,6 +447,7 @@ Whether to print `<link rel="preload">` for the bundled PDF.js and `<link rel="p
 ## `flipset/head_styles`
 
 **Type:** filter
+**Since:** 1.2.0
 **Fired from:** `Flipset_Viewer::enqueue_head_styles()` in `includes/class-flipset-viewer.php` (on `wp_enqueue_scripts`)
 
 Which Flipset stylesheets to load in the page head. A shortcode or widget enqueues its files while it renders, which in a classic theme is after the head, so without this the stylesheet would print in the footer and the page would jump once it arrives. By default, on a single post or page, the viewer stylesheet is loaded when the content (or the page's Elementor data) holds a `[flipset]` shortcode, a Flipset Viewer block or widget, poster or not, and the library stylesheet when it holds a library. Viewers in widgets or templates are not detected; set a key to `true` to load the stylesheet there.
@@ -408,6 +473,7 @@ add_filter( 'flipset/head_styles', function ( $found, $post ) {
 ## `flipset/mobile_toolbar`
 
 **Type:** filter
+**Since:** 1.3.0
 **Fired from:** `Flipset_Viewer::bottom_bar()` in `includes/class-flipset-viewer.php`
 
 Where the viewer toolbar sits on a phone (a screen up to 720px wide). The default, `'bottom'`, puts the toolbar over the bottom edge of the viewer, within reach of a thumb. It slides away a few seconds after the reader starts using the page; a tap on the page brings it back, and keyboard focus, an open menu, the search box or an open side panel keep it up. Return `'top'` for the toolbar above the page, always visible, as before. Wider screens are not affected.
@@ -431,6 +497,7 @@ add_filter( 'flipset/mobile_toolbar', function ( $position, $atts ) {
 ## `flipset/book_direction`
 
 **Type:** filter
+**Since:** 1.3.0
 **Fired from:** `Flipset_Viewer::book_direction()` in `includes/class-flipset-viewer.php`
 
 Which way a book reads, after the `direction` attribute is read. `'rtl'` puts the first page on the right, turns pages from left to right, swaps the left and right arrow keys and swipes, runs the page slider right to left and mirrors the toolbar and side panel. `'auto'` (the default) lets the PDF decide through its "Direction" viewer preference and otherwise reads left to right. Anything other than `auto`, `ltr` or `rtl` is treated as `auto`.
@@ -454,6 +521,7 @@ add_filter( 'flipset/book_direction', function ( $direction, $atts ) {
 ## `flipset/page_scrubber`
 
 **Type:** filter
+**Since:** 1.3.0
 **Fired from:** `Flipset_Viewer::page_scrubber()` in `includes/class-flipset-viewer.php`
 
 Whether the viewer shows the page slider under the toolbar. Dragging the handle shows a small preview of the page with its label; the page turns when the handle is let go, and the arrow keys turn pages at once. It appears for documents of three pages or more. Return `false` to hide it on the whole site.
@@ -473,6 +541,7 @@ add_filter( 'flipset/page_scrubber', '__return_false' );
 ## `flipset/download_url`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::render_toolbar()` in `includes/class-flipset-viewer.php`
 
 The `href` of the toolbar Download button. Defaults to the file URL; change it to send downloads through a tracked or protected endpoint without changing what the viewer renders.
@@ -489,6 +558,7 @@ The `href` of the toolbar Download button. Defaults to the file URL; change it t
 ## `flipset/schema_digital_document`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_SEO::output_schema_jsonld()` in `includes/class-flipset-seo.php`
 
 The Schema.org `DigitalDocument` array printed as JSON-LD for each PDF embedded on a singular post or shown on a PDF attachment page. Return an array to print it; any other value drops that document.
@@ -506,6 +576,7 @@ The Schema.org `DigitalDocument` array printed as JSON-LD for each PDF embedded 
 ## `flipset/extracted_text`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_SEO::ajax_save_extracted_text()` in `includes/class-flipset-seo.php`
 
 Alters plain text extracted from a PDF before it is stored on the attachment. Runs after sanitizing and clipping to `flipset/extracted_text_max_chars` (default 80,000).
@@ -528,6 +599,7 @@ add_filter( 'flipset/extracted_text', function ( $text, $pdf_id ) {
 ## `flipset/search_index`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_SEO` when rebuilding `_flipset_search_index` on a post/page
 
 Combined text copied onto a host post so core search can match PDF contents.
@@ -545,6 +617,7 @@ Combined text copied onto a host post so core search can match PDF contents.
 ## `flipset/og_image`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_SEO` when resolving a social-card image
 
 **Parameters**
@@ -560,6 +633,7 @@ Combined text copied onto a host post so core search can match PDF contents.
 ## `flipset/extracted_text_max_chars`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_SEO` when clipping extracted text
 
 Default `80000`. Return a positive integer.
@@ -712,6 +786,7 @@ The library shortcode (`[flipset_library]`) still goes through the viewer hooks 
 ## `flipset/pdf_tagged`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_A11y::is_tagged()` in `includes/class-flipset-a11y.php`
 
 Overrides whether an attachment is treated as a tagged (accessible) PDF. The default is the MarkInfo `/Marked` flag stored when the Flipset → Docs & Features → Documents tab is opened.
@@ -737,6 +812,7 @@ add_filter( 'flipset/pdf_tagged', function ( $tagged, $attachment_id ) {
 ## `flipset/allowed_html`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::allowed_html()` in `includes/class-flipset-viewer.php`
 
 Viewer and library markup is passed through `wp_kses()` with this tag/attribute list: the output of `[flipset]`, `[flipset_library]` and both blocks is escaped at the point it is returned (after `flipset/viewer_html`), the output of `flipset/before_viewer` is escaped before it is added, and page-builder widgets, the library grid and the admin previews escape it again when they print it. If an add-on prints extra markup through `flipset/before_viewer` or `flipset/viewer_html`, extend the list so it is kept.
@@ -759,6 +835,7 @@ add_filter( 'flipset/allowed_html', function ( $allowed ) {
 ## `flipset/hide_tokens`
 
 **Type:** filter
+**Since:** 1.1.0
 **Fired from:** `Flipset_Viewer::sanitize_hide_list()` in `includes/class-flipset-viewer.php`
 
 Control names accepted in the `hide="..."` list of a saved embed. Unknown names are dropped when an embed is saved. Add-ons that print their own controls add their names here.
@@ -774,6 +851,7 @@ Control names accepted in the `hide="..."` list of a saved embed. Unknown names 
 ## `flipset/review_notice`
 
 **Type:** filter
+**Since:** 1.3.0
 **Fired from:** `Flipset_Review::render_notice()` in `includes/class-flipset-review.php`
 
 Whether Flipset may ask an administrator for a WordPress.org review. The question appears only on Flipset's own admin screens, no sooner than 14 days after Flipset was first seen, only once three published posts or pages use it, and at most once every 90 days.
@@ -793,6 +871,7 @@ add_filter( 'flipset/review_notice', '__return_false' );
 ## `flipset/welcome/sections`
 
 **Type:** filter
+**Since:** 1.2.0
 **Fired from:** `Flipset_Welcome::sections()` in `includes/class-flipset-welcome.php`
 
 Sections of the Welcome screen (Flipset → Welcome), below the hero. Add, reorder or remove them. Flipset prints each section's `h2` from `title`; the callback prints the body. Sections whose callback is not callable are skipped.
@@ -822,6 +901,7 @@ add_filter( 'flipset/welcome/sections', function ( $sections ) {
 ## `flipset/welcome/hero_actions`
 
 **Type:** filter
+**Since:** 1.2.0
 **Fired from:** `Flipset_Welcome::render()`
 
 The button and links in the Welcome screen hero. `primary` and `ghost-dark` items are buttons; `link` items are shown as a row of text links.
@@ -835,6 +915,7 @@ The button and links in the Welcome screen hero. `primary` and `ghost-dark` item
 ## `flipset/welcome/after_hero`
 
 **Type:** action
+**Since:** 1.2.0
 **Fired from:** `Flipset_Welcome::render()`
 
 Print content right under the Welcome screen hero. No parameters.
@@ -844,6 +925,7 @@ Print content right under the Welcome screen hero. No parameters.
 ## `flipset/faq_items`
 
 **Type:** filter
+**Since:** 1.2.0
 **Fired from:** `Flipset_Admin::faq_items()` in `includes/class-flipset-admin.php`
 
 Questions shown on Docs & Features → Docs (all items) and on the Welcome screen (items with `welcome` set). Text between backticks in an answer is shown as code; everything else is escaped.
@@ -857,6 +939,7 @@ Questions shown on Docs & Features → Docs (all items) and on the Welcome scree
 ## `flipset/welcome/readscope_plugins`
 
 **Type:** filter
+**Since:** 1.3.0
 **Fired from:** `Flipset_Readscope_Plugins::plugins()` in `includes/class-flipset-readscope-plugins.php`
 
 The "More from The Readscope" list at the end of the Welcome screen. The list ships with the plugin; install state is read from `get_plugins()`. Flipset itself is always left out.
