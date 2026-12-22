@@ -222,6 +222,9 @@ jobs:
         with:
           php-version: '8.2'
           coverage: pcov
+          # Without this, PCOV only watches src/ when that folder exists (it holds the
+          # viewer's JS since 2.0), and every PHP file reports 0%.
+          ini-values: pcov.directory=.
           tools: composer
           extensions: mysqli, xml, mbstring
       - name: Install SVN and MySQL client
