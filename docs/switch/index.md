@@ -2,6 +2,12 @@
 
 Flipset is a PDF viewer and flipbook plugin for WordPress.
 
+## The project
+
+- [Changelog](changelog.html): every release, and what to know when you update
+- [Roadmap](roadmap.html): what is being built now
+- [Getting help](support.html): where to ask, and how quickly you get an answer
+
 ## Accessibility
 
 - [Accessibility statement](accessibility.html)

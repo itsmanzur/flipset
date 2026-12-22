@@ -23,6 +23,7 @@ phpcs.xml.dist
 .phpcs.xml.dist
 phpstan.neon.dist
 SECURITY.md
+SUPPORT.md
 phpunit.xml
 phpunit.xml.dist
 .phpunit.result.cache

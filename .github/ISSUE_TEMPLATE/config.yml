@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A question, or a problem on your site
+    url: https://wordpress.org/support/plugin/flipset/
+    about: Ask in the WordPress.org support forum. Every new topic gets a first answer within 2 working days.
+  - name: An idea or a feature you miss
+    url: https://github.com/itsmanzur/flipset/discussions/categories/ideas
+    about: Post it in Discussions → Ideas, or vote for one that is already there.
+  - name: A security problem
+    url: https://github.com/itsmanzur/flipset/security/advisories/new
+    about: Report it privately. Never in a public issue.

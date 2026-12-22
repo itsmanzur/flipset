@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in Flipset does not work as it should, and you can make it happen again.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting it. Every new issue gets a first answer within 2 working days.
+        For a question about your own site, the [support forum](https://wordpress.org/support/plugin/flipset/) is quicker.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The steps, the shortcode or block settings, and the address of a page that shows it, if it is public.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+      description: A screenshot or the text of an error helps.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Flipset, WordPress and PHP versions
+      placeholder: Flipset 1.5.0, WordPress 6.9, PHP 8.3
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari 18 on an iPhone 15
+  - type: textarea
+    id: environment
+    attributes:
+      label: Theme and other plugins
+      description: Above all cache and optimisation plugins, and page builders.
+  - type: textarea
+    id: pdf
+    attributes:
+      label: The PDF
+      description: If it happens with one file, attach it or one like it. Do not attach anything private.

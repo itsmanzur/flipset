@@ -23,7 +23,7 @@
 <h2 id="hiding-the-menu-item">Hiding the menu item</h2>
 <p>The <strong>Keyboard shortcuts guide</strong> switch under Flipset → Settings, or <code>shortcuts=&quot;false&quot;</code> on one embed, removes the *Shortcuts Guide* item from the More tools menu. The keys, including <code>?</code>, keep working.</p>
 <h2 id="for-developers">For developers</h2>
-<p>The rows of the guide come from <code>Flipset_Viewer::shortcut_groups()</code>. The keys are handled in the <code>keydown</code> listener in <code>assets/js/flipset-viewer.js</code>. Change them together.</p>
+<p>The rows of the guide come from <code>Flipset_Viewer::shortcut_groups()</code>. The keys are handled in the <code>keydown</code> listener in <code>src/viewer/parts/keyboard.js</code> (bundled into <code>assets/js/flipset-viewer.js</code> by <code>npm run build</code>). Change them together.</p>
 </main>
 </body>
 </html>

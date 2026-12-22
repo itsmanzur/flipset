@@ -16,7 +16,7 @@ Flipset embeds PDF documents in posts, pages and widgets with a PDF.js build tha
 
 https://youtu.be/RGBoQxO4mUM
 
-👉 [Live demo](https://flipset.thereadscope.com) · [Documentation](https://flipset.thereadscope.com/flipset-docs/) · [Playground](https://flipset.thereadscope.com/#playground) · [Support](https://wordpress.org/support/plugin/flipset/)
+👉 [Live demo](https://flipset.thereadscope.com) · [Documentation](https://flipset.thereadscope.com/flipset-docs/) · [Playground](https://flipset.thereadscope.com/#playground) · [Support](https://wordpress.org/support/plugin/flipset/) · [Roadmap](https://flipset.thereadscope.com/docs/roadmap.html)
 
 **At a glance**
 
@@ -343,7 +343,11 @@ Flipset accepts only `http` and `https` addresses and site-relative paths such a
 
 = Where do I get support or report a bug? =
 
-Use the support forum at https://wordpress.org/support/plugin/flipset/ or open an issue on GitHub: https://github.com/itsmanzur/flipset/issues
+Ask in the support forum: https://wordpress.org/support/plugin/flipset/ – every new topic gets a first answer within 2 working days. Bugs you can repeat can also go to GitHub: https://github.com/itsmanzur/flipset/issues. What to include, so the answer comes faster: https://flipset.thereadscope.com/docs/support.html
+
+= Where can I suggest a feature or see what is planned? =
+
+Post the idea, or vote for one, in GitHub Discussions: https://github.com/itsmanzur/flipset/discussions/categories/ideas. What is being built now is on the roadmap: https://flipset.thereadscope.com/docs/roadmap.html
 
 = How do I report an accessibility problem? =
 
@@ -402,7 +406,11 @@ Flipset is developed and maintained by itsmanzur.
 * Website and live demo: https://flipset.thereadscope.com
 * Documentation: https://flipset.thereadscope.com/flipset-docs/
 * Source code: https://github.com/itsmanzur/flipset
-* Support forum: https://wordpress.org/support/plugin/flipset/
+* Support forum: https://wordpress.org/support/plugin/flipset/ (first answer within 2 working days)
+* Getting help: https://flipset.thereadscope.com/docs/support.html
+* Changelog: https://flipset.thereadscope.com/docs/changelog.html
+* Roadmap: https://flipset.thereadscope.com/docs/roadmap.html
+* Ideas and discussions: https://github.com/itsmanzur/flipset/discussions
 * Bug reports: https://github.com/itsmanzur/flipset/issues
 * Security issues (private): https://github.com/itsmanzur/flipset/security/policy
 * Help translate: https://translate.wordpress.org/projects/wp-plugins/flipset/

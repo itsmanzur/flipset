@@ -56,6 +56,7 @@ const rootIgnores = new Set([
 	'.lighthouseci',
 	'PRODUCT_ROADMAP.md',
 	'SECURITY.md',
+	'SUPPORT.md',
 	'phpstan.neon.dist',
 	'translations-src',
 	'.wordpress-org'

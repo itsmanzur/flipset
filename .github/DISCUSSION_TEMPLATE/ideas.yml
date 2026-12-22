@@ -1,0 +1,24 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas with the most votes are looked at first when the next version is planned. Please search first: if your idea is already here, vote for it instead.
+        What is being built now is on the [roadmap](https://flipset.thereadscope.com/docs/roadmap.html).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task or the visitor's need, in your own words. Leave out how it should work for now.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: A workaround, another plugin, or not at all.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you picture it working in Flipset.
