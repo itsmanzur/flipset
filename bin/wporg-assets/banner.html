@@ -22,6 +22,8 @@
 	.brand { display: flex; align-items: center; gap: 22px; }
 	.brand img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 18px 40px -12px rgba(124, 58, 237, .8); }
 	.brand b { font-size: 68px; font-weight: 700; letter-spacing: -1.5px; }
+	.brand .ver { align-self: center; margin-top: 8px; padding: 5px 14px 6px; border-radius: 12px; font-size: 28px; font-weight: 700; letter-spacing: -.3px; color: #0b1020;
+		background: linear-gradient(135deg, #a5b4fc, #c4b5fd); box-shadow: 0 10px 26px -10px rgba(165, 180, 252, .8); }
 	h1 { font-size: 54px; line-height: 1.08; font-weight: 600; letter-spacing: -1px; color: #e9ecff; }
 	h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
 	.chips { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -52,7 +54,7 @@
 	.turn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(79, 70, 229, .18), transparent 55%); }
 
 	/* floating toolbar */
-	.bar { position: absolute; left: 150px; top: 18px; z-index: 9; display: flex; align-items: center; gap: 4px; padding: 10px 14px; border-radius: 16px;
+	.bar { position: absolute; left: 96px; top: 18px; z-index: 9; display: flex; align-items: center; gap: 4px; padding: 10px 14px; border-radius: 16px;
 		background: rgba(17, 20, 44, .82); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(8px); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .6); }
 	.bar svg { width: 24px; height: 24px; stroke: #dfe4ff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: 0 8px; }
 	.bar span { font-size: 19px; color: #c7ccf5; margin: 0 8px; font-weight: 500; }
@@ -71,19 +73,22 @@
 <div class="bg"></div><div class="grid"></div>
 
 <div class="copy">
-	<div class="brand"><img src="icon.svg" alt=""><b>Flipset</b></div>
+	<div class="brand"><img src="icon.svg" alt=""><b>Flipset</b><span class="ver">2.0</span></div>
 	<h1>PDF viewer, <em>3D flipbook</em><br>&amp; document library</h1>
-	<div class="chips"><span>No CDN</span><span>Accessible</span><span>Searchable PDF text</span></div>
+	<div class="chips"><span>Text View</span><span>Lightbox</span><span>WCAG 2.2 AA</span><span>No CDN</span></div>
 </div>
 
 <div class="stage">
 	<div class="bar">
+		<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+		<i class="sep"></i>
 		<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span>3 / 24</span><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
 		<i class="sep"></i>
-		<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>100%</span><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+		<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Fit page</span><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 		<i class="sep"></i>
 		<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
 		<svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+		<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
 	</div>
 	<div class="book">
 		<div class="shadow"></div>

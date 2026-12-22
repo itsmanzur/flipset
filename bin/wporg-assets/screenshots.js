@@ -2,7 +2,7 @@
  * node bin/wporg-assets/screenshots.js [step ...]
  *
  * Takes the WordPress.org screenshots from a throw-away demo site (see
- * bin/wporg-assets/README.md). Steps: prep, 1 .. 8. No step = all.
+ * bin/wporg-assets/README.md). Steps: prep, 1 .. 11. No step = all.
  * Needs out/cookies.json (admin login cookies) and SITE (default http://127.0.0.1:8100).
  */
 const fs = require('fs');
@@ -17,6 +17,10 @@ const W = 1280;
 const H = 800;
 // A viewer has really drawn its page: a canvas is there and the loading outline is gone.
 const DRAWN = `document.querySelectorAll('.flipset-viewer canvas').length>0&&!/Loading document/.test(document.body.innerText)`;
+// A viewer inside scope has drawn: a canvas is there and no loader (page outline and progress bar) shows.
+const READY = (scope) => `!!document.querySelector('${scope} .flipset-viewer canvas')&&![].some.call(document.querySelectorAll('${scope} .flipset-loader'),function(e){return e.offsetParent!==null;})`;
+// The theme's header search can float over the viewer in a short window; it is not part of Flipset.
+const TIDY = `(function(){var s=document.createElement('style');s.textContent='.wp-block-search{display:none!important}';document.head.appendChild(s);})()`;
 
 const steps = {
 	// Generate thumbnails, text index and the tagged-PDF flag in the browser, like a real visit would.
@@ -35,6 +39,7 @@ const steps = {
 	async 1(b) {
 		await b.viewport(W, H);
 		await b.goto(SITE + '/?page_id=' + pages.view, { until: DRAWN, wait: 2500 });
+		await b.eval(TIDY);
 		await b.eval(`window.scrollTo(0, document.querySelector('.flipset-wrap').getBoundingClientRect().top + scrollY - 120)`);
 		await sleep(600);
 		await b.shot(path.join(out, 'screenshot-1.png'));
@@ -46,7 +51,8 @@ const steps = {
 		// The single-threaded dev server can drop a request while the page loads; retry if the viewer shows an error.
 		for (let i = 0; i < 4; i++) {
 			await b.goto(SITE + '/?page_id=' + pages.flip, { until: DRAWN, wait: 4000 });
-			await b.eval(`window.scrollTo(0, document.querySelector('.flipset-wrap').getBoundingClientRect().top + scrollY - 140)`);
+			await b.eval(TIDY);
+		await b.eval(`window.scrollTo(0, document.querySelector('.flipset-wrap').getBoundingClientRect().top + scrollY - 140)`);
 			await sleep(800);
 			if (!(await b.eval(`!!document.querySelector('.flipset-error')`))) { break; }
 			console.log('flip view errored, retrying');
@@ -82,8 +88,8 @@ const steps = {
 	async 6(b) {
 		await b.viewport(W, H + 120);
 		await b.goto(SITE + '/wp-admin/admin.php?page=flipset-viewer-settings', { until: `document.querySelectorAll('#fa-preview-stage canvas').length>0&&!/Loading document/.test(document.querySelector('#fa-preview-stage').textContent)`, wait: 2500 });
-		// The preview draws a moment after the canvas appears; wait for the placeholder to go.
-		for (let i = 0; i < 30 && (await b.eval(`/Loading document/.test(document.body.innerText)`)); i++) { await sleep(1000); }
+		// The preview draws a moment after the canvas appears; wait for the page outline to go.
+		for (let i = 0; i < 40 && !(await b.eval(READY('#fa-preview-stage'))); i++) { await sleep(500); }
 		await sleep(800);
 		await b.shot(path.join(out, 'screenshot-6.png'));
 	},
@@ -110,17 +116,51 @@ const steps = {
 
 	// 8. Front-end library grid.
 	async 8(b) {
-		await b.viewport(W, 1020);
+		await b.viewport(W, 1180);
 		await b.goto(SITE + '/?page_id=' + pages.lib, { until: `document.querySelectorAll('.flipset-library-item').length>0`, wait: 2000 });
+		await b.eval(TIDY);
 		await b.eval(`window.scrollTo(0, document.querySelector('.flipset-library').getBoundingClientRect().top + scrollY - 200)`);
 		await sleep(600);
 		await b.shot(path.join(out, 'screenshot-8.png'));
+	},
+
+	// 9. Text View: the page as text in reading order.
+	async 9(b) {
+		await b.viewport(W, H);
+		await b.goto(SITE + '/?page_id=' + pages.text, { until: DRAWN, wait: 2500 });
+		await b.eval(`Flipset.get('.flipset-viewer').setTextView(true)`);
+		await sleep(2500);
+		// Start at the first heading, past the running header of the page.
+		await b.eval(`(function(){var p=document.querySelector('.flipset-textview-panel');var h=p&&[].filter.call(p.querySelectorAll('h1,h2,h3,h4,h5,h6'),function(x){return !/^page \\d+$/i.test(x.textContent.trim());})[0];if(h){p.scrollTop+=h.getBoundingClientRect().top-p.getBoundingClientRect().top-24;}})()`);
+		await b.eval(TIDY);
+		await b.eval(`window.scrollTo(0, document.querySelector('.flipset-wrap').getBoundingClientRect().top + scrollY - 120)`);
+		await sleep(800);
+		await b.shot(path.join(out, 'screenshot-9.png'));
+	},
+
+	// 10. Lightbox: the book opened from its cover in a full-screen dialog.
+	async 10(b) {
+		await b.viewport(W, H);
+		await b.goto(SITE + '/?page_id=' + pages.lbox, { until: `!!document.querySelector('.flipset-lightbox-cover, .flipset-lightbox-button')`, wait: 1500 });
+		await b.eval(TIDY);
+		await b.eval(`document.querySelector('.flipset-lightbox-cover, .flipset-lightbox-button').click()`);
+		await sleep(1000);
+		for (let i = 0; i < 60 && !(await b.eval(READY('[role=dialog]'))); i++) { await sleep(500); }
+		await sleep(2000);
+		await b.shot(path.join(out, 'screenshot-10.png'));
+	},
+
+	// 11. Switch to Flipset: embeds made with other PDF plugins, ready to convert.
+	async 11(b) {
+		await b.viewport(W, H - 120);
+		await b.goto(SITE + '/wp-admin/admin.php?page=flipset-switch', { wait: 2000 });
+		await b.shot(path.join(out, 'screenshot-11.png'));
 	},
 };
 
 (async () => {
 	const want = process.argv.slice(2);
-	const run = want.length ? want : ['prep', '1', '2', '3', '4', '5', '6', '7', '8'];
+	const run = want.length ? want : ['prep', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'];
 	fs.mkdirSync(out, { recursive: true });
 	const b = await launch();
 	try {

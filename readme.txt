@@ -367,14 +367,17 @@ Flipset loads minified scripts and stylesheets (`*.min.js`, `*.min.css`). The re
 
 == Screenshots ==
 
-1. Front-end viewer with the compact toolbar (page, zoom, find, theme, share, fullscreen).
+1. The viewer on a page: thumbnails, page number, zoom, find, download, full screen, the More tools menu and a page slider.
 2. The 3D flipbook view.
-3. Flipset dashboard with the setup checklist.
-4. The Embed a PDF screen with live preview and saved embeds.
-5. My PDFs screen listing Media Library PDFs with previews, custom covers and search/accessibility status.
-6. Settings with a live width and height preview.
-7. Gutenberg "Flipset Viewer" block with a Media Library picker and first-page preview.
-8. Front-end document library grid (`[flipset_library]`).
+3. The Flipset dashboard with the setup checklist.
+4. Embed a PDF: one-click presets, the settings and a live preview.
+5. My PDFs: every PDF in the Media Library with its cover, PDF category, search and accessibility status, and bulk actions.
+6. Settings with a live preview.
+7. The Flipset Viewer block in the editor, with the Media Library picker and reading direction.
+8. The document gallery (`[flipset_library]`) with category buttons, sorting and a grid or list switch.
+9. Text View: the page as text in reading order, with the headings, lists and tables from the PDF's tags.
+10. Lightbox: a cover on the page opens the book in a full-screen dialog.
+11. Switch to Flipset: PDFs added with other PDF plugins, and what each one becomes.
 
 == Privacy ==
 
