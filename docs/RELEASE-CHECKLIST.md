@@ -8,6 +8,7 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 - [ ] `readme.txt` has a `= 1.5.0 =` changelog entry and upgrade notice.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
+- [ ] Before a major release: the minimum PHP was checked against https://api.wordpress.org/stats/php/1.0/ (policy in `SECURITY.md`, "PHP and WordPress").
 - [ ] The full matrix is green on that commit: Actions → CI → Run workflow on `main`, then check every PHPUnit job and the coverage summary. (PHP 8.5 may be red without blocking; read why.)
 - [ ] The visual tests ran, not skipped, in the Playwright job. If the look changed on purpose, the baselines were updated (Run workflow with *Update the visual baselines*) and the new images were looked at.
 
