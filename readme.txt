@@ -359,7 +359,7 @@ Please do not post it in the public forum. Use GitHub's private reporting: https
 
 == Developer Hooks ==
 
-Add-ons can extend the viewer through public WordPress filters and actions. The full list, parameters and copy-paste examples are in `docs/HOOKS.md` in the GitHub repository: https://github.com/itsmanzur/flipset/blob/main/docs/HOOKS.md – also online at https://flipset.thereadscope.com/flipset-docs/hooks/ (DOM events: https://flipset.thereadscope.com/flipset-docs/dom-events-js/). The CSS custom properties for restyling the viewer are listed in the [theming guide](https://github.com/itsmanzur/flipset/blob/main/docs/THEMING.md).
+Public filters and actions, with parameters and examples: https://flipset.thereadscope.com/flipset-docs/hooks/ (also `docs/HOOKS.md` on GitHub). DOM events: https://flipset.thereadscope.com/flipset-docs/dom-events-js/. CSS custom properties for restyling the viewer: the [theming guide](https://github.com/itsmanzur/flipset/blob/main/docs/THEMING.md).
 
 = Source code and minified files =
 
@@ -381,26 +381,26 @@ Flipset loads minified scripts and stylesheets (`*.min.js`, `*.min.css`). The re
 
 == Privacy ==
 
-Flipset does not collect any visitor data, sets no cookies, and has no analytics or tracking. The plugin sends no data to any other site. The only request it makes is for the Site Health range-request test: the site asks for the first kilobyte of one of its own PDFs (a loopback request to the same site). The test runs when an administrator opens Site Health, and in WordPress's weekly background check.
+Flipset collects no visitor data, sets no cookies, has no analytics or tracking and sends no data to any other site. Its only request is the Site Health range-request test: the site asks for the first kilobyte of one of its own PDFs (a loopback request), when an administrator opens Site Health and in WordPress's weekly background check.
 
 What the plugin stores on your site:
 
 * **Settings** – one option, `flipset_settings`.
 * **Saved embeds** – a private custom post type, `flipset_embed`, with the embed's configuration in post meta.
-* **PDF data** – post meta on your PDF attachments (extracted text, page count, indexed flag, accessibility flag, thumbnail ID) and a combined search index on posts and pages that embed a PDF.
-* **Thumbnails** – first-page PNG images generated in your browser and saved in the Media Library.
+* **PDF data** – post meta on PDFs (extracted text, page count, indexed and accessibility flags, thumbnail ID) and a search index on posts and pages that embed a PDF.
+* **Thumbnails** – first-page PNG images made in your browser and saved in the Media Library.
 * **Library visibility** – a `_flipset_library_hidden` flag on each PDF you hide from the library.
-* **Switch to Flipset** – when you convert a page from another PDF plugin, its original content is kept as post meta so you can undo.
+* **Switch to Flipset** – a converted page keeps its original content as post meta, so you can undo.
 * **Sample PDF** – added to the Media Library only if you try it on the Welcome screen.
-* **PDF categories and tags** – the ones you create, stored as WordPress taxonomy terms (`flipset_category`, `flipset_tag`) and removed when you delete the plugin.
-* **REST endpoint** – off unless a developer turns it on with the `flipset/rest_library` filter. It then lists public PDFs (title, address, cover, description, categories) at `/wp-json/flipset/v1/library`, leaving out hidden PDFs and those attached to private or password-protected posts.
-* **Admin notice state** – one user meta value per administrator who dismisses the welcome notice or the library notice, a short-lived transient used for the redirect after activation, one option, `flipset_welcome_seen`, that records that the Welcome screen was shown so the redirect happens only once, one option, `flipset_review`, that records when the review question was last asked and whether it was turned down, and one option, `flipset_fresh_install`, that records that the plugin was installed new, so notices meant for people upgrading from an older version are skipped.
+* **PDF categories and tags** – taxonomy terms (`flipset_category`, `flipset_tag`), removed when you delete the plugin.
+* **REST endpoint** – off unless turned on with the `flipset/rest_library` filter. It then lists public PDFs (title, address, cover, description, categories) at `/wp-json/flipset/v1/library`, leaving out hidden PDFs and those attached to private or password-protected posts.
+* **Admin notice state** – user meta for each administrator who dismisses the welcome or library notice, a short-lived transient for the redirect after activation, and three options: `flipset_welcome_seen` (the Welcome screen was shown), `flipset_review` (when the review question was asked or turned down) and `flipset_fresh_install` (a new install, so upgrade notices are skipped).
 
-In the visitor's own browser, Flipset uses `localStorage` (not cookies) to remember the last page read (`flipset:page:<file URL>`), the zoom level (`flipset:zoom:<file URL>`), the reading theme the visitor picked (`flipset_theme_choice`) and the chosen library layout, grid or list (`flipset-library-layout`). It also keeps one value in `sessionStorage` (`flipset-flip-tier`), how detailed a page turn the device can draw smoothly. These values never leave the browser, and the visitor can clear them at any time.
+In the visitor's browser, `localStorage` (not cookies) remembers the last page (`flipset:page:<file URL>`), zoom (`flipset:zoom:<file URL>`), reading theme (`flipset_theme_choice`) and gallery layout (`flipset-library-layout`); `sessionStorage` keeps how detailed a page turn the device can draw (`flipset-flip-tier`). These never leave the browser and can be cleared at any time.
 
-The share feature only builds links; it contacts no one until the visitor clicks a link.
+Share buttons only build links; nothing is contacted until a visitor clicks one.
 
-Deleting the plugin from the Plugins screen removes the settings, saved embeds, Flipset post and user meta, the transient and the thumbnails it generated. Your uploaded PDFs and other media are kept.
+Deleting the plugin removes its settings, saved embeds, post and user meta, transient and generated thumbnails. Your PDFs and other media are kept.
 
 == Credits ==
 
@@ -421,17 +421,17 @@ Flipset is developed and maintained by itsmanzur.
 
 == Upgrading ==
 
-Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is everything since 1.0 that works differently after an update, newest first. Versions not listed need nothing.
+Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is what works differently after recent updates, newest first. Versions not listed need nothing.
 
 = To 2.0.0 =
 
-* Older browsers: the new PDF.js needs Chrome or Edge 125, Safari 18, or a current Firefox. Older browsers see "This browser cannot show the PDF here" with a link to open the file, instead of the viewer.
-* Pages can be drawn in a background worker, which keeps heavy PDFs smooth. It is off by default because on most desktop screens it leaves out thin letters in small text. To try it: `add_filter( 'flipset/worker_rendering', '__return_true' );`
-* Optimization plugins: Flipset keeps WP Rocket, LiteSpeed Cache, Autoptimize, W3 Total Cache and SiteGround Optimizer away from its files, as before. If you excluded Flipset's scripts by hand elsewhere, also exclude `flipset-pdfjs-loader.js` and everything under `assets/vendor/pdfjs/` (PDF.js now sits in `modern/` and `legacy/` folders).
+* Older browsers: the new PDF.js needs Chrome or Edge 125, Safari 18, or a current Firefox. Older ones see "This browser cannot show the PDF here" with a link to open the file.
+* Drawing pages in a background worker is off by default: on most desktop screens it leaves out thin letters in small text. To try it: `add_filter( 'flipset/worker_rendering', '__return_true' );`
+* Optimization plugins: WP Rocket, LiteSpeed Cache, Autoptimize, W3 Total Cache and SiteGround Optimizer are still kept away from Flipset's files. If you excluded Flipset's scripts by hand elsewhere, also exclude `flipset-pdfjs-loader.js` and everything under `assets/vendor/pdfjs/` (now in `modern/` and `legacy/` folders).
 * PHP 7.4 and WordPress 6.0 are still the minimum.
-* Developers: `Flipset.pdfjsLib` exists only after `Flipset.loadPdfjs()` has resolved, `FlipsetConfig.workerSrc` is gone, and code that uses PDF.js directly must follow the PDF.js 6 API. See docs/JS-API.md.
+* Developers: `Flipset.pdfjsLib` exists only after `Flipset.loadPdfjs()` has resolved, `FlipsetConfig.workerSrc` is gone, and direct PDF.js code must follow the PDF.js 6 API (docs/JS-API.md).
 * Developers: the admin screens moved from `Flipset_Admin` to classes in `includes/admin/`. `Flipset_Admin` keeps its constants and `sanitize_settings()`, `enqueue_admin_assets()`, `faq_items()`, `render_faq_list()` and `feature_cards()`.
-* Developers: the viewer's source is now the ES modules in `src/viewer`. `assets/js/flipset-viewer.js` is built from them by `npm run build`; change the modules, not the built file.
+* Developers: the viewer's source is the ES modules in `src/viewer`, built into `assets/js/flipset-viewer.js` by `npm run build`; change the modules, not the built file.
 
 = To 1.4.0 =
 
@@ -441,24 +441,7 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is
 
 * The admin menus are now called Embed a PDF, Document Gallery and My PDFs, and the Flipset Library block is called Flipset Gallery. Shortcodes, block names and page addresses did not change.
 
-= To 1.3.0 =
-
-* A reading theme a visitor had picked before this version has to be picked once more.
-* Developers: `flipset:error` carries `stage` and `kind`, and the gallery no longer sets `--flipset-accent` on itself, so a value set on `:root` reaches it.
-
-= To 1.2.0 =
-
-* A gallery that lists every PDF keeps doing so. To leave a PDF out, use "Hide from library" in My PDFs, or list the PDFs you want with `ids`.
-* PDFs are downloaded in parts (HTTP range requests) so page 1 shows sooner. Servers without range support still get the whole file.
-* Scripts and stylesheets load minified. Set `SCRIPT_DEBUG` to `true` in `wp-config.php` to load the readable files.
-
-= To 1.1.2 =
-
-* An unrecognised value in an on/off attribute (for example `search="maybe"`) uses that attribute's default again, as before 1.1.1.
-
-= To 1.1.0 =
-
-* Developers: `Flipset_Thumbnails::get_thumbnail_id()` returns the custom cover when a PDF has one.
+Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 
 == Changelog ==
 
