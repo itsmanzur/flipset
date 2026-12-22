@@ -277,7 +277,7 @@ class Flipset_Compat {
 	 */
 	public function autoptimize_js_exclude( $exclude ) {
 		$exclude = is_string( $exclude ) ? $exclude : '';
-		$extra   = 'flipset-viewer.js, flipset-viewer.min.js, flipset-library.js, flipset-library.min.js, flipset-pdfjs-loader.js, flipset-pdfjs-loader.min.js, pdf.min.js, pdf.worker.min.js';
+		$extra   = 'flipset-viewer.js, flipset-viewer.min.js, flipset-library.js, flipset-library.min.js, flipset-pdfjs-loader.js, flipset-pdfjs-loader.min.js, pdf.min.js, pdf.worker.min.js, pdf.renderer.min.js';
 		return $exclude ? ( $exclude . ', ' . $extra ) : $extra;
 	}
 
