@@ -946,7 +946,7 @@ Print content right under the Welcome screen hero. No parameters.
 
 **Type:** filter
 **Since:** 1.2.0
-**Fired from:** `Flipset_Admin::faq_items()` in `includes/class-flipset-admin.php`
+**Fired from:** `Flipset_Admin_Help::faq_items()` in `includes/admin/class-flipset-admin-help.php` (also reached through `Flipset_Admin::faq_items()`)
 
 Questions shown on Docs & Features → Docs (all items) and on the Welcome screen (items with `welcome` set). Text between backticks in an answer is shown as code; everything else is escaped.
 
