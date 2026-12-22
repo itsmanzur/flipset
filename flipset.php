@@ -76,6 +76,7 @@ require_once FLIPSET_DIR . 'includes/admin/class-flipset-admin-help.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-admin.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-readme.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-welcome.php';
+require_once FLIPSET_DIR . 'includes/admin/class-flipset-admin-pro.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-readscope-plugins.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-review.php';
 require_once FLIPSET_DIR . 'includes/class-flipset.php';

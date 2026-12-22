@@ -771,3 +771,88 @@
 .fw-setup__choice input {
 	flex: none;
 }
+
+/* ---- Flipset Pro: Welcome card and Get Pro screen ------------------------ */
+.fw-pro {
+	padding: 18px;
+}
+
+.fw-pro__list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px 20px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fw-pro__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin: 0;
+	font-size: var(--fa-text-sm);
+	line-height: var(--fa-lh);
+	color: var(--fb-ink);
+}
+
+.fw-pro__names {
+	display: block;
+	color: var(--fb-muted);
+}
+
+.fw-pro__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+	margin: 16px 0 0;
+}
+
+.fw-pro-page .fw-hero__lede {
+	max-width: 62ch;
+}
+
+.fw-pro-grid {
+	margin-block: 20px;
+}
+
+.fw-pro-grid > .fa-card {
+	margin-block: 0;
+}
+
+.fw-pro-grid .fa-card__head {
+	padding: 16px 18px 6px;
+}
+
+.fw-pro-grid .fa-tag--pro {
+	margin-inline-start: auto;
+}
+
+.fw-pro-grid .fa-feature__check {
+	color: #6d28d9;
+}
+
+.fw-pro-foot {
+	padding: 18px;
+}
+
+.fw-pro-foot p {
+	margin: 0;
+}
+
+.fw-pro-foot .fw-pro__actions {
+	margin-block-start: 14px;
+}
+
+@media (max-width: 960px) {
+	.fw-pro__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.fw-pro__list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

@@ -167,6 +167,13 @@ class Flipset {
 	public $welcome;
 
 	/**
+	 * Flipset Pro screen and Welcome card, while Pro is not active.
+	 *
+	 * @var Flipset_Admin_Pro
+	 */
+	public $pro_info;
+
+	/**
 	 * The admin review notice.
 	 *
 	 * @var Flipset_Review
@@ -232,6 +239,7 @@ class Flipset {
 		$this->autoembed  = new Flipset_Autoembed();
 		$this->admin      = new Flipset_Admin();
 		$this->welcome    = new Flipset_Welcome();
+		$this->pro_info   = new Flipset_Admin_Pro();
 		$this->review     = new Flipset_Review();
 	}
 
@@ -264,6 +272,7 @@ class Flipset {
 		if ( is_admin() ) {
 			$this->admin->init();
 			$this->welcome->init();
+			$this->pro_info->init();
 			$this->review->init();
 		}
 

@@ -1090,6 +1090,11 @@
 	color: #047857;
 }
 
+.fa-tag--pro {
+	background: var(--fb-violet-soft);
+	color: #6d28d9;
+}
+
 /* ---- Pager / empty tile ------------------------------------------------- */
 .fa-pager {
 	display: flex;
