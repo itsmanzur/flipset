@@ -2,9 +2,9 @@
 
 What is being built for the free Flipset plugin, and what came out recently. Plans can change; this page is updated with every release. Every change, version by version, is in the [changelog](changelog.html).
 
-## Now: 2.0.0, a new engine
+## Latest: 2.0.0, a new engine (December 2026)
 
-A faster, more modern core. There are no new settings to learn, and existing pages keep working. Status on 22 December 2026:
+A faster, more modern core. There are no new settings to learn, and existing pages keep working. What is in it:
 
 | Item | Status |
 | --- | --- |
@@ -15,7 +15,7 @@ A faster, more modern core. There are no new settings to learn, and existing pag
 | PHP 7.4 stays the minimum, with a written policy for when that changes | Done |
 | Upgrade notes for every version since 1.0 | Done |
 | This roadmap, a public changelog, a support page and GitHub Discussions | Done |
-| A new WordPress.org banner and screenshots, and a 2.0 announcement | In progress |
+| A new WordPress.org banner and screenshots, and a 2.0 announcement | Done |
 
 Drawing pages in a background worker stays off until PDF.js draws small text correctly with it on ordinary desktop screens. Developers can try it with the `flipset/worker_rendering` filter.
 
