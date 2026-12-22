@@ -147,13 +147,18 @@ class Flipset_Viewer {
 		// PDF.js comes in two builds and only the browser can tell which one it will run, so the
 		// hints are added by a few lines of script: the newest built-ins the modern build needs
 		// decide, the same way flipset-pdfjs-loader.js does (a wrong guess only costs bandwidth).
+		// The renderer worker is prefetched too when pages are drawn in the background.
 		$config = self::pdfjs_config();
-		$hints  = array(
-			'modern' => array( esc_url_raw( $config['modern']['lib'] ), esc_url_raw( $config['modern']['worker'] ) ),
-			'legacy' => array( esc_url_raw( $config['legacy']['lib'] ), esc_url_raw( $config['legacy']['worker'] ) ),
-		);
+		$hints  = array();
+		foreach ( array( 'modern', 'legacy' ) as $build ) {
+			$files = array( $config[ $build ]['lib'], $config[ $build ]['worker'] );
+			if ( $config['workerRender'] ) {
+				$files[] = $config[ $build ]['renderer'];
+			}
+			$hints[ $build ] = array_map( 'esc_url_raw', $files );
+		}
 		wp_print_inline_script_tag(
-			'(function(d,c){var m=typeof Map.prototype.getOrInsertComputed==="function"&&typeof Math.sumPrecise==="function",b=m?c.modern:c.legacy,a=d.createElement("link"),p=d.createElement("link");a.rel="modulepreload";a.href=b[0];p.rel="prefetch";p.href=b[1];d.head.appendChild(a);d.head.appendChild(p);})(document,' . wp_json_encode( $hints, JSON_UNESCAPED_SLASHES ) . ');',
+			'(function(d,c){var m=typeof Map.prototype.getOrInsertComputed==="function"&&typeof Math.sumPrecise==="function",b=m?c.modern:c.legacy;b.forEach(function(u,i){var l=d.createElement("link");l.rel=i?"prefetch":"modulepreload";l.href=u;d.head.appendChild(l);});})(document,' . wp_json_encode( $hints, JSON_UNESCAPED_SLASHES ) . ');',
 			array( 'id' => 'flipset-pdfjs-hints' )
 		);
 	}
@@ -1417,17 +1422,35 @@ class Flipset_Viewer {
 		$ver   = rawurlencode( self::PDFJS_VERSION );
 		$build = function ( $dir ) use ( $base, $ver ) {
 			return array(
-				'lib'    => $base . $dir . '/pdf.min.js?ver=' . $ver,
-				'worker' => $base . $dir . '/pdf.worker.min.js?ver=' . $ver,
+				'lib'      => $base . $dir . '/pdf.min.js?ver=' . $ver,
+				'worker'   => $base . $dir . '/pdf.worker.min.js?ver=' . $ver,
+				'renderer' => $base . $dir . '/pdf.renderer.min.js?ver=' . $ver,
 			);
 		};
 		return array(
-			'version' => self::PDFJS_VERSION,
-			'modern'  => $build( 'modern' ),
-			'legacy'  => $build( 'legacy' ),
-			'wasmUrl' => $base . 'wasm/',
-			'iccUrl'  => $base . 'iccs/',
+			'version'      => self::PDFJS_VERSION,
+			'modern'       => $build( 'modern' ),
+			'legacy'       => $build( 'legacy' ),
+			'wasmUrl'      => $base . 'wasm/',
+			'iccUrl'       => $base . 'iccs/',
+			'workerRender' => self::worker_rendering(),
 		);
+	}
+
+	/**
+	 * Whether PDF pages are drawn in a background thread (a renderer worker with an
+	 * OffscreenCanvas) where the browser supports it. Browsers without it, and any
+	 * case where the worker fails to start, draw on the main thread as before.
+	 *
+	 * @return bool
+	 */
+	public static function worker_rendering() {
+		/**
+		 * Filters whether PDF pages are drawn in a background thread.
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		return (bool) apply_filters( 'flipset/worker_rendering', true );
 	}
 
 	/**

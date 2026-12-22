@@ -10,6 +10,10 @@
 			"upstream": "build/pdf.worker.min.mjs",
 			"sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa"
 		},
+		"assets/vendor/pdfjs/modern/pdf.renderer.min.js": {
+			"upstream": "build/pdf.renderer.min.mjs",
+			"sha256": "51a99dd41ad3edb55716c13f03a8d8827990bbf00688431e70e303a1dbb9ed0d"
+		},
 		"assets/vendor/pdfjs/legacy/pdf.min.js": {
 			"upstream": "legacy/build/pdf.min.mjs",
 			"sha256": "522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42"
@@ -17,6 +21,10 @@
 		"assets/vendor/pdfjs/legacy/pdf.worker.min.js": {
 			"upstream": "legacy/build/pdf.worker.min.mjs",
 			"sha256": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31"
+		},
+		"assets/vendor/pdfjs/legacy/pdf.renderer.min.js": {
+			"upstream": "legacy/build/pdf.renderer.min.mjs",
+			"sha256": "6b44d83e7eecb7dc671e1aa2a98e826b85dd7ffcbf1138198e626a5e0bcd447d"
 		},
 		"assets/vendor/pdfjs/wasm/openjpeg.wasm": {
 			"upstream": "wasm/openjpeg.wasm",

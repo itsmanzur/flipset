@@ -571,7 +571,7 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 	public function test_bundled_pdfjs_files_exist_and_match_the_version() {
 		$config = Flipset_Viewer::pdfjs_config();
 		foreach ( array( 'modern', 'legacy' ) as $build ) {
-			foreach ( array( 'lib', 'worker' ) as $part ) {
+			foreach ( array( 'lib', 'worker', 'renderer' ) as $part ) {
 				$path = strtok( str_replace( FLIPSET_URL, FLIPSET_DIR, $config[ $build ][ $part ] ), '?' );
 				$this->assertFileExists( $path, $build . ' ' . $part );
 			}
@@ -582,6 +582,14 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertFileExists( str_replace( FLIPSET_URL, FLIPSET_DIR, $config['iccUrl'] ) . 'CGATS001Compat-v2-micro.icc' );
 		$manifest = json_decode( (string) file_get_contents( FLIPSET_DIR . 'bin/vendor-checksums.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading a repo file in a test.
 		$this->assertSame( $manifest['version'], Flipset_Viewer::PDFJS_VERSION, 'Flipset_Viewer::PDFJS_VERSION must match bin/vendor-checksums.json.' );
+	}
+
+	public function test_worker_rendering_is_on_by_default_and_can_be_turned_off() {
+		$this->assertTrue( Flipset_Viewer::pdfjs_config()['workerRender'] );
+		add_filter( 'flipset/worker_rendering', '__return_false' );
+		$config = Flipset_Viewer::pdfjs_config();
+		remove_filter( 'flipset/worker_rendering', '__return_false' );
+		$this->assertFalse( $config['workerRender'] );
 	}
 
 	public function test_poster_script_depends_on_the_loader() {

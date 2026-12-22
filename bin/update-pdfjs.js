@@ -32,8 +32,10 @@ const target = path.join( root, 'assets', 'vendor', 'pdfjs' );
 const FILES = {
 	'modern/pdf.min.js': 'build/pdf.min.mjs',
 	'modern/pdf.worker.min.js': 'build/pdf.worker.min.mjs',
+	'modern/pdf.renderer.min.js': 'build/pdf.renderer.min.mjs',
 	'legacy/pdf.min.js': 'legacy/build/pdf.min.mjs',
 	'legacy/pdf.worker.min.js': 'legacy/build/pdf.worker.min.mjs',
+	'legacy/pdf.renderer.min.js': 'legacy/build/pdf.renderer.min.mjs',
 	'wasm/openjpeg.wasm': 'wasm/openjpeg.wasm',
 	'wasm/openjpeg_nowasm_fallback.js': 'wasm/openjpeg_nowasm_fallback.js',
 	'wasm/jbig2.wasm': 'wasm/jbig2.wasm',

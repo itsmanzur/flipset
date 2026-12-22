@@ -38,10 +38,12 @@ test.describe( 'Flipset assets', () => {
 		// Added by a few lines of script, which pick the build this browser will run.
 		const preload = 'head link[rel="modulepreload"][href*="pdf.min.js"]';
 		const prefetch = 'head link[rel="prefetch"][href*="pdf.worker.min.js"]';
+		const renderer = 'head link[rel="prefetch"][href*="pdf.renderer.min.js"]';
 
 		await page.goto( '/flipset-e2e-viewer/' );
 		await expect( page.locator( preload ) ).toHaveCount( 1 );
 		await expect( page.locator( prefetch ) ).toHaveCount( 1 );
+		await expect( page.locator( renderer ) ).toHaveCount( 1 );
 
 		await page.goto( '/flipset-e2e-poster/' );
 		await expect( page.locator( preload ) ).toHaveCount( 0 );

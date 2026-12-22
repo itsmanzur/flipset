@@ -14,7 +14,14 @@
  * The module also sets window.pdfjsLib; it is put back the way it was, so other
  * plugins never find Flipset's copy, and Flipset never uses theirs.
  *
- * Config: window.FlipsetPdfjs = { version, modern: { lib, worker }, legacy: { lib, worker }, wasmUrl, iccUrl }.
+ * Config: window.FlipsetPdfjs = { version, modern: { lib, worker, renderer }, legacy: { lib, worker, renderer },
+ * wasmUrl, iccUrl, workerRender }.
+ *
+ * Pages are drawn in a renderer worker (an OffscreenCanvas in a background thread)
+ * where the browser supports it, so drawing a heavy page does not block scrolling,
+ * page turns or typing. PDF.js falls back to drawing on the main thread by itself
+ * when the worker is not available or fails to start. workerRender: false (the
+ * flipset/worker_rendering filter) turns it off.
  */
 ( function ( w ) {
 	'use strict';
@@ -89,6 +96,9 @@
 					throw new Error( 'Flipset: PDF.js did not load' );
 				}
 				lib.GlobalWorkerOptions.workerSrc = build.worker;
+				if ( build.renderer && settings().workerRender !== false ) {
+					lib.GlobalWorkerOptions.rendererSrc = build.renderer;
+				}
 				return lib;
 			},
 			function ( err ) {
@@ -142,6 +152,9 @@
 		}
 		if ( cfg.iccUrl && ! params.iccUrl ) {
 			params.iccUrl = cfg.iccUrl;
+		}
+		if ( cfg.workerRender === false && params.disableWorkerRendering === undefined ) {
+			params.disableWorkerRendering = true;
 		}
 		return params;
 	};

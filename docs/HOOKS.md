@@ -433,7 +433,7 @@ add_filter( 'flipset/progressive_loading', '__return_false' );
 **Since:** 1.2.0
 **Fired from:** `Flipset_Viewer::print_resource_hints()` in `includes/class-flipset-viewer.php` (on `wp_head`)
 
-Whether to print `<link rel="preload">` for the bundled PDF.js and `<link rel="prefetch">` for its worker in the page head. Defaults to `true` on a single post or page whose content holds a `[flipset]` shortcode or Flipset Viewer block that loads straight away (not a poster, not `loading="lazy"`). Viewers in widgets or templates are not detected; return `true` to add the hints there, or `false` to turn them off.
+Whether to add `<link rel="modulepreload">` for the bundled PDF.js and `<link rel="prefetch">` for its worker (and its renderer worker, see `flipset/worker_rendering`) to the page head. A few lines of inline script add them, because only the browser can tell whether it will run the modern or the legacy build. Defaults to `true` on a single post or page whose content holds a `[flipset]` shortcode or Flipset Viewer block that loads straight away (not a poster, not `loading="lazy"`). Viewers in widgets or templates are not detected; return `true` to add the hints there, or `false` to turn them off.
 
 **Parameters**
 
@@ -441,6 +441,26 @@ Whether to print `<link rel="preload">` for the bundled PDF.js and `<link rel="p
 |------|------|---------|
 | `$print` | `bool` | Whether the post content shows a viewer that loads straight away |
 | `$post` | `WP_Post` | The post being viewed |
+
+---
+
+## `flipset/worker_rendering`
+
+**Type:** filter
+**Since:** 2.0.0
+**Fired from:** `Flipset_Viewer::worker_rendering()` in `includes/class-flipset-viewer.php` (when the PDF.js settings are printed)
+
+Whether PDF pages are drawn in a background thread: the PDF.js renderer worker, which draws on an `OffscreenCanvas` and hands each finished page to the visible canvas. This keeps page turns, scrolling and typing smooth while a heavy page draws. Defaults to `true`. Browsers without the features it needs, and any case where the worker cannot start, draw on the main thread as before, so there is normally no reason to turn it off; return `false` if a security policy on your site blocks workers or to compare the two while debugging.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$enabled` | `bool` | Whether to draw in a background thread |
+
+```php
+add_filter( 'flipset/worker_rendering', '__return_false' );
+```
 
 ---
 
