@@ -103,16 +103,19 @@ class Test_Flipset_Resource_Hints extends Flipset_TestCase {
 		foreach ( array( 'modern', 'legacy' ) as $build ) {
 			$this->assertStringContainsString( 'assets/vendor/pdfjs/' . $build . '/pdf.min.js?ver=' . $ver, $html );
 			$this->assertStringContainsString( 'assets/vendor/pdfjs/' . $build . '/pdf.worker.min.js?ver=' . $ver, $html );
-			$this->assertStringContainsString( 'assets/vendor/pdfjs/' . $build . '/pdf.renderer.min.js?ver=' . $ver, $html );
 		}
+		// Worker rendering is off by default, so its worker is not fetched.
+		$this->assertStringNotContainsString( 'pdf.renderer.min.js', $html );
 	}
 
-	public function test_no_renderer_hint_when_worker_rendering_is_off() {
-		add_filter( 'flipset/worker_rendering', '__return_false' );
+	public function test_renderer_hint_when_worker_rendering_is_on() {
+		add_filter( 'flipset/worker_rendering', '__return_true' );
 		$html = $this->hints_for( '[flipset file="https://example.com/a.pdf"]' );
-		remove_filter( 'flipset/worker_rendering', '__return_false' );
-		$this->assertStringContainsString( 'pdf.worker.min.js', $html );
-		$this->assertStringNotContainsString( 'pdf.renderer.min.js', $html );
+		remove_filter( 'flipset/worker_rendering', '__return_true' );
+		$ver = Flipset_Viewer::PDFJS_VERSION;
+		foreach ( array( 'modern', 'legacy' ) as $build ) {
+			$this->assertStringContainsString( 'assets/vendor/pdfjs/' . $build . '/pdf.renderer.min.js?ver=' . $ver, $html );
+		}
 	}
 
 	public function test_no_hints_for_posters_or_plain_pages() {

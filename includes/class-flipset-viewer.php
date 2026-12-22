@@ -1439,8 +1439,10 @@ class Flipset_Viewer {
 
 	/**
 	 * Whether PDF pages are drawn in a background thread (a renderer worker with an
-	 * OffscreenCanvas) where the browser supports it. Browsers without it, and any
-	 * case where the worker fails to start, draw on the main thread as before.
+	 * OffscreenCanvas) where the browser supports it. Off by default: on screens with a
+	 * device pixel ratio of 1 the PDF.js renderer worker leaves out thin letters such as
+	 * "i" and "l" in small text. Browsers without the features it needs, and any case
+	 * where the worker fails to start, draw on the main thread.
 	 *
 	 * @return bool
 	 */
@@ -1448,9 +1450,9 @@ class Flipset_Viewer {
 		/**
 		 * Filters whether PDF pages are drawn in a background thread.
 		 *
-		 * @param bool $enabled Default true.
+		 * @param bool $enabled Default false.
 		 */
-		return (bool) apply_filters( 'flipset/worker_rendering', true );
+		return (bool) apply_filters( 'flipset/worker_rendering', false );
 	}
 
 	/**

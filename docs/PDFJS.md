@@ -24,9 +24,9 @@ PDF.js is now an ES module, so it is not enqueued as a normal script. The loader
 - Legacy build: Chrome 125+, Safari 18+, Firefox ESR.
 - Anything older gets the "open the PDF" card instead of a broken viewer.
 
-Pages are drawn in PDF.js's renderer worker (`pdf.renderer.min.js`) on an `OffscreenCanvas`, and each finished page is copied onto the visible canvas, so drawing a heavy page does not hold up scrolling, page turns or typing. On a test page with 40,000 vector paths, the main thread did about 43% less work for the same four page renders. PDF.js uses it only where the browser has `OffscreenCanvas` and `document.fonts`, and draws on the main thread if the worker cannot load or start. The `flipset/worker_rendering` filter turns it off. One renderer worker runs per open document, next to the PDF.js worker that reads the file.
+PDF.js's renderer worker (`pdf.renderer.min.js`) can draw pages on an `OffscreenCanvas` and copy each finished page onto the visible canvas, so drawing a heavy page does not hold up scrolling, page turns or typing. On a test page with 40,000 vector paths, the main thread did about 43% less work for the same four page renders. It is off by default: on screens with a device pixel ratio of 1 it leaves out thin letters such as "i" and "l" in small text (seen with PDF.js 6.5 in Chrome 156, headless and headed; a ratio of 2 is fine). The `flipset/worker_rendering` filter turns it on; retest that when PDF.js is updated. PDF.js uses it only where the browser has `OffscreenCanvas` and `document.fonts`, and draws on the main thread if the worker cannot load or start. One renderer worker runs per open document, next to the PDF.js worker that reads the file.
 
-Pages with a viewer that loads straight away also get a `modulepreload` hint for the chosen build and a `prefetch` for its worker and renderer worker, added by a few lines of inline script (`flipset-pdfjs-hints`).
+Pages with a viewer that loads straight away also get a `modulepreload` hint for the chosen build and a `prefetch` for its worker (and the renderer worker when it is on), added by a few lines of inline script (`flipset-pdfjs-hints`).
 
 ## Integrity check
 
@@ -42,7 +42,8 @@ The current files were checked against `pdfjs-dist@6.5.438` on the npm registry 
 1. `node bin/update-pdfjs.js <version>` downloads the release, copies the files in, and rewrites `LICENSE-NOTICE.txt` and `bin/vendor-checksums.json`.
 2. Set `Flipset_Viewer::PDFJS_VERSION` to the same version (a PHPUnit test checks they match).
 3. Check the release notes for API changes in the calls Flipset makes (`getDocument`, `page.render`, `TextLayer`, `AnnotationLayer`, `getMarkInfo`, `getStructTree`, `GlobalWorkerOptions.rendererSrc`) and for new built-ins the modern build needs; add those to the check in `flipset-pdfjs-loader.js`.
-4. Run `npm run verify:vendor -- --upstream`, the PHPUnit and Playwright suites, and test the viewer with the cache plugins listed in the readme.
+4. With `flipset/worker_rendering` on, compare small text on a 1x screen with it off. If the thin letters are back, worker rendering can be turned on by default again.
+5. Run `npm run verify:vendor -- --upstream`, the PHPUnit and Playwright suites, and test the viewer with the cache plugins listed in the readme.
 
 ## Known advisories and how Flipset handles them
 

@@ -43,7 +43,8 @@ test.describe( 'Flipset assets', () => {
 		await page.goto( '/flipset-e2e-viewer/' );
 		await expect( page.locator( preload ) ).toHaveCount( 1 );
 		await expect( page.locator( prefetch ) ).toHaveCount( 1 );
-		await expect( page.locator( renderer ) ).toHaveCount( 1 );
+		// Worker rendering is off by default (flipset/worker_rendering), so its worker is not fetched.
+		await expect( page.locator( renderer ) ).toHaveCount( 0 );
 
 		await page.goto( '/flipset-e2e-poster/' );
 		await expect( page.locator( preload ) ).toHaveCount( 0 );

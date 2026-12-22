@@ -423,7 +423,7 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is
 = To 2.0.0 =
 
 * Older browsers: the new PDF.js needs Chrome or Edge 125, Safari 18, or a current Firefox. Older browsers see "This browser cannot show the PDF here" with a link to open the file, instead of the viewer.
-* Pages are drawn in a background worker where the browser can. To draw them on the page as before: `add_filter( 'flipset/worker_rendering', '__return_false' );`
+* Pages can be drawn in a background worker, which keeps heavy PDFs smooth. It is off by default because on most desktop screens it leaves out thin letters in small text. To try it: `add_filter( 'flipset/worker_rendering', '__return_true' );`
 * Optimization plugins: Flipset keeps WP Rocket, LiteSpeed Cache, Autoptimize, W3 Total Cache and SiteGround Optimizer away from its files, as before. If you excluded Flipset's scripts by hand elsewhere, also exclude `flipset-pdfjs-loader.js` and everything under `assets/vendor/pdfjs/` (PDF.js now sits in `modern/` and `legacy/` folders).
 * PHP 7.4 and WordPress 6.0 are still the minimum.
 * Developers: `Flipset.pdfjsLib` exists only after `Flipset.loadPdfjs()` has resolved, `FlipsetConfig.workerSrc` is gone, and code that uses PDF.js directly must follow the PDF.js 6 API. See docs/JS-API.md.

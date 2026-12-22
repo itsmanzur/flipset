@@ -584,12 +584,12 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertSame( $manifest['version'], Flipset_Viewer::PDFJS_VERSION, 'Flipset_Viewer::PDFJS_VERSION must match bin/vendor-checksums.json.' );
 	}
 
-	public function test_worker_rendering_is_on_by_default_and_can_be_turned_off() {
-		$this->assertTrue( Flipset_Viewer::pdfjs_config()['workerRender'] );
-		add_filter( 'flipset/worker_rendering', '__return_false' );
+	public function test_worker_rendering_is_off_by_default_and_can_be_turned_on() {
+		$this->assertFalse( Flipset_Viewer::pdfjs_config()['workerRender'] );
+		add_filter( 'flipset/worker_rendering', '__return_true' );
 		$config = Flipset_Viewer::pdfjs_config();
-		remove_filter( 'flipset/worker_rendering', '__return_false' );
-		$this->assertFalse( $config['workerRender'] );
+		remove_filter( 'flipset/worker_rendering', '__return_true' );
+		$this->assertTrue( $config['workerRender'] );
 	}
 
 	public function test_poster_script_depends_on_the_loader() {
