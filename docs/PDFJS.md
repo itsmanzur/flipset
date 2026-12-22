@@ -4,30 +4,49 @@ Flipset renders PDFs with Mozilla PDF.js, shipped inside the plugin (no CDN).
 
 | Item | Value |
 |---|---|
-| Version | 3.11.174 (`pdfjs-dist`, minified legacy build: `legacy/build/`) |
-| Files | `assets/vendor/pdfjs/pdf.min.js`, `assets/vendor/pdfjs/pdf.worker.min.js` |
-| Licence | Apache-2.0 (see `assets/vendor/pdfjs/LICENSE-NOTICE.txt`) |
+| Version | 6.5.438 (`pdfjs-dist`, minified builds, `.mjs` saved as `.js`) |
+| Modern build | `assets/vendor/pdfjs/modern/pdf.min.js`, `pdf.worker.min.js` (from `build/`) |
+| Legacy build | `assets/vendor/pdfjs/legacy/pdf.min.js`, `pdf.worker.min.js` (from `legacy/build/`) |
+| Image decoders | `assets/vendor/pdfjs/wasm/`: OpenJPEG (JPEG 2000), JBIG2 and qcms (colour) as WebAssembly, with plain-JS fallbacks for OpenJPEG and JBIG2 |
+| Colour profile | `assets/vendor/pdfjs/iccs/CGATS001Compat-v2-micro.icc` (CMYK images) |
+| Loader | `assets/js/flipset-pdfjs-loader.js` (handle `flipset-pdfjs`) |
+| Licence | Apache-2.0 (see `assets/vendor/pdfjs/LICENSE-NOTICE.txt` and the licence files next to the decoders) |
 | Listed in | `readme.txt` → Third-party libraries |
-| Checksums | `bin/vendor-checksums.json` (SHA-256 of each file) |
+| Checksums | `bin/vendor-checksums.json` (SHA-256 and upstream path of each file) |
+
+Not bundled: the CMap files (`cmaps/`) and standard fonts (`standard_fonts/`). PDF.js 3.11.174 was shipped without them too; PDFs that need them render as they did before.
+
+## How it loads
+
+PDF.js is now an ES module, so it is not enqueued as a normal script. The loader is a small classic script that pages with a viewer get. When a viewer needs PDF.js it `import()`s the modern build if the browser has the newest built-ins that build expects (`Map.prototype.getOrInsertComputed`, `Math.sumPrecise`, `Uint8Array.fromBase64` and others), and the legacy build otherwise. If neither loads, the viewer shows "This browser cannot show the PDF here" with a link to open the file.
+
+- Modern build: current Chrome, Edge, Firefox and Safari.
+- Legacy build: Chrome 125+, Safari 18+, Firefox ESR.
+- Anything older gets the "open the PDF" card instead of a broken viewer.
+
+Pages with a viewer that loads straight away also get a `modulepreload` hint for the chosen build and a `prefetch` for its worker, added by a few lines of inline script (`flipset-pdfjs-hints`).
 
 ## Integrity check
 
-`npm run build` first checks every script under `assets/vendor` against `bin/vendor-checksums.json` and stops if a file differs, is missing, or is not listed. CI builds the plugin in the Plugin Check, Playwright and Lighthouse jobs, so a tampered or half-updated PDF.js fails the build. `.gitattributes` keeps Git from changing line endings in these files.
+`npm run build` first checks every script, decoder and colour profile under `assets/vendor` against `bin/vendor-checksums.json` and stops if a file differs, is missing, or is not listed. CI builds the plugin in the Plugin Check, Playwright and Lighthouse jobs, so a tampered or half-updated PDF.js fails the build. `.gitattributes` keeps Git from changing line endings in these files.
 
 - `npm run verify:vendor` runs the check on its own.
-- `npm run verify:vendor -- --upstream` also downloads the release from the npm registry and compares it byte for byte. Use it when upgrading: copy the new files in, update the version and hashes in `bin/vendor-checksums.json`, then run it.
+- `npm run verify:vendor -- --upstream` also downloads the release from the npm registry and compares it byte for byte.
 
-The current files were checked against `pdfjs-dist@3.11.174` on the npm registry on 2026-12-16 and match exactly.
+The current files were checked against `pdfjs-dist@6.5.438` on the npm registry on 2026-12-21 and match exactly.
 
-## Why 3.11.174
+## Upgrading
 
-It is the last PDF.js release that ships a classic (non-module) build, which works with every caching and minifying plugin Flipset supports. Moving to a current release needs a module worker and a compatibility pass; that is scheduled for Flipset 2.0.
+1. `node bin/update-pdfjs.js <version>` downloads the release, copies the files in, and rewrites `LICENSE-NOTICE.txt` and `bin/vendor-checksums.json`.
+2. Set `Flipset_Viewer::PDFJS_VERSION` to the same version (a PHPUnit test checks they match).
+3. Check the release notes for API changes in the calls Flipset makes (`getDocument`, `page.render`, `TextLayer`, `AnnotationLayer`, `getMarkInfo`, `getStructTree`) and for new built-ins the modern build needs; add those to the check in `flipset-pdfjs-loader.js`.
+4. Run `npm run verify:vendor -- --upstream`, the PHPUnit and Playwright suites, and test the viewer with the cache plugins listed in the readme.
 
 ## Known advisories and how Flipset handles them
 
 | Advisory | Affects | Fixed upstream | Flipset mitigation |
 |---|---|---|---|
-| CVE-2024-4367 (a crafted PDF font could run script) | PDF.js before 4.2.67 | 4.2.67 | Every `getDocument()` call passes `isEvalSupported: false` (viewer, thumbnail generator, block editor preview). A PHPUnit test fails if a call is added without it. Shipped in 1.1.3. |
+| CVE-2024-4367 (a crafted PDF font could run script) | PDF.js before 4.2.67 | 4.2.67 | Fixed upstream in the bundled 6.5.438, which no longer has the option. Every `getDocument()` call still passes `isEvalSupported: false` (viewer, thumbnail generator, block editor preview) so a downgrade can never turn it back on; a PHPUnit test fails if a call is added without it. |
 
 Confirm advisory details against upstream before quoting them: <https://github.com/mozilla/pdf.js/security/advisories>
 
@@ -36,10 +55,10 @@ Confirm advisory details against upstream before quoting them: <https://github.c
 On the first working day of each month:
 
 1. Read the PDF.js security advisories (link above) and the `pdfjs-dist` release notes.
-2. If an advisory affects 3.11.174 and `isEvalSupported: false` is not enough of a mitigation, ship a patch release with a backported fix or bring the 2.0 engine upgrade forward.
+2. If an advisory affects the bundled version, upgrade it (see Upgrading) and ship a patch release.
 3. Update this file's table with the date checked.
 
-Last checked: 2026-11-19.
+Last checked: 2026-12-21.
 
 ## Rules for code in this repo
 

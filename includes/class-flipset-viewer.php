@@ -144,10 +144,17 @@ class Flipset_Viewer {
 			return;
 		}
 
-		printf(
-			"<link rel=\"preload\" href=\"%s\" as=\"script\" />\n<link rel=\"prefetch\" href=\"%s\" />\n",
-			esc_url( add_query_arg( 'ver', FLIPSET_VERSION, FLIPSET_URL . 'assets/vendor/pdfjs/pdf.min.js' ) ),
-			esc_url( FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js' )
+		// PDF.js comes in two builds and only the browser can tell which one it will run, so the
+		// hints are added by a few lines of script: the newest built-ins the modern build needs
+		// decide, the same way flipset-pdfjs-loader.js does (a wrong guess only costs bandwidth).
+		$config = self::pdfjs_config();
+		$hints  = array(
+			'modern' => array( esc_url_raw( $config['modern']['lib'] ), esc_url_raw( $config['modern']['worker'] ) ),
+			'legacy' => array( esc_url_raw( $config['legacy']['lib'] ), esc_url_raw( $config['legacy']['worker'] ) ),
+		);
+		wp_print_inline_script_tag(
+			'(function(d,c){var m=typeof Map.prototype.getOrInsertComputed==="function"&&typeof Math.sumPrecise==="function",b=m?c.modern:c.legacy,a=d.createElement("link"),p=d.createElement("link");a.rel="modulepreload";a.href=b[0];p.rel="prefetch";p.href=b[1];d.head.appendChild(a);d.head.appendChild(p);})(document,' . wp_json_encode( $hints, JSON_UNESCAPED_SLASHES ) . ');',
+			array( 'id' => 'flipset-pdfjs-hints' )
 		);
 	}
 
@@ -1380,6 +1387,8 @@ class Flipset_Viewer {
 			'errNetworkTitle'  => __( 'Could not reach the file', 'flipset' ),
 			'errNetworkDesc'   => __( 'Check your connection and try again.', 'flipset' ),
 			'errOtherDesc'     => __( 'Try again, or open the PDF directly.', 'flipset' ),
+			'errBrowserTitle'  => __( 'This browser cannot show the PDF here', 'flipset' ),
+			'errBrowserDesc'   => __( 'Open the PDF directly, or update your browser to read it on this page.', 'flipset' ),
 			'errRenderTitle'   => __( 'This page could not be shown', 'flipset' ),
 			'errRenderDesc'    => __( 'The page did not draw. Try again, or open the PDF directly.', 'flipset' ),
 			'corsTitle'        => __( 'Unable to load document (Cross-Origin Restriction)', 'flipset' ),
@@ -1391,32 +1400,41 @@ class Flipset_Viewer {
 	}
 
 	/**
-	 * Version of the bundled assets/vendor/pdfjs build. The capture snippet only
-	 * accepts a global with this exact version as "ours", so a different
-	 * plugin's PDF.js is never mistaken for Flipset's. Update it together with
-	 * the vendor files.
+	 * Version of the bundled assets/vendor/pdfjs build (bin/update-pdfjs.js).
+	 * Update it together with the vendor files.
 	 */
-	const PDFJS_VERSION = '3.11.174';
+	const PDFJS_VERSION = '6.5.438';
 
 	/**
-	 * Run just BEFORE the bundle: remember whatever PDF.js another plugin
-	 * already put on the page, because the bundle assigns window.pdfjsLib
-	 * unconditionally.
+	 * Where the bundled PDF.js lives: a modern and a legacy build (each a main
+	 * module and a worker), the image decoders and the colour profiles.
+	 * Versioned addresses, so a PDF.js upgrade never meets a cached old file.
+	 *
+	 * @return array
 	 */
-	const PDFJS_BEFORE = '(function(w){var f=w.Flipset=w.Flipset||{};f._prevPdfjs={g:w.pdfjsLib,u:w["pdfjs-dist/build/pdf"]};})(window);';
+	public static function pdfjs_config() {
+		$base  = FLIPSET_URL . 'assets/vendor/pdfjs/';
+		$ver   = rawurlencode( self::PDFJS_VERSION );
+		$build = function ( $dir ) use ( $base, $ver ) {
+			return array(
+				'lib'    => $base . $dir . '/pdf.min.js?ver=' . $ver,
+				'worker' => $base . $dir . '/pdf.worker.min.js?ver=' . $ver,
+			);
+		};
+		return array(
+			'version' => self::PDFJS_VERSION,
+			'modern'  => $build( 'modern' ),
+			'legacy'  => $build( 'legacy' ),
+			'wasmUrl' => $base . 'wasm/',
+			'iccUrl'  => $base . 'iccs/',
+		);
+	}
 
 	/**
-	 * Run just AFTER the bundle: keep a private reference to our own PDF.js
-	 * (window.Flipset.pdfjsLib) and put window.pdfjsLib back exactly as it was
-	 * before our bundle ran (another plugin's PDF.js, or unset). Flipset then
-	 * leaves no global footprint and other plugins that look for a global
-	 * PDF.js load their own. Each bundle is self-contained, so nothing is shared.
-	 */
-	const PDFJS_AFTER = '(function(w){var f=w.Flipset=w.Flipset||{},p=f._prevPdfjs||{},c=w.pdfjsLib,k="pdfjs-dist/build/pdf";delete f._prevPdfjs;if(!f.pdfjsLib&&c&&c!==p.g&&c.version==="' . self::PDFJS_VERSION . '"){f.pdfjsLib=c;if(p.g){w.pdfjsLib=p.g;}else{try{delete w.pdfjsLib;}catch(e){w.pdfjsLib=undefined;}}if(p.u){w[k]=p.u;}else{try{delete w[k];}catch(e){w[k]=undefined;}}}})(window);';
-
-	/**
-	 * Register the bundled PDF.js once, with the capture snippets attached.
-	 * Safe to call from any enqueue path; later calls are no-ops.
+	 * Register the PDF.js loader once (handle "flipset-pdfjs"). PDF.js itself is an
+	 * ES module that the loader imports when a viewer needs it, so registering or
+	 * enqueueing this handle downloads only a small script. Safe to call from any
+	 * enqueue path; later calls are no-ops.
 	 */
 	public static function register_pdfjs() {
 		if ( wp_script_is( 'flipset-pdfjs', 'registered' ) ) {
@@ -1424,13 +1442,12 @@ class Flipset_Viewer {
 		}
 		wp_register_script(
 			'flipset-pdfjs',
-			FLIPSET_URL . 'assets/vendor/pdfjs/pdf.min.js',
+			Flipset::asset_url( 'assets/js/flipset-pdfjs-loader.js' ),
 			array(),
 			FLIPSET_VERSION,
 			true
 		);
-		wp_add_inline_script( 'flipset-pdfjs', self::PDFJS_BEFORE, 'before' );
-		wp_add_inline_script( 'flipset-pdfjs', self::PDFJS_AFTER, 'after' );
+		wp_add_inline_script( 'flipset-pdfjs', 'window.FlipsetPdfjs = ' . wp_json_encode( self::pdfjs_config(), JSON_UNESCAPED_SLASHES ) . ';', 'before' );
 	}
 
 	/**
@@ -1466,7 +1483,6 @@ class Flipset_Viewer {
 			'flipset-viewer',
 			'FlipsetConfig',
 			array(
-				'workerSrc'   => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
 				'isPro'       => Flipset_Loader::is_pro_active(),
 				'progressive' => self::progressive_loading() ? '1' : '0',
 				'scrubber'    => self::page_scrubber() ? '1' : '0',
@@ -1939,10 +1955,12 @@ class Flipset_Viewer {
 			return;
 		}
 
+		// The loader is small and fetches nothing by itself: PDF.js is imported on the first click.
+		self::register_pdfjs();
 		wp_enqueue_script(
 			'flipset-poster',
 			Flipset::asset_url( 'assets/js/flipset-poster.js' ),
-			array(),
+			array( 'flipset-pdfjs' ),
 			FLIPSET_VERSION,
 			true
 		);
@@ -1951,12 +1969,9 @@ class Flipset_Viewer {
 			'flipset-poster',
 			'FlipsetPosterConfig',
 			array(
-				'pdfjs'        => add_query_arg( 'ver', FLIPSET_VERSION, FLIPSET_URL . 'assets/vendor/pdfjs/pdf.min.js' ),
 				'viewer'       => add_query_arg( 'ver', FLIPSET_VERSION, Flipset::asset_url( 'assets/js/flipset-viewer.js' ) ),
-				'pdfjsVersion' => self::PDFJS_VERSION,
 				'links'        => self::link_lightbox_config(),
 				'viewerConfig' => array(
-					'workerSrc'   => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
 					'isPro'       => Flipset_Loader::is_pro_active(),
 					'progressive' => self::progressive_loading() ? '1' : '0',
 					'scrubber'    => self::page_scrubber() ? '1' : '0',

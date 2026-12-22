@@ -96,11 +96,14 @@ class Test_Flipset_Resource_Hints extends Flipset_TestCase {
 
 	public function test_hints_are_printed_for_an_eager_viewer() {
 		$html = $this->hints_for( '[flipset file="https://example.com/a.pdf"]' );
-		$this->assertStringContainsString( 'rel="preload"', $html );
-		$this->assertStringContainsString( 'assets/vendor/pdfjs/pdf.min.js?ver=' . FLIPSET_VERSION, $html );
-		$this->assertStringContainsString( 'as="script"', $html );
-		$this->assertStringContainsString( 'rel="prefetch"', $html );
-		$this->assertStringContainsString( 'pdf.worker.min.js', $html );
+		$this->assertStringContainsString( 'id="flipset-pdfjs-hints"', $html );
+		$this->assertStringContainsString( 'modulepreload', $html );
+		$this->assertStringContainsString( 'prefetch', $html );
+		$ver = Flipset_Viewer::PDFJS_VERSION;
+		foreach ( array( 'modern', 'legacy' ) as $build ) {
+			$this->assertStringContainsString( 'assets/vendor/pdfjs/' . $build . '/pdf.min.js?ver=' . $ver, $html );
+			$this->assertStringContainsString( 'assets/vendor/pdfjs/' . $build . '/pdf.worker.min.js?ver=' . $ver, $html );
+		}
 	}
 
 	public function test_no_hints_for_posters_or_plain_pages() {

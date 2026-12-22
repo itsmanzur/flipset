@@ -549,7 +549,45 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 				substr_count( $code, 'isEvalSupported: false' ),
 				$file . ': every getDocument() call must set isEvalSupported: false (PDF.js CVE-2024-4367).'
 			);
+			$this->assertSame(
+				preg_match_all( '/\.getDocument\(/', $code ),
+				substr_count( $code, 'pdfjsParams(' ),
+				$file . ': every getDocument() call must pass through Flipset.pdfjsParams() so images get their decoders.'
+			);
 		}
+	}
+
+	public function test_pdfjs_loader_is_registered_with_its_settings() {
+		$this->reset_viewer_assets();
+		Flipset_Viewer::register_pdfjs();
+		$script = wp_scripts()->registered['flipset-pdfjs'];
+		$this->assertStringContainsString( 'assets/js/flipset-pdfjs-loader', $script->src );
+		$before = implode( '', (array) wp_scripts()->get_data( 'flipset-pdfjs', 'before' ) );
+		$this->assertStringContainsString( 'window.FlipsetPdfjs = ', $before );
+		$this->assertStringContainsString( '"version":"' . Flipset_Viewer::PDFJS_VERSION . '"', $before );
+		$this->assertSame( array(), (array) wp_scripts()->get_data( 'flipset-pdfjs', 'after' ) );
+	}
+
+	public function test_bundled_pdfjs_files_exist_and_match_the_version() {
+		$config = Flipset_Viewer::pdfjs_config();
+		foreach ( array( 'modern', 'legacy' ) as $build ) {
+			foreach ( array( 'lib', 'worker' ) as $part ) {
+				$path = strtok( str_replace( FLIPSET_URL, FLIPSET_DIR, $config[ $build ][ $part ] ), '?' );
+				$this->assertFileExists( $path, $build . ' ' . $part );
+			}
+		}
+		foreach ( array( 'openjpeg.wasm', 'openjpeg_nowasm_fallback.js', 'jbig2.wasm', 'jbig2_nowasm_fallback.js', 'qcms_bg.wasm' ) as $file ) {
+			$this->assertFileExists( str_replace( FLIPSET_URL, FLIPSET_DIR, $config['wasmUrl'] ) . $file );
+		}
+		$this->assertFileExists( str_replace( FLIPSET_URL, FLIPSET_DIR, $config['iccUrl'] ) . 'CGATS001Compat-v2-micro.icc' );
+		$manifest = json_decode( (string) file_get_contents( FLIPSET_DIR . 'bin/vendor-checksums.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading a repo file in a test.
+		$this->assertSame( $manifest['version'], Flipset_Viewer::PDFJS_VERSION, 'Flipset_Viewer::PDFJS_VERSION must match bin/vendor-checksums.json.' );
+	}
+
+	public function test_poster_script_depends_on_the_loader() {
+		$this->reset_viewer_assets();
+		Flipset::instance()->viewer->enqueue_poster_assets();
+		$this->assertContains( 'flipset-pdfjs', wp_scripts()->registered['flipset-poster']->deps );
 	}
 	/**
 	 * Forget which viewer assets were enqueued, so a test sees only its own render.

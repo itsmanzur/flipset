@@ -8,17 +8,24 @@
 ( function () {
 	'use strict';
 
-	// Flipset's own PDF.js, captured right after its bundle ran (see
-	// Flipset_Viewer::PDFJS_CAPTURE). Falls back to the global only when the
-	// capture snippet did not run, e.g. a theme that dequeues inline scripts.
-	var pdfjs = ( window.Flipset && window.Flipset.pdfjsLib ) || window.pdfjsLib;
+	// Flipset's own PDF.js. It is an ES module loaded on demand by
+	// flipset-pdfjs-loader.js; set once the first document starts loading.
+	var pdfjs = null;
 
-	if ( ! pdfjs ) {
-		return;
+	function loadPdfjs() {
+		var flipset = window.Flipset;
+		if ( ! flipset || typeof flipset.loadPdfjs !== 'function' ) {
+			var error = new Error( 'Flipset: the PDF.js loader is missing' );
+			error.name = 'FlipsetUnsupportedBrowser';
+			return Promise.reject( error );
+		}
+		return flipset.loadPdfjs().then( function ( lib ) {
+			pdfjs = lib;
+			return lib;
+		} );
 	}
 
 	var config = window.FlipsetConfig || {};
-	pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
 	var VIEW_MODES = [ 'page', 'scroll', 'spread', 'flip' ];
 
 	function $( sel, root ) {
@@ -1726,10 +1733,19 @@
 					viewport: vp,
 					accessibilityManager: null,
 					annotationCanvasMap: null,
+					annotationEditorUIManager: null,
+					structTreeLayer: null,
+					commentManager: null,
+					linkService: linkService,
+					annotationStorage: state.pdf && state.pdf.annotationStorage,
 				} );
 				return Promise.resolve( layer.render( {
 					annotations: annotations,
+					viewport: vp,
+					div: layerEl,
+					page: page,
 					linkService: linkService,
+					annotationStorage: state.pdf && state.pdf.annotationStorage,
 					downloadManager: null,
 					renderForms: false,
 					enableScripting: false,
@@ -1862,10 +1878,9 @@
 					w: Math.floor( viewport.width ),
 					h: Math.floor( viewport.height ),
 				};
-				var ctx = slot.canvas.getContext( '2d' );
 				var transform = outputScale !== 1 ? [ outputScale, 0, 0, outputScale, 0, 0 ] : null;
 				slot.task = page.render( {
-					canvasContext: ctx,
+					canvas: slot.canvas,
 					viewport: viewport,
 					transform: transform,
 				} );
@@ -3022,7 +3037,7 @@
 				canvas.width = Math.max( 1, Math.floor( vp.width ) );
 				canvas.height = Math.max( 1, Math.floor( vp.height ) );
 				return page
-					.render( { canvasContext: canvas.getContext( '2d' ), viewport: vp } )
+					.render( { canvas: canvas, viewport: vp } )
 					.promise.then( function () {
 						return new Promise( function ( resolve, reject ) {
 							canvas.toBlob( function ( blob ) {
@@ -3319,7 +3334,7 @@
 				thumbCanvas.height = Math.floor( viewport.height );
 				thumbCanvas.setAttribute( 'aria-hidden', 'true' );
 				return page.render( {
-					canvasContext: thumbCanvas.getContext( '2d' ),
+					canvas: thumbCanvas,
 					viewport: viewport,
 				} ).promise.then( function () {
 					state.thumbCache[ pageNum ] = thumbCanvas;
@@ -4586,11 +4601,16 @@
 
 		function startLoadingDocument() {
 			showLoader();
-			// Re-assert our worker: a plugin sharing this PDF.js object could have changed it.
-			pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
-			// isEvalSupported:false stops a PDF's fonts from running generated code
-			// (PDF.js CVE-2024-4367, fixed upstream in 4.2.67; we bundle 3.11.174).
-			var params = { url: fileUrl, isEvalSupported: false };
+			loadPdfjs().then( openDocument, function ( err ) {
+				showLoadError( err );
+			} );
+		}
+
+		function openDocument() {
+			// isEvalSupported:false was the fix for PDF.js CVE-2024-4367 (4.2.67). The bundled
+			// PDF.js no longer generates code at all and ignores it; kept so a swapped-in older
+			// build stays safe.
+			var params = window.Flipset.pdfjsParams( { url: fileUrl, isEvalSupported: false } );
 			if ( String( config.progressive ) !== '0' ) {
 				// Fetch only the byte ranges a page needs, instead of streaming the whole file
 				// first: on a server with range support page 1 shows after the file's index and
@@ -4663,10 +4683,13 @@
 			if ( name === 'InvalidPDFException' ) {
 				return 'damaged';
 			}
-			if ( name === 'MissingPDFException' ) {
+			if ( name === 'FlipsetUnsupportedBrowser' ) {
+				return 'browser';
+			}
+			if ( name === 'MissingPDFException' || ( name === 'ResponseException' && err.missing ) ) {
 				return 'notfound';
 			}
-			if ( name === 'UnexpectedResponseException' ) {
+			if ( name === 'UnexpectedResponseException' || name === 'ResponseException' ) {
 				if ( code === 401 || code === 403 ) {
 					return 'denied';
 				}
@@ -4761,7 +4784,8 @@
 				denied: [ i18n.errDeniedTitle || 'You do not have access to this PDF', i18n.errDeniedDesc || 'The server refused the request. You may need to sign in first.' ],
 				server: [ i18n.errServerTitle || 'The server had a problem', i18n.errServerDesc || 'This is usually short-lived. Try again in a moment.' ],
 				network: [ i18n.errNetworkTitle || 'Could not reach the file', i18n.errNetworkDesc || 'Check your connection and try again.' ],
-				other: [ i18n.error || 'This document could not be loaded.', i18n.errOtherDesc || 'Try again, or open the PDF directly.' ]
+				other: [ i18n.error || 'This document could not be loaded.', i18n.errOtherDesc || 'Try again, or open the PDF directly.' ],
+				browser: [ i18n.errBrowserTitle || 'This browser cannot show the PDF here', i18n.errBrowserDesc || 'Open the PDF directly, or update your browser to read it on this page.' ]
 			};
 
 			status.textContent = '';
@@ -4779,7 +4803,7 @@
 				status.appendChild( errorCard( {
 					title: words[ kind ][ 0 ],
 					desc: words[ kind ][ 1 ],
-					onRetry: retryLoad,
+					onRetry: kind === 'browser' ? null : retryLoad,
 					openUrl: kind === 'damaged' ? '' : fileUrl
 				} ) );
 			}

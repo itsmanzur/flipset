@@ -14,14 +14,11 @@
 	var rows = document.querySelectorAll( '.flipset-docs-table tbody tr[data-pdf-id]' );
 	var i;
 
-	var pdfjs = ( window.Flipset && window.Flipset.pdfjsLib ) || window.pdfjsLib;
+	var flipset = window.Flipset;
 
-	if ( ! pdfjs ) {
+	// PDF.js itself is loaded on demand by flipset-pdfjs-loader.js.
+	if ( ! flipset || typeof flipset.loadPdfjs !== 'function' ) {
 		return;
-	}
-
-	if ( config.workerSrc ) {
-		pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
 	}
 
 	for ( i = 0; i < rows.length; i++ ) {
@@ -69,17 +66,16 @@
 	}
 
 	function loadPdf( url ) {
-		var task = pdfjs.getDocument( {
-			url: url,
-			// Never let a PDF's own fonts run generated code (PDF.js CVE-2024-4367).
-			isEvalSupported: false,
-			onPassword: function () {
-				if ( task && task.destroy ) {
-					task.destroy();
-				}
-			},
+		return flipset.loadPdfjs().then( function ( pdfjs ) {
+			// isEvalSupported:false was the fix for PDF.js CVE-2024-4367; the bundled PDF.js
+			// no longer generates code and ignores it.
+			var task = pdfjs.getDocument( flipset.pdfjsParams( { url: url, isEvalSupported: false } ) );
+			// A password-protected PDF is skipped, not asked about.
+			task.onPassword = function () {
+				task.destroy();
+			};
+			return task.promise;
 		} );
-		return task.promise;
 	}
 
 	function renderFirstPage( page ) {
@@ -92,7 +88,7 @@
 		canvas.height = Math.floor( viewport.height );
 		return page
 			.render( {
-				canvasContext: canvas.getContext( '2d' ),
+				canvas: canvas,
 				viewport: viewport,
 			} )
 			.promise.then( function () {
@@ -187,7 +183,11 @@
 			return Promise.resolve( false );
 		}
 		return pdf.getMarkInfo().then( function ( info ) {
-			// pdf.js returns the PDF dictionary keys as written: /MarkInfo << /Marked true >>.
+			// /MarkInfo << /Marked true >>. PDF.js 6 returns a Map, older releases a plain object
+			// with the keys as written in the PDF.
+			if ( info && typeof info.get === 'function' ) {
+				return info.get( 'Marked' ) === true;
+			}
 			return !!( info && ( info.Marked || info.marked ) );
 		} ).catch( function () {
 			return false;

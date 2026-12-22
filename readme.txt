@@ -119,7 +119,7 @@ Flipset does not contact any outside server on its own. It has no analytics, no 
 
 = Third-party libraries =
 
-* **PDF.js 3.11.174** by Mozilla – Apache License 2.0. Bundled in `assets/vendor/pdfjs/` as `pdf.min.js` and `pdf.worker.min.js`, the official minified build from the `pdfjs-dist` 3.11.174 release. Upstream project: https://github.com/mozilla/pdf.js – the human-readable source for this version is at https://github.com/mozilla/pdf.js/tree/v3.11.174. Licence text: https://www.apache.org/licenses/LICENSE-2.0
+* **PDF.js 6.5.438** by Mozilla – Apache License 2.0. Bundled in `assets/vendor/pdfjs/`: the official minified builds from the `pdfjs-dist` 6.5.438 release, renamed from `.mjs` to `.js` (`modern/` is `build/`, `legacy/` is `legacy/build/`), the image decoders in `wasm/` (OpenJPEG, JBIG2 and qcms, each with its licence) and a colour profile in `iccs/`. Upstream project: https://github.com/mozilla/pdf.js – the human-readable source for this version is at https://github.com/mozilla/pdf.js/tree/v6.5.438. Licence text: https://www.apache.org/licenses/LICENSE-2.0
 * **Inter** by The Inter Project Authors – SIL Open Font License 1.1. Bundled in `assets/fonts/inter/` (a Latin-subset, weight-axis-only variable `woff2` made from the official font with `subset-font`, plus `OFL.txt`) and used only on the Flipset screens in wp-admin. Upstream project: https://github.com/rsms/inter – licence text: https://openfontlicense.org
 * No other third-party library or font is bundled. The plugin's own scripts and stylesheets are minified, and their readable source ships next to them (see "Source code and minified files").
 
@@ -273,7 +273,7 @@ Yes. Translate the PDF in the Media Library (WPML Media Translation or Polylang'
 
 = The viewer is blank after enabling a cache plugin =
 
-Flipset excludes its PDF.js scripts from minify, combine and delay in WP Rocket, W3 Total Cache, Autoptimize, LiteSpeed Cache and SiteGround Optimizer, and marks those tags `data-no-optimize`. If another optimizer still concatenates them, add `flipset-viewer.js`, `pdf.min.js` and `pdf.worker.min.js` to that plugin's exclude list.
+Flipset excludes its scripts from minify, combine and delay in WP Rocket, W3 Total Cache, Autoptimize, LiteSpeed Cache and SiteGround Optimizer, and marks those tags `data-no-optimize`. If another optimizer still concatenates them, add `flipset-viewer.js`, `flipset-pdfjs-loader.js` and the `assets/vendor/pdfjs/` folder to that plugin's exclude list.
 
 = A PDF loads on my own site but fails from another domain =
 

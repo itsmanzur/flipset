@@ -187,15 +187,15 @@ class Flipset_Compat {
 	}
 
 	/**
-	 * Keep optimizers from delaying or moving the inline PDF.js capture
-	 * snippets: they must run immediately before and after the bundle.
+	 * Keep optimizers from delaying or moving the inline PDF.js settings and the
+	 * resource hints: the loader reads the settings as soon as it runs.
 	 *
 	 * @param array $attributes Inline script tag attributes.
 	 * @return array
 	 */
 	public function inline_script_attributes( $attributes ) {
 		$id = isset( $attributes['id'] ) ? (string) $attributes['id'] : '';
-		if ( 'flipset-pdfjs-js-before' === $id || 'flipset-pdfjs-js-after' === $id ) {
+		if ( 'flipset-pdfjs-js-before' === $id || 'flipset-pdfjs-js-after' === $id || 'flipset-pdfjs-hints' === $id ) {
 			$attributes['data-no-optimize'] = '1';
 			$attributes['data-no-minify']   = '1';
 			$attributes['data-no-defer']    = '1';
@@ -277,7 +277,7 @@ class Flipset_Compat {
 	 */
 	public function autoptimize_js_exclude( $exclude ) {
 		$exclude = is_string( $exclude ) ? $exclude : '';
-		$extra   = 'flipset-viewer.js, flipset-viewer.min.js, flipset-library.js, flipset-library.min.js, pdf.min.js, pdf.worker.min.js';
+		$extra   = 'flipset-viewer.js, flipset-viewer.min.js, flipset-library.js, flipset-library.min.js, flipset-pdfjs-loader.js, flipset-pdfjs-loader.min.js, pdf.min.js, pdf.worker.min.js';
 		return $exclude ? ( $exclude . ', ' . $extra ) : $extra;
 	}
 
@@ -344,8 +344,8 @@ class Flipset_Compat {
 			'wp-content/plugins/flipset/assets/js/flipset-viewer.min.js',
 			'wp-content/plugins/flipset/assets/js/flipset-library.js',
 			'wp-content/plugins/flipset/assets/js/flipset-library.min.js',
-			'wp-content/plugins/flipset/assets/vendor/pdfjs/pdf.min.js',
-			'wp-content/plugins/flipset/assets/vendor/pdfjs/pdf.worker.min.js',
+			'wp-content/plugins/flipset/assets/js/flipset-pdfjs-loader.js',
+			'wp-content/plugins/flipset/assets/js/flipset-pdfjs-loader.min.js',
 			'(.*)flipset/assets/js/(.*)',
 			'(.*)flipset/assets/vendor/pdfjs/(.*)',
 		);

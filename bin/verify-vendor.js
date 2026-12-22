@@ -1,7 +1,7 @@
 /**
  * Check that the bundled PDF.js is exactly the upstream release.
  *
- * Every script under assets/vendor must be listed in bin/vendor-checksums.json
+ * Every script, .wasm and .icc file under assets/vendor must be listed in bin/vendor-checksums.json
  * with its SHA-256, and must match it. A changed byte, a missing file or an
  * unlisted script fails the check, so a tampered or half-updated library never
  * reaches a build. npm run build runs this first; CI builds in every job that
@@ -30,14 +30,14 @@ function rel( file ) {
 	return path.relative( root, file ).replace( /\\/g, '/' );
 }
 
-/** Every .js and .mjs file under assets/vendor. */
+/** Every script, WebAssembly module and colour profile under assets/vendor. */
 function vendorScripts( dir ) {
 	const out = [];
 	fs.readdirSync( dir, { withFileTypes: true } ).forEach( ( entry ) => {
 		const full = path.join( dir, entry.name );
 		if ( entry.isDirectory() ) {
 			out.push( ...vendorScripts( full ) );
-		} else if ( /\.m?js$/.test( entry.name ) ) {
+		} else if ( /\.(m?js|wasm|icc)$/.test( entry.name ) ) {
 			out.push( rel( full ) );
 		}
 	} );
@@ -147,7 +147,7 @@ async function main() {
 	console.log( `Bundled ${ manifest.package } ${ manifest.version }: ${ Object.keys( manifest.files ).length } files match their checksums.` );
 }
 
-module.exports = { verify, untar };
+module.exports = { verify, untar, download };
 
 if ( require.main === module ) {
 	main().catch( ( err ) => {

@@ -144,26 +144,34 @@
 
 		useEffect(
 			function () {
-				var pdfjs = ( window.Flipset && window.Flipset.pdfjsLib ) || window.pdfjsLib;
+				var flipset = window.Flipset;
 				setPdf( null );
-				if ( ! file || ! pdfjs || ! rootRef.current ) {
+				if ( ! file || ! flipset || typeof flipset.loadPdfjs !== 'function' || ! rootRef.current ) {
 					return undefined;
 				}
 				var cancelled = false;
-				pdfjs.GlobalWorkerOptions.workerSrc = config.workerSrc;
+				var loading = null;
 				// The editor canvas is an iframe: fonts inside the PDF have to be loaded into that
 				// document, or its text is drawn as empty boxes.
-				var loading = pdfjs.getDocument( { url: file, isEvalSupported: false, ownerDocument: rootRef.current.ownerDocument } );
-				loading.promise.then( function ( doc ) {
-					if ( ! cancelled ) {
-						setPdf( doc );
+				var ownerDocument = rootRef.current.ownerDocument;
+				flipset.loadPdfjs().then( function ( pdfjs ) {
+					if ( cancelled ) {
+						return undefined;
 					}
+					loading = pdfjs.getDocument( flipset.pdfjsParams( { url: file, isEvalSupported: false, ownerDocument: ownerDocument } ) );
+					return loading.promise.then( function ( doc ) {
+						if ( ! cancelled ) {
+							setPdf( doc );
+						}
+					} );
 				} ).catch( function () {
 					return undefined;
 				} );
 				return function () {
 					cancelled = true;
-					loading.destroy();
+					if ( loading ) {
+						loading.destroy();
+					}
 				};
 			},
 			[ file ]
@@ -195,7 +203,7 @@
 					target.height = Math.floor( viewport.height );
 					target.style.width = Math.floor( viewport.width / ratio ) + 'px';
 					target.style.height = Math.floor( viewport.height / ratio ) + 'px';
-					var task = source.render( { canvasContext: target.getContext( '2d' ), viewport: viewport } );
+					var task = source.render( { canvas: target, viewport: viewport } );
 					task.promise.catch( function () {
 						return undefined;
 					} );

@@ -236,7 +236,7 @@ class Test_Flipset_Assets extends Flipset_TestCase {
 	}
 
 	public function test_asset_url_leaves_other_paths_alone() {
-		$this->assertSame( FLIPSET_URL . 'assets/vendor/pdfjs/pdf.min.js', Flipset::asset_url( 'assets/vendor/pdfjs/pdf.min.js' ) );
+		$this->assertSame( FLIPSET_URL . 'assets/vendor/pdfjs/modern/pdf.min.js', Flipset::asset_url( 'assets/vendor/pdfjs/modern/pdf.min.js' ) );
 		$this->assertSame( FLIPSET_URL . 'assets/js/flipset-viewer.min.js', Flipset::asset_url( '/assets/js/flipset-viewer.min.js' ) );
 	}
 

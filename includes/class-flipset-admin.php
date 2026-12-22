@@ -216,9 +216,8 @@ class Flipset_Admin {
 				'flipset-viewer',
 				'FlipsetConfig',
 				array(
-					'workerSrc' => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
-					'isPro'     => Flipset_Loader::is_pro_active(),
-					'i18n'      => Flipset_Viewer::viewer_i18n(),
+					'isPro' => Flipset_Loader::is_pro_active(),
+					'i18n'  => Flipset_Viewer::viewer_i18n(),
 				)
 			);
 		}
@@ -254,12 +253,11 @@ class Flipset_Admin {
 				'flipset-thumbnail-gen',
 				'FlipsetThumbGen',
 				array(
-					'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
-					'nonce'     => wp_create_nonce( 'flipset_admin' ),
-					'workerSrc' => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
-					'maxPages'  => 40,
-					'maxChars'  => 80000,
-					'i18n'      => array(
+					'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+					'nonce'    => wp_create_nonce( 'flipset_admin' ),
+					'maxPages' => 40,
+					'maxChars' => 80000,
+					'i18n'     => array(
 						'indexed'      => __( 'Searchable', 'flipset' ),
 						'noText'       => __( 'Image only', 'flipset' ),
 						'tagged'       => __( 'Good', 'flipset' ),
@@ -4392,7 +4390,7 @@ class Flipset_Admin {
 			),
 			array(
 				'q'       => __( 'Why are PDF.js scripts excluded from cache plugins?', 'flipset' ),
-				'a'       => __( 'PDF.js requires its worker script (pdf.worker.min.js) to load in an isolated worker thread. Combining, deferring, or minifying it with other theme JS breaks web worker loading. Flipset automatically sets data-no-optimize rules for WP Rocket, LiteSpeed Cache, Autoptimize, and W3 Total Cache.', 'flipset' ),
+				'a'       => __( 'PDF.js loads its own files (pdf.min.js and pdf.worker.min.js under assets/vendor/pdfjs) as JavaScript modules. Combining, deferring, or minifying them with other theme JS breaks them. Flipset automatically sets data-no-optimize rules for WP Rocket, LiteSpeed Cache, Autoptimize, and W3 Total Cache.', 'flipset' ),
 				'welcome' => false,
 			),
 			array(

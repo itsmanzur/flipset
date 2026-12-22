@@ -3,8 +3,8 @@
  *
  * A poster is the PDF's cover, its title and an Open link. Nothing heavy is
  * downloaded until a visitor clicks it: then this script loads the bundled
- * PDF.js and the viewer script (once per page), removes the poster and starts
- * the viewer in place. Without JavaScript the link simply opens the PDF.
+ * PDF.js (through flipset-pdfjs-loader.js) and the viewer script, once per page,
+ * removes the poster and starts the viewer in place. Without JavaScript the link simply opens the PDF.
  *
  * The same loader opens a lightbox: a dialog that holds a viewer, opened from a button, a cover or a
  * link (lightbox="button|cover|link"). The dialog traps focus, closes on Esc, the backdrop or its
@@ -17,7 +17,6 @@
 	'use strict';
 
 	var cfg = window.FlipsetPosterConfig || {};
-	var PDFJS_KEY = 'pdfjs-dist/build/pdf';
 	var loading = null;
 
 	function loadScript( src ) {
@@ -32,43 +31,19 @@
 	}
 
 	/**
-	 * Load PDF.js, keeping a private reference to it and putting back any other
-	 * copy the page already had (same job as Flipset_Viewer::PDFJS_BEFORE/AFTER).
+	 * Start loading PDF.js (flipset-pdfjs-loader.js). Loading the viewer script does not
+	 * wait for it; the viewer asks the loader again and gets the same library.
 	 *
-	 * @return {Promise} Resolves once Flipset's PDF.js is available.
+	 * @return {Promise} Settles when PDF.js has loaded or failed; never rejects.
 	 */
 	function loadPdfjs() {
-		var w = window;
-		var flipset = ( w.Flipset = w.Flipset || {} );
-		if ( flipset.pdfjsLib ) {
+		var flipset = window.Flipset;
+		if ( ! flipset || typeof flipset.loadPdfjs !== 'function' ) {
 			return Promise.resolve();
 		}
-		var prev = { g: w.pdfjsLib, u: w[ PDFJS_KEY ] };
-
-		return loadScript( cfg.pdfjs ).then( function () {
-			var lib = w.pdfjsLib;
-			if ( flipset.pdfjsLib || ! lib || lib === prev.g || lib.version !== cfg.pdfjsVersion ) {
-				return;
-			}
-			flipset.pdfjsLib = lib;
-			if ( prev.g ) {
-				w.pdfjsLib = prev.g;
-			} else {
-				try {
-					delete w.pdfjsLib;
-				} catch ( e ) {
-					w.pdfjsLib = undefined;
-				}
-			}
-			if ( prev.u ) {
-				w[ PDFJS_KEY ] = prev.u;
-			} else {
-				try {
-					delete w[ PDFJS_KEY ];
-				} catch ( e ) {
-					w[ PDFJS_KEY ] = undefined;
-				}
-			}
+		return flipset.loadPdfjs().catch( function () {
+			// The viewer shows the error, with a link to open the PDF.
+			return undefined;
 		} );
 	}
 
@@ -87,10 +62,8 @@
 		if ( ! window.FlipsetConfig ) {
 			window.FlipsetConfig = cfg.viewerConfig || {};
 		}
-		loading = loadPdfjs()
-			.then( function () {
-				return loadScript( cfg.viewer );
-			} )
+		loadPdfjs();
+		loading = loadScript( cfg.viewer )
 			.then( function () {
 				if ( ! window.FlipsetViewer ) {
 					throw new Error( 'Flipset viewer did not start' );

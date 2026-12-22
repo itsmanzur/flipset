@@ -80,8 +80,7 @@ class Flipset_Block {
 			'flipset-block-editor',
 			'FlipsetBlock',
 			array(
-				'workerSrc' => FLIPSET_URL . 'assets/vendor/pdfjs/pdf.worker.min.js',
-				'defaults'  => $this->preview_defaults(),
+				'defaults' => $this->preview_defaults(),
 			)
 		);
 

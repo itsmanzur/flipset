@@ -35,7 +35,8 @@ test.describe( 'Flipset assets', () => {
 	} );
 
 	test( 'only a page with a viewer that loads straight away preloads PDF.js', async ( { page } ) => {
-		const preload = 'head link[rel="preload"][as="script"][href*="pdf.min.js"]';
+		// Added by a few lines of script, which pick the build this browser will run.
+		const preload = 'head link[rel="modulepreload"][href*="pdf.min.js"]';
 		const prefetch = 'head link[rel="prefetch"][href*="pdf.worker.min.js"]';
 
 		await page.goto( '/flipset-e2e-viewer/' );
