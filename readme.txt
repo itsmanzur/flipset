@@ -408,6 +408,47 @@ Flipset is developed and maintained by itsmanzur.
 * Help translate: https://translate.wordpress.org/projects/wp-plugins/flipset/
 * PDF.js by Mozilla (Apache-2.0).
 
+== Upgrading ==
+
+Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is everything since 1.0 that works differently after an update, newest first. Versions not listed need nothing.
+
+= To 2.0.0 =
+
+* Older browsers: the new PDF.js needs Chrome or Edge 125, Safari 18, or a current Firefox. Older browsers see "This browser cannot show the PDF here" with a link to open the file, instead of the viewer.
+* Pages are drawn in a background worker where the browser can. To draw them on the page as before: `add_filter( 'flipset/worker_rendering', '__return_false' );`
+* Optimization plugins: Flipset keeps WP Rocket, LiteSpeed Cache, Autoptimize, W3 Total Cache and SiteGround Optimizer away from its files, as before. If you excluded Flipset's scripts by hand elsewhere, also exclude `flipset-pdfjs-loader.js` and everything under `assets/vendor/pdfjs/` (PDF.js now sits in `modern/` and `legacy/` folders).
+* PHP 7.4 and WordPress 6.0 are still the minimum.
+* Developers: `Flipset.pdfjsLib` exists only after `Flipset.loadPdfjs()` has resolved, `FlipsetConfig.workerSrc` is gone, and code that uses PDF.js directly must follow the PDF.js 6 API. See docs/JS-API.md.
+* Developers: the admin screens moved from `Flipset_Admin` to classes in `includes/admin/`. `Flipset_Admin` keeps its constants and `sanitize_settings()`, `enqueue_admin_assets()`, `faq_items()`, `render_faq_list()` and `feature_cards()`.
+* Developers: the viewer's source is now the ES modules in `src/viewer`. `assets/js/flipset-viewer.js` is built from them by `npm run build`; change the modules, not the built file.
+
+= To 1.4.0 =
+
+* Gallery search results show the matching text from inside each PDF. Add `snippets="false"` to a gallery to turn that off.
+
+= To 1.3.1 =
+
+* The admin menus are now called Embed a PDF, Document Gallery and My PDFs, and the Flipset Library block is called Flipset Gallery. Shortcodes, block names and page addresses did not change.
+
+= To 1.3.0 =
+
+* A reading theme a visitor had picked before this version has to be picked once more.
+* Developers: `flipset:error` carries `stage` and `kind`, and the gallery no longer sets `--flipset-accent` on itself, so a value set on `:root` reaches it.
+
+= To 1.2.0 =
+
+* A gallery that lists every PDF keeps doing so. To leave a PDF out, use "Hide from library" in My PDFs, or list the PDFs you want with `ids`.
+* PDFs are downloaded in parts (HTTP range requests) so page 1 shows sooner. Servers without range support still get the whole file.
+* Scripts and stylesheets load minified. Set `SCRIPT_DEBUG` to `true` in `wp-config.php` to load the readable files.
+
+= To 1.1.2 =
+
+* An unrecognised value in an on/off attribute (for example `search="maybe"`) uses that attribute's default again, as before 1.1.1.
+
+= To 1.1.0 =
+
+* Developers: `Flipset_Thumbnails::get_thumbnail_id()` returns the custom cover when a PDF has one.
+
 == Changelog ==
 
 = 1.5.0 =
