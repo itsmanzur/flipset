@@ -462,6 +462,15 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is
 
 == Changelog ==
 
+= 2.0.0 =
+* New engine: the bundled PDF.js is now 6.5.438, up from 3.11.174, with its WebAssembly decoders for JPEG 2000 and JBIG2 images and a colour profile for CMYK colours. Flipset loads the modern build where the browser can run it and the legacy build otherwise. Everything is still bundled; nothing is loaded from another site.
+* Changed: the viewer needs Chrome or Edge 125, Safari 18 or a current Firefox. Older browsers get a card with a link to open the PDF instead of a viewer that cannot work.
+* New, off by default: `add_filter( 'flipset/worker_rendering', '__return_true' );` draws pages in the PDF.js renderer worker, a background thread, so heavy pages do not hold up scrolling, page turns or typing. It stays off until PDF.js stops leaving out thin letters in small text on screens with a device pixel ratio of 1.
+* Fix: Autoptimize is kept away from the PDF.js renderer worker as well.
+* Developers: the viewer's source is ES modules in `src/viewer`, bundled into `assets/js/flipset-viewer.js` with esbuild (`npm run build`; CI checks the bundle matches). The admin screens are one class each in `includes/admin/`. `Flipset.loadPdfjs()` loads PDF.js; `FlipsetConfig.workerSrc` is gone. See the Upgrading section.
+* Docs: an Upgrading section in this readme with everything that works differently after each update since 1.0; a public changelog, roadmap and support page on the docs site; GitHub Discussions for ideas; and a first answer to every new support topic within 2 working days.
+* Docs: PHP 7.4 and WordPress 6.0 stay the minimum. SECURITY.md now says when that will change.
+
 = 1.5.0 =
 * New: Text View in the More tools menu (`T`): the page as HTML text in reading order, built from the PDF's tags (headings, lists, tables, image descriptions, language) when it has them. It follows the page, grows with zoom and takes the reading theme. Hide it with `hide="textview"`. Developers: `setTextView()`, `isTextView()` and the `flipset:textview` event.
 * New: links inside a PDF go to the exact spot they point at, are named after the words they cover (links to other sites also say they open a new tab), and a Back button or `Alt` + `←` returns to the page you came from.
@@ -606,6 +615,9 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+A new PDF engine (PDF.js 6.5). Browsers older than Chrome/Edge 125 or Safari 18 get a link to open the PDF. If you excluded Flipset's scripts from an optimisation plugin by hand, see Upgrading. No settings change needed.
 
 = 1.5.0 =
 Text View, PDF links that go to the exact spot, a REST API for developers and a WCAG 2.2 AA review. The last page is remembered again when a PDF is served from a signed address. No settings change needed.

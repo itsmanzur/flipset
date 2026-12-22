@@ -9,13 +9,15 @@ A faster, more modern core. There are no new settings to learn, and existing pag
 | Item | Status |
 | --- | --- |
 | PDF.js 6.5, with a separate build for older browsers | Done |
-| Pages drawn in a background worker, so scrolling and page turns stay smooth | Done |
+| Pages drawn in a background worker, so scrolling and page turns stay smooth | Ready, off by default |
 | The admin code split into one part per screen | Done |
 | The viewer code split into modules | Done |
 | PHP 7.4 stays the minimum, with a written policy for when that changes | Done |
 | Upgrade notes for every version since 1.0 | Done |
-| This roadmap, a public changelog, a support page and GitHub Discussions | In progress |
-| A new WordPress.org banner and screenshots, and a 2.0 announcement | Planned |
+| This roadmap, a public changelog, a support page and GitHub Discussions | Done |
+| A new WordPress.org banner and screenshots, and a 2.0 announcement | In progress |
+
+Drawing pages in a background worker stays off until PDF.js draws small text correctly with it on ordinary desktop screens. Developers can try it with the `flipset/worker_rendering` filter.
 
 ## Recently released
 

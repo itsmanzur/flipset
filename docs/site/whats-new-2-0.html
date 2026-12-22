@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in Flipset 2.0 | Flipset docs</title>
+<meta name="description" content="Flipset 2.0: a new PDF engine, which browsers it needs, and what to check before you update.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
+<main>
+<h1>What's new in Flipset 2.0</h1>
+<p>Flipset 2.0 puts a new engine under the viewer you already use. Your settings, saved embeds, shortcodes, blocks and pages keep working, and there are no new settings to learn.</p>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#a-new-pdf-engine">A new PDF engine</a></li><li><a href="#which-browsers">Which browsers</a></li><li><a href="#smoother-pages-for-heavy-pdfs-when-you-want-it">Smoother pages for heavy PDFs, when you want it</a></li><li><a href="#for-developers">For developers</a></li><li><a href="#help-and-ideas-in-the-open">Help and ideas, in the open</a></li><li><a href="#before-you-update">Before you update</a></li></ul></nav>
+<h2 id="a-new-pdf-engine">A new PDF engine</h2>
+<p>Flipset now draws PDFs with PDF.js 6.5, up from 3.11. That brings several years of PDF.js fixes, among them:</p>
+<ul><li>images in JPEG 2000 and JBIG2, decoded with WebAssembly,</li><li>CMYK colours shown with a colour profile, closer to print,</li><li>the current text, link and annotation layers.</li></ul>
+<p>PDF.js comes in two builds. Flipset picks the one the browser can run: the modern build for current browsers, the legacy build for somewhat older ones. It is all still bundled with the plugin. Nothing is loaded from another site.</p>
+<h2 id="which-browsers">Which browsers</h2>
+<p>The viewer needs Chrome or Edge 125, Safari 18 or a current Firefox. An older browser sees &quot;This browser cannot show the PDF here&quot; and a link to open the file, instead of a viewer that does not work.</p>
+<h2 id="smoother-pages-for-heavy-pdfs-when-you-want-it">Smoother pages for heavy PDFs, when you want it</h2>
+<p>PDF.js 6 can draw pages in a background thread, so scrolling, page turns and typing stay smooth while a heavy page draws. On a test page with 40,000 vector paths, the main thread did about 43% less work.</p>
+<p>It is off by default for now. On most desktop screens it leaves out thin letters such as &quot;i&quot; and &quot;l&quot; in small text. If your visitors mostly use high-density screens and your PDFs are heavy, you can try it:</p>
+<pre><code>add_filter( 'flipset/worker_rendering', '__return_true' );</code></pre>
+<p>Check your own documents on an ordinary monitor first. It will be turned on by default once PDF.js draws small text correctly with it.</p>
+<h2 id="for-developers">For developers</h2>
+<ul><li>The viewer's source is now ES modules in <code>src/viewer</code>, bundled into the same <code>assets/js/flipset-viewer.js</code> by <code>npm run build</code>. Change the modules, not the built file.</li><li>The admin screens moved from <code>Flipset_Admin</code> into one class per screen in <code>includes/admin/</code>. <code>Flipset_Admin</code> keeps its constants and its public helpers.</li><li><code>Flipset.pdfjsLib</code> exists after <code>Flipset.loadPdfjs()</code> has resolved. <code>FlipsetConfig.workerSrc</code> is gone, and code that calls PDF.js directly must follow the PDF.js 6 API. See the <a href="js-api.html">JavaScript API</a>.</li><li>PHP 7.4 and WordPress 6.0 stay the minimum. The project's security policy now says when that will change: when fewer than 5% of sites run the oldest PHP, or WordPress drops it, announced one release ahead.</li></ul>
+<h2 id="help-and-ideas-in-the-open">Help and ideas, in the open</h2>
+<ul><li>The <a href="changelog.html">changelog</a> lists every release, with notes on what to check when you update.</li><li>The <a href="roadmap.html">roadmap</a> shows what is being built.</li><li><a href="support.html">Getting help</a> says where to ask. Every new forum topic, GitHub issue and discussion gets a first answer within 2 working days.</li><li>Ideas go to <a href="https://github.com/itsmanzur/flipset/discussions/categories/ideas">GitHub Discussions</a>, where you can also vote for the ones already there.</li></ul>
+<h2 id="before-you-update">Before you update</h2>
+<p>Most sites need to do nothing. Two cases need a look:</p>
+<ul><li>If you excluded Flipset's scripts from an optimisation plugin by hand, also exclude <code>flipset-pdfjs-loader.js</code> and everything under <code>assets/vendor/pdfjs/</code>. Flipset still keeps WP Rocket, LiteSpeed Cache, Autoptimize, W3 Total Cache and SiteGround Optimizer away from its files by itself.</li><li>If your own code uses PDF.js through Flipset, read the developer notes above.</li></ul>
+<p>The full list is under <a href="changelog.html#upgrading">Upgrading</a> in the changelog.</p>
+</main>
+</body>
+</html>

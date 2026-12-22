@@ -23,6 +23,7 @@ const PAGES = [
 	{ source: 'ACCESSIBILITY.md', file: 'accessibility.html', description: 'Accessibility statement for the Flipset PDF viewer: the WCAG 2.2 AA target, what works, known gaps and how to report a problem.' },
 	{ source: 'ACCESSIBILITY-AUDIT.md', file: 'accessibility-review.html', description: 'The WCAG 2.2 AA review of the Flipset PDF viewer, gallery and admin: how it was checked, what was found and fixed.' },
 	{ source: 'KEYBOARD.md', file: 'keyboard.html', description: 'Keyboard shortcuts of the Flipset PDF viewer for WordPress.' },
+	{ source: 'WHATS-NEW-2-0.md', file: 'whats-new-2-0.html', description: 'Flipset 2.0: a new PDF engine, which browsers it needs, and what to check before you update.' },
 	{ source: 'readme.txt#changelog', file: 'changelog.html', description: 'Every Flipset release: what changed, and what to know when you update from an earlier version.', make: changelog },
 	{ source: 'ROADMAP.md', file: 'roadmap.html', description: 'What is being built for the free Flipset PDF viewer next, and what came out recently.' },
 	{ source: '../SUPPORT.md', file: 'support.html', description: 'Where to get help with Flipset, how quickly you get an answer, and what to include.' },
@@ -107,7 +108,7 @@ function link( href ) {
 	if ( page ) {
 		return page.file + ( anchor ? '#' + anchor : '' );
 	}
-	return /^(https?:|#)|\.html$/.test( href ) ? href : REPO + href;
+	return /^(https?:|#)|\.html(#|$)/.test( href ) ? href : REPO + href;
 }
 
 function inline( text ) {
