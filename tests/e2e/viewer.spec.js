@@ -179,9 +179,15 @@ test.describe( 'Flipset lightbox', () => {
 		await expect( dialog ).toBeVisible();
 		await expect( dialog.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
 		await expect( page.locator( 'html' ) ).toHaveClass( /flipset-lightbox-open/ );
+		// PDF.js adds hidden helpers to <body> while it renders (a filter SVG, a measuring
+		// canvas). Nobody can see, reach or hear them, so only rendered elements count.
 		const setAside = await page.evaluate( () =>
 			[ ...document.body.children ]
 				.filter( ( el ) => ! el.matches( '.flipset-lightbox, script, style, link, template' ) )
+				.filter( ( el ) => {
+					const style = getComputedStyle( el );
+					return style.display !== 'none' && style.visibility !== 'hidden';
+				} )
 				.every( ( el ) => el.hasAttribute( 'inert' ) )
 		);
 		expect( setAside ).toBe( true );

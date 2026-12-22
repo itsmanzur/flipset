@@ -565,7 +565,7 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$before = implode( '', (array) wp_scripts()->get_data( 'flipset-pdfjs', 'before' ) );
 		$this->assertStringContainsString( 'window.FlipsetPdfjs = ', $before );
 		$this->assertStringContainsString( '"version":"' . Flipset_Viewer::PDFJS_VERSION . '"', $before );
-		$this->assertSame( array(), (array) wp_scripts()->get_data( 'flipset-pdfjs', 'after' ) );
+		$this->assertEmpty( wp_scripts()->get_data( 'flipset-pdfjs', 'after' ) );
 	}
 
 	public function test_bundled_pdfjs_files_exist_and_match_the_version() {
@@ -634,9 +634,10 @@ class Test_Flipset_Viewer extends Flipset_TestCase {
 		$this->assertStringContainsString( 'flipset-poster-title">Spring Catalogue<', $html );
 		$this->assertStringContainsString( 'flipset-poster-icon', $html );
 
-		// Only the small poster script: PDF.js and the viewer load on click.
+		// Only the small poster script and the PDF.js loader it depends on (which fetches
+		// nothing by itself): PDF.js and the viewer load on click.
 		$this->assertTrue( wp_script_is( 'flipset-poster', 'enqueued' ) );
-		$this->assertFalse( wp_script_is( 'flipset-pdfjs', 'enqueued' ) );
+		$this->assertNotContains( 'flipset-pdfjs', wp_scripts()->queue );
 		$this->assertFalse( wp_script_is( 'flipset-viewer', 'enqueued' ) );
 		$this->assertTrue( wp_style_is( 'flipset-viewer', 'enqueued' ) );
 	}
