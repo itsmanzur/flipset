@@ -42,4 +42,4 @@ The **Keyboard shortcuts guide** switch under Flipset → Settings, or `shortcut
 
 ## For developers
 
-The rows of the guide come from `Flipset_Viewer::shortcut_groups()`. The keys are handled in the `keydown` listener in `assets/js/flipset-viewer.js`. Change them together.
+The rows of the guide come from `Flipset_Viewer::shortcut_groups()`. The keys are handled in the `keydown` listener in `src/viewer/parts/keyboard.js` (bundled into `assets/js/flipset-viewer.js` by `npm run build`). Change them together.

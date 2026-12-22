@@ -1,6 +1,11 @@
 /**
  * Build minified copies of Flipset's scripts and stylesheets.
  *
+ * The viewer is written as ES modules in src/viewer. They are bundled into one classic
+ * script under the name it always had, assets/js/flipset-viewer.js, so cache and
+ * optimisation plugins see the same file. That bundle is kept in git (a checkout runs
+ * without a build); `npm run build -- --check` fails when it is out of date.
+ *
  * For every readable file in assets/js and assets/css, writes NAME.min.js (or .min.css)
  * and a source map NAME.min.js.map next to it. The readable files stay the source of
  * truth and ship in the release zip too, so the code on WordPress.org stays readable.
@@ -8,7 +13,8 @@
  * when SCRIPT_DEBUG is on. The bundled PDF.js in assets/vendor is left alone, but its
  * checksums are verified first (bin/verify-vendor.js) and a mismatch stops the build.
  *
- * Usage: npm run build          Build every file.
+ * Usage: npm run build              Build every file.
+ *        npm run build -- --check   Only check that assets/js/flipset-viewer.js matches src/viewer.
  *        npm run build -- --clean   Remove the built files instead.
  */
 const fs = require( 'fs' );
@@ -23,6 +29,105 @@ const dirs = [
 
 // Browsers WordPress supports; esbuild never adds newer syntax than this.
 const target = [ 'es2017', 'chrome80', 'firefox78', 'safari13', 'edge80' ];
+
+// Scripts bundled from ES modules: entry point -> output in assets/js.
+const bundles = [
+	{
+		entry: path.join( root, 'src', 'viewer', 'index.js' ),
+		out: path.join( root, 'assets', 'js', 'flipset-viewer.js' ),
+	},
+];
+
+const BUNDLE_BANNER =
+	'/**\n' +
+	' * Flipset front-end viewer.\n' +
+	' *\n' +
+	' * Built from the ES modules in src/viewer by npm run build (bin/build-assets.js).\n' +
+	' * Edit those files, not this one.\n' +
+	' */';
+
+function bundleOptions( entry ) {
+	return {
+		entryPoints: [ entry ],
+		bundle: true,
+		format: 'iife',
+		platform: 'browser',
+		charset: 'utf8',
+		legalComments: 'none',
+		target,
+		logLevel: 'warning',
+	};
+}
+
+/**
+ * The readable bundle. ES modules are always strict; a classic script is not, so the
+ * bundle gets 'use strict' inside its wrapper (never at the top of the file, where it
+ * would reach other scripts that an optimisation plugin joins to it).
+ *
+ * @param {string} entry Entry module.
+ * @return {string} The script.
+ */
+function readableBundle( entry ) {
+	const result = esbuild.buildSync( Object.assign( bundleOptions( entry ), { write: false } ) );
+	const js = result.outputFiles[ 0 ].text;
+	const opener = '(() => {\n';
+	if ( ! js.startsWith( opener ) ) {
+		throw new Error( 'Unexpected bundle wrapper in ' + entry );
+	}
+	return BUNDLE_BANNER + '\n' + opener + '  "use strict";\n' + js.slice( opener.length );
+}
+
+function checkBundles() {
+	const stale = bundles.filter( ( b ) => ! fs.existsSync( b.out ) || fs.readFileSync( b.out, 'utf8' ) !== readableBundle( b.entry ) );
+	stale.forEach( ( b ) => console.error( `${ path.relative( root, b.out ).replace( /\\/g, '/' ) } is out of date: run npm run build.` ) );
+	return ! stale.length;
+}
+
+function buildBundles() {
+	bundles.forEach( ( b ) => {
+		fs.writeFileSync( b.out, readableBundle( b.entry ) );
+		console.log( `${ path.relative( root, b.out ).replace( /\\/g, '/' ) }  bundled from ${ path.relative( root, path.dirname( b.entry ) ).replace( /\\/g, '/' ) }` );
+	} );
+}
+
+function bundleFor( src ) {
+	return bundles.find( ( b ) => path.resolve( b.out ) === path.resolve( src ) );
+}
+
+/**
+ * Properties of the viewer's shared object (see src/viewer/bind-viewer.js) that the
+ * minified file may shorten. Minifiers keep property names, and the parts reach each
+ * other through hundreds of viewer.someLongName lookups. A name is only shortened when
+ * the bundle never uses it for anything else: as a property of another object (the DOM,
+ * PDF.js, the public API), an object key, or a string. Renaming it then cannot change
+ * what the code does.
+ *
+ * @param {string} js The readable bundle.
+ * @return {RegExp|undefined} Names to shorten, for esbuild's mangleProps.
+ */
+function viewerProps( js ) {
+	const viaViewer = new Set();
+	const elsewhere = new Set();
+	for ( const m of js.matchAll( /([\w$-]*)\.([A-Za-z_$][\w$]*)/g ) ) {
+		( m[ 1 ] === 'viewer' ? viaViewer : elsewhere ).add( m[ 2 ] );
+	}
+	for ( const m of js.matchAll( /([A-Za-z_$][\w$]*)\s*:/g ) ) {
+		elsewhere.add( m[ 1 ] );
+	}
+	// Shorthand keys: esbuild prints { page: page } as { page }. This also catches list
+	// items and arguments, which only keeps a few more names long.
+	for ( const m of js.matchAll( /[{,]\s*([A-Za-z_$][\w$]*)\s*(?=[,}])/g ) ) {
+		elsewhere.add( m[ 1 ] );
+	}
+	for ( const m of js.matchAll( /["'`]([A-Za-z_$][\w$]*)["'`]/g ) ) {
+		elsewhere.add( m[ 1 ] );
+	}
+	const safe = Array.from( viaViewer ).filter( ( name ) => ! elsewhere.has( name ) );
+	if ( ! safe.length ) {
+		return undefined;
+	}
+	return new RegExp( '^(' + safe.map( ( name ) => name.replace( /\$/g, '\\$' ) ).join( '|' ) + ')$' );
+}
 
 function isBuilt( name ) {
 	return /\.min\.(js|css)(\.map)?$/.test( name );
@@ -58,19 +163,28 @@ function build() {
 	sources().forEach( ( src ) => {
 		const ext = path.extname( src );
 		const out = src.slice( 0, -ext.length ) + '.min' + ext;
-		esbuild.buildSync( {
-			entryPoints: [ src ],
-			outfile: out,
-			bundle: false,
-			minify: true,
-			sourcemap: 'linked',
-			// The readable file sits next to the map, so the map only points at it.
-			sourcesContent: false,
-			legalComments: 'none',
-			charset: 'utf8',
-			target,
-			logLevel: 'warning',
-		} );
+		const bundle = bundleFor( src );
+		esbuild.buildSync(
+			Object.assign(
+				bundle
+					? Object.assign( bundleOptions( bundle.entry ), { mangleProps: viewerProps( fs.readFileSync( src, 'utf8' ) ) } )
+					: {
+						entryPoints: [ src ],
+						bundle: false,
+						legalComments: 'none',
+						charset: 'utf8',
+						target,
+						logLevel: 'warning',
+					},
+				{
+					outfile: out,
+					minify: true,
+					sourcemap: 'linked',
+					// The readable files ship too (src/ for a bundle), so the map only points at them.
+					sourcesContent: false,
+				}
+			)
+		);
 		const a = fs.statSync( src ).size;
 		const b = fs.statSync( out ).size;
 		before += a;
@@ -84,6 +198,11 @@ function build() {
 
 if ( process.argv.includes( '--clean' ) ) {
 	clean();
+} else if ( process.argv.includes( '--check' ) ) {
+	if ( ! checkBundles() ) {
+		process.exit( 1 );
+	}
+	console.log( 'Bundles are up to date.' );
 } else {
 	const problems = require( './verify-vendor' ).verify( require( './vendor-checksums.json' ) );
 	if ( problems.length ) {
@@ -91,5 +210,6 @@ if ( process.argv.includes( '--clean' ) ) {
 		problems.forEach( ( p ) => console.error( `  - ${ p }` ) );
 		process.exit( 1 );
 	}
+	buildBundles();
 	build();
 }

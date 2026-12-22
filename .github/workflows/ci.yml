@@ -105,6 +105,9 @@ jobs:
           node-version: '22'
       # Check the plugin as it ships: with the minified files the release zip contains.
       - run: npm ci
+      # assets/js/flipset-viewer.js is built from src/viewer and kept in git: it must match.
+      - name: Bundled viewer matches src/viewer
+        run: node bin/build-assets.js --check
       - run: npm run build
       - uses: wordpress/plugin-check-action@v1
         with:

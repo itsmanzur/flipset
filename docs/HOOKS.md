@@ -994,7 +994,7 @@ add_filter( 'flipset/health/optimizers', function ( $found ) {
 ## JavaScript API and DOM events
 
 **Since:** 1.4.0
-**Defined in:** `assets/js/flipset-viewer.js` (`window.Flipset`) and `assets/js/flipset-poster.js` (the lightbox events)
+**Defined in:** `src/viewer/index.js` (`window.Flipset`, bundled into `assets/js/flipset-viewer.js`) and `assets/js/flipset-poster.js` (the lightbox events)
 
 These are **not** WordPress hooks: they run in the visitor's browser. A longer guide with a button example is in [JS-API.md](JS-API.md).
 
