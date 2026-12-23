@@ -25,9 +25,9 @@
 
   // src/blocks/viewer/wp.js
   var wp = window.wp;
-  var { createElement, Fragment, useEffect, useRef, useState, useCallback } = wp.element;
+  var { createElement, Fragment, useEffect, useRef, useState, useCallback, useMemo } = wp.element;
   var { __, sprintf } = wp.i18n;
-  var { registerBlockType, createBlock } = wp.blocks;
+  var { registerBlockType, createBlock, parse, cloneBlock } = wp.blocks;
   var { useSelect } = wp.data;
   var blockEditor = wp.blockEditor;
   var components = wp.components;
@@ -653,6 +653,51 @@
     ) : null);
   }
 
+  // src/blocks/viewer/templates.js
+  var { BlockPreview, BlockControls: BlockControls2 } = blockEditor;
+  var { Modal, Button, ToolbarGroup: ToolbarGroup2, ToolbarButton: ToolbarButton2 } = components;
+  var CATEGORY = "flipset";
+  function useTemplates() {
+    return useSelect((select) => {
+      const core = select("core");
+      let list = core && core.getBlockPatterns ? core.getBlockPatterns() : null;
+      if (!list || !list.length) {
+        const settings = select("core/block-editor").getSettings() || {};
+        list = settings.__experimentalBlockPatterns || [];
+      }
+      return list.filter((pattern) => (pattern.categories || []).indexOf(CATEGORY) !== -1);
+    }, []);
+  }
+  function withFile(blocks, file) {
+    return blocks.map((block) => {
+      const inner = withFile(block.innerBlocks || [], file);
+      const attributes = "flipset/viewer" === block.name && !block.attributes.file ? { file } : {};
+      return cloneBlock(block, attributes, inner);
+    });
+  }
+  function TemplateCard({ pattern, onChoose }) {
+    const blocks = useMemo(() => parse(pattern.content), [pattern.content]);
+    return /* @__PURE__ */ createElement("li", { className: "flipset-templates__item" }, /* @__PURE__ */ createElement("button", { type: "button", className: "flipset-templates__card", onClick: () => onChoose(blocks), "aria-describedby": "flipset-tpl-" + pattern.name.replace(/\W/g, "-") }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__preview", "aria-hidden": "true" }, /* @__PURE__ */ createElement(BlockPreview, { blocks, viewportWidth: pattern.viewportWidth || 1280 })), /* @__PURE__ */ createElement("span", { className: "flipset-templates__title" }, pattern.title)), pattern.description ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__text", id: "flipset-tpl-" + pattern.name.replace(/\W/g, "-") }, pattern.description) : null);
+  }
+  function TemplateModal({ onClose, onChoose }) {
+    const templates = useTemplates();
+    return /* @__PURE__ */ createElement(Modal, { title: __("Start from a template", "flipset"), onRequestClose: onClose, className: "flipset-templates" }, /* @__PURE__ */ createElement("p", { className: "flipset-templates__intro" }, __("Pick a layout. Everything in it can be changed after, and the PDF you chose goes into it.", "flipset")), templates.length ? /* @__PURE__ */ createElement("ul", { className: "flipset-templates__grid" }, templates.map((pattern) => /* @__PURE__ */ createElement(TemplateCard, { key: pattern.name, pattern, onChoose }))) : /* @__PURE__ */ createElement("p", null, __("No templates found.", "flipset")));
+  }
+  function useTemplatePicker({ clientId, attributes }) {
+    const [open, setOpen] = useState(false);
+    const choose = (blocks) => {
+      const ready = attributes.file ? withFile(blocks, attributes.file) : blocks;
+      window.wp.data.dispatch("core/block-editor").replaceBlocks(clientId, ready);
+      setOpen(false);
+    };
+    const label = __("Templates", "flipset");
+    return {
+      button: /* @__PURE__ */ createElement(Button, { variant: "secondary", className: "flipset-templates__open", icon: "layout", onClick: () => setOpen(true) }, __("Start from a template", "flipset")),
+      toolbar: /* @__PURE__ */ createElement(BlockControls2, { group: "other" }, /* @__PURE__ */ createElement(ToolbarGroup2, null, /* @__PURE__ */ createElement(ToolbarButton2, { icon: "layout", label, onClick: () => setOpen(true) }, label))),
+      modal: open ? /* @__PURE__ */ createElement(TemplateModal, { onClose: () => setOpen(false), onChoose: choose }) : null
+    };
+  }
+
   // src/blocks/viewer/index.js
   var { useBlockProps, MediaPlaceholder, BlockIcon, PlainText } = blockEditor;
   function PreviewPicture() {
@@ -685,6 +730,7 @@
       return !!(settings && settings.__unstableIsPreviewMode);
     }, []);
     const embedId = parseInt(attributes.id, 10) || 0;
+    const templates = useTemplatePicker({ clientId: props.clientId, attributes });
     if (props.isPreview || previewMode) {
       return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(PreviewPicture, null));
     }
@@ -714,7 +760,8 @@
           onSelect: onPick,
           onSelectURL: (url) => setAttributes({ file: url, page: 1 }),
           onError: notifyError
-        }
+        },
+        templates.button
       );
     } else {
       const showTitle = !!attributes.title || isSelected;
@@ -745,7 +792,7 @@
       }
       canvas = /* @__PURE__ */ createElement(ViewerPreview, { attributes, onLoad: setTotal, titleSlot, labelSlot });
     }
-    return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(Inspector, { attributes, setAttributes, total }), /* @__PURE__ */ createElement(Toolbar, { attributes, setAttributes, total }), canvas);
+    return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(Inspector, { attributes, setAttributes, total }), /* @__PURE__ */ createElement(Toolbar, { attributes, setAttributes, total }), templates.toolbar, canvas, templates.modal);
   }
   registerBlockType("flipset/viewer", {
     icon: viewerIcon,

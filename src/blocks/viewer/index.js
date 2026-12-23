@@ -10,6 +10,7 @@ import { isPdfFile, captionFrom } from './utils';
 import ViewerPreview from './preview';
 import Inspector from './inspector';
 import Toolbar from './toolbar';
+import { useTemplatePicker } from './templates';
 
 const { useBlockProps, MediaPlaceholder, BlockIcon, PlainText } = blockEditor;
 
@@ -55,6 +56,7 @@ function Edit( props ) {
 		return !! ( settings && settings.__unstableIsPreviewMode );
 	}, [] );
 	const embedId = parseInt( attributes.id, 10 ) || 0;
+	const templates = useTemplatePicker( { clientId: props.clientId, attributes } );
 
 	if ( props.isPreview || previewMode ) {
 		return (
@@ -92,7 +94,9 @@ function Edit( props ) {
 				onSelect={ onPick }
 				onSelectURL={ ( url ) => setAttributes( { file: url, page: 1 } ) }
 				onError={ notifyError }
-			/>
+			>
+				{ templates.button }
+			</MediaPlaceholder>
 		);
 	} else {
 		const showTitle = !! attributes.title || isSelected;
@@ -128,7 +132,9 @@ function Edit( props ) {
 		<div { ...blockProps }>
 			<Inspector attributes={ attributes } setAttributes={ setAttributes } total={ total } />
 			<Toolbar attributes={ attributes } setAttributes={ setAttributes } total={ total } />
+			{ templates.toolbar }
 			{ canvas }
+			{ templates.modal }
 		</div>
 	);
 }

@@ -7,9 +7,9 @@
  */
 const wp = window.wp;
 
-export const { createElement, Fragment, useEffect, useRef, useState, useCallback } = wp.element;
+export const { createElement, Fragment, useEffect, useRef, useState, useCallback, useMemo } = wp.element;
 export const { __, sprintf } = wp.i18n;
-export const { registerBlockType, createBlock } = wp.blocks;
+export const { registerBlockType, createBlock, parse, cloneBlock } = wp.blocks;
 export const { useSelect } = wp.data;
 export const blockEditor = wp.blockEditor;
 export const components = wp.components;

@@ -139,7 +139,85 @@ class Flipset_Block {
 	}
 
 	/**
-	 * Register curated block patterns for document layouts.
+	 * The free block patterns: slug => title, description, keywords.
+	 *
+	 * Each pattern's markup is in patterns/<slug>.php, built by bin/build-patterns.js.
+	 *
+	 * @return array[]
+	 */
+	public static function patterns() {
+		return array(
+			'hero-flipbook'      => array(
+				'title'       => __( 'Hero with a flip book', 'flipset' ),
+				'description' => __( 'A bold heading, two buttons and a 3D book on a dark background.', 'flipset' ),
+				'keywords'    => array( 'hero', 'catalogue', 'landing' ),
+				'featured'    => true,
+			),
+			'brochure'           => array(
+				'title'       => __( 'Brochure', 'flipset' ),
+				'description' => __( 'A short heading over a wide flip book.', 'flipset' ),
+				'keywords'    => array( 'brochure', 'products', 'services' ),
+			),
+			'menu'               => array(
+				'title'       => __( 'Restaurant menu', 'flipset' ),
+				'description' => __( 'A dark menu shown as two pages, with opening hours under it.', 'flipset' ),
+				'keywords'    => array( 'restaurant', 'menu', 'cafe', 'food' ),
+			),
+			'magazine-issue'     => array(
+				'title'       => __( 'Magazine issue', 'flipset' ),
+				'description' => __( 'A cover that opens the issue in a pop-up, next to what is inside.', 'flipset' ),
+				'keywords'    => array( 'magazine', 'issue', 'cover', 'popup' ),
+			),
+			'lead-magnet'        => array(
+				'title'       => __( 'Report with download', 'flipset' ),
+				'description' => __( 'What the report holds, a download button and a cover that opens it.', 'flipset' ),
+				'keywords'    => array( 'report', 'whitepaper', 'ebook', 'download' ),
+				'featured'    => true,
+			),
+			'catalog-grid'       => array(
+				'title'       => __( 'Catalogue grid', 'flipset' ),
+				'description' => __( 'Three covers side by side, each opening its own PDF.', 'flipset' ),
+				'keywords'    => array( 'catalogue', 'catalog', 'grid', 'covers' ),
+			),
+			'annual-report'      => array(
+				'title'       => __( 'Annual report with key figures', 'flipset' ),
+				'description' => __( 'Three key figures above the report, shown as two pages.', 'flipset' ),
+				'keywords'    => array( 'annual', 'report', 'figures', 'statistics' ),
+			),
+			'research-paper'     => array(
+				'title'       => __( 'Research paper', 'flipset' ),
+				'description' => __( 'Title, authors, an abstract, the paper and how to cite it.', 'flipset' ),
+				'keywords'    => array( 'research', 'paper', 'academic', 'study' ),
+			),
+			'event-programme'    => array(
+				'title'       => __( 'Event programme', 'flipset' ),
+				'description' => __( 'The programme in a pop-up, with the days listed beside it.', 'flipset' ),
+				'keywords'    => array( 'event', 'programme', 'program', 'conference' ),
+			),
+			'newsletter-archive' => array(
+				'title'       => __( 'Newsletter archive', 'flipset' ),
+				'description' => __( 'One row per issue, each opening in a pop-up.', 'flipset' ),
+				'keywords'    => array( 'newsletter', 'archive', 'issues' ),
+			),
+		);
+	}
+
+	/**
+	 * A string as it goes inside a block comment's JSON, without the quotes.
+	 *
+	 * Escapes the same characters the block editor does, so a translation with quotes,
+	 * "<", "&" or "--" cannot end the comment or the JSON early.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	public static function json_text( $text ) {
+		$json = (string) wp_json_encode( (string) $text, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT );
+		return str_replace( '--', '\u002d\u002d', substr( $json, 1, -1 ) );
+	}
+
+	/**
+	 * Register the free block patterns in the "Flipset" category.
 	 */
 	public function register_block_patterns() {
 		if ( ! function_exists( 'register_block_pattern_category' ) || ! function_exists( 'register_block_pattern' ) ) {
@@ -149,123 +227,32 @@ class Flipset_Block {
 		register_block_pattern_category(
 			'flipset',
 			array(
-				'label' => __( 'Flipset Documents', 'flipset' ),
+				'label'       => __( 'Flipset', 'flipset' ),
+				'description' => __( 'Page layouts with a PDF viewer, a flip book or a pop-up.', 'flipset' ),
 			)
 		);
 
-		register_block_pattern(
-			'flipset/brochure',
-			array(
-				'title'       => __( 'Brochure', 'flipset' ),
-				'description' => __( 'A heading, a short line and your brochure as a flip book.', 'flipset' ),
-				'categories'  => array( 'flipset' ),
-				'content'     => '<!-- wp:group {"align":"wide","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignwide"><!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Our Brochure', 'flipset' ) . '</h2>
-<!-- /wp:heading -->
+		foreach ( self::patterns() as $slug => $pattern ) {
+			$file = FLIPSET_DIR . 'patterns/' . $slug . '.php';
+			if ( ! is_readable( $file ) ) {
+				continue;
+			}
+			ob_start();
+			include $file;
+			$content = (string) ob_get_clean();
 
-<!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">' . esc_html__( 'Flip through our products and services.', 'flipset' ) . '</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:flipset/viewer {"view":"flip","ratio":"auto"} /--></div>
-<!-- /wp:group -->',
-			)
-		);
-
-		register_block_pattern(
-			'flipset/menu',
-			array(
-				'title'       => __( 'Menu', 'flipset' ),
-				'description' => __( 'A restaurant or price menu that visitors scroll through.', 'flipset' ),
-				'categories'  => array( 'flipset' ),
-				'content'     => '<!-- wp:group {"layout":{"type":"constrained"}} -->
-<div class="wp-block-group"><!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Our Menu', 'flipset' ) . '</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">' . esc_html__( 'Add your opening hours or a short note here.', 'flipset' ) . '</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:flipset/viewer {"view":"scroll","ratio":"210:297"} /--></div>
-<!-- /wp:group -->',
-			)
-		);
-
-		register_block_pattern(
-			'flipset/lead-magnet',
-			array(
-				'title'       => __( 'Whitepaper / Lead Magnet', 'flipset' ),
-				'description' => __( 'Two-column document showcase with title, summary, and PDF viewer.', 'flipset' ),
-				'categories'  => array( 'flipset', 'featured' ),
-				'content'     => '<!-- wp:columns {"verticalAlignment":"center"} -->
-<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"40%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:40%"><!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">' . esc_html__( 'Free Research Report', 'flipset' ) . '</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>' . esc_html__( 'Explore key insights, comprehensive findings, and actionable recommendations in our latest publication.', 'flipset' ) . '</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-fill"} -->
-<div class="wp-block-button is-style-fill"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'Download PDF', 'flipset' ) . '</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center","width":"60%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:60%"><!-- wp:flipset/viewer {"height":"480px"} /--></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->',
-			)
-		);
-
-		register_block_pattern(
-			'flipset/research-paper',
-			array(
-				'title'       => __( 'Academic / Research Document', 'flipset' ),
-				'description' => __( 'Formal document layout with metadata, abstract callout, and full-width PDF viewer.', 'flipset' ),
-				'categories'  => array( 'flipset' ),
-				'content'     => '<!-- wp:group {"layout":{"type":"constrained"}} -->
-<div class="wp-block-group"><!-- wp:heading {"textAlign":"center","level":1} -->
-<h1 class="wp-block-heading has-text-align-center">' . esc_html__( 'Document Title & Research Paper', 'flipset' ) . '</h1>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"align":"center","style":{"typography":{"fontStyle":"italic"}}} -->
-<p class="has-text-align-center" style="font-style:italic">' . esc_html__( 'Published by Author / Institution — Last Updated: 2026', 'flipset' ) . '</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:quote {"className":"is-style-plain"} -->
-<blockquote class="wp-block-quote is-style-plain"><p><strong>' . esc_html__( 'Abstract:', 'flipset' ) . '</strong> ' . esc_html__( 'This publication examines core methodologies, experimental data, and concluding outcomes.', 'flipset' ) . '</p></blockquote>
-<!-- /wp:quote -->
-
-<!-- wp:flipset/viewer {"width":"100%","height":"650px"} /--></div>
-<!-- /wp:group -->',
-			)
-		);
-
-		register_block_pattern(
-			'flipset/annual-report',
-			array(
-				'title'       => __( 'Annual Report / Catalog Hero', 'flipset' ),
-				'description' => __( 'Wide annual report showcase with key metrics and wide-format PDF reader.', 'flipset' ),
-				'categories'  => array( 'flipset' ),
-				'content'     => '<!-- wp:group {"align":"wide","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignwide"><!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Annual Report & Highlights', 'flipset' ) . '</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">' . esc_html__( 'Browse through our full annual review, financial statistics, and milestones.', 'flipset' ) . '</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:flipset/viewer {"width":"100%","height":"600px"} /--></div>
-<!-- /wp:group -->',
-			)
-		);
+			register_block_pattern(
+				'flipset/' . $slug,
+				array(
+					'title'         => $pattern['title'],
+					'description'   => $pattern['description'],
+					'categories'    => empty( $pattern['featured'] ) ? array( 'flipset' ) : array( 'flipset', 'featured' ),
+					'keywords'      => $pattern['keywords'],
+					'viewportWidth' => 1280,
+					'content'       => $content,
+				)
+			);
+		}
 	}
 
 	/**

@@ -443,3 +443,76 @@ textarea.flipset-bp-title {
 	fill: currentColor;
 	opacity: 1;
 }
+
+/* "Start from a template" window. */
+.flipset-templates__open {
+	margin-top: 12px;
+}
+
+.flipset-templates.components-modal__frame {
+	width: min(1120px, calc(100vw - 48px));
+	max-width: none;
+}
+
+.flipset-templates__intro {
+	margin: 0 0 20px;
+	color: #50575e;
+}
+
+.flipset-templates__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.flipset-templates__item {
+	margin: 0;
+}
+
+.flipset-templates__card {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	text-align: left;
+	cursor: pointer;
+}
+
+.flipset-templates__preview {
+	display: block;
+	height: 220px;
+	overflow: hidden;
+	border: 1px solid #e0e0e0;
+	border-radius: 12px;
+	background: #fff;
+	transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.flipset-templates__card:hover .flipset-templates__preview,
+.flipset-templates__card:focus-visible .flipset-templates__preview {
+	border-color: #7c3aed;
+	box-shadow: 0 0 0 2px #7c3aed;
+}
+
+.flipset-templates__card:focus {
+	outline: none;
+}
+
+.flipset-templates__title {
+	display: block;
+	margin-top: 10px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1e1e1e;
+}
+
+.flipset-templates__text {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	color: #757575;
+}

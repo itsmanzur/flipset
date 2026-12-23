@@ -17,6 +17,9 @@ async function logIn( page ) {
 async function newPageWithBlock( page, attributes ) {
 	await page.goto( '/wp-admin/post-new.php?post_type=page' );
 	await page.waitForFunction( () => window.wp && window.wp.blocks && window.wp.blocks.getBlockType( 'flipset/viewer' ) );
+	// A new page may open WordPress's own starter pattern window: close it.
+	const starter = page.getByRole( 'dialog', { name: 'Choose a pattern' } );
+	await starter.waitFor( { timeout: 3000 } ).then( () => page.keyboard.press( 'Escape' ), () => {} );
 	return page.evaluate( ( attrs ) => {
 		const { dispatch, select } = window.wp.data;
 		// No welcome guide or starter patterns over the editor.
@@ -86,5 +89,31 @@ test.describe( 'Flipset Viewer block in the editor', () => {
 		const frame = await canvas( page );
 		await frame.getByRole( 'textbox', { name: 'Button or link text' } ).fill( 'Read the report' );
 		expect( ( await attributesOf( page, id ) ).label ).toBe( 'Read the report' );
+	} );
+	test( 'a template replaces the block and keeps its PDF', async ( { page } ) => {
+		const id = await newPageWithBlock( page, { file: '/wp-content/plugins/flipset/tests/fixtures/sample.pdf' } );
+		await page.getByRole( 'toolbar', { name: 'Block tools' } ).getByRole( 'button', { name: 'Templates' } ).click();
+		const dialog = page.getByRole( 'dialog', { name: 'Start from a template' } );
+		await expect( dialog.getByRole( 'button', { name: 'Restaurant menu' } ) ).toBeVisible();
+		await dialog.getByRole( 'button', { name: 'Restaurant menu' } ).click();
+		await expect( dialog ).toBeHidden();
+
+		const viewers = await page.evaluate( ( oldId ) => {
+			const editor = window.wp.data.select( 'core/block-editor' );
+			const found = [];
+			const walk = ( blocks ) => blocks.forEach( ( block ) => {
+				if ( 'flipset/viewer' === block.name ) {
+					found.push( { id: block.clientId, file: block.attributes.file, view: block.attributes.view, valid: block.isValid } );
+				}
+				walk( block.innerBlocks );
+			} );
+			walk( editor.getBlocks() );
+			return { found, oldGone: ! editor.getBlock( oldId ) };
+		}, id );
+		expect( viewers.oldGone ).toBe( true );
+		expect( viewers.found ).toHaveLength( 1 );
+		expect( viewers.found[ 0 ].file ).toContain( 'sample.pdf' );
+		expect( viewers.found[ 0 ].view ).toBe( 'spread' );
+		expect( viewers.found[ 0 ].valid ).toBe( true );
 	} );
 } );

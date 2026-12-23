@@ -17,6 +17,44 @@ class Test_Flipset_Block extends Flipset_TestCase {
 		}
 	}
 
+	public function test_every_pattern_is_registered_and_holds_a_viewer() {
+		$registry = WP_Block_Patterns_Registry::get_instance();
+		$this->assertCount( 10, Flipset_Block::patterns() );
+
+		foreach ( array_keys( Flipset_Block::patterns() ) as $slug ) {
+			$this->assertFileExists( FLIPSET_DIR . 'patterns/' . $slug . '.php', $slug );
+			$this->assertTrue( $registry->is_registered( 'flipset/' . $slug ), $slug );
+			$pattern = $registry->get_registered( 'flipset/' . $slug );
+			$this->assertContains( 'flipset', $pattern['categories'], $slug );
+			$this->assertStringContainsString( '<!-- wp:flipset/viewer', $pattern['content'], $slug );
+			$this->assertStringNotContainsString( '<?php', $pattern['content'], $slug );
+		}
+	}
+
+	public function test_a_translated_label_cannot_break_the_block_comment() {
+		$tricky = static function ( $translation, $text ) {
+			return 'Read online' === $text ? 'Say "hi" -- <b>&</b> \\ done' : $translation;
+		};
+		add_filter( 'gettext', $tricky, 10, 2 );
+		ob_start();
+		include FLIPSET_DIR . 'patterns/newsletter-archive.php';
+		$content = (string) ob_get_clean();
+		remove_filter( 'gettext', $tricky, 10 );
+
+		$labels = array();
+		$walk   = static function ( $blocks ) use ( &$walk, &$labels ) {
+			foreach ( $blocks as $block ) {
+				if ( 'flipset/viewer' === $block['blockName'] ) {
+					$labels[] = $block['attrs']['label'];
+				}
+				$walk( $block['innerBlocks'] );
+			}
+		};
+		$walk( parse_blocks( $content ) );
+
+		$this->assertSame( array_fill( 0, 3, 'Say "hi" -- <b>&</b> \\ done' ), $labels );
+	}
+
 	public function test_preview_follows_the_site_settings() {
 		update_option(
 			'flipset_settings',
