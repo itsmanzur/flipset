@@ -23,7 +23,9 @@ class Flipset_Video {
 
 	/**
 	 * Register the block, its editor script and the small script and stylesheet the page
-	 * needs. WordPress loads the last two only on pages that hold the block.
+	 * needs. WordPress loads the script only on pages that hold the block. The stylesheet is
+	 * not the block's "style": on many classic-theme sites WordPress loads that on every
+	 * page, so enqueue_head_style() and render_block() load it instead.
 	 */
 	public static function register() {
 		if ( ! function_exists( 'register_block_type' ) ) {
@@ -61,6 +63,20 @@ class Flipset_Video {
 				'render_callback' => array( __CLASS__, 'render_block' ),
 			)
 		);
+
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_head_style' ) );
+	}
+
+	/**
+	 * Load the stylesheet in the head when the post being viewed holds the block, so the
+	 * cover does not first paint unstyled. A block elsewhere (a widget, a template) gets it
+	 * from render_block(), in the footer.
+	 */
+	public static function enqueue_head_style() {
+		$post = is_singular() ? get_queried_object() : null;
+		if ( $post instanceof WP_Post && function_exists( 'has_block' ) && has_block( 'flipset/video', $post ) ) {
+			wp_enqueue_style( 'flipset-video' );
+		}
 	}
 
 	/**
@@ -224,7 +240,7 @@ class Flipset_Video {
 	 * Markup of the block: a cover with a Play link. Without JavaScript the link opens the
 	 * video on its own site (or the file); assets/js/flipset-video.js swaps in the player.
 	 *
-	 * @param array $attributes Block attributes.
+	 * @param array|mixed $attributes Block attributes (anything else is treated as none).
 	 * @return string
 	 */
 	public static function render_block( $attributes ) {
@@ -306,7 +322,10 @@ class Flipset_Video {
 			'' !== $source ? '<span class="flipset-video-source">' . esc_html( $source ) . '</span>' : ''
 		);
 
-		$wrapper = function_exists( 'get_block_wrapper_attributes' )
+		wp_enqueue_style( 'flipset-video' );
+
+		// Only while WordPress renders a block: called on its own there are no block supports.
+		$wrapper = function_exists( 'get_block_wrapper_attributes' ) && class_exists( 'WP_Block_Supports' ) && ! empty( WP_Block_Supports::$block_to_render )
 			? get_block_wrapper_attributes( array( 'class' => 'flipset-video' ) )
 			: 'class="wp-block-flipset-video flipset-video"';
 

@@ -50,5 +50,5 @@
 	},
 	"editorScript": "flipset-video-block-editor",
 	"viewScript": "flipset-video",
-	"style": "flipset-video"
+	"editorStyle": "flipset-video"
 }

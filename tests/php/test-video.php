@@ -134,6 +134,19 @@ class Test_Flipset_Video extends Flipset_TestCase {
 		$this->assertStringContainsString( 'cc_load_policy=1', html_entity_decode( $html ) );
 	}
 
+	public function test_the_stylesheet_loads_only_where_the_block_is() {
+		$with = self::factory()->post->create( array( 'post_content' => '<!-- wp:flipset/video {"url":"https://youtu.be/aqz-KE-bpKQ"} /-->' ) );
+		$this->go_to( get_permalink( $with ) );
+		do_action( 'wp_enqueue_scripts' );
+		$this->assertTrue( wp_style_is( 'flipset-video', 'enqueued' ) );
+
+		wp_dequeue_style( 'flipset-video' );
+		$without = self::factory()->post->create( array( 'post_content' => '<p>No video.</p>' ) );
+		$this->go_to( get_permalink( $without ) );
+		do_action( 'wp_enqueue_scripts' );
+		$this->assertFalse( wp_style_is( 'flipset-video', 'enqueued' ) );
+	}
+
 	public function test_the_block_is_registered() {
 		$this->assertTrue( WP_Block_Type_Registry::get_instance()->is_registered( 'flipset/video' ) );
 	}
