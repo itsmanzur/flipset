@@ -3,11 +3,11 @@
  * colours). On WordPress older than 6.2, which has no Styles tab, both show in one list.
  */
 import { createElement, Fragment, __, sprintf, blockEditor, components, config } from './wp';
-import { ChoiceCards, Swatches, Segmented, Length, ResettablePanel, SITE_DEFAULT } from './controls';
+import { ChoiceCards, Swatches, Segmented, Length, ResettablePanel, Dropdown, SITE_DEFAULT } from './controls';
 import { heightToPx } from './utils';
 
 const { InspectorControls } = blockEditor;
-const { PanelBody, TextControl, RangeControl, ToggleControl, SelectControl, BaseControl, ColorPalette } = components;
+const { PanelBody, TextControl, RangeControl, ToggleControl, BaseControl, ColorPalette } = components;
 
 const SHAPES = [ 'auto', '16:9', '4:3', '1:1', '3:4', '210:297' ];
 
@@ -145,7 +145,7 @@ export default function Inspector( { attributes, setAttributes, total } ) {
 						hasValue: () => !! ratio,
 						reset: () => setAttributes( { ratio: '' } ),
 						control: (
-							<SelectControl
+							<Dropdown
 								label={ __( 'Shape', 'flipset' ) }
 								help={ __( '"Fit to the book" makes the viewer as tall as the open pages.', 'flipset' ) }
 								value={ ratio }

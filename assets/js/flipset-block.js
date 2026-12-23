@@ -7,6 +7,8 @@
 (() => {
   "use strict";
   var __defProp = Object.defineProperty;
+  var __defProps = Object.defineProperties;
+  var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
   var __getOwnPropSymbols = Object.getOwnPropertySymbols;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
   var __propIsEnum = Object.prototype.propertyIsEnumerable;
@@ -22,6 +24,7 @@
       }
     return a;
   };
+  var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 
   // src/blocks/viewer/wp.js
   var wp = window.wp;
@@ -439,6 +442,7 @@
   var UnitControlBase = pick(components, "UnitControl");
   var ToolsPanel = pick(components, "ToolsPanel");
   var ToolsPanelItem = pick(components, "ToolsPanelItem");
+  var CustomSelectControl = components.CustomSelectControl || null;
   var uid = 0;
   function ChoiceCards({ label, help, value, options, onChange }) {
     const id = "flipset-choice-" + ++uid;
@@ -475,6 +479,26 @@
       return /* @__PURE__ */ createElement(ToggleGroupControl, { label, help, value, onChange, isBlock: true, __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }, options.map((option) => /* @__PURE__ */ createElement(ToggleGroupControlOption, { key: option.value, value: option.value, label: option.label })));
     }
     return /* @__PURE__ */ createElement(SelectControl, { label, help, value, options, onChange });
+  }
+  function Dropdown({ label, help, value, options, onChange }) {
+    if (!CustomSelectControl) {
+      return /* @__PURE__ */ createElement(SelectControl, { label, help, value, options, onChange });
+    }
+    const keyOf = (v) => "" === v ? "__default" : v;
+    const items = options.map((option) => ({ key: keyOf(option.value), name: option.label, value: option.value }));
+    const current = items.find((item) => item.key === keyOf(value)) || items[0];
+    return /* @__PURE__ */ createElement("div", { className: "flipset-dropdown" }, /* @__PURE__ */ createElement(
+      CustomSelectControl,
+      {
+        label,
+        options: items,
+        value: current,
+        onChange: ({ selectedItem }) => onChange(selectedItem ? selectedItem.value : ""),
+        describedBy: help || void 0,
+        __next40pxDefaultSize: true,
+        __nextUnconstrainedWidth: true
+      }
+    ), help ? /* @__PURE__ */ createElement("p", { className: "components-base-control__help flipset-dropdown__help", "aria-hidden": "true" }, help) : null);
   }
   function Length({ label, help, value, units, onChange }) {
     if (UnitControlBase) {
@@ -519,7 +543,7 @@
 
   // src/blocks/viewer/inspector.js
   var { InspectorControls } = blockEditor;
-  var { PanelBody: PanelBody2, TextControl: TextControl2, RangeControl, ToggleControl, SelectControl: SelectControl2, BaseControl: BaseControl2, ColorPalette } = components;
+  var { PanelBody: PanelBody2, TextControl: TextControl2, RangeControl, ToggleControl, BaseControl: BaseControl2, ColorPalette } = components;
   var SHAPES = ["auto", "16:9", "4:3", "1:1", "3:4", "210:297"];
   var VIEW_OPTIONS = [
     { value: "page", label: __("One page", "flipset") },
@@ -638,7 +662,7 @@
             hasValue: () => !!ratio,
             reset: () => setAttributes({ ratio: "" }),
             control: /* @__PURE__ */ createElement(
-              SelectControl2,
+              Dropdown,
               {
                 label: __("Shape", "flipset"),
                 help: __('"Fit to the book" makes the viewer as tall as the open pages.', "flipset"),
@@ -742,7 +766,7 @@
 
   // src/blocks/viewer/images.js
   var { MediaUpload, MediaUploadCheck } = blockEditor;
-  var { Button, ToolbarGroup, ToolbarButton } = components;
+  var { ToolbarGroup, ToolbarButton } = components;
   function imageIds(value) {
     return String(value || "").split(",").map((id) => parseInt(id, 10)).filter((id) => id > 0);
   }
@@ -795,7 +819,7 @@
         multiple: true,
         gallery: true,
         onSelect: pick2(setAttributes),
-        render: ({ open }) => /* @__PURE__ */ createElement(Button, { variant: "secondary", className: "flipset-images__open", icon: "format-gallery", onClick: open }, __("Use images instead", "flipset"))
+        render: ({ open }) => /* @__PURE__ */ createElement("button", { type: "button", className: "flipset-placeholder__option is-violet flipset-images__open", onClick: open }, /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-icon" }, /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("rect", { x: "3", y: "3", width: "18", height: "18", rx: "2" }), /* @__PURE__ */ createElement("circle", { cx: "9", cy: "9", r: "2" }), /* @__PURE__ */ createElement("path", { d: "M21 15l-5-5L5 21" }))), /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-text" }, /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-title" }, __("Use images instead", "flipset")), /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-sub" }, __("Turn pictures into a flip book", "flipset"))))
       }
     ));
   }
@@ -868,18 +892,38 @@
 
   // src/blocks/viewer/templates.js
   var { BlockPreview, BlockControls: BlockControls2 } = blockEditor;
-  var { Modal, Button: Button2, ToolbarGroup: ToolbarGroup3, ToolbarButton: ToolbarButton3 } = components;
+  var { Modal, Button, Spinner, ToolbarGroup: ToolbarGroup3, ToolbarButton: ToolbarButton3 } = components;
   var CATEGORY = "flipset";
+  var NONE = [];
+  var GROUPS = [
+    { key: "business", label: __("Business", "flipset"), words: ["landing", "products", "services", "catalogue", "catalog", "annual", "figures", "brochure", "hero"] },
+    { key: "publishing", label: __("Publishing", "flipset"), words: ["magazine", "newsletter", "ebook", "whitepaper", "issues", "issue"] },
+    { key: "food-events", label: __("Food & events", "flipset"), words: ["restaurant", "menu", "food", "cafe", "event", "conference", "programme"] },
+    { key: "education", label: __("Education", "flipset"), words: ["research", "paper", "academic", "study"] }
+  ];
+  function inGroup(pattern, group) {
+    return (pattern.keywords || []).some((word) => group.words.indexOf(String(word).toLowerCase()) !== -1);
+  }
+  function matches(pattern, query) {
+    if (!query) {
+      return true;
+    }
+    const text = [pattern.title, pattern.description].concat(pattern.keywords || []).join(" ").toLowerCase();
+    return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => text.indexOf(word) !== -1);
+  }
   function useTemplates() {
-    return useSelect((select) => {
+    const found = useSelect((select) => {
       const core = select("core");
-      let list = core && core.getBlockPatterns ? core.getBlockPatterns() : null;
-      if (!list || !list.length) {
+      let list2 = core && core.getBlockPatterns ? core.getBlockPatterns() : null;
+      const loading = !!(core && core.getBlockPatterns && core.hasFinishedResolution && !core.hasFinishedResolution("getBlockPatterns"));
+      if (!list2 || !list2.length) {
         const settings = select("core/block-editor").getSettings() || {};
-        list = settings.__experimentalBlockPatterns || [];
+        list2 = settings.__experimentalBlockPatterns || NONE;
       }
-      return list.filter((pattern) => (pattern.categories || []).indexOf(CATEGORY) !== -1);
+      return { loading: loading && !list2.length, all: list2 };
     }, []);
+    const list = useMemo(() => found.all.filter((pattern) => (pattern.categories || []).indexOf(CATEGORY) !== -1), [found.all]);
+    return { loading: found.loading, list };
   }
   function withSource(blocks, source) {
     return blocks.map((block) => {
@@ -888,13 +932,60 @@
       return cloneBlock(block, empty ? source : {}, inner);
     });
   }
-  function TemplateCard({ pattern, onChoose }) {
+  var layoutIcon = /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("rect", { x: "3", y: "3", width: "7", height: "9", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "14", y: "3", width: "7", height: "5", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "14", y: "12", width: "7", height: "9", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "3", y: "16", width: "7", height: "5", rx: "1.5" }));
+  function TemplateCard({ pattern, onChoose, onPreview }) {
     const blocks = useMemo(() => parse(pattern.content), [pattern.content]);
-    return /* @__PURE__ */ createElement("li", { className: "flipset-templates__item" }, /* @__PURE__ */ createElement("button", { type: "button", className: "flipset-templates__card", onClick: () => onChoose(blocks), "aria-describedby": "flipset-tpl-" + pattern.name.replace(/\W/g, "-") }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__preview", "aria-hidden": "true" }, /* @__PURE__ */ createElement(BlockPreview, { blocks, viewportWidth: pattern.viewportWidth || 1280 })), /* @__PURE__ */ createElement("span", { className: "flipset-templates__title" }, pattern.title, (pattern.keywords || []).indexOf("pro") !== -1 ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__badge" }, "Pro") : null)), pattern.description ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__text", id: "flipset-tpl-" + pattern.name.replace(/\W/g, "-") }, pattern.description) : null);
+    const describedBy = "flipset-tpl-" + pattern.name.replace(/\W/g, "-");
+    const isPro = (pattern.keywords || []).indexOf("pro") !== -1;
+    return /* @__PURE__ */ createElement("li", { className: "flipset-templates__item" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__preview", "aria-hidden": "true" }, /* @__PURE__ */ createElement(BlockPreview, { blocks, viewportWidth: pattern.viewportWidth || 1280 })), /* @__PURE__ */ createElement("div", { className: "flipset-templates__actions" }, /* @__PURE__ */ createElement(
+      Button,
+      {
+        className: "flipset-templates__insert",
+        onClick: () => onChoose(blocks),
+        "aria-describedby": describedBy,
+        "aria-label": sprintf(__("Insert %s", "flipset"), pattern.title)
+      },
+      __("Insert", "flipset")
+    ), /* @__PURE__ */ createElement(
+      Button,
+      {
+        className: "flipset-templates__peek",
+        onClick: () => onPreview(pattern),
+        "aria-label": sprintf(__("Preview %s", "flipset"), pattern.title)
+      },
+      __("Preview", "flipset")
+    )), /* @__PURE__ */ createElement("div", { className: "flipset-templates__meta" }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__title" }, pattern.title, isPro ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__badge" }, "Pro") : null), pattern.description ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__text", id: describedBy }, pattern.description) : null));
+  }
+  function TemplatePreview({ pattern, onBack, onChoose }) {
+    const blocks = useMemo(() => parse(pattern.content), [pattern.content]);
+    return /* @__PURE__ */ createElement("div", { className: "flipset-templates__detail" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__detail-bar" }, /* @__PURE__ */ createElement(Button, { className: "flipset-templates__back", icon: "arrow-left-alt2", onClick: onBack }, __("All templates", "flipset")), /* @__PURE__ */ createElement("strong", { className: "flipset-templates__detail-title" }, pattern.title), /* @__PURE__ */ createElement(Button, { className: "flipset-templates__insert is-inline", onClick: () => onChoose(blocks) }, __("Insert this template", "flipset"))), /* @__PURE__ */ createElement("div", { className: "flipset-templates__detail-view" }, /* @__PURE__ */ createElement(BlockPreview, { blocks, viewportWidth: pattern.viewportWidth || 1280 })));
   }
   function TemplateModal({ onClose, onChoose }) {
-    const templates = useTemplates();
-    return /* @__PURE__ */ createElement(Modal, { title: __("Start from a template", "flipset"), onRequestClose: onClose, className: "flipset-templates" }, /* @__PURE__ */ createElement("p", { className: "flipset-templates__intro" }, __("Pick a layout. Everything in it can be changed after, and the PDF you chose goes into it.", "flipset")), templates.length ? /* @__PURE__ */ createElement("ul", { className: "flipset-templates__grid" }, templates.map((pattern) => /* @__PURE__ */ createElement(TemplateCard, { key: pattern.name, pattern, onChoose }))) : /* @__PURE__ */ createElement("p", null, __("No templates found.", "flipset")));
+    const { list: templates, loading } = useTemplates();
+    const [group, setGroup] = useState("");
+    const [query, setQuery] = useState("");
+    const [peek, setPeek] = useState(null);
+    const groups = GROUPS.map((item) => __spreadProps(__spreadValues({}, item), { count: templates.filter((pattern) => inGroup(pattern, item)).length })).filter((item) => item.count > 0);
+    const active = groups.find((item) => item.key === group);
+    const shown = templates.filter((pattern) => (!active || inGroup(pattern, active)) && matches(pattern, query));
+    const chip = (key, label, count) => /* @__PURE__ */ createElement("button", { key: key || "all", type: "button", className: "flipset-templates__chip" + (key === group ? " is-active" : ""), "aria-pressed": key === group, onClick: () => setGroup(key) }, label, /* @__PURE__ */ createElement("span", { className: "flipset-templates__count" }, count));
+    return /* @__PURE__ */ createElement(
+      Modal,
+      {
+        title: __("Flipset template library", "flipset"),
+        contentLabel: __("Flipset template library", "flipset"),
+        onRequestClose: onClose,
+        className: "flipset-templates",
+        overlayClassName: "flipset-templates-overlay",
+        __experimentalHideHeader: true
+      },
+      /* @__PURE__ */ createElement("div", { className: "flipset-templates__head" }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__mark" }, layoutIcon), /* @__PURE__ */ createElement("div", { className: "flipset-templates__heading" }, /* @__PURE__ */ createElement("h2", { className: "flipset-templates__name" }, __("Flipset Library", "flipset")), /* @__PURE__ */ createElement("p", { className: "flipset-templates__lede" }, __("Ready-made pages with a flip book. Everything can be changed after you insert it.", "flipset"))), /* @__PURE__ */ createElement("span", { className: "flipset-templates__total" }, sprintf(
+        /* translators: %d: number of templates. */
+        __("%d templates", "flipset"),
+        templates.length
+      )), /* @__PURE__ */ createElement(Button, { className: "flipset-templates__close", icon: "no-alt", label: __("Close", "flipset"), onClick: onClose })),
+      peek ? /* @__PURE__ */ createElement(TemplatePreview, { pattern: peek, onBack: () => setPeek(null), onChoose }) : /* @__PURE__ */ createElement("div", { className: "flipset-templates__browse" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__filters" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__chips", role: "group", "aria-label": __("Filter templates", "flipset") }, chip("", __("All", "flipset"), templates.length), groups.map((item) => chip(item.key, item.label, item.count))), /* @__PURE__ */ createElement("label", { className: "flipset-templates__search" }, /* @__PURE__ */ createElement("span", { className: "screen-reader-text" }, __("Search templates", "flipset")), /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("circle", { cx: "11", cy: "11", r: "7" }), /* @__PURE__ */ createElement("path", { d: "M20 20l-3.5-3.5" })), /* @__PURE__ */ createElement("input", { type: "search", value: query, placeholder: __("Search templates", "flipset"), onChange: (event) => setQuery(event.target.value) }))), /* @__PURE__ */ createElement("div", { className: "flipset-templates__body" }, shown.length ? /* @__PURE__ */ createElement("ul", { className: "flipset-templates__grid" }, shown.map((pattern) => /* @__PURE__ */ createElement(TemplateCard, { key: pattern.name, pattern, onChoose, onPreview: setPeek }))) : null, !shown.length && loading ? /* @__PURE__ */ createElement("p", { className: "flipset-templates__empty" }, /* @__PURE__ */ createElement(Spinner, null), __("Loading templates…", "flipset")) : null, !shown.length && !loading ? /* @__PURE__ */ createElement("p", { className: "flipset-templates__empty" }, templates.length ? __("No templates match.", "flipset") : __("No templates found.", "flipset")) : null), /* @__PURE__ */ createElement("p", { className: "flipset-templates__foot" }, __("The PDF of the selected Viewer block goes into the template you insert.", "flipset")))
+    );
   }
   function useTemplatePicker({ clientId, attributes }) {
     const [open, setOpen] = useState(false);
@@ -905,10 +996,122 @@
     };
     const label = __("Templates", "flipset");
     return {
-      button: /* @__PURE__ */ createElement(Button2, { variant: "secondary", className: "flipset-templates__open", icon: "layout", onClick: () => setOpen(true) }, __("Start from a template", "flipset")),
+      button: /* @__PURE__ */ createElement("button", { type: "button", className: "flipset-placeholder__option flipset-templates__open", onClick: () => setOpen(true) }, /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-icon" }, layoutIcon), /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-text" }, /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-title" }, __("Start from a template", "flipset")), /* @__PURE__ */ createElement("span", { className: "flipset-placeholder__option-sub" }, __("Ready-made page layouts", "flipset")))),
       toolbar: /* @__PURE__ */ createElement(BlockControls2, { group: "other" }, /* @__PURE__ */ createElement(ToolbarGroup3, null, /* @__PURE__ */ createElement(ToolbarButton3, { icon: "layout", label, onClick: () => setOpen(true) }, label))),
       modal: open ? /* @__PURE__ */ createElement(TemplateModal, { onClose: () => setOpen(false), onChoose: choose }) : null
     };
+  }
+
+  // src/blocks/viewer/topbar.js
+  var wp2 = window.wp;
+  var BODY_CLASS = "flipset-block-selected";
+  var MOUNT_CLASS = "flipset-topbar";
+  var TOOLBARS = [".editor-header__toolbar", ".edit-post-header-toolbar", ".edit-post-header__toolbar"];
+  function placeTemplate(blocks) {
+    const select = wp2.data.select("core/block-editor");
+    const dispatch = wp2.data.dispatch("core/block-editor");
+    const selected = select.getSelectedBlock();
+    if (selected && "flipset/viewer" === selected.name) {
+      const { file, images } = selected.attributes;
+      dispatch.replaceBlocks(selected.clientId, file || images ? withSource(blocks, { file: file || "", images: images || "" }) : blocks);
+      return;
+    }
+    const all = select.getBlocks();
+    const empty = !all.length || 1 === all.length && wp2.blocks.isUnmodifiedDefaultBlock && wp2.blocks.isUnmodifiedDefaultBlock(all[0]);
+    if (empty) {
+      if (all.length) {
+        dispatch.replaceBlocks(all[0].clientId, blocks);
+      } else {
+        dispatch.insertBlocks(blocks);
+      }
+      return;
+    }
+    let index;
+    if (selected) {
+      const top = select.getBlockHierarchyRootClientId ? select.getBlockHierarchyRootClientId(selected.clientId) : selected.clientId;
+      index = select.getBlockIndex(top) + 1;
+    }
+    dispatch.insertBlocks(blocks, index);
+  }
+  function TopbarButton() {
+    const [open, setOpen] = useState(false);
+    return /* @__PURE__ */ createElement("span", { className: "flipset-topbar__wrap" }, /* @__PURE__ */ createElement("button", { type: "button", className: "flipset-topbar__button", onClick: () => setOpen(true), "aria-haspopup": "dialog" }, /* @__PURE__ */ createElement("span", { className: "flipset-topbar__icon" }, layoutIcon), /* @__PURE__ */ createElement("span", { className: "flipset-topbar__label" }, __("Flipset Templates", "flipset"))), open ? /* @__PURE__ */ createElement(
+      TemplateModal,
+      {
+        onClose: () => setOpen(false),
+        onChoose: (blocks) => {
+          placeTemplate(blocks);
+          setOpen(false);
+        }
+      }
+    ) : null);
+  }
+  function findToolbar() {
+    for (let i = 0; i < TOOLBARS.length; i++) {
+      const found = document.querySelector(TOOLBARS[i]);
+      if (found) {
+        return found;
+      }
+    }
+    return null;
+  }
+  var host = null;
+  function mount() {
+    const toolbar = findToolbar();
+    if (!toolbar || host && toolbar.contains(host)) {
+      return;
+    }
+    if (host) {
+      host.remove();
+    }
+    host = document.createElement("div");
+    host.className = MOUNT_CLASS;
+    toolbar.appendChild(host);
+    const element = /* @__PURE__ */ createElement(TopbarButton, null);
+    if (wp2.element.createRoot) {
+      wp2.element.createRoot(host).render(element);
+    } else {
+      wp2.element.render(element, host);
+    }
+  }
+  function watchSelection() {
+    let last = null;
+    wp2.data.subscribe(() => {
+      const editor = wp2.data.select("core/block-editor");
+      const id = editor.getSelectedBlockClientId();
+      const name = id ? editor.getBlockName(id) : "";
+      const ours = !!name && 0 === name.indexOf("flipset/");
+      if (ours !== last) {
+        last = ours;
+        document.body.classList.toggle(BODY_CLASS, ours);
+      }
+    });
+  }
+  function start() {
+    if (!wp2 || !wp2.data || !wp2.data.select("core/block-editor")) {
+      return;
+    }
+    watchSelection();
+    if (!wp2.data.select("core/editor")) {
+      return;
+    }
+    let queued = false;
+    const check = () => {
+      queued = false;
+      mount();
+    };
+    new window.MutationObserver(() => {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(check);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    mount();
+  }
+  if ("loading" === document.readyState) {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
   }
 
   // src/blocks/viewer/index.js
@@ -965,6 +1168,7 @@
       canvas = /* @__PURE__ */ createElement(
         MediaPlaceholder,
         {
+          className: "flipset-placeholder",
           icon: /* @__PURE__ */ createElement(BlockIcon, { icon: placeholderIcon(attributes) }),
           labels: {
             title: placeholderTitle(attributes),
@@ -976,8 +1180,7 @@
           onSelectURL: (url) => setAttributes({ file: url, page: 1 }),
           onError: notifyError
         },
-        /* @__PURE__ */ createElement(ImagesButton, { setAttributes }),
-        templates.button
+        /* @__PURE__ */ createElement("div", { className: "flipset-placeholder__more" }, /* @__PURE__ */ createElement("p", { className: "flipset-placeholder__or", "aria-hidden": "true" }, __("or", "flipset")), /* @__PURE__ */ createElement("div", { className: "flipset-placeholder__options" }, /* @__PURE__ */ createElement(ImagesButton, { setAttributes }), templates.button))
       );
     } else {
       const showTitle = !!attributes.title || isSelected;

@@ -11,6 +11,7 @@ const ToggleGroupControlOption = pick( components, 'ToggleGroupControlOption' );
 const UnitControlBase = pick( components, 'UnitControl' );
 const ToolsPanel = pick( components, 'ToolsPanel' );
 const ToolsPanelItem = pick( components, 'ToolsPanelItem' );
+const CustomSelectControl = components.CustomSelectControl || null;
 
 let uid = 0;
 
@@ -78,6 +79,39 @@ export function Segmented( { label, help, value, options, onChange } ) {
 		);
 	}
 	return <SelectControl label={ label } help={ help } value={ value } options={ options } onChange={ onChange } />;
+}
+
+/**
+ * A list of choices in a menu that takes the Flipset look when it opens
+ * (CustomSelectControl), or a plain select where that is missing.
+ */
+export function Dropdown( { label, help, value, options, onChange } ) {
+	if ( ! CustomSelectControl ) {
+		return <SelectControl label={ label } help={ help } value={ value } options={ options } onChange={ onChange } />;
+	}
+	// Its options need a non-empty key; '' (the default choice) is stored as a placeholder key.
+	// describedBy is read out by screen readers, so the help shown under it is hidden from them.
+	const keyOf = ( v ) => ( '' === v ? '__default' : v );
+	const items = options.map( ( option ) => ( { key: keyOf( option.value ), name: option.label, value: option.value } ) );
+	const current = items.find( ( item ) => item.key === keyOf( value ) ) || items[ 0 ];
+	return (
+		<div className="flipset-dropdown">
+			<CustomSelectControl
+				label={ label }
+				options={ items }
+				value={ current }
+				onChange={ ( { selectedItem } ) => onChange( selectedItem ? selectedItem.value : '' ) }
+				describedBy={ help || undefined }
+				__next40pxDefaultSize
+				__nextUnconstrainedWidth
+			/>
+			{ help ? (
+				<p className="components-base-control__help flipset-dropdown__help" aria-hidden="true">
+					{ help }
+				</p>
+			) : null }
+		</div>
+	);
 }
 
 /**

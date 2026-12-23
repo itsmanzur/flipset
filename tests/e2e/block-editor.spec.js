@@ -95,9 +95,9 @@ test.describe( 'Flipset Viewer block in the editor', () => {
 	test( 'a template replaces the block and keeps its PDF', async ( { page } ) => {
 		const id = await newPageWithBlock( page, { file: '/wp-content/plugins/flipset/tests/fixtures/sample.pdf' } );
 		await page.getByRole( 'toolbar', { name: 'Block tools' } ).getByRole( 'button', { name: 'Templates' } ).click();
-		const dialog = page.getByRole( 'dialog', { name: 'Start from a template' } );
-		await expect( dialog.getByRole( 'button', { name: 'Restaurant menu' } ) ).toBeVisible();
-		await dialog.getByRole( 'button', { name: 'Restaurant menu' } ).click();
+		const dialog = page.getByRole( 'dialog', { name: 'Flipset template library' } );
+		await expect( dialog.getByRole( 'button', { name: 'Insert Restaurant menu' } ) ).toBeAttached();
+		await dialog.getByRole( 'button', { name: 'Insert Restaurant menu' } ).click();
 		await expect( dialog ).toBeHidden();
 
 		const viewers = await page.evaluate( ( oldId ) => {
@@ -117,6 +117,32 @@ test.describe( 'Flipset Viewer block in the editor', () => {
 		expect( viewers.found[ 0 ].file ).toContain( 'sample.pdf' );
 		expect( viewers.found[ 0 ].view ).toBe( 'spread' );
 		expect( viewers.found[ 0 ].valid ).toBe( true );
+	} );
+
+	test( 'the top bar button adds a template after the selected block', async ( { page } ) => {
+		await newPageWithBlock( page, { file: '/wp-content/plugins/flipset/tests/fixtures/sample.pdf' } );
+		const before = await page.evaluate( () => {
+			const editor = window.wp.data.select( 'core/block-editor' );
+			const paragraph = window.wp.blocks.createBlock( 'core/paragraph', { content: 'Intro' } );
+			window.wp.data.dispatch( 'core/block-editor' ).insertBlocks( [ paragraph ], 0 );
+			window.wp.data.dispatch( 'core/block-editor' ).selectBlock( paragraph.clientId );
+			return editor.getBlocks().length;
+		} );
+		await expect( page.locator( 'body.flipset-block-selected' ) ).toHaveCount( 0 );
+
+		await page.getByRole( 'button', { name: 'Flipset Templates' } ).click();
+		const dialog = page.getByRole( 'dialog', { name: 'Flipset template library' } );
+		await dialog.getByRole( 'button', { name: /^Publishing/ } ).click();
+		await expect( dialog.getByRole( 'button', { name: 'Insert Restaurant menu' } ) ).toHaveCount( 0 );
+		await dialog.getByRole( 'button', { name: 'Insert Magazine issue' } ).click();
+		await expect( dialog ).toBeHidden();
+
+		const names = await page.evaluate( () => window.wp.data.select( 'core/block-editor' ).getBlocks().map( ( block ) => block.name ) );
+		expect( names.length ).toBeGreaterThan( before );
+		// Right after the selected paragraph, and the viewer that was there stays last.
+		expect( names[ 0 ] ).toBe( 'core/paragraph' );
+		expect( names[ 1 ] ).toBe( 'core/group' );
+		expect( names[ names.length - 1 ] ).toBe( 'flipset/viewer' );
 	} );
 	test( 'pictures make a flipbook', async ( { page } ) => {
 		await newPageWithBlock( page, {} );

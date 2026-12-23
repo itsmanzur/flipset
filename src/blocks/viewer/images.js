@@ -6,7 +6,7 @@
 import { createElement, useMemo, useSelect, __, blockEditor, components } from './wp';
 
 const { MediaUpload, MediaUploadCheck } = blockEditor;
-const { Button, ToolbarGroup, ToolbarButton } = components;
+const { ToolbarGroup, ToolbarButton } = components;
 
 export function imageIds( value ) {
 	return String( value || '' )
@@ -85,9 +85,19 @@ export function ImagesButton( { setAttributes } ) {
 				gallery
 				onSelect={ pick( setAttributes ) }
 				render={ ( { open } ) => (
-					<Button variant="secondary" className="flipset-images__open" icon="format-gallery" onClick={ open }>
-						{ __( 'Use images instead', 'flipset' ) }
-					</Button>
+					<button type="button" className="flipset-placeholder__option is-violet flipset-images__open" onClick={ open }>
+						<span className="flipset-placeholder__option-icon">
+							<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+								<rect x="3" y="3" width="18" height="18" rx="2" />
+								<circle cx="9" cy="9" r="2" />
+								<path d="M21 15l-5-5L5 21" />
+							</svg>
+						</span>
+						<span className="flipset-placeholder__option-text">
+							<span className="flipset-placeholder__option-title">{ __( 'Use images instead', 'flipset' ) }</span>
+							<span className="flipset-placeholder__option-sub">{ __( 'Turn pictures into a flip book', 'flipset' ) }</span>
+						</span>
+					</button>
 				) }
 			/>
 		</MediaUploadCheck>

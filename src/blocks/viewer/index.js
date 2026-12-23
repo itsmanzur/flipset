@@ -12,6 +12,7 @@ import Inspector from './inspector';
 import Toolbar from './toolbar';
 import { useTemplatePicker } from './templates';
 import { ImagesButton, useImagePages } from './images';
+import './topbar';
 
 const { useBlockProps, MediaPlaceholder, BlockIcon, PlainText } = blockEditor;
 
@@ -87,6 +88,7 @@ function Edit( props ) {
 	} else if ( ! attributes.file && ! hasImages ) {
 		canvas = (
 			<MediaPlaceholder
+				className="flipset-placeholder"
 				icon={ <BlockIcon icon={ placeholderIcon( attributes ) } /> }
 				labels={ {
 					title: placeholderTitle( attributes ),
@@ -98,8 +100,15 @@ function Edit( props ) {
 				onSelectURL={ ( url ) => setAttributes( { file: url, page: 1 } ) }
 				onError={ notifyError }
 			>
-				<ImagesButton setAttributes={ setAttributes } />
-				{ templates.button }
+				<div className="flipset-placeholder__more">
+					<p className="flipset-placeholder__or" aria-hidden="true">
+						{ __( 'or', 'flipset' ) }
+					</p>
+					<div className="flipset-placeholder__options">
+						<ImagesButton setAttributes={ setAttributes } />
+						{ templates.button }
+					</div>
+				</div>
 			</MediaPlaceholder>
 		);
 	} else {

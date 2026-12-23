@@ -1,31 +1,63 @@
 /**
- * "Start from a template": a window that lists the block patterns in the Flipset
- * category (Flipset's own, and any an add-on registers there) and swaps the block
- * for the chosen layout. A PDF already picked goes into the layout's viewers.
+ * The Flipset template library: a window that lists the block patterns in the Flipset
+ * category (Flipset's own, and any an add-on registers there). It opens from the
+ * empty Viewer block, the block toolbar and the editor's top bar (topbar.js).
+ * A PDF already picked goes into the layout's viewers.
  */
-import { createElement, useState, useMemo, useSelect, __, blockEditor, components, parse, cloneBlock } from './wp';
+import { createElement, useState, useMemo, useSelect, __, sprintf, blockEditor, components, parse, cloneBlock } from './wp';
 
 const { BlockPreview, BlockControls } = blockEditor;
-const { Modal, Button, ToolbarGroup, ToolbarButton } = components;
+const { Modal, Button, Spinner, ToolbarGroup, ToolbarButton } = components;
 
 const CATEGORY = 'flipset';
+const NONE = [];
+
+// Filter chips. A template is in a group when one of its keywords is in the list;
+// one with none of them (an add-on's, say) shows under "All" only.
+const GROUPS = [
+	{ key: 'business', label: __( 'Business', 'flipset' ), words: [ 'landing', 'products', 'services', 'catalogue', 'catalog', 'annual', 'figures', 'brochure', 'hero' ] },
+	{ key: 'publishing', label: __( 'Publishing', 'flipset' ), words: [ 'magazine', 'newsletter', 'ebook', 'whitepaper', 'issues', 'issue' ] },
+	{ key: 'food-events', label: __( 'Food & events', 'flipset' ), words: [ 'restaurant', 'menu', 'food', 'cafe', 'event', 'conference', 'programme' ] },
+	{ key: 'education', label: __( 'Education', 'flipset' ), words: [ 'research', 'paper', 'academic', 'study' ] },
+];
+
+function inGroup( pattern, group ) {
+	return ( pattern.keywords || [] ).some( ( word ) => group.words.indexOf( String( word ).toLowerCase() ) !== -1 );
+}
+
+function matches( pattern, query ) {
+	if ( ! query ) {
+		return true;
+	}
+	const text = [ pattern.title, pattern.description ].concat( pattern.keywords || [] ).join( ' ' ).toLowerCase();
+	return query
+		.toLowerCase()
+		.split( /\s+/ )
+		.filter( Boolean )
+		.every( ( word ) => text.indexOf( word ) !== -1 );
+}
 
 /**
  * The patterns in the Flipset category. WordPress 6.4+ keeps them in core-data
  * (loaded over REST); older versions put them in the block editor settings.
  *
- * @return {Object[]} Patterns.
+ * @return {Object} { list: the Flipset patterns, loading: still fetching them }.
  */
 function useTemplates() {
-	return useSelect( ( select ) => {
+	const found = useSelect( ( select ) => {
 		const core = select( 'core' );
 		let list = core && core.getBlockPatterns ? core.getBlockPatterns() : null;
+		// Still on its way over REST: the window says so instead of "none found".
+		const loading = !! ( core && core.getBlockPatterns && core.hasFinishedResolution && ! core.hasFinishedResolution( 'getBlockPatterns' ) );
 		if ( ! list || ! list.length ) {
 			const settings = select( 'core/block-editor' ).getSettings() || {};
-			list = settings.__experimentalBlockPatterns || [];
+			list = settings.__experimentalBlockPatterns || NONE;
 		}
-		return list.filter( ( pattern ) => ( pattern.categories || [] ).indexOf( CATEGORY ) !== -1 );
+		// The store's own array, so the result stays equal until the patterns change.
+		return { loading: loading && ! list.length, all: list };
 	}, [] );
+	const list = useMemo( () => found.all.filter( ( pattern ) => ( pattern.categories || [] ).indexOf( CATEGORY ) !== -1 ), [ found.all ] );
+	return { loading: found.loading, list };
 }
 
 /**
@@ -36,7 +68,7 @@ function useTemplates() {
  * @param {Object}   source { file, images }.
  * @return {Object[]} New blocks.
  */
-function withSource( blocks, source ) {
+export function withSource( blocks, source ) {
 	return blocks.map( ( block ) => {
 		const inner = withSource( block.innerBlocks || [], source );
 		const empty = 'flipset/viewer' === block.name && ! block.attributes.file && ! block.attributes.images;
@@ -44,41 +76,161 @@ function withSource( blocks, source ) {
 	} );
 }
 
-function TemplateCard( { pattern, onChoose } ) {
+const layoutIcon = (
+	<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+		<rect x="3" y="3" width="7" height="9" rx="1.5" />
+		<rect x="14" y="3" width="7" height="5" rx="1.5" />
+		<rect x="14" y="12" width="7" height="9" rx="1.5" />
+		<rect x="3" y="16" width="7" height="5" rx="1.5" />
+	</svg>
+);
+
+export { layoutIcon };
+
+function TemplateCard( { pattern, onChoose, onPreview } ) {
 	const blocks = useMemo( () => parse( pattern.content ), [ pattern.content ] );
+	const describedBy = 'flipset-tpl-' + pattern.name.replace( /\W/g, '-' );
+	const isPro = ( pattern.keywords || [] ).indexOf( 'pro' ) !== -1;
 	return (
 		<li className="flipset-templates__item">
-			<button type="button" className="flipset-templates__card" onClick={ () => onChoose( blocks ) } aria-describedby={ 'flipset-tpl-' + pattern.name.replace( /\W/g, '-' ) }>
-				<span className="flipset-templates__preview" aria-hidden="true">
-					<BlockPreview blocks={ blocks } viewportWidth={ pattern.viewportWidth || 1280 } />
-				</span>
+			<div className="flipset-templates__preview" aria-hidden="true">
+				<BlockPreview blocks={ blocks } viewportWidth={ pattern.viewportWidth || 1280 } />
+			</div>
+			<div className="flipset-templates__actions">
+				<Button className="flipset-templates__insert" onClick={ () => onChoose( blocks ) } aria-describedby={ describedBy }
+					/* translators: %s: template name. */
+					aria-label={ sprintf( __( 'Insert %s', 'flipset' ), pattern.title ) }
+				>
+					{ __( 'Insert', 'flipset' ) }
+				</Button>
+				<Button
+					className="flipset-templates__peek"
+					onClick={ () => onPreview( pattern ) }
+					/* translators: %s: template name. */
+					aria-label={ sprintf( __( 'Preview %s', 'flipset' ), pattern.title ) }
+				>
+					{ __( 'Preview', 'flipset' ) }
+				</Button>
+			</div>
+			<div className="flipset-templates__meta">
 				<span className="flipset-templates__title">
 					{ pattern.title }
-					{ ( pattern.keywords || [] ).indexOf( 'pro' ) !== -1 ? <span className="flipset-templates__badge">Pro</span> : null }
+					{ isPro ? <span className="flipset-templates__badge">Pro</span> : null }
 				</span>
-			</button>
-			{ pattern.description ? (
-				<span className="flipset-templates__text" id={ 'flipset-tpl-' + pattern.name.replace( /\W/g, '-' ) }>
-					{ pattern.description }
-				</span>
-			) : null }
+				{ pattern.description ? (
+					<span className="flipset-templates__text" id={ describedBy }>
+						{ pattern.description }
+					</span>
+				) : null }
+			</div>
 		</li>
 	);
 }
 
-export function TemplateModal( { onClose, onChoose } ) {
-	const templates = useTemplates();
+function TemplatePreview( { pattern, onBack, onChoose } ) {
+	const blocks = useMemo( () => parse( pattern.content ), [ pattern.content ] );
 	return (
-		<Modal title={ __( 'Start from a template', 'flipset' ) } onRequestClose={ onClose } className="flipset-templates">
-			<p className="flipset-templates__intro">{ __( 'Pick a layout. Everything in it can be changed after, and the PDF you chose goes into it.', 'flipset' ) }</p>
-			{ templates.length ? (
-				<ul className="flipset-templates__grid">
-					{ templates.map( ( pattern ) => (
-						<TemplateCard key={ pattern.name } pattern={ pattern } onChoose={ onChoose } />
-					) ) }
-				</ul>
+		<div className="flipset-templates__detail">
+			<div className="flipset-templates__detail-bar">
+				<Button className="flipset-templates__back" icon="arrow-left-alt2" onClick={ onBack }>
+					{ __( 'All templates', 'flipset' ) }
+				</Button>
+				<strong className="flipset-templates__detail-title">{ pattern.title }</strong>
+				<Button className="flipset-templates__insert is-inline" onClick={ () => onChoose( blocks ) }>
+					{ __( 'Insert this template', 'flipset' ) }
+				</Button>
+			</div>
+			<div className="flipset-templates__detail-view">
+				<BlockPreview blocks={ blocks } viewportWidth={ pattern.viewportWidth || 1280 } />
+			</div>
+		</div>
+	);
+}
+
+/**
+ * The library window.
+ *
+ * @param {Object}   props          Props.
+ * @param {Function} props.onClose  Close it.
+ * @param {Function} props.onChoose Called with the parsed blocks of the chosen template.
+ * @return {Object} Element.
+ */
+export function TemplateModal( { onClose, onChoose } ) {
+	const { list: templates, loading } = useTemplates();
+	const [ group, setGroup ] = useState( '' );
+	const [ query, setQuery ] = useState( '' );
+	const [ peek, setPeek ] = useState( null );
+
+	const groups = GROUPS.map( ( item ) => ( { ...item, count: templates.filter( ( pattern ) => inGroup( pattern, item ) ).length } ) ).filter( ( item ) => item.count > 0 );
+	const active = groups.find( ( item ) => item.key === group );
+	const shown = templates.filter( ( pattern ) => ( ! active || inGroup( pattern, active ) ) && matches( pattern, query ) );
+
+	const chip = ( key, label, count ) => (
+		<button key={ key || 'all' } type="button" className={ 'flipset-templates__chip' + ( key === group ? ' is-active' : '' ) } aria-pressed={ key === group } onClick={ () => setGroup( key ) }>
+			{ label }
+			<span className="flipset-templates__count">{ count }</span>
+		</button>
+	);
+
+	return (
+		<Modal
+			title={ __( 'Flipset template library', 'flipset' ) }
+			contentLabel={ __( 'Flipset template library', 'flipset' ) }
+			onRequestClose={ onClose }
+			className="flipset-templates"
+			overlayClassName="flipset-templates-overlay"
+			__experimentalHideHeader
+		>
+			<div className="flipset-templates__head">
+				<span className="flipset-templates__mark">{ layoutIcon }</span>
+				<div className="flipset-templates__heading">
+					<h2 className="flipset-templates__name">{ __( 'Flipset Library', 'flipset' ) }</h2>
+					<p className="flipset-templates__lede">{ __( 'Ready-made pages with a flip book. Everything can be changed after you insert it.', 'flipset' ) }</p>
+				</div>
+				<span className="flipset-templates__total">
+					{ sprintf( /* translators: %d: number of templates. */ __( '%d templates', 'flipset' ), templates.length ) }
+				</span>
+				<Button className="flipset-templates__close" icon="no-alt" label={ __( 'Close', 'flipset' ) } onClick={ onClose } />
+			</div>
+
+			{ peek ? (
+				<TemplatePreview pattern={ peek } onBack={ () => setPeek( null ) } onChoose={ onChoose } />
 			) : (
-				<p>{ __( 'No templates found.', 'flipset' ) }</p>
+				<div className="flipset-templates__browse">
+					<div className="flipset-templates__filters">
+						<div className="flipset-templates__chips" role="group" aria-label={ __( 'Filter templates', 'flipset' ) }>
+							{ chip( '', __( 'All', 'flipset' ), templates.length ) }
+							{ groups.map( ( item ) => chip( item.key, item.label, item.count ) ) }
+						</div>
+						<label className="flipset-templates__search">
+							<span className="screen-reader-text">{ __( 'Search templates', 'flipset' ) }</span>
+							<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+								<circle cx="11" cy="11" r="7" />
+								<path d="M20 20l-3.5-3.5" />
+							</svg>
+							<input type="search" value={ query } placeholder={ __( 'Search templates', 'flipset' ) } onChange={ ( event ) => setQuery( event.target.value ) } />
+						</label>
+					</div>
+					<div className="flipset-templates__body">
+						{ shown.length ? (
+							<ul className="flipset-templates__grid">
+								{ shown.map( ( pattern ) => (
+									<TemplateCard key={ pattern.name } pattern={ pattern } onChoose={ onChoose } onPreview={ setPeek } />
+								) ) }
+							</ul>
+						) : null }
+						{ ! shown.length && loading ? (
+							<p className="flipset-templates__empty">
+								<Spinner />
+								{ __( 'Loading templates…', 'flipset' ) }
+							</p>
+						) : null }
+						{ ! shown.length && ! loading ? (
+							<p className="flipset-templates__empty">{ templates.length ? __( 'No templates match.', 'flipset' ) : __( 'No templates found.', 'flipset' ) }</p>
+						) : null }
+					</div>
+					<p className="flipset-templates__foot">{ __( 'The PDF of the selected Viewer block goes into the template you insert.', 'flipset' ) }</p>
+				</div>
 			) }
 		</Modal>
 	);
@@ -102,9 +254,13 @@ export function useTemplatePicker( { clientId, attributes } ) {
 	const label = __( 'Templates', 'flipset' );
 	return {
 		button: (
-			<Button variant="secondary" className="flipset-templates__open" icon="layout" onClick={ () => setOpen( true ) }>
-				{ __( 'Start from a template', 'flipset' ) }
-			</Button>
+			<button type="button" className="flipset-placeholder__option flipset-templates__open" onClick={ () => setOpen( true ) }>
+				<span className="flipset-placeholder__option-icon">{ layoutIcon }</span>
+				<span className="flipset-placeholder__option-text">
+					<span className="flipset-placeholder__option-title">{ __( 'Start from a template', 'flipset' ) }</span>
+					<span className="flipset-placeholder__option-sub">{ __( 'Ready-made page layouts', 'flipset' ) }</span>
+				</span>
+			</button>
 		),
 		toolbar: (
 			<BlockControls group="other">
@@ -118,4 +274,3 @@ export function useTemplatePicker( { clientId, attributes } ) {
 		modal: open ? <TemplateModal onClose={ () => setOpen( false ) } onChoose={ choose } /> : null,
 	};
 }
-

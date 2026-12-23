@@ -54,6 +54,39 @@
 		{ value: '21:9', label: __( 'Cinema (21:9)', 'flipset' ) },
 	];
 
+	// The link field in the empty block: paste, then Embed (or press Enter).
+	function UrlForm( props ) {
+		var state = element.useState( '' );
+		var value = state[ 0 ];
+		var setValue = state[ 1 ];
+		var id = 'flipset-video-url-' + props.clientId;
+		return el(
+			'form',
+			{
+				className: 'flipset-placeholder__url',
+				onSubmit: function ( event ) {
+					event.preventDefault();
+					var url = String( value || '' ).trim();
+					if ( url ) {
+						props.onSubmit( url );
+					}
+				},
+			},
+			el( 'label', { className: 'screen-reader-text', htmlFor: id }, __( 'Video link', 'flipset' ) ),
+			el( 'input', {
+				id: id,
+				type: 'url',
+				className: 'flipset-placeholder__url-input',
+				placeholder: __( 'Paste a YouTube or Vimeo link', 'flipset' ),
+				value: value,
+				onChange: function ( event ) {
+					setValue( event.target.value );
+				},
+			} ),
+			el( 'button', { type: 'submit', className: 'flipset-placeholder__url-button', disabled: ! String( value || '' ).trim() }, __( 'Embed', 'flipset' ) )
+		);
+	}
+
 	function CoverControl( props ) {
 		var attributes = props.attributes;
 		var setAttributes = props.setAttributes;
@@ -108,23 +141,30 @@
 				return el(
 					'div',
 					blockProps,
-					el( MediaPlaceholder, {
-						icon: icon.src,
-						labels: {
-							title: __( 'Flipset Video', 'flipset' ),
-							instructions: __( 'Paste a YouTube or Vimeo link with “Insert from URL”, or upload or pick a video file. Nothing loads from YouTube or Vimeo until the visitor presses Play.', 'flipset' ),
+					el(
+						MediaPlaceholder,
+						{
+							className: 'flipset-placeholder is-video',
+							icon: icon.src,
+							labels: {
+								title: __( 'Flipset Video', 'flipset' ),
+								instructions: __( 'Paste a YouTube or Vimeo link, or upload or pick a video file. Nothing loads from YouTube or Vimeo until the visitor presses Play.', 'flipset' ),
+							},
+							allowedTypes: [ 'video' ],
+							accept: 'video/*',
+							onSelect: function ( media ) {
+								if ( media && media.url ) {
+									setAttributes( { url: media.url, title: attributes.title || media.title || '' } );
+								}
+							},
 						},
-						allowedTypes: [ 'video' ],
-						accept: 'video/*',
-						onSelect: function ( media ) {
-							if ( media && media.url ) {
-								setAttributes( { url: media.url, title: attributes.title || media.title || '' } );
-							}
-						},
-						onSelectURL: function ( value ) {
-							setAttributes( { url: String( value || '' ).trim() } );
-						},
-					} )
+						el( UrlForm, {
+							clientId: props.clientId,
+							onSubmit: function ( url ) {
+								setAttributes( { url: url } );
+							},
+						} )
+					)
 				);
 			}
 
