@@ -4,6 +4,7 @@
 import { VIEW_MODES, config } from '../config.js';
 import { loadPdfjs, pdfjs } from '../pdfjs.js';
 import { clearChildren } from '../utils.js';
+import { createImageDocument, readImages } from '../image-document.js';
 
 /**
  * Opening the file, load errors, lazy loading, resizing and the viewer's API.
@@ -75,6 +76,14 @@ export function setupLoad( viewer ) {
 
 	function startLoadingDocument() {
 		showLoader();
+		// A flipbook made of images: no PDF.js, the pages are the pictures.
+		var images = readImages( container );
+		if ( images ) {
+			var doc = createImageDocument( images );
+			viewer.activeTask = doc;
+			Promise.resolve( doc ).then( afterDocumentReady ).catch( showLoadError );
+			return;
+		}
 		loadPdfjs().then( openDocument, function ( err ) {
 			showLoadError( err );
 		} );

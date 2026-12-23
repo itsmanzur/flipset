@@ -2449,6 +2449,11 @@
 	transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
+/* An image flipbook's cover is its first picture, often large: show it at a cover's size. */
+.flipset-poster-image.is-picture {
+	max-width: min(100%, 400px);
+}
+
 .flipset-lightbox-cover:hover .flipset-poster-image,
 .flipset-lightbox-cover:focus .flipset-poster-image {
 	transform: translateY(-2px);

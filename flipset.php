@@ -58,6 +58,7 @@ require_once FLIPSET_DIR . 'includes/class-flipset-setup.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-switch.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-health.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-block.php';
+require_once FLIPSET_DIR . 'includes/class-flipset-video.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-embeds.php';
 require_once FLIPSET_DIR . 'includes/class-flipset-autoembed.php';
 require_once FLIPSET_DIR . 'includes/admin/class-flipset-admin-data.php';

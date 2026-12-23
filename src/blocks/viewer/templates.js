@@ -29,17 +29,18 @@ function useTemplates() {
 }
 
 /**
- * Put a PDF into every Flipset viewer in a list of blocks that has none.
+ * Put the chosen PDF (or pictures) into every Flipset viewer in a list of blocks
+ * that has none.
  *
  * @param {Object[]} blocks Parsed blocks.
- * @param {string}   file   PDF URL.
+ * @param {Object}   source { file, images }.
  * @return {Object[]} New blocks.
  */
-function withFile( blocks, file ) {
+function withSource( blocks, source ) {
 	return blocks.map( ( block ) => {
-		const inner = withFile( block.innerBlocks || [], file );
-		const attributes = 'flipset/viewer' === block.name && ! block.attributes.file ? { file } : {};
-		return cloneBlock( block, attributes, inner );
+		const inner = withSource( block.innerBlocks || [], source );
+		const empty = 'flipset/viewer' === block.name && ! block.attributes.file && ! block.attributes.images;
+		return cloneBlock( block, empty ? source : {}, inner );
 	} );
 }
 
@@ -94,7 +95,7 @@ export function TemplateModal( { onClose, onChoose } ) {
 export function useTemplatePicker( { clientId, attributes } ) {
 	const [ open, setOpen ] = useState( false );
 	const choose = ( blocks ) => {
-		const ready = attributes.file ? withFile( blocks, attributes.file ) : blocks;
+		const ready = attributes.file || attributes.images ? withSource( blocks, { file: attributes.file || '', images: attributes.images || '' } ) : blocks;
 		window.wp.data.dispatch( 'core/block-editor' ).replaceBlocks( clientId, ready );
 		setOpen( false );
 	};

@@ -445,7 +445,8 @@ textarea.flipset-bp-title {
 }
 
 /* "Start from a template" window. */
-.flipset-templates__open {
+.flipset-templates__open,
+.flipset-images__open {
 	margin-top: 12px;
 }
 

@@ -118,4 +118,86 @@ test.describe( 'Flipset Viewer block in the editor', () => {
 		expect( viewers.found[ 0 ].view ).toBe( 'spread' );
 		expect( viewers.found[ 0 ].valid ).toBe( true );
 	} );
+	test( 'pictures make a flipbook', async ( { page } ) => {
+		await newPageWithBlock( page, {} );
+		// Two pictures, made in the page and uploaded to the Media Library.
+		const ids = await page.evaluate( async () => {
+			const made = [];
+			for ( const color of [ '#7c3aed', '#0f766e' ] ) {
+				const picture = document.createElement( 'canvas' );
+				picture.width = 600;
+				picture.height = 800;
+				const context = picture.getContext( '2d' );
+				context.fillStyle = color;
+				context.fillRect( 0, 0, 600, 800 );
+				const blob = await new Promise( ( resolve ) => picture.toBlob( resolve, 'image/png' ) );
+				const body = new window.FormData();
+				body.append( 'file', new window.File( [ blob ], 'flipset-e2e.png', { type: 'image/png' } ) );
+				const media = await window.wp.apiFetch( { path: '/wp/v2/media', method: 'POST', body } );
+				made.push( media.id );
+			}
+			return made.join( ',' );
+		} );
+		await page.evaluate( ( images ) => {
+			const editor = window.wp.data.select( 'core/block-editor' );
+			window.wp.data.dispatch( 'core/block-editor' ).updateBlockAttributes( editor.getSelectedBlockClientId(), { images } );
+		}, ids );
+
+		const frame = await canvas( page );
+		await expect( frame.locator( '.flipset-bp-count' ) ).toHaveText( /1\s*\/\s*2/ );
+		await expect( page.getByRole( 'toolbar', { name: 'Block tools' } ).getByRole( 'button', { name: 'Edit images' } ) ).toBeVisible();
+
+		const html = await page.evaluate( async () => {
+			const content = window.wp.blocks.serialize( window.wp.data.select( 'core/block-editor' ).getBlocks() );
+			const post = await window.wp.apiFetch( { path: '/wp/v2/pages', method: 'POST', data: { title: 'Pictures', status: 'publish', content } } );
+			return ( await window.fetch( post.link ) ).text();
+		} );
+		const match = html.match( /data-images="([^"]*)"/ );
+		expect( match ).not.toBeNull();
+		const pages = JSON.parse( match[ 1 ].replace( /&quot;/g, '"' ).replace( /&amp;/g, '&' ) );
+		expect( pages ).toHaveLength( 2 );
+		expect( html ).not.toContain( 'flipset-download' );
+	} );
+} );
+
+test.describe( 'Flipset Video block in the editor', () => {
+	test.beforeEach( async ( { page } ) => {
+		await page.addLocatorHandler( page.getByRole( 'dialog', { name: 'Choose a pattern' } ), async () => {
+			await page.keyboard.press( 'Escape' );
+		} );
+		await logIn( page );
+	} );
+
+	test( 'a video link shows a cover that loads nothing from YouTube', async ( { page } ) => {
+		await page.goto( '/wp-admin/post-new.php?post_type=page' );
+		await page.waitForFunction( () => window.wp && window.wp.blocks && window.wp.blocks.getBlockType( 'flipset/video' ) );
+		await page.evaluate( () => {
+			const prefs = window.wp.data.dispatch( 'core/preferences' );
+			if ( prefs && prefs.set ) {
+				prefs.set( 'core/edit-post', 'welcomeGuide', false );
+				prefs.set( 'core', 'enableChoosePatternModal', false );
+			}
+			const block = window.wp.blocks.createBlock( 'flipset/video', {} );
+			window.wp.data.dispatch( 'core/block-editor' ).insertBlocks( [ block ] );
+		} );
+		const frame = await canvas( page );
+		await expect( frame.getByText( /Paste a YouTube or Vimeo link/ ) ).toBeVisible();
+
+		await page.evaluate( () => {
+			const editor = window.wp.data.select( 'core/block-editor' );
+			const video = editor.getBlocks().find( ( block ) => 'flipset/video' === block.name );
+			window.wp.data.dispatch( 'core/block-editor' ).updateBlockAttributes( video.clientId, { url: 'https://youtu.be/aqz-KE-bpKQ', title: 'Big Buck Bunny' } );
+		} );
+		await expect( frame.locator( '.flipset-video-play' ) ).toHaveAttribute( 'aria-label', /Big Buck Bunny/ );
+		await expect( frame.locator( '.flipset-video-frame' ) ).toHaveAttribute( 'data-embed', /youtube-nocookie\.com\/embed\/aqz-KE-bpKQ/ );
+
+		const html = await page.evaluate( async () => {
+			const content = window.wp.blocks.serialize( window.wp.data.select( 'core/block-editor' ).getBlocks() );
+			const post = await window.wp.apiFetch( { path: '/wp/v2/pages', method: 'POST', data: { title: 'Video', status: 'publish', content } } );
+			return ( await window.fetch( post.link ) ).text();
+		} );
+		expect( html ).toContain( 'flipset-video-play' );
+		expect( html ).not.toContain( '<iframe' );
+		expect( html ).not.toContain( 'ytimg.com' );
+	} );
 } );

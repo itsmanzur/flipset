@@ -5,6 +5,7 @@
  */
 import { createElement, useEffect, useRef, useState, __, config } from './wp';
 import { heightToPx, parseLimit, cssWidth, textOn, fileName } from './utils';
+import { createImageDocument } from '../../viewer/image-document.js';
 
 const TOOLBAR_HEIGHT = 50;
 const STAGE_PADDING = 16;
@@ -15,8 +16,10 @@ function Icon( { name } ) {
 	return <span className={ 'dashicons dashicons-' + name } aria-hidden="true" />;
 }
 
-export default function ViewerPreview( { attributes, onLoad, titleSlot, labelSlot } ) {
+export default function ViewerPreview( { attributes, images, onLoad, titleSlot, labelSlot } ) {
 	const file = attributes.file;
+	// An image flipbook draws its pictures through the same page API as a PDF.
+	const imageKey = images ? images.map( ( image ) => image.src ).join( '|' ) : '';
 	const view = attributes.view || 'page';
 	const mode = attributes.lightbox || '';
 	const rootRef = useRef( null );
@@ -39,6 +42,11 @@ export default function ViewerPreview( { attributes, onLoad, titleSlot, labelSlo
 	useEffect( () => {
 		const flipset = window.Flipset;
 		setPdf( null );
+		if ( images && images.length ) {
+			const doc = createImageDocument( images );
+			setPdf( doc );
+			return () => doc.destroy();
+		}
 		if ( ! file || ! flipset || typeof flipset.loadPdfjs !== 'function' || ! rootRef.current ) {
 			return undefined;
 		}
@@ -67,7 +75,7 @@ export default function ViewerPreview( { attributes, onLoad, titleSlot, labelSlo
 				loading.destroy();
 			}
 		};
-	}, [ file ] );
+	}, [ file, imageKey ] );
 
 	useEffect( () => {
 		const stage = stageRef.current;

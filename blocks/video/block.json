@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flipset/video",
+	"title": "Flipset Video",
+	"category": "flipset",
+	"icon": "video-alt3",
+	"description": "A YouTube, Vimeo or video file that loads nothing from the video's site until the visitor presses Play.",
+	"keywords": [ "video", "youtube", "vimeo", "mp4", "embed" ],
+	"textdomain": "flipset",
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"ratio": {
+			"type": "string",
+			"default": "16:9"
+		},
+		"coverId": {
+			"type": "number",
+			"default": 0
+		},
+		"providerCover": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+			"title": "Big Buck Bunny"
+		}
+	},
+	"editorScript": "flipset-video-block-editor",
+	"viewScript": "flipset-video",
+	"style": "flipset-video"
+}

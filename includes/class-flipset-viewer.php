@@ -288,6 +288,7 @@ class Flipset_Viewer {
 				'sticky'        => 'false',
 				'accent'        => '',
 				'autoflip_loop' => 'false',
+				'images'        => '',
 			),
 			$atts,
 			'flipset'
@@ -299,7 +300,7 @@ class Flipset_Viewer {
 		 * Override resolved shortcode/block attributes (every key of the
 		 * shortcode_atts() list: id, file, width, height, mode, page, title, theme,
 		 * download, print, search, theme_btn, share, shortcuts, presentation,
-		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label, toolbar, ratio, max_height, align, sticky, accent) without replacing the
+		 * fullscreen, loading, hide, hash, view, resume, poster, direction, autoflip, autoflip_loop, lightbox, label, toolbar, ratio, max_height, align, sticky, accent, images) without replacing the
 		 * entire viewer. Runs after defaults are applied and before the
 		 * empty-file check. See docs/HOOKS.md for the value lists.
 		 *
@@ -317,6 +318,18 @@ class Flipset_Viewer {
 		$atts['ratio']      = self::sanitize_ratio( $atts['ratio'] ?? '' );
 		$atts['max_height'] = self::sanitize_dimension( $atts['max_height'] ?? '', '' );
 		$atts['align']      = self::sanitize_align( $atts['align'] ?? '' );
+
+		// A flipbook made of images from the Media Library: the pictures are the pages.
+		// The first one stands in as the "file" for the cover, the poster and the link
+		// shown without JavaScript. Pictures have no text, and no single file to download.
+		$images = self::image_pages( $atts['images'] ?? '' );
+		if ( $images ) {
+			$atts['mode']     = 'images';
+			$atts['file']     = '' !== (string) $atts['file'] ? $atts['file'] : $images[0]['src'];
+			$atts['download'] = 'false';
+			$atts['search']   = 'false';
+			$atts['hide']     = trim( (string) ( $atts['hide'] ?? '' ) . ',textview', ',' );
+		}
 
 		// Only http(s) and site-relative addresses may reach the page, whatever
 		// filter, builder or saved embed supplied them.
@@ -409,6 +422,9 @@ class Flipset_Viewer {
 		if ( $file_src !== $atts['file'] ) {
 			$extra .= ' data-resume-key="' . esc_attr( $atts['file'] ) . '"';
 		}
+		if ( $images ) {
+			$extra .= ' data-images="' . esc_attr( (string) wp_json_encode( $images, JSON_UNESCAPED_SLASHES ) ) . '"';
+		}
 
 		// A plain element, shown by the stylesheet only when scripting is off: a <noscript> element makes
 		// wp_kses() drop everything after it, which broke pages with more than one viewer. A poster or a
@@ -416,11 +432,17 @@ class Flipset_Viewer {
 		$noscript = ( $poster || $lightbox ) ? '' : sprintf(
 			'<div class="flipset-noscript"><p><a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a></p></div>',
 			esc_url( $file_src ),
-			sprintf(
-				/* translators: %s: document title or fallback */
-				esc_html__( 'Open document: %s (PDF)', 'flipset' ),
-				esc_html( '' !== $title ? $title : wp_basename( (string) $file_src ) )
-			)
+			$images
+				? sprintf(
+					/* translators: %s: flipbook title or the first picture's file name */
+					esc_html__( 'View the pictures: %s', 'flipset' ),
+					esc_html( '' !== $title ? $title : wp_basename( (string) $file_src ) )
+				)
+				: sprintf(
+					/* translators: %s: document title or fallback */
+					esc_html__( 'Open document: %s (PDF)', 'flipset' ),
+					esc_html( '' !== $title ? $title : wp_basename( (string) $file_src ) )
+				)
 		);
 
 		$modals = $this->render_modals();
@@ -439,7 +461,7 @@ class Flipset_Viewer {
 			$toolbar,
 			esc_attr( $instance_id ),
 			esc_url( $file_src ),
-			esc_attr__( 'PDF viewer', 'flipset' ),
+			$images ? esc_attr__( 'Image flipbook', 'flipset' ) : esc_attr__( 'PDF viewer', 'flipset' ),
 			$branding,
 			$caption,
 			esc_attr( (string) $start_page ),
@@ -487,7 +509,10 @@ class Flipset_Viewer {
 	 */
 	private function poster_cover( $file_src, $title, $atts ) {
 		$attachment_id = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( (string) $file_src ) : 0;
+		$first_image   = 0;
 		if ( $attachment_id && 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
+			// An image flipbook's cover is its first picture.
+			$first_image   = 'images' === ( $atts['mode'] ?? '' ) && wp_attachment_is_image( $attachment_id ) ? $attachment_id : 0;
 			$attachment_id = 0;
 		}
 
@@ -498,7 +523,7 @@ class Flipset_Viewer {
 			$title = wp_basename( (string) wp_parse_url( (string) $file_src, PHP_URL_PATH ) );
 		}
 
-		$image_id = $attachment_id ? Flipset_Thumbnails::get_thumbnail_id( $attachment_id ) : 0;
+		$image_id = $attachment_id ? Flipset_Thumbnails::get_thumbnail_id( $attachment_id ) : $first_image;
 
 		/**
 		 * Filter: flipset/poster_image_id
@@ -527,6 +552,9 @@ class Flipset_Viewer {
 				$image_attr['loading']       = false;
 			} else {
 				$image_attr['loading'] = 'lazy';
+			}
+			if ( $first_image && $image_id === $first_image ) {
+				$image_attr['class'] .= ' is-picture'; // Sized like a PDF's generated cover.
 			}
 			$image = wp_get_attachment_image( $image_id, 'large', false, $image_attr );
 		}
@@ -1869,6 +1897,50 @@ class Flipset_Viewer {
 			return 0.0;
 		}
 		return min( 120.0, max( 2.0, round( (float) $raw, 1 ) ) );
+	}
+
+	/**
+	 * Pages of an image flipbook: the "images" attribute's attachment IDs (a comma
+	 * separated list or an array), in order. Anything that is not an image in the Media
+	 * Library is skipped.
+	 *
+	 * @param string|array $value Attachment IDs.
+	 * @return array[] Each { src, w, h, alt, sizes: [ { src, w } ] }, at most 500.
+	 */
+	public static function image_pages( $value ) {
+		$ids = is_array( $value ) ? $value : explode( ',', (string) $value );
+		$ids = array_slice( array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) ), 0, 500 );
+
+		$pages = array();
+		foreach ( $ids as $id ) {
+			if ( ! wp_attachment_is_image( $id ) ) {
+				continue;
+			}
+			$full = wp_get_attachment_image_src( $id, 'full' );
+			if ( ! $full || empty( $full[0] ) ) {
+				continue;
+			}
+			$sizes = array();
+			foreach ( array( 'medium_large', 'large', '1536x1536', '2048x2048' ) as $size ) {
+				$copy = wp_get_attachment_image_src( $id, $size );
+				// [3] is true only for a real smaller copy, not the original handed back.
+				if ( $copy && ! empty( $copy[3] ) && (int) $copy[1] < (int) $full[1] ) {
+					$sizes[ (int) $copy[1] ] = array(
+						'src' => self::match_page_scheme( (string) $copy[0] ),
+						'w'   => (int) $copy[1],
+					);
+				}
+			}
+			ksort( $sizes );
+			$pages[] = array(
+				'src'   => self::match_page_scheme( (string) $full[0] ),
+				'w'     => (int) $full[1],
+				'h'     => (int) $full[2],
+				'alt'   => sanitize_text_field( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
+				'sizes' => array_values( $sizes ),
+			);
+		}
+		return $pages;
 	}
 
 	/**

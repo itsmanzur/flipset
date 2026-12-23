@@ -11,6 +11,7 @@ import ViewerPreview from './preview';
 import Inspector from './inspector';
 import Toolbar from './toolbar';
 import { useTemplatePicker } from './templates';
+import { ImagesButton, useImagePages } from './images';
 
 const { useBlockProps, MediaPlaceholder, BlockIcon, PlainText } = blockEditor;
 
@@ -57,6 +58,8 @@ function Edit( props ) {
 	}, [] );
 	const embedId = parseInt( attributes.id, 10 ) || 0;
 	const templates = useTemplatePicker( { clientId: props.clientId, attributes } );
+	const images = useImagePages( attributes.images );
+	const hasImages = !! attributes.images;
 
 	if ( props.isPreview || previewMode ) {
 		return (
@@ -73,7 +76,7 @@ function Edit( props ) {
 	};
 
 	let canvas;
-	if ( embedId > 0 && ! attributes.file ) {
+	if ( embedId > 0 && ! attributes.file && ! hasImages ) {
 		canvas = (
 			<div className="flipset-block-saved">
 				<span className="dashicons dashicons-media-document" aria-hidden="true" />
@@ -81,7 +84,7 @@ function Edit( props ) {
 				<p className="flipset-block-saved__text">{ __( 'Set up in Flipset → Embed a PDF. Visitors will see the full viewer.', 'flipset' ) }</p>
 			</div>
 		);
-	} else if ( ! attributes.file ) {
+	} else if ( ! attributes.file && ! hasImages ) {
 		canvas = (
 			<MediaPlaceholder
 				icon={ <BlockIcon icon={ placeholderIcon( attributes ) } /> }
@@ -95,6 +98,7 @@ function Edit( props ) {
 				onSelectURL={ ( url ) => setAttributes( { file: url, page: 1 } ) }
 				onError={ notifyError }
 			>
+				<ImagesButton setAttributes={ setAttributes } />
 				{ templates.button }
 			</MediaPlaceholder>
 		);
@@ -125,7 +129,7 @@ function Edit( props ) {
 				</span>
 			);
 		}
-		canvas = <ViewerPreview attributes={ attributes } onLoad={ setTotal } titleSlot={ titleSlot } labelSlot={ labelSlot } />;
+		canvas = <ViewerPreview attributes={ attributes } images={ images } onLoad={ setTotal } titleSlot={ titleSlot } labelSlot={ labelSlot } />;
 	}
 
 	return (

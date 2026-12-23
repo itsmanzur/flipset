@@ -19,6 +19,10 @@ export function renderTextLayer( page, viewport, layerEl ) {
 		layerEl.appendChild( end );
 	};
 
+	if ( ! pdfjs || page.flipsetImage ) {
+		return Promise.resolve(); // Pictures have no text to select.
+	}
+
 	if ( typeof pdfjs.TextLayer === 'function' && page.streamTextContent ) {
 		var layer = new pdfjs.TextLayer( {
 			textContentSource: page.streamTextContent(),

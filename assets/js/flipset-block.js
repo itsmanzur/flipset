@@ -124,6 +124,136 @@
     return light > 0.62 ? "#1d2327" : "#fff";
   }
 
+  // src/viewer/image-document.js
+  function cancelled() {
+    var error = new Error("Rendering cancelled");
+    error.name = "RenderingCancelledException";
+    return error;
+  }
+  function viewportFor(width, height, scale, rotation) {
+    var turn = ((rotation || 0) % 360 + 360) % 360;
+    var sideways = turn === 90 || turn === 270;
+    var vp = {
+      width: (sideways ? height : width) * scale,
+      height: (sideways ? width : height) * scale,
+      scale,
+      rotation: turn,
+      transform: [scale, 0, 0, scale, 0, 0],
+      viewBox: [0, 0, width, height],
+      offsetX: 0,
+      offsetY: 0
+    };
+    vp.clone = function(options) {
+      var o = options || {};
+      return viewportFor(width, height, o.scale || scale, "rotation" in o ? o.rotation : turn);
+    };
+    return vp;
+  }
+  function pickSource(image, pixels) {
+    var best = image.src;
+    var bestWidth = image.w;
+    (image.sizes || []).forEach(function(size) {
+      if (size && size.src && size.w >= pixels && size.w < bestWidth) {
+        best = size.src;
+        bestWidth = size.w;
+      }
+    });
+    return best;
+  }
+  function createPage(image, number, loaded) {
+    var width = Math.max(1, Number(image.w) || 1e3);
+    var height = Math.max(1, Number(image.h) || 1400);
+    function load(src) {
+      if (!loaded[src]) {
+        loaded[src] = new Promise(function(resolve, reject) {
+          var img = new window.Image();
+          img.decoding = "async";
+          img.onload = function() {
+            resolve(img);
+          };
+          img.onerror = function() {
+            delete loaded[src];
+            var error = new Error("Could not load the image " + src);
+            error.name = "FlipsetImageError";
+            reject(error);
+          };
+          img.src = src;
+        });
+      }
+      return loaded[src];
+    }
+    return {
+      pageNumber: number,
+      flipsetImage: true,
+      alt: image.alt || "",
+      getViewport: function(options) {
+        var o = options || {};
+        return viewportFor(width, height, o.scale || 1, o.rotation || 0);
+      },
+      render: function(params) {
+        var stopped = false;
+        var canvas = params.canvas || params.canvasContext && params.canvasContext.canvas;
+        var vp = params.viewport;
+        var t = params.transform || [1, 0, 0, 1, 0, 0];
+        var pixels = (vp.rotation === 90 || vp.rotation === 270 ? vp.height : vp.width) * (t[0] || 1);
+        var promise = load(pickSource(image, pixels)).then(function(img) {
+          if (stopped) {
+            throw cancelled();
+          }
+          var ctx = canvas.getContext("2d");
+          ctx.save();
+          ctx.setTransform(t[0], t[1], t[2], t[3], t[4], t[5]);
+          var w = width * vp.scale;
+          var h = height * vp.scale;
+          if (vp.rotation === 90) {
+            ctx.translate(h, 0);
+          } else if (vp.rotation === 180) {
+            ctx.translate(w, h);
+          } else if (vp.rotation === 270) {
+            ctx.translate(0, w);
+          }
+          ctx.rotate(vp.rotation * Math.PI / 180);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          ctx.restore();
+        });
+        return {
+          promise,
+          cancel: function() {
+            stopped = true;
+          }
+        };
+      },
+      getTextContent: function() {
+        return Promise.resolve({ items: [], styles: {} });
+      },
+      getAnnotations: function() {
+        return Promise.resolve([]);
+      },
+      cleanup: function() {
+      }
+    };
+  }
+  function createImageDocument(images) {
+    var loaded = {};
+    var pages = images.map(function(image, i) {
+      return createPage(image, i + 1, loaded);
+    });
+    return {
+      flipsetImages: true,
+      numPages: pages.length,
+      getPage: function(n) {
+        var page = pages[n - 1];
+        return page ? Promise.resolve(page) : Promise.reject(new Error("Invalid page " + n));
+      },
+      destroy: function() {
+        loaded = {};
+      }
+    };
+  }
+
   // src/blocks/viewer/preview.js
   var TOOLBAR_HEIGHT = 50;
   var STAGE_PADDING = 16;
@@ -132,8 +262,9 @@
   function Icon({ name }) {
     return /* @__PURE__ */ createElement("span", { className: "dashicons dashicons-" + name, "aria-hidden": "true" });
   }
-  function ViewerPreview({ attributes, onLoad, titleSlot, labelSlot }) {
+  function ViewerPreview({ attributes, images, onLoad, titleSlot, labelSlot }) {
     const file = attributes.file;
+    const imageKey = images ? images.map((image) => image.src).join("|") : "";
     const view = attributes.view || "page";
     const mode = attributes.lightbox || "";
     const rootRef = useRef(null);
@@ -154,30 +285,35 @@
     useEffect(() => {
       const flipset = window.Flipset;
       setPdf(null);
+      if (images && images.length) {
+        const doc = createImageDocument(images);
+        setPdf(doc);
+        return () => doc.destroy();
+      }
       if (!file || !flipset || typeof flipset.loadPdfjs !== "function" || !rootRef.current) {
         return void 0;
       }
-      let cancelled = false;
+      let cancelled2 = false;
       let loading = null;
       const ownerDocument = rootRef.current.ownerDocument;
       flipset.loadPdfjs().then((pdfjs) => {
-        if (cancelled) {
+        if (cancelled2) {
           return void 0;
         }
         loading = pdfjs.getDocument(flipset.pdfjsParams({ url: file, isEvalSupported: false, ownerDocument }));
         return loading.promise.then((doc) => {
-          if (!cancelled) {
+          if (!cancelled2) {
             setPdf(doc);
           }
         });
       }).catch(() => void 0);
       return () => {
-        cancelled = true;
+        cancelled2 = true;
         if (loading) {
           loading.destroy();
         }
       };
-    }, [file]);
+    }, [file, imageKey]);
     useEffect(() => {
       const stage2 = stageRef.current;
       const canvas = canvasRef.current;
@@ -185,7 +321,7 @@
       if (!pdf || !stage2 || !canvas || !second) {
         return void 0;
       }
-      let cancelled = false;
+      let cancelled2 = false;
       let page = null;
       let nextPage = null;
       let tasks = [];
@@ -210,7 +346,7 @@
       }
       function draw() {
         const width = stage2.clientWidth;
-        if (cancelled || !page || !width) {
+        if (cancelled2 || !page || !width) {
           return;
         }
         lastWidth = width;
@@ -260,7 +396,7 @@
         }
       }).catch(() => void 0);
       return () => {
-        cancelled = true;
+        cancelled2 = true;
         if (observer) {
           observer.disconnect();
         }
@@ -604,13 +740,90 @@
     return /* @__PURE__ */ createElement(Fragment, null, /* @__PURE__ */ createElement(InspectorControls, null, settings), config.stylesTab ? /* @__PURE__ */ createElement(InspectorControls, { group: "styles" }, styles) : /* @__PURE__ */ createElement(InspectorControls, null, styles));
   }
 
+  // src/blocks/viewer/images.js
+  var { MediaUpload, MediaUploadCheck } = blockEditor;
+  var { Button, ToolbarGroup, ToolbarButton } = components;
+  function imageIds(value) {
+    return String(value || "").split(",").map((id) => parseInt(id, 10)).filter((id) => id > 0);
+  }
+  function useImagePages(value) {
+    const ids = imageIds(value);
+    const json = useSelect(
+      (select) => {
+        if (!ids.length) {
+          return "";
+        }
+        const core = select("core");
+        const read = (id) => core.getEntityRecord("postType", "attachment", id, { context: "view" });
+        const pages = [];
+        for (const id of ids) {
+          const media = read(id);
+          if (void 0 === media) {
+            return "";
+          }
+          if (!media || !media.source_url) {
+            continue;
+          }
+          const details = media.media_details || {};
+          const sizes = Object.keys(details.sizes || {}).map((key) => details.sizes[key]).filter((size) => size && size.source_url && size.width < (details.width || Infinity)).map((size) => ({ src: size.source_url, w: size.width })).sort((a, b) => a.w - b.w);
+          pages.push({ src: media.source_url, w: details.width || 1e3, h: details.height || 1400, alt: media.alt_text || "", sizes });
+        }
+        return JSON.stringify(pages);
+      },
+      [value]
+    );
+    return useMemo(() => json ? JSON.parse(json) : null, [json]);
+  }
+  function pick2(setAttributes) {
+    return (media) => {
+      const list = Array.isArray(media) ? media : [media];
+      const ids = list.map((item) => item && item.id).filter(Boolean);
+      if (ids.length) {
+        setAttributes({ images: ids.join(","), file: "", page: 1 });
+      }
+    };
+  }
+  function ImagesButton({ setAttributes }) {
+    if (!MediaUpload) {
+      return null;
+    }
+    return /* @__PURE__ */ createElement(MediaUploadCheck, null, /* @__PURE__ */ createElement(
+      MediaUpload,
+      {
+        title: __("Pictures for the flipbook", "flipset"),
+        allowedTypes: ["image"],
+        multiple: true,
+        gallery: true,
+        onSelect: pick2(setAttributes),
+        render: ({ open }) => /* @__PURE__ */ createElement(Button, { variant: "secondary", className: "flipset-images__open", icon: "format-gallery", onClick: open }, __("Use images instead", "flipset"))
+      }
+    ));
+  }
+  function ImagesToolbar({ attributes, setAttributes }) {
+    if (!MediaUpload || !attributes.images) {
+      return null;
+    }
+    return /* @__PURE__ */ createElement(MediaUploadCheck, null, /* @__PURE__ */ createElement(ToolbarGroup, null, /* @__PURE__ */ createElement(
+      MediaUpload,
+      {
+        title: __("Pictures for the flipbook", "flipset"),
+        allowedTypes: ["image"],
+        multiple: true,
+        gallery: true,
+        value: imageIds(attributes.images),
+        onSelect: pick2(setAttributes),
+        render: ({ open }) => /* @__PURE__ */ createElement(ToolbarButton, { icon: "format-gallery", label: __("Edit images", "flipset"), onClick: open }, __("Edit images", "flipset"))
+      }
+    )));
+  }
+
   // src/blocks/viewer/toolbar.js
   var { BlockControls, MediaReplaceFlow } = blockEditor;
-  var { ToolbarGroup, ToolbarButton, ToolbarDropdownMenu } = components;
+  var { ToolbarGroup: ToolbarGroup2, ToolbarButton: ToolbarButton2, ToolbarDropdownMenu } = components;
   function Toolbar({ attributes, setAttributes, total }) {
     const view = attributes.view || "page";
     const page = Math.max(1, parseInt(attributes.page, 10) || 1);
-    const inPage = !attributes.lightbox && !!attributes.file;
+    const inPage = !attributes.lightbox && !!(attributes.file || attributes.images);
     const current = VIEW_OPTIONS.find((option) => option.value === view) || VIEW_OPTIONS[0];
     return /* @__PURE__ */ createElement(BlockControls, { group: "block" }, ToolbarDropdownMenu ? /* @__PURE__ */ createElement(
       ToolbarDropdownMenu,
@@ -624,8 +837,8 @@
           onClick: () => setAttributes({ view: option.value })
         }))
       }
-    ) : null, inPage && ToolbarButton ? /* @__PURE__ */ createElement(ToolbarGroup, null, /* @__PURE__ */ createElement(
-      ToolbarButton,
+    ) : null, inPage && ToolbarButton2 ? /* @__PURE__ */ createElement(ToolbarGroup2, null, /* @__PURE__ */ createElement(
+      ToolbarButton2,
       {
         icon: "arrow-left-alt2",
         label: __("Open on the page before", "flipset"),
@@ -633,7 +846,7 @@
         onClick: () => setAttributes({ page: page - 1 })
       }
     ), /* @__PURE__ */ createElement(
-      ToolbarButton,
+      ToolbarButton2,
       {
         icon: "arrow-right-alt2",
         label: __("Open on the next page", "flipset"),
@@ -650,12 +863,12 @@
         onSelect: (media) => media && media.url && setAttributes({ file: media.url, page: 1 }),
         onSelectURL: (url) => setAttributes({ file: url, page: 1 })
       }
-    ) : null);
+    ) : null, /* @__PURE__ */ createElement(ImagesToolbar, { attributes, setAttributes }));
   }
 
   // src/blocks/viewer/templates.js
   var { BlockPreview, BlockControls: BlockControls2 } = blockEditor;
-  var { Modal, Button, ToolbarGroup: ToolbarGroup2, ToolbarButton: ToolbarButton2 } = components;
+  var { Modal, Button: Button2, ToolbarGroup: ToolbarGroup3, ToolbarButton: ToolbarButton3 } = components;
   var CATEGORY = "flipset";
   function useTemplates() {
     return useSelect((select) => {
@@ -668,11 +881,11 @@
       return list.filter((pattern) => (pattern.categories || []).indexOf(CATEGORY) !== -1);
     }, []);
   }
-  function withFile(blocks, file) {
+  function withSource(blocks, source) {
     return blocks.map((block) => {
-      const inner = withFile(block.innerBlocks || [], file);
-      const attributes = "flipset/viewer" === block.name && !block.attributes.file ? { file } : {};
-      return cloneBlock(block, attributes, inner);
+      const inner = withSource(block.innerBlocks || [], source);
+      const empty = "flipset/viewer" === block.name && !block.attributes.file && !block.attributes.images;
+      return cloneBlock(block, empty ? source : {}, inner);
     });
   }
   function TemplateCard({ pattern, onChoose }) {
@@ -686,14 +899,14 @@
   function useTemplatePicker({ clientId, attributes }) {
     const [open, setOpen] = useState(false);
     const choose = (blocks) => {
-      const ready = attributes.file ? withFile(blocks, attributes.file) : blocks;
+      const ready = attributes.file || attributes.images ? withSource(blocks, { file: attributes.file || "", images: attributes.images || "" }) : blocks;
       window.wp.data.dispatch("core/block-editor").replaceBlocks(clientId, ready);
       setOpen(false);
     };
     const label = __("Templates", "flipset");
     return {
-      button: /* @__PURE__ */ createElement(Button, { variant: "secondary", className: "flipset-templates__open", icon: "layout", onClick: () => setOpen(true) }, __("Start from a template", "flipset")),
-      toolbar: /* @__PURE__ */ createElement(BlockControls2, { group: "other" }, /* @__PURE__ */ createElement(ToolbarGroup2, null, /* @__PURE__ */ createElement(ToolbarButton2, { icon: "layout", label, onClick: () => setOpen(true) }, label))),
+      button: /* @__PURE__ */ createElement(Button2, { variant: "secondary", className: "flipset-templates__open", icon: "layout", onClick: () => setOpen(true) }, __("Start from a template", "flipset")),
+      toolbar: /* @__PURE__ */ createElement(BlockControls2, { group: "other" }, /* @__PURE__ */ createElement(ToolbarGroup3, null, /* @__PURE__ */ createElement(ToolbarButton3, { icon: "layout", label, onClick: () => setOpen(true) }, label))),
       modal: open ? /* @__PURE__ */ createElement(TemplateModal, { onClose: () => setOpen(false), onChoose: choose }) : null
     };
   }
@@ -731,6 +944,8 @@
     }, []);
     const embedId = parseInt(attributes.id, 10) || 0;
     const templates = useTemplatePicker({ clientId: props.clientId, attributes });
+    const images = useImagePages(attributes.images);
+    const hasImages = !!attributes.images;
     if (props.isPreview || previewMode) {
       return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(PreviewPicture, null));
     }
@@ -740,13 +955,13 @@
       }
     };
     let canvas;
-    if (embedId > 0 && !attributes.file) {
+    if (embedId > 0 && !attributes.file && !hasImages) {
       canvas = /* @__PURE__ */ createElement("div", { className: "flipset-block-saved" }, /* @__PURE__ */ createElement("span", { className: "dashicons dashicons-media-document", "aria-hidden": "true" }), /* @__PURE__ */ createElement("p", { className: "flipset-block-saved__title" }, sprintf(
         /* translators: %d: saved embed ID number. */
         __("Saved embed #%d", "flipset"),
         embedId
       )), /* @__PURE__ */ createElement("p", { className: "flipset-block-saved__text" }, __("Set up in Flipset → Embed a PDF. Visitors will see the full viewer.", "flipset")));
-    } else if (!attributes.file) {
+    } else if (!attributes.file && !hasImages) {
       canvas = /* @__PURE__ */ createElement(
         MediaPlaceholder,
         {
@@ -761,6 +976,7 @@
           onSelectURL: (url) => setAttributes({ file: url, page: 1 }),
           onError: notifyError
         },
+        /* @__PURE__ */ createElement(ImagesButton, { setAttributes }),
         templates.button
       );
     } else {
@@ -790,7 +1006,7 @@
           }
         ));
       }
-      canvas = /* @__PURE__ */ createElement(ViewerPreview, { attributes, onLoad: setTotal, titleSlot, labelSlot });
+      canvas = /* @__PURE__ */ createElement(ViewerPreview, { attributes, images, onLoad: setTotal, titleSlot, labelSlot });
     }
     return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(Inspector, { attributes, setAttributes, total }), /* @__PURE__ */ createElement(Toolbar, { attributes, setAttributes, total }), templates.toolbar, canvas, templates.modal);
   }

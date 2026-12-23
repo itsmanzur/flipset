@@ -36,7 +36,7 @@ export function setupRender( viewer ) {
 		layerEl.style.setProperty( '--scale-factor', String( viewport.scale ) );
 		layerEl.style.width = viewport.width + 'px';
 		layerEl.style.height = viewport.height + 'px';
-		var AL = pdfjs.AnnotationLayer;
+		var AL = pdfjs && ! page.flipsetImage ? pdfjs.AnnotationLayer : null;
 		if ( typeof AL !== 'function' ) {
 			return Promise.resolve();
 		}

@@ -6,7 +6,7 @@
 	"category": "flipset",
 	"icon": "media-document",
 	"description": "Embed a PDF document with the Flipset viewer.",
-	"keywords": [ "pdf", "document", "viewer", "flipbook" ],
+	"keywords": [ "pdf", "document", "viewer", "flipbook", "images", "gallery", "photos" ],
 	"textdomain": "flipset",
 	"attributes": {
 		"id": {
@@ -96,6 +96,10 @@
 		"autoflip_loop": {
 			"type": "boolean",
 			"default": false
+		},
+		"images": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {

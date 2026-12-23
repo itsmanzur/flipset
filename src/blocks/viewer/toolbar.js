@@ -4,6 +4,7 @@
 import { createElement, __, blockEditor, components } from './wp';
 import { art } from './icons';
 import { VIEW_OPTIONS } from './inspector';
+import { ImagesToolbar } from './images';
 
 const { BlockControls, MediaReplaceFlow } = blockEditor;
 const { ToolbarGroup, ToolbarButton, ToolbarDropdownMenu } = components;
@@ -11,7 +12,7 @@ const { ToolbarGroup, ToolbarButton, ToolbarDropdownMenu } = components;
 export default function Toolbar( { attributes, setAttributes, total } ) {
 	const view = attributes.view || 'page';
 	const page = Math.max( 1, parseInt( attributes.page, 10 ) || 1 );
-	const inPage = ! attributes.lightbox && !! attributes.file;
+	const inPage = ! attributes.lightbox && !! ( attributes.file || attributes.images );
 	const current = VIEW_OPTIONS.find( ( option ) => option.value === view ) || VIEW_OPTIONS[ 0 ];
 
 	return (
@@ -54,6 +55,7 @@ export default function Toolbar( { attributes, setAttributes, total } ) {
 					onSelectURL={ ( url ) => setAttributes( { file: url, page: 1 } ) }
 				/>
 			) : null }
+			<ImagesToolbar attributes={ attributes } setAttributes={ setAttributes } />
 		</BlockControls>
 	);
 }

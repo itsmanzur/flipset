@@ -177,13 +177,14 @@ Used by `[flipset]` and by anything that calls `render_shortcode()` (the viewer 
 | Key | Values / default |
 |-----|------------------|
 | `id` | Saved embed ID (`flipset_embed` post) or `''` |
-| `file` | PDF URL (required) |
+| `file` | PDF URL (required, unless `images` is set) |
+| `images` | Since 2.1.0. Comma list of image attachment IDs: the pictures become the pages, in that order, and `mode` becomes `images`. When `file` is empty it is set to the first picture. Download, search and the text view are switched off. Anything that is not an image in the Media Library is skipped |
 | `width`, `height` | CSS size; defaults from Settings (`100%` / `600px`) |
 | `ratio` | Shape of the viewer as `W:H` or `W/H`, from 1:5 to 5:1; replaces `height`. Empty by default. Passed on as CSS `aspect-ratio` (`16 / 9`) |
 | `max_height` | CSS size the viewer may not exceed. It never gets shorter than 280px |
 | `align` | `wide`, `full` or `''`. Adds the theme's `alignwide` / `alignfull` class and drops `width`. Ignored for a lightbox; the block aligns its own wrapper |
 | `sticky` | `true` keeps the toolbar on screen while the page scrolls past the viewer. Phones with the bottom toolbar and lightboxes are not affected |
-| `mode` | `pdf` (default). Reserved for add-ons: read it in `flipset/pre_render_viewer` to render something other than a PDF |
+| `mode` | `pdf` (default), or `images` for a flipbook made of pictures (set from `images` after this filter). Other values are reserved for add-ons: read it in `flipset/pre_render_viewer` to render something other than a PDF |
 | `page` | Start page, default `1` |
 | `title` | Optional caption |
 | `theme` | `light`, `dark`, `sepia`, `contrast` or `auto` (dark for visitors whose device asks for dark); `''` or left out uses Settings → Default theme. A theme the visitor picks with the toggle wins over it |
@@ -848,6 +849,31 @@ add_filter( 'flipset/allowed_html', function ( $allowed ) {
 	$allowed['section'] = array( 'class' => true, 'data-*' => true );
 	return $allowed;
 } );
+```
+
+---
+
+## `flipset/video_embed_url`
+
+**Type:** filter
+**Since:** 2.1.0
+**Fired from:** `Flipset_Video::render_block()` in `includes/class-flipset-video.php`
+
+The address the Flipset Video block's player loads when the visitor presses Play. Nothing is loaded from it before that click. YouTube videos play from `youtube-nocookie.com` and Vimeo videos with `dnt=1`; a video file plays in the browser's own `<video>` player. YouTube and Vimeo addresses must stay `https`.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$embed` | `string` | Player address |
+| `$video` | `array` | `provider` (`youtube`, `vimeo` or `file`), `id`, `embed`, `link` (the video's own page, used without JavaScript) and `start` (seconds) |
+| `$attributes` | `array` | Block attributes: `url`, `title`, `caption`, `ratio`, `coverId`, `providerCover` |
+
+```php
+add_filter( 'flipset/video_embed_url', function ( $embed, $video ) {
+	// Show YouTube's closed captions by default.
+	return 'youtube' === $video['provider'] ? add_query_arg( 'cc_load_policy', 1, $embed ) : $embed;
+}, 10, 2 );
 ```
 
 ---

@@ -1618,6 +1618,9 @@
       end.className = "endOfContent";
       layerEl.appendChild(end);
     };
+    if (!pdfjs || page.flipsetImage) {
+      return Promise.resolve();
+    }
     if (typeof pdfjs.TextLayer === "function" && page.streamTextContent) {
       var layer = new pdfjs.TextLayer({
         textContentSource: page.streamTextContent(),
@@ -1670,7 +1673,7 @@
       layerEl.style.setProperty("--scale-factor", String(viewport.scale));
       layerEl.style.width = viewport.width + "px";
       layerEl.style.height = viewport.height + "px";
-      var AL = pdfjs.AnnotationLayer;
+      var AL = pdfjs && !page.flipsetImage ? pdfjs.AnnotationLayer : null;
       if (typeof AL !== "function") {
         return Promise.resolve();
       }
@@ -4341,7 +4344,7 @@
         pan.samples.shift();
       }
     });
-    function endPan(e, cancelled) {
+    function endPan(e, cancelled2) {
       if (!pan.active) {
         return;
       }
@@ -4349,7 +4352,7 @@
       container.classList.remove("is-panning");
       var s = pan.samples;
       pan.samples = [];
-      if (cancelled || !e || s.length < 2) {
+      if (cancelled2 || !e || s.length < 2) {
         return;
       }
       var end = s[s.length - 1];
@@ -4673,6 +4676,151 @@
     });
   }
 
+  // src/viewer/image-document.js
+  function cancelled() {
+    var error = new Error("Rendering cancelled");
+    error.name = "RenderingCancelledException";
+    return error;
+  }
+  function viewportFor(width, height, scale, rotation) {
+    var turn = ((rotation || 0) % 360 + 360) % 360;
+    var sideways = turn === 90 || turn === 270;
+    var vp = {
+      width: (sideways ? height : width) * scale,
+      height: (sideways ? width : height) * scale,
+      scale,
+      rotation: turn,
+      transform: [scale, 0, 0, scale, 0, 0],
+      viewBox: [0, 0, width, height],
+      offsetX: 0,
+      offsetY: 0
+    };
+    vp.clone = function(options) {
+      var o = options || {};
+      return viewportFor(width, height, o.scale || scale, "rotation" in o ? o.rotation : turn);
+    };
+    return vp;
+  }
+  function pickSource(image, pixels) {
+    var best = image.src;
+    var bestWidth = image.w;
+    (image.sizes || []).forEach(function(size) {
+      if (size && size.src && size.w >= pixels && size.w < bestWidth) {
+        best = size.src;
+        bestWidth = size.w;
+      }
+    });
+    return best;
+  }
+  function createPage(image, number, loaded) {
+    var width = Math.max(1, Number(image.w) || 1e3);
+    var height = Math.max(1, Number(image.h) || 1400);
+    function load(src) {
+      if (!loaded[src]) {
+        loaded[src] = new Promise(function(resolve, reject) {
+          var img = new window.Image();
+          img.decoding = "async";
+          img.onload = function() {
+            resolve(img);
+          };
+          img.onerror = function() {
+            delete loaded[src];
+            var error = new Error("Could not load the image " + src);
+            error.name = "FlipsetImageError";
+            reject(error);
+          };
+          img.src = src;
+        });
+      }
+      return loaded[src];
+    }
+    return {
+      pageNumber: number,
+      flipsetImage: true,
+      alt: image.alt || "",
+      getViewport: function(options) {
+        var o = options || {};
+        return viewportFor(width, height, o.scale || 1, o.rotation || 0);
+      },
+      render: function(params) {
+        var stopped = false;
+        var canvas = params.canvas || params.canvasContext && params.canvasContext.canvas;
+        var vp = params.viewport;
+        var t = params.transform || [1, 0, 0, 1, 0, 0];
+        var pixels = (vp.rotation === 90 || vp.rotation === 270 ? vp.height : vp.width) * (t[0] || 1);
+        var promise = load(pickSource(image, pixels)).then(function(img) {
+          if (stopped) {
+            throw cancelled();
+          }
+          var ctx = canvas.getContext("2d");
+          ctx.save();
+          ctx.setTransform(t[0], t[1], t[2], t[3], t[4], t[5]);
+          var w = width * vp.scale;
+          var h = height * vp.scale;
+          if (vp.rotation === 90) {
+            ctx.translate(h, 0);
+          } else if (vp.rotation === 180) {
+            ctx.translate(w, h);
+          } else if (vp.rotation === 270) {
+            ctx.translate(0, w);
+          }
+          ctx.rotate(vp.rotation * Math.PI / 180);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          ctx.restore();
+        });
+        return {
+          promise,
+          cancel: function() {
+            stopped = true;
+          }
+        };
+      },
+      getTextContent: function() {
+        return Promise.resolve({ items: [], styles: {} });
+      },
+      getAnnotations: function() {
+        return Promise.resolve([]);
+      },
+      cleanup: function() {
+      }
+    };
+  }
+  function createImageDocument(images) {
+    var loaded = {};
+    var pages = images.map(function(image, i) {
+      return createPage(image, i + 1, loaded);
+    });
+    return {
+      flipsetImages: true,
+      numPages: pages.length,
+      getPage: function(n) {
+        var page = pages[n - 1];
+        return page ? Promise.resolve(page) : Promise.reject(new Error("Invalid page " + n));
+      },
+      destroy: function() {
+        loaded = {};
+      }
+    };
+  }
+  function readImages(container) {
+    var raw = container.getAttribute("data-images");
+    if (!raw) {
+      return null;
+    }
+    try {
+      var list = JSON.parse(raw);
+      list = Array.isArray(list) ? list.filter(function(item) {
+        return !!item && typeof item.src === "string" && /^(https?:\/\/|\/)/i.test(item.src);
+      }) : [];
+      return list.length ? list : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
   // src/viewer/parts/load.js
   function setupLoad(viewer) {
     var container = viewer.container;
@@ -4736,6 +4884,13 @@
     document.addEventListener("webkitfullscreenchange", onFsChange);
     function startLoadingDocument() {
       showLoader();
+      var images = readImages(container);
+      if (images) {
+        var doc = createImageDocument(images);
+        viewer.activeTask = doc;
+        Promise.resolve(doc).then(afterDocumentReady).catch(showLoadError);
+        return;
+      }
       loadPdfjs().then(openDocument, function(err) {
         showLoadError(err);
       });

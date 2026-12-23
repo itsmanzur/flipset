@@ -49,7 +49,7 @@ class Flipset_Block {
 	}
 
 	/**
-	 * Register the viewer and library blocks with their editor scripts and styles.
+	 * Register the viewer, library and video blocks with their editor scripts and styles.
 	 */
 	public function register_block() {
 		if ( ! function_exists( 'register_block_type' ) ) {
@@ -116,6 +116,8 @@ class Flipset_Block {
 				'render_callback' => array( $this, 'render_library_block' ),
 			)
 		);
+
+		Flipset_Video::register();
 
 		$this->register_block_patterns();
 	}
