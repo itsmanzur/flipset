@@ -6,18 +6,29 @@
  * Translatable strings, marked t( '…' ) in the trees, become esc_html__() in HTML and
  * Flipset_Block::json_text( __() ) inside a block's attributes.
  *
- * Usage: node bin/build-patterns.js [site URL]
+ * Usage: node bin/build-patterns.js [site URL] [--source file] [--out folder] [--domain text-domain] [--package name]
  *   The site must run Flipset and have the default test administrator (admin / password),
  *   for example `npx wp-env start` (http://localhost:8888, the default) or a local Playground.
+ *   The options let an add-on build its own templates with this script, e.g. Flipset Pro:
+ *   --source ../flipset-pro/bin/patterns/pro-patterns.js --out ../flipset-pro/patterns
+ *   --domain flipset-pro --package Flipset_Pro
  */
 const fs = require( 'fs' );
 const path = require( 'path' );
 const { chromium } = require( '@playwright/test' );
 
 const root = path.resolve( __dirname, '..' );
-const site = ( process.argv[ 2 ] || 'http://localhost:8888' ).replace( /\/$/, '' );
-const source = path.join( __dirname, 'patterns', 'free-patterns.js' );
-const outDir = path.join( root, 'patterns' );
+const args = process.argv.slice( 2 );
+function option( name, fallback ) {
+	const at = args.indexOf( '--' + name );
+	return at !== -1 && args[ at + 1 ] ? args[ at + 1 ] : fallback;
+}
+const site = ( args.find( ( arg, i ) => ! arg.startsWith( '--' ) && ( 0 === i || ! args[ i - 1 ].startsWith( '--' ) ) ) || 'http://localhost:8888' ).replace( /\/$/, '' );
+const source = path.resolve( option( 'source', path.join( __dirname, 'patterns', 'free-patterns.js' ) ) );
+const outDir = path.resolve( option( 'out', path.join( root, 'patterns' ) ) );
+const domain = option( 'domain', 'flipset' );
+const pkg = option( 'package', 'Flipset' );
+const sourceBase = path.dirname( path.dirname( path.dirname( source ) ) );
 
 const OPEN = '\u27e6';
 const CLOSE = '\u27e7';
@@ -41,10 +52,10 @@ function toPhp( markup ) {
 			if ( part.startsWith( '<!--' ) ) {
 				return part.replace( TOKEN, ( all, escaped ) => {
 					const text = JSON.parse( '"' + escaped + '"' );
-					return "<?php echo Flipset_Block::json_text( __( " + phpString( text ) + ", 'flipset' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON in a block comment, escaped by json_text(). ?>";
+					return "<?php echo Flipset_Block::json_text( __( " + phpString( text ) + ", '" + domain + "' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON in a block comment, escaped by json_text(). ?>";
 				} );
 			}
-			return part.replace( TOKEN, ( all, text ) => "<?php echo esc_html__( " + phpString( text ) + ", 'flipset' ); ?>" );
+			return part.replace( TOKEN, ( all, text ) => "<?php echo esc_html__( " + phpString( text ) + ", '" + domain + "' ); ?>" );
 		} )
 		.join( '' );
 }
@@ -77,17 +88,17 @@ async function logIn( page ) {
 				'/**\n' +
 				' * Block pattern: ' + slug + '.\n' +
 				' *\n' +
-				' * Built by bin/build-patterns.js from bin/patterns/free-patterns.js (serialized by\n' +
-				' * WordPress ' + version + '). Edit that file and build again, not this one.\n' +
+				' * Built by Flipset\'s bin/build-patterns.js from ' + path.relative( sourceBase, source ).replace( /\\/g, '/' ) + '\n' +
+				' * (serialized by WordPress ' + version + '). Edit that file and build again, not this one.\n' +
 				' *\n' +
-				' * @package Flipset\n' +
+				' * @package ' + pkg + '\n' +
 				' */\n\n' +
 				"defined( 'ABSPATH' ) || exit;\n" +
 				'?>\n' +
 				toPhp( result[ slug ] ) +
 				'\n';
 			fs.writeFileSync( file, body );
-			console.log( path.relative( root, file ).replace( /\\/g, '/' ) );
+			console.log( path.relative( process.cwd(), file ).replace( /\\/g, '/' ) );
 		} );
 	} finally {
 		await browser.close();

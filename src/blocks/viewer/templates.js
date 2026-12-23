@@ -51,7 +51,10 @@ function TemplateCard( { pattern, onChoose } ) {
 				<span className="flipset-templates__preview" aria-hidden="true">
 					<BlockPreview blocks={ blocks } viewportWidth={ pattern.viewportWidth || 1280 } />
 				</span>
-				<span className="flipset-templates__title">{ pattern.title }</span>
+				<span className="flipset-templates__title">
+					{ pattern.title }
+					{ ( pattern.keywords || [] ).indexOf( 'pro' ) !== -1 ? <span className="flipset-templates__badge">Pro</span> : null }
+				</span>
 			</button>
 			{ pattern.description ? (
 				<span className="flipset-templates__text" id={ 'flipset-tpl-' + pattern.name.replace( /\W/g, '-' ) }>

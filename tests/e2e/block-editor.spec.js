@@ -17,9 +17,6 @@ async function logIn( page ) {
 async function newPageWithBlock( page, attributes ) {
 	await page.goto( '/wp-admin/post-new.php?post_type=page' );
 	await page.waitForFunction( () => window.wp && window.wp.blocks && window.wp.blocks.getBlockType( 'flipset/viewer' ) );
-	// A new page may open WordPress's own starter pattern window: close it.
-	const starter = page.getByRole( 'dialog', { name: 'Choose a pattern' } );
-	await starter.waitFor( { timeout: 3000 } ).then( () => page.keyboard.press( 'Escape' ), () => {} );
 	return page.evaluate( ( attrs ) => {
 		const { dispatch, select } = window.wp.data;
 		// No welcome guide or starter patterns over the editor.
@@ -50,6 +47,11 @@ function canvas( page ) {
 
 test.describe( 'Flipset Viewer block in the editor', () => {
 	test.beforeEach( async ( { page } ) => {
+		// A new page may open WordPress's own starter pattern window, sometimes late:
+		// close it whenever it shows up.
+		await page.addLocatorHandler( page.getByRole( 'dialog', { name: 'Choose a pattern' } ), async () => {
+			await page.keyboard.press( 'Escape' );
+		} );
 		await logIn( page );
 	} );
 
