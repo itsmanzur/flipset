@@ -1,10 +1,11 @@
 /**
  * Build minified copies of Flipset's scripts and stylesheets.
  *
- * The viewer is written as ES modules in src/viewer. They are bundled into one classic
- * script under the name it always had, assets/js/flipset-viewer.js, so cache and
- * optimisation plugins see the same file. That bundle is kept in git (a checkout runs
- * without a build); `npm run build -- --check` fails when it is out of date.
+ * The viewer is written as ES modules in src/viewer, and the Flipset Viewer block's editor
+ * side as ES modules with JSX in src/blocks/viewer. Each is bundled into one classic script
+ * under the name it always had (assets/js/flipset-viewer.js, assets/js/flipset-block.js), so
+ * cache and optimisation plugins see the same files. The bundles are kept in git (a checkout
+ * runs without a build); `npm run build -- --check` fails when one is out of date.
  *
  * For every readable file in assets/js and assets/css, writes NAME.min.js (or .min.css)
  * and a source map NAME.min.js.map next to it. The readable files stay the source of
@@ -14,7 +15,7 @@
  * checksums are verified first (bin/verify-vendor.js) and a mismatch stops the build.
  *
  * Usage: npm run build              Build every file.
- *        npm run build -- --check   Only check that assets/js/flipset-viewer.js matches src/viewer.
+ *        npm run build -- --check   Only check that the bundles in assets/js match src/.
  *        npm run build -- --clean   Remove the built files instead.
  */
 const fs = require( 'fs' );
@@ -31,24 +32,38 @@ const dirs = [
 const target = [ 'es2017', 'chrome80', 'firefox78', 'safari13', 'edge80' ];
 
 // Scripts bundled from ES modules: entry point -> output in assets/js.
+// `mangle`: the minified file may shorten the viewer object's property names (viewerProps()).
+// `jsx`: the modules use JSX, written as wp.element.createElement (imported as createElement).
 const bundles = [
 	{
 		entry: path.join( root, 'src', 'viewer', 'index.js' ),
 		out: path.join( root, 'assets', 'js', 'flipset-viewer.js' ),
+		name: 'Flipset front-end viewer',
+		mangle: true,
+	},
+	{
+		entry: path.join( root, 'src', 'blocks', 'viewer', 'index.js' ),
+		out: path.join( root, 'assets', 'js', 'flipset-block.js' ),
+		name: 'Flipset Viewer block, editor side',
+		jsx: true,
 	},
 ];
 
-const BUNDLE_BANNER =
-	'/**\n' +
-	' * Flipset front-end viewer.\n' +
-	' *\n' +
-	' * Built from the ES modules in src/viewer by npm run build (bin/build-assets.js).\n' +
-	' * Edit those files, not this one.\n' +
-	' */';
+function bundleBanner( b ) {
+	const from = path.relative( root, path.dirname( b.entry ) ).replace( /\\/g, '/' );
+	return (
+		'/**\n' +
+		' * ' + b.name + '.\n' +
+		' *\n' +
+		' * Built from the ES modules in ' + from + ' by npm run build (bin/build-assets.js).\n' +
+		' * Edit those files, not this one.\n' +
+		' */'
+	);
+}
 
-function bundleOptions( entry ) {
-	return {
-		entryPoints: [ entry ],
+function bundleOptions( b ) {
+	const options = {
+		entryPoints: [ b.entry ],
 		bundle: true,
 		format: 'iife',
 		platform: 'browser',
@@ -57,6 +72,13 @@ function bundleOptions( entry ) {
 		target,
 		logLevel: 'warning',
 	};
+	if ( b.jsx ) {
+		options.loader = { '.js': 'jsx' };
+		options.jsx = 'transform';
+		options.jsxFactory = 'createElement';
+		options.jsxFragment = 'Fragment';
+	}
+	return options;
 }
 
 /**
@@ -64,28 +86,28 @@ function bundleOptions( entry ) {
  * bundle gets 'use strict' inside its wrapper (never at the top of the file, where it
  * would reach other scripts that an optimisation plugin joins to it).
  *
- * @param {string} entry Entry module.
+ * @param {Object} b Bundle from the list above.
  * @return {string} The script.
  */
-function readableBundle( entry ) {
-	const result = esbuild.buildSync( Object.assign( bundleOptions( entry ), { write: false } ) );
+function readableBundle( b ) {
+	const result = esbuild.buildSync( Object.assign( bundleOptions( b ), { write: false } ) );
 	const js = result.outputFiles[ 0 ].text;
 	const opener = '(() => {\n';
 	if ( ! js.startsWith( opener ) ) {
-		throw new Error( 'Unexpected bundle wrapper in ' + entry );
+		throw new Error( 'Unexpected bundle wrapper in ' + b.entry );
 	}
-	return BUNDLE_BANNER + '\n' + opener + '  "use strict";\n' + js.slice( opener.length );
+	return bundleBanner( b ) + '\n' + opener + '  "use strict";\n' + js.slice( opener.length );
 }
 
 function checkBundles() {
-	const stale = bundles.filter( ( b ) => ! fs.existsSync( b.out ) || fs.readFileSync( b.out, 'utf8' ) !== readableBundle( b.entry ) );
+	const stale = bundles.filter( ( b ) => ! fs.existsSync( b.out ) || fs.readFileSync( b.out, 'utf8' ) !== readableBundle( b ) );
 	stale.forEach( ( b ) => console.error( `${ path.relative( root, b.out ).replace( /\\/g, '/' ) } is out of date: run npm run build.` ) );
 	return ! stale.length;
 }
 
 function buildBundles() {
 	bundles.forEach( ( b ) => {
-		fs.writeFileSync( b.out, readableBundle( b.entry ) );
+		fs.writeFileSync( b.out, readableBundle( b ) );
 		console.log( `${ path.relative( root, b.out ).replace( /\\/g, '/' ) }  bundled from ${ path.relative( root, path.dirname( b.entry ) ).replace( /\\/g, '/' ) }` );
 	} );
 }
@@ -167,7 +189,7 @@ function build() {
 		esbuild.buildSync(
 			Object.assign(
 				bundle
-					? Object.assign( bundleOptions( bundle.entry ), { mangleProps: viewerProps( fs.readFileSync( src, 'utf8' ) ) } )
+					? Object.assign( bundleOptions( bundle ), bundle.mangle ? { mangleProps: viewerProps( fs.readFileSync( src, 'utf8' ) ) } : {} )
 					: {
 						entryPoints: [ src ],
 						bundle: false,

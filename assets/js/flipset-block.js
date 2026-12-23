@@ -1,800 +1,803 @@
 /**
- * Flipset Viewer block — editor registration (no build step).
+ * Flipset Viewer block, editor side.
  *
- * Uses wp.blockEditor (not the deprecated wp.editor package) and draws
- * the first PDF page onto a canvas so editors see a real preview.
+ * Built from the ES modules in src/blocks/viewer by npm run build (bin/build-assets.js).
+ * Edit those files, not this one.
  */
-( function ( blocks, element, blockEditor, components, i18n ) {
-	'use strict';
+(() => {
+  "use strict";
+  var __defProp = Object.defineProperty;
+  var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    if (__getOwnPropSymbols)
+      for (var prop of __getOwnPropSymbols(b)) {
+        if (__propIsEnum.call(b, prop))
+          __defNormalProp(a, prop, b[prop]);
+      }
+    return a;
+  };
 
-	var el = element.createElement;
-	var useEffect = element.useEffect;
-	var useRef = element.useRef;
-	var useState = element.useState;
-	var __ = i18n.__;
-	var sprintf = i18n.sprintf || function ( fmt, arg ) { return fmt.replace( '%d', arg ); };
-	var registerBlockType = blocks.registerBlockType;
-	var InspectorControls = blockEditor.InspectorControls;
-	var useBlockProps = blockEditor.useBlockProps;
-	var useSelect = window.wp.data.useSelect;
-	var MediaUpload = blockEditor.MediaUpload;
-	var MediaUploadCheck = blockEditor.MediaUploadCheck;
-	var PanelBody = components.PanelBody;
-	var TextControl = components.TextControl;
-	var RangeControl = components.RangeControl;
-	var ToggleControl = components.ToggleControl;
-	var SelectControl = components.SelectControl;
-	var BaseControl = components.BaseControl;
-	var ColorPalette = components.ColorPalette;
-	var Button = components.Button;
-	var config = window.FlipsetBlock || {};
+  // src/blocks/viewer/wp.js
+  var wp = window.wp;
+  var { createElement, Fragment, useEffect, useRef, useState, useCallback } = wp.element;
+  var { __, sprintf } = wp.i18n;
+  var { registerBlockType, createBlock } = wp.blocks;
+  var { useSelect } = wp.data;
+  var blockEditor = wp.blockEditor;
+  var components = wp.components;
+  function pick(source, name) {
+    return source[name] || source["__experimental" + name] || null;
+  }
+  var config = window.FlipsetBlock || {};
 
-	// Flipset's own block icons: violet with a coral accent, so they stand apart from core blocks.
-	function brandIcon( paths ) {
-		var children = paths.map( function ( path, index ) {
-			return el( 'path', { key: index, d: path[ 0 ], fill: path[ 1 ] } );
-		} );
-		return {
-			foreground: '#6d28d9',
-			src: el( 'svg', { viewBox: '0 0 24 24', width: 24, height: 24, xmlns: 'http://www.w3.org/2000/svg' }, children ),
-		};
-	}
-	var CORAL = '#f43f5e';
+  // src/blocks/viewer/icons.js
+  var CORAL = "#f43f5e";
+  function brandIcon(paths) {
+    return {
+      foreground: "#6d28d9",
+      src: /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: 24, height: 24, xmlns: "http://www.w3.org/2000/svg" }, paths.map((path, index) => /* @__PURE__ */ createElement("path", { key: index, d: path[0], fill: path[1] })))
+    };
+  }
+  var viewerIcon = brandIcon([
+    ["M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.8V9h5.2z"],
+    ["M7 14h10v4H7z", CORAL]
+  ]);
+  var flipbookIcon = brandIcon([
+    ["M2 5c3.5-1.4 6.6-1.1 9 .8v14.4c-2.4-1.600-5.500-1.800-9-.600z"],
+    ["M22 5c-3.500-1.400-6.600-1.100-9 .800v14.400c2.400-1.600 5.500-1.800 9-.600z"],
+    ["M16 4.300h3v7.2l-1.500-1.300-1.500 1.300z", CORAL]
+  ]);
+  var lightboxIcon = brandIcon([
+    ["M4 4h8v2.500H5.500v12h12V12H20v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"],
+    ["M14 3h7v7h-2.500V7.300l-6 6-1.800-1.800 6-6H14z", CORAL]
+  ]);
+  var ART = {
+    page: ["M17 4h14v24H17z"],
+    scroll: ["M16 2h16v12H16z", "M16 17h16v13H16z"],
+    spread: ["M9 5h14v22H9z", "M25 5h14v22H25z"],
+    flip: ["M9 6h14v21H9z", "M25 6c4-1 9-1 14 0v21c-5-1-10-1-14 0z"],
+    inline: ["M6 6h36v20H6z"],
+    button: ["M12 12h24v8H12z"],
+    cover: ["M17 4h14v24H17z", "M20 20h8v4h-8z"],
+    link: ["M10 15h28v2H10z"]
+  };
+  function art(name) {
+    return /* @__PURE__ */ createElement("svg", { className: "flipset-choice__art", viewBox: "0 0 48 32", width: 48, height: 32, "aria-hidden": "true", focusable: "false" }, (ART[name] || []).map((d, index) => /* @__PURE__ */ createElement("path", { key: index, d })));
+  }
 
-	// A page with a folded corner, an open book, a pop-up window.
-	var viewerIcon = brandIcon( [
-		[ 'M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.8V9h5.2z' ],
-		[ 'M7 14h10v4H7z', CORAL ],
-	] );
-	var flipbookIcon = brandIcon( [
-		[ 'M2 5c3.5-1.4 6.6-1.1 9 .8v14.4c-2.4-1.600-5.500-1.800-9-.600z' ],
-		[ 'M22 5c-3.500-1.400-6.600-1.100-9 .800v14.400c2.400-1.600 5.500-1.800 9-.600z' ],
-		[ 'M16 4.300h3v7.2l-1.500-1.300-1.500 1.300z', CORAL ],
-	] );
-	var lightboxIcon = brandIcon( [
-		[ 'M4 4h8v2.500H5.500v12h12V12H20v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' ],
-		[ 'M14 3h7v7h-2.500V7.300l-6 6-1.800-1.800 6-6H14z', CORAL ],
-	] );
+  // src/blocks/viewer/utils.js
+  function heightToPx(value) {
+    const n = parseInt(value, 10);
+    return isNaN(n) ? 600 : n;
+  }
+  function isPdfFile(attributes) {
+    return !!attributes && /.pdf(?:$|[?#])/i.test(String(attributes.href || ""));
+  }
+  function plainText(html) {
+    const holder = document.createElement("div");
+    holder.innerHTML = html || "";
+    return (holder.textContent || "").trim();
+  }
+  function fileName(url) {
+    try {
+      return decodeURIComponent(String(url || "").split(/[?#]/)[0].split("/").pop() || "");
+    } catch (e) {
+      return String(url || "").split(/[?#]/)[0].split("/").pop() || "";
+    }
+  }
+  function captionFrom(attributes) {
+    const text = plainText(attributes.fileName);
+    const base = fileName(attributes.href).replace(/.pdf$/i, "");
+    return text.replace(/.pdf$/i, "").toLowerCase() === base.toLowerCase() ? "" : text;
+  }
+  function parseLimit(value) {
+    const text = String(value || "").trim();
+    const n = parseFloat(text);
+    if (!n || n <= 0) {
+      return 0;
+    }
+    if (/vh$/i.test(text)) {
+      return window.innerHeight * n / 100;
+    }
+    return /px$|^[\d.]+$/i.test(text) ? n : 0;
+  }
+  function cssWidth(value) {
+    const text = String(value || "").trim();
+    if (/^\d+(\.\d+)?$/.test(text)) {
+      return text + "px";
+    }
+    return /^\d+(\.\d+)?(px|%|em|rem|vw)$/i.test(text) ? text : "100%";
+  }
+  function textOn(hex) {
+    const match = String(hex).match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (!match) {
+      return "#fff";
+    }
+    const digits = 3 === match[1].length ? match[1].replace(/./g, "$&$&") : match[1];
+    const light = [0, 2, 4].reduce((sum, at, index) => sum + parseInt(digits.substr(at, 2), 16) / 255 * [0.299, 0.587, 0.114][index], 0);
+    return light > 0.62 ? "#1d2327" : "#fff";
+  }
 
-	function heightToPx( value ) {
-		var n = parseInt( value, 10 );
-		return isNaN( n ) ? 600 : n;
-	}
+  // src/blocks/viewer/preview.js
+  var TOOLBAR_HEIGHT = 50;
+  var STAGE_PADDING = 16;
+  var COVER_HEIGHT = 240;
+  var defaults = config.defaults || {};
+  function Icon({ name }) {
+    return /* @__PURE__ */ createElement("span", { className: "dashicons dashicons-" + name, "aria-hidden": "true" });
+  }
+  function ViewerPreview({ attributes, onLoad, titleSlot, labelSlot }) {
+    const file = attributes.file;
+    const view = attributes.view || "page";
+    const mode = attributes.lightbox || "";
+    const rootRef = useRef(null);
+    const stageRef = useRef(null);
+    const canvasRef = useRef(null);
+    const secondRef = useRef(null);
+    const [pdf, setPdf] = useState(null);
+    const total = pdf ? pdf.numPages : 0;
+    let first = Math.max(1, parseInt(attributes.page, 10) || 1);
+    if (total) {
+      first = Math.min(first, total);
+    }
+    useEffect(() => {
+      if (onLoad) {
+        onLoad(total);
+      }
+    }, [total]);
+    useEffect(() => {
+      const flipset = window.Flipset;
+      setPdf(null);
+      if (!file || !flipset || typeof flipset.loadPdfjs !== "function" || !rootRef.current) {
+        return void 0;
+      }
+      let cancelled = false;
+      let loading = null;
+      const ownerDocument = rootRef.current.ownerDocument;
+      flipset.loadPdfjs().then((pdfjs) => {
+        if (cancelled) {
+          return void 0;
+        }
+        loading = pdfjs.getDocument(flipset.pdfjsParams({ url: file, isEvalSupported: false, ownerDocument }));
+        return loading.promise.then((doc) => {
+          if (!cancelled) {
+            setPdf(doc);
+          }
+        });
+      }).catch(() => void 0);
+      return () => {
+        cancelled = true;
+        if (loading) {
+          loading.destroy();
+        }
+      };
+    }, [file]);
+    useEffect(() => {
+      const stage2 = stageRef.current;
+      const canvas = canvasRef.current;
+      const second = secondRef.current;
+      if (!pdf || !stage2 || !canvas || !second) {
+        return void 0;
+      }
+      let cancelled = false;
+      let page = null;
+      let nextPage = null;
+      let tasks = [];
+      let observer = null;
+      let lastWidth = 0;
+      const cover = "cover" === mode;
+      const across = !cover && ("spread" === view || "flip" === view) ? 2 : 1;
+      function paint(source, target, scale) {
+        const ratio = window.devicePixelRatio || 1;
+        const viewport = source.getViewport({ scale: scale * ratio });
+        target.width = Math.floor(viewport.width);
+        target.height = Math.floor(viewport.height);
+        target.style.width = Math.floor(viewport.width / ratio) + "px";
+        target.style.height = Math.floor(viewport.height / ratio) + "px";
+        const task = source.render({ canvas: target, viewport });
+        task.promise.catch(() => void 0);
+        tasks.push(task);
+      }
+      function stopPainting() {
+        tasks.forEach((task) => task.cancel());
+        tasks = [];
+      }
+      function draw() {
+        const width = stage2.clientWidth;
+        if (cancelled || !page || !width) {
+          return;
+        }
+        lastWidth = width;
+        const base = page.getViewport({ scale: 1 });
+        const scrolling = !cover && "scroll" === view;
+        const gap = 2 === across ? 16 : 0;
+        const shape = String(attributes.ratio || "").match(/^\s*([\d.]+)\s*[:/]\s*([\d.]+)\s*$/);
+        let stageHeight;
+        if (cover) {
+          stageHeight = COVER_HEIGHT;
+        } else if ("auto" === attributes.ratio) {
+          stageHeight = (width - 2 * STAGE_PADDING - gap) / across * (base.height / base.width) + 2 * STAGE_PADDING;
+        } else if (shape) {
+          stageHeight = width * parseFloat(shape[2]) / parseFloat(shape[1]) - TOOLBAR_HEIGHT;
+        } else {
+          stageHeight = heightToPx(attributes.height) - TOOLBAR_HEIGHT;
+        }
+        const limit = cover ? 0 : parseLimit(attributes.max_height);
+        if (limit) {
+          stageHeight = Math.min(stageHeight, limit - TOOLBAR_HEIGHT);
+        }
+        stageHeight = Math.max(160, Math.round(stageHeight));
+        stage2.style.height = stageHeight + "px";
+        stage2.style.alignItems = scrolling ? "flex-start" : "center";
+        const boxW = width - 2 * STAGE_PADDING;
+        const boxH = stageHeight - 2 * STAGE_PADDING;
+        const scale = scrolling ? boxW / base.width : Math.min((boxW - gap) / across / base.width, boxH / base.height);
+        stopPainting();
+        paint(page, canvas, scale);
+        second.style.display = nextPage ? "block" : "none";
+        if (nextPage) {
+          paint(nextPage, second, scale);
+        }
+      }
+      const pair = 2 === across && first < pdf.numPages && !("flip" === view && 1 === first);
+      Promise.all([pdf.getPage(first), pair ? pdf.getPage(first + 1) : null]).then((pages) => {
+        page = pages[0];
+        nextPage = pages[1];
+        draw();
+        if (typeof window.ResizeObserver === "function") {
+          observer = new window.ResizeObserver(() => {
+            if (stage2.clientWidth !== lastWidth) {
+              draw();
+            }
+          });
+          observer.observe(stage2);
+        }
+      }).catch(() => void 0);
+      return () => {
+        cancelled = true;
+        if (observer) {
+          observer.disconnect();
+        }
+        stopPainting();
+      };
+    }, [pdf, first, view, mode, attributes.ratio, attributes.height, attributes.max_height]);
+    const theme = attributes.theme || defaults.theme || "light";
+    const bar = attributes.toolbar || defaults.toolbar || "dark";
+    const accent = "contrast" === theme ? "#ffe500" : attributes.accent || defaults.accent || "#2271b1";
+    const poster = "true" === attributes.poster || "false" !== attributes.poster && !!defaults.poster;
+    const name = attributes.title || fileName(file);
+    const button = labelSlot || /* @__PURE__ */ createElement("span", { className: "flipset-bp-button" }, attributes.label || __("Open document", "flipset"));
+    const stage = /* @__PURE__ */ createElement("div", { ref: stageRef, className: "flipset-block-preview-stage" + ("rtl" === attributes.direction ? " is-rtl" : ""), "aria-hidden": "true" }, /* @__PURE__ */ createElement("canvas", { ref: canvasRef, className: "flipset-block-preview-canvas" }), /* @__PURE__ */ createElement("canvas", { ref: secondRef, className: "flipset-block-preview-canvas", style: { display: "none" } }));
+    let body;
+    if ("button" === mode) {
+      body = /* @__PURE__ */ createElement("div", { className: "flipset-bp-popup" }, button);
+    } else if ("link" === mode) {
+      body = /* @__PURE__ */ createElement("div", { className: "flipset-bp-popup" }, labelSlot || /* @__PURE__ */ createElement("span", { className: "flipset-bp-link" }, attributes.label || name));
+    } else if ("cover" === mode) {
+      body = /* @__PURE__ */ createElement("div", { className: "flipset-bp-frame" }, stage, /* @__PURE__ */ createElement("div", { className: "flipset-bp-covertext" }, /* @__PURE__ */ createElement("span", null, name), button));
+    } else {
+      body = /* @__PURE__ */ createElement("div", { className: "flipset-bp-frame" }, /* @__PURE__ */ createElement("div", { className: "flipset-bp-bar", "aria-hidden": "true" }, /* @__PURE__ */ createElement(Icon, { name: "arrow-left-alt2" }), /* @__PURE__ */ createElement("span", { className: "flipset-bp-count" }, total ? first + " / " + total : "…"), /* @__PURE__ */ createElement(Icon, { name: "arrow-right-alt2" }), /* @__PURE__ */ createElement(Icon, { name: "minus" }), /* @__PURE__ */ createElement(Icon, { name: "plus-alt2" }), /* @__PURE__ */ createElement("span", { className: "flipset-bp-space" }), attributes.autoflip > 0 ? /* @__PURE__ */ createElement(Icon, { name: "controls-play" }) : null, false !== attributes.print ? /* @__PURE__ */ createElement(Icon, { name: "printer" }) : null, false !== attributes.download ? /* @__PURE__ */ createElement(Icon, { name: "download" }) : null, /* @__PURE__ */ createElement(Icon, { name: "fullscreen-alt" })), /* @__PURE__ */ createElement("div", { className: "flipset-bp-track", "aria-hidden": "true" }, /* @__PURE__ */ createElement("i", { style: { left: "calc(12px + (100% - 24px) * " + (total > 1 ? (first - 1) / (total - 1) : 0) + ")" } })), /* @__PURE__ */ createElement("div", { className: "flipset-bp-view" }, stage, poster ? /* @__PURE__ */ createElement("div", { className: "flipset-bp-poster" }, button) : null));
+    }
+    return /* @__PURE__ */ createElement(
+      "div",
+      {
+        ref: rootRef,
+        className: "flipset-bp is-theme-" + theme + " is-bar-" + bar,
+        style: { width: cssWidth(attributes.width), "--flipset-bp-accent": accent, "--flipset-bp-on-accent": textOn(accent) }
+      },
+      "link" !== mode && "cover" !== mode ? titleSlot : null,
+      body
+    );
+  }
 
-	// The core File block holds the address as `href` and the link text as `fileName` (rich text).
-	function isPdfFile( attributes ) {
-		return !! attributes && /.pdf(?:$|[?#])/i.test( String( attributes.href || '' ) );
-	}
+  // src/blocks/viewer/controls.js
+  var { BaseControl, SelectControl, TextControl, PanelBody } = components;
+  var ToggleGroupControl = pick(components, "ToggleGroupControl");
+  var ToggleGroupControlOption = pick(components, "ToggleGroupControlOption");
+  var UnitControlBase = pick(components, "UnitControl");
+  var ToolsPanel = pick(components, "ToolsPanel");
+  var ToolsPanelItem = pick(components, "ToolsPanelItem");
+  var uid = 0;
+  function ChoiceCards({ label, help, value, options, onChange }) {
+    const id = "flipset-choice-" + ++uid;
+    return /* @__PURE__ */ createElement(BaseControl, { id, label, help, className: "flipset-choice" }, /* @__PURE__ */ createElement("div", { className: "flipset-choice__grid", role: "group", "aria-labelledby": id }, options.map((option) => /* @__PURE__ */ createElement(
+      "button",
+      {
+        key: option.value,
+        type: "button",
+        className: "flipset-choice__card" + (option.value === value ? " is-selected" : ""),
+        "aria-pressed": option.value === value,
+        onClick: () => onChange(option.value)
+      },
+      art(option.art || option.value),
+      /* @__PURE__ */ createElement("span", { className: "flipset-choice__label" }, option.label)
+    ))));
+  }
+  function Swatches({ label, help, value, options, onChange }) {
+    const id = "flipset-swatch-" + ++uid;
+    return /* @__PURE__ */ createElement(BaseControl, { id, label, help, className: "flipset-swatches" }, /* @__PURE__ */ createElement("div", { className: "flipset-swatches__row", role: "group", "aria-labelledby": id }, options.map((option) => /* @__PURE__ */ createElement(
+      "button",
+      {
+        key: option.value || "default",
+        type: "button",
+        className: "flipset-swatches__item" + (option.value === value ? " is-selected" : ""),
+        "aria-pressed": option.value === value,
+        onClick: () => onChange(option.value)
+      },
+      /* @__PURE__ */ createElement("span", { className: "flipset-swatches__dot", style: { background: option.color }, "aria-hidden": "true" }),
+      /* @__PURE__ */ createElement("span", { className: "flipset-swatches__label" }, option.label)
+    ))));
+  }
+  function Segmented({ label, help, value, options, onChange }) {
+    if (ToggleGroupControl && ToggleGroupControlOption) {
+      return /* @__PURE__ */ createElement(ToggleGroupControl, { label, help, value, onChange, isBlock: true, __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }, options.map((option) => /* @__PURE__ */ createElement(ToggleGroupControlOption, { key: option.value, value: option.value, label: option.label })));
+    }
+    return /* @__PURE__ */ createElement(SelectControl, { label, help, value, options, onChange });
+  }
+  function Length({ label, help, value, units, onChange }) {
+    if (UnitControlBase) {
+      return /* @__PURE__ */ createElement(
+        UnitControlBase,
+        {
+          label,
+          help,
+          value,
+          units: units.map((unit) => ({ value: unit, label: unit })),
+          onChange: (next) => onChange(next || ""),
+          __next40pxDefaultSize: true
+        }
+      );
+    }
+    return /* @__PURE__ */ createElement(TextControl, { label, help, value, onChange });
+  }
+  function ResettablePanel({ title, items, initialOpen }) {
+    if (ToolsPanel && ToolsPanelItem) {
+      return /* @__PURE__ */ createElement(
+        ToolsPanel,
+        {
+          label: title,
+          resetAll: () => items.forEach((item) => item.hasValue() && item.reset())
+        },
+        items.map((item) => /* @__PURE__ */ createElement(
+          ToolsPanelItem,
+          {
+            key: item.label,
+            label: item.label,
+            hasValue: item.hasValue,
+            onDeselect: item.reset,
+            isShownByDefault: !!item.shownByDefault
+          },
+          item.control
+        ))
+      );
+    }
+    return /* @__PURE__ */ createElement(PanelBody, { title, initialOpen: !!initialOpen }, items.map((item) => /* @__PURE__ */ createElement("div", { key: item.label }, item.control)));
+  }
+  var SITE_DEFAULT = __("Site default", "flipset");
 
-	function plainText( html ) {
-		var holder = document.createElement( 'div' );
-		holder.innerHTML = html || '';
-		return ( holder.textContent || '' ).trim();
-	}
+  // src/blocks/viewer/inspector.js
+  var { InspectorControls } = blockEditor;
+  var { PanelBody: PanelBody2, TextControl: TextControl2, RangeControl, ToggleControl, SelectControl: SelectControl2, BaseControl: BaseControl2, ColorPalette } = components;
+  var SHAPES = ["auto", "16:9", "4:3", "1:1", "3:4", "210:297"];
+  var VIEW_OPTIONS = [
+    { value: "page", label: __("One page", "flipset") },
+    { value: "scroll", label: __("Scroll", "flipset") },
+    { value: "spread", label: __("Two pages", "flipset") },
+    { value: "flip", label: __("3D book", "flipset") }
+  ];
+  var PLACE_OPTIONS = [
+    { value: "", art: "inline", label: __("In the page", "flipset") },
+    { value: "button", label: __("Pop-up button", "flipset") },
+    { value: "cover", label: __("Pop-up cover", "flipset") },
+    { value: "link", label: __("Pop-up link", "flipset") }
+  ];
+  var THEMES = [
+    { value: "", label: SITE_DEFAULT, color: "conic-gradient(#fff 0 25%, #1d2327 0 50%, #f4ecd8 0 75%, #000 0)" },
+    { value: "light", label: __("Light", "flipset"), color: "#ffffff" },
+    { value: "dark", label: __("Dark", "flipset"), color: "#1d2327" },
+    { value: "sepia", label: __("Sepia", "flipset"), color: "#f4ecd8" },
+    { value: "contrast", label: __("Contrast", "flipset"), color: "linear-gradient(135deg, #000 50%, #ffe500 50%)" },
+    { value: "auto", label: __("Auto", "flipset"), color: "linear-gradient(135deg, #fff 50%, #1d2327 50%)" }
+  ];
+  var BARS = [
+    { value: "", label: SITE_DEFAULT, color: "linear-gradient(135deg, #1d2327 50%, #f0f0f1 50%)" },
+    { value: "dark", label: __("Dark", "flipset"), color: "#1d2327" },
+    { value: "light", label: __("Light", "flipset"), color: "#f0f0f1" },
+    { value: "glass", label: __("Glass", "flipset"), color: "linear-gradient(135deg, rgba(255,255,255,.9), rgba(148,163,184,.6))" }
+  ];
+  function Inspector({ attributes, setAttributes, total }) {
+    const set = (key) => (value) => setAttributes({ [key]: value });
+    const embedId = parseInt(attributes.id, 10) || 0;
+    const lightbox = attributes.lightbox || "";
+    const poster = "true" === attributes.poster || "false" === attributes.poster ? attributes.poster : "";
+    const ratio = attributes.ratio || "";
+    const shapes = [
+      { label: __("Fixed height", "flipset"), value: "" },
+      { label: __("Fit to the book", "flipset"), value: "auto" },
+      { label: __("Widescreen 16:9", "flipset"), value: "16:9" },
+      { label: __("Landscape 4:3", "flipset"), value: "4:3" },
+      { label: __("Square 1:1", "flipset"), value: "1:1" },
+      { label: __("Portrait 3:4", "flipset"), value: "3:4" },
+      { label: __("A4 page", "flipset"), value: "210:297" }
+    ].concat(ratio && SHAPES.indexOf(ratio) < 0 ? [{ label: ratio, value: ratio }] : []);
+    const settings = /* @__PURE__ */ createElement(Fragment, null, /* @__PURE__ */ createElement(PanelBody2, { title: __("Document", "flipset"), initialOpen: true }, embedId > 0 ? /* @__PURE__ */ createElement("p", { className: "flipset-inspector-note" }, sprintf(
+      /* translators: %d: saved embed ID number. */
+      __("Using saved embed #%d. Anything you change here replaces that saved setting.", "flipset"),
+      embedId
+    )) : null, /* @__PURE__ */ createElement(TextControl2, { label: __("Title", "flipset"), help: __("Shown above the PDF. You can also type it in the page.", "flipset"), value: attributes.title || "", onChange: set("title") }), /* @__PURE__ */ createElement(
+      RangeControl,
+      {
+        label: __("Open on page", "flipset"),
+        value: attributes.page || 1,
+        min: 1,
+        max: total || 999,
+        onChange: (value) => setAttributes({ page: value || 1 })
+      }
+    ), /* @__PURE__ */ createElement(
+      Segmented,
+      {
+        label: __("Reading direction", "flipset"),
+        help: __("LTR: left to right. RTL: right to left, for Arabic, Hebrew, Persian and Urdu books.", "flipset"),
+        value: "rtl" === attributes.direction || "ltr" === attributes.direction ? attributes.direction : "auto",
+        options: [
+          { value: "auto", label: __("Auto", "flipset") },
+          { value: "ltr", label: __("LTR", "flipset") },
+          { value: "rtl", label: __("RTL", "flipset") }
+        ],
+        onChange: set("direction")
+      }
+    )), /* @__PURE__ */ createElement(PanelBody2, { title: __("Reading", "flipset"), initialOpen: true }, /* @__PURE__ */ createElement(ChoiceCards, { label: __("How it opens", "flipset"), value: attributes.view || "page", options: VIEW_OPTIONS, onChange: set("view") }), /* @__PURE__ */ createElement(
+      RangeControl,
+      {
+        label: __("Turn pages by itself (seconds)", "flipset"),
+        help: __("0 keeps it off.", "flipset"),
+        value: attributes.autoflip || 0,
+        min: 0,
+        max: 60,
+        onChange: (value) => setAttributes({ autoflip: value || 0 })
+      }
+    ), attributes.autoflip > 0 ? /* @__PURE__ */ createElement(ToggleControl, { label: __("Start over after the last page", "flipset"), checked: !!attributes.autoflip_loop, onChange: set("autoflip_loop") }) : null, /* @__PURE__ */ createElement(ToggleControl, { label: __("Remember where the visitor stopped", "flipset"), checked: false !== attributes.resume, onChange: set("resume") })), /* @__PURE__ */ createElement(PanelBody2, { title: __("Where it shows", "flipset"), initialOpen: !!lightbox }, /* @__PURE__ */ createElement(ChoiceCards, { label: __("Show the PDF", "flipset"), value: lightbox, options: PLACE_OPTIONS, onChange: set("lightbox") }), lightbox ? /* @__PURE__ */ createElement(
+      TextControl2,
+      {
+        label: __("Button or link text", "flipset"),
+        help: __('You can also type it in the page. Empty: "Open document".', "flipset"),
+        value: attributes.label || "",
+        onChange: set("label")
+      }
+    ) : null, /* @__PURE__ */ createElement(
+      Segmented,
+      {
+        label: __("Show a cover first", "flipset"),
+        help: __("The PDF loads only when a visitor clicks the cover.", "flipset"),
+        value: poster || "default",
+        options: [
+          { value: "default", label: SITE_DEFAULT },
+          { value: "true", label: __("On", "flipset") },
+          { value: "false", label: __("Off", "flipset") }
+        ],
+        onChange: (value) => setAttributes({ poster: "default" === value ? "" : value })
+      }
+    ), /* @__PURE__ */ createElement(ToggleControl, { label: __("Download button", "flipset"), checked: false !== attributes.download, onChange: set("download") }), /* @__PURE__ */ createElement(ToggleControl, { label: __("Print button", "flipset"), checked: false !== attributes.print, onChange: set("print") })));
+    const styles = /* @__PURE__ */ createElement(Fragment, null, /* @__PURE__ */ createElement(
+      ResettablePanel,
+      {
+        title: __("Size", "flipset"),
+        items: [
+          {
+            label: __("Width", "flipset"),
+            shownByDefault: true,
+            hasValue: () => !!attributes.width && "100%" !== attributes.width,
+            reset: () => setAttributes({ width: "100%" }),
+            control: /* @__PURE__ */ createElement(Length, { label: __("Width", "flipset"), value: attributes.width || "100%", units: ["%", "px", "vw"], onChange: set("width") })
+          },
+          {
+            label: __("Shape", "flipset"),
+            shownByDefault: true,
+            hasValue: () => !!ratio,
+            reset: () => setAttributes({ ratio: "" }),
+            control: /* @__PURE__ */ createElement(
+              SelectControl2,
+              {
+                label: __("Shape", "flipset"),
+                help: __('"Fit to the book" makes the viewer as tall as the open pages.', "flipset"),
+                value: ratio,
+                options: shapes,
+                onChange: set("ratio")
+              }
+            )
+          },
+          {
+            label: __("Height", "flipset"),
+            shownByDefault: true,
+            hasValue: () => !!attributes.height && "600px" !== attributes.height,
+            reset: () => setAttributes({ height: "600px" }),
+            control: ratio ? /* @__PURE__ */ createElement("p", { className: "flipset-inspector-note" }, __("The shape sets the height.", "flipset")) : /* @__PURE__ */ createElement(
+              RangeControl,
+              {
+                label: __("Height", "flipset"),
+                value: heightToPx(attributes.height),
+                min: 280,
+                max: 1200,
+                step: 20,
+                onChange: (value) => setAttributes({ height: String(value || 600) + "px" })
+              }
+            )
+          },
+          {
+            label: __("Maximum height", "flipset"),
+            hasValue: () => !!attributes.max_height,
+            reset: () => setAttributes({ max_height: "" }),
+            control: /* @__PURE__ */ createElement(
+              Length,
+              {
+                label: __("Maximum height", "flipset"),
+                help: __("For example 80vh: 80% of the screen height.", "flipset"),
+                value: attributes.max_height || "",
+                units: ["px", "vh"],
+                onChange: set("max_height")
+              }
+            )
+          },
+          {
+            label: __("Keep the buttons in view", "flipset"),
+            hasValue: () => !!attributes.sticky,
+            reset: () => setAttributes({ sticky: false }),
+            control: /* @__PURE__ */ createElement(
+              ToggleControl,
+              {
+                label: __("Keep the buttons in view", "flipset"),
+                help: __("The buttons stay on screen while visitors scroll past a tall PDF.", "flipset"),
+                checked: !!attributes.sticky,
+                onChange: set("sticky")
+              }
+            )
+          }
+        ]
+      }
+    ), /* @__PURE__ */ createElement(
+      ResettablePanel,
+      {
+        title: __("Reader look", "flipset"),
+        items: [
+          {
+            label: __("Reader colors", "flipset"),
+            shownByDefault: true,
+            hasValue: () => !!attributes.theme,
+            reset: () => setAttributes({ theme: "" }),
+            control: /* @__PURE__ */ createElement(Swatches, { label: __("Reader colors", "flipset"), help: __("Auto follows the visitor's light or dark setting.", "flipset"), value: attributes.theme || "", options: THEMES, onChange: set("theme") })
+          },
+          {
+            label: __("Accent color", "flipset"),
+            shownByDefault: true,
+            hasValue: () => !!attributes.accent,
+            reset: () => setAttributes({ accent: "" }),
+            control: /* @__PURE__ */ createElement(BaseControl2, { id: "flipset-accent", label: __("Accent color", "flipset"), help: __("For this PDF only. Clear it to use the site color.", "flipset") }, /* @__PURE__ */ createElement(
+              ColorPalette,
+              {
+                colors: [
+                  { name: __("Blue", "flipset"), color: "#2271b1" },
+                  { name: __("Green", "flipset"), color: "#0a7d5c" },
+                  { name: __("Red", "flipset"), color: "#b32d2e" },
+                  { name: __("Purple", "flipset"), color: "#6d28d9" }
+                ],
+                value: attributes.accent || void 0,
+                onChange: (value) => setAttributes({ accent: value || "" })
+              }
+            ))
+          },
+          {
+            label: __("Button bar", "flipset"),
+            shownByDefault: true,
+            hasValue: () => !!attributes.toolbar,
+            reset: () => setAttributes({ toolbar: "" }),
+            control: /* @__PURE__ */ createElement(Swatches, { label: __("Button bar", "flipset"), value: attributes.toolbar || "", options: BARS, onChange: set("toolbar") })
+          }
+        ]
+      }
+    ));
+    return /* @__PURE__ */ createElement(Fragment, null, /* @__PURE__ */ createElement(InspectorControls, null, settings), config.stylesTab ? /* @__PURE__ */ createElement(InspectorControls, { group: "styles" }, styles) : /* @__PURE__ */ createElement(InspectorControls, null, styles));
+  }
 
-	// A File block's link text is usually just the file name: only keep it as a caption when it says more.
-	function captionFrom( attributes ) {
-		var text = plainText( attributes.fileName );
-		var base = decodeURIComponent( String( attributes.href || '' ).split( /[?#]/ )[ 0 ].split( '/' ).pop() || '' ).replace( /.pdf$/i, '' );
-		return text.replace( /.pdf$/i, '' ).toLowerCase() === base.toLowerCase() ? '' : text;
-	}
+  // src/blocks/viewer/toolbar.js
+  var { BlockControls, MediaReplaceFlow } = blockEditor;
+  var { ToolbarGroup, ToolbarButton, ToolbarDropdownMenu } = components;
+  function Toolbar({ attributes, setAttributes, total }) {
+    const view = attributes.view || "page";
+    const page = Math.max(1, parseInt(attributes.page, 10) || 1);
+    const inPage = !attributes.lightbox && !!attributes.file;
+    const current = VIEW_OPTIONS.find((option) => option.value === view) || VIEW_OPTIONS[0];
+    return /* @__PURE__ */ createElement(BlockControls, { group: "block" }, ToolbarDropdownMenu ? /* @__PURE__ */ createElement(
+      ToolbarDropdownMenu,
+      {
+        icon: art(view),
+        label: __("How it opens", "flipset") + ": " + current.label,
+        controls: VIEW_OPTIONS.map((option) => ({
+          title: option.label,
+          icon: art(option.value),
+          isActive: option.value === view,
+          onClick: () => setAttributes({ view: option.value })
+        }))
+      }
+    ) : null, inPage && ToolbarButton ? /* @__PURE__ */ createElement(ToolbarGroup, null, /* @__PURE__ */ createElement(
+      ToolbarButton,
+      {
+        icon: "arrow-left-alt2",
+        label: __("Open on the page before", "flipset"),
+        disabled: page <= 1,
+        onClick: () => setAttributes({ page: page - 1 })
+      }
+    ), /* @__PURE__ */ createElement(
+      ToolbarButton,
+      {
+        icon: "arrow-right-alt2",
+        label: __("Open on the next page", "flipset"),
+        disabled: !!total && page >= total,
+        onClick: () => setAttributes({ page: page + 1 })
+      }
+    )) : null, attributes.file && MediaReplaceFlow ? /* @__PURE__ */ createElement(
+      MediaReplaceFlow,
+      {
+        mediaURL: attributes.file,
+        allowedTypes: ["application/pdf"],
+        accept: "application/pdf",
+        name: __("Replace PDF", "flipset"),
+        onSelect: (media) => media && media.url && setAttributes({ file: media.url, page: 1 }),
+        onSelectURL: (url) => setAttributes({ file: url, page: 1 })
+      }
+    ) : null);
+  }
 
-	// A live picture of the viewer in the editor. It follows every setting that changes how the
-	// block looks; the first page is drawn with PDF.js, the buttons are only drawn, not working.
-	var TOOLBAR_HEIGHT = 50;
-	var STAGE_PADDING = 16;
-	var COVER_HEIGHT = 240;
-	var defaults = config.defaults || {};
-
-	function parseLimit( value ) {
-		var text = String( value || '' ).trim();
-		var n = parseFloat( text );
-		if ( ! n || n <= 0 ) {
-			return 0;
-		}
-		if ( /vh$/i.test( text ) ) {
-			return ( window.innerHeight * n ) / 100;
-		}
-		return /px$|^[\d.]+$/i.test( text ) ? n : 0;
-	}
-
-	// Only a plain CSS length is applied to the preview; anything else keeps the full width.
-	function cssWidth( value ) {
-		var text = String( value || '' ).trim();
-		if ( /^\d+(\.\d+)?$/.test( text ) ) {
-			return text + 'px';
-		}
-		return /^\d+(\.\d+)?(px|%|em|rem|vw)$/i.test( text ) ? text : '100%';
-	}
-
-	// White or dark text, whichever reads better on the accent colour.
-	function textOn( hex ) {
-		var match = String( hex ).match( /^#([0-9a-f]{3}|[0-9a-f]{6})$/i );
-		if ( ! match ) {
-			return '#fff';
-		}
-		var digits = 3 === match[ 1 ].length ? match[ 1 ].replace( /./g, '$&$&' ) : match[ 1 ];
-		var light = [ 0, 2, 4 ].reduce( function ( sum, at, index ) {
-			return sum + ( parseInt( digits.substr( at, 2 ), 16 ) / 255 ) * [ 0.299, 0.587, 0.114 ][ index ];
-		}, 0 );
-		return light > 0.62 ? '#1d2327' : '#fff';
-	}
-
-	function icon( name ) {
-		return el( 'span', { key: name, className: 'dashicons dashicons-' + name } );
-	}
-
-	function ViewerPreview( props ) {
-		var attributes = props.attributes;
-		var file = attributes.file;
-		var view = attributes.view || 'page';
-		var mode = attributes.lightbox || '';
-		var rootRef = useRef( null );
-		var stageRef = useRef( null );
-		var canvasRef = useRef( null );
-		var secondRef = useRef( null );
-		var loaded = useState( null );
-		var pdf = loaded[ 0 ];
-		var setPdf = loaded[ 1 ];
-		var total = pdf ? pdf.numPages : 0;
-		var first = Math.max( 1, parseInt( attributes.page, 10 ) || 1 );
-		if ( total ) {
-			first = Math.min( first, total );
-		}
-
-		useEffect(
-			function () {
-				var flipset = window.Flipset;
-				setPdf( null );
-				if ( ! file || ! flipset || typeof flipset.loadPdfjs !== 'function' || ! rootRef.current ) {
-					return undefined;
-				}
-				var cancelled = false;
-				var loading = null;
-				// The editor canvas is an iframe: fonts inside the PDF have to be loaded into that
-				// document, or its text is drawn as empty boxes.
-				var ownerDocument = rootRef.current.ownerDocument;
-				flipset.loadPdfjs().then( function ( pdfjs ) {
-					if ( cancelled ) {
-						return undefined;
-					}
-					loading = pdfjs.getDocument( flipset.pdfjsParams( { url: file, isEvalSupported: false, ownerDocument: ownerDocument } ) );
-					return loading.promise.then( function ( doc ) {
-						if ( ! cancelled ) {
-							setPdf( doc );
-						}
-					} );
-				} ).catch( function () {
-					return undefined;
-				} );
-				return function () {
-					cancelled = true;
-					if ( loading ) {
-						loading.destroy();
-					}
-				};
-			},
-			[ file ]
-		);
-
-		useEffect(
-			function () {
-				var stage = stageRef.current;
-				var canvas = canvasRef.current;
-				var second = secondRef.current;
-				if ( ! pdf || ! stage || ! canvas || ! second ) {
-					return undefined;
-				}
-
-				var cancelled = false;
-				var page = null;
-				var nextPage = null;
-				var tasks = [];
-				var observer = null;
-				var lastWidth = 0;
-				// A flip book opens on a cover of its own, and a pop-up cover is a single page.
-				var cover = 'cover' === mode;
-				var across = ! cover && ( 'spread' === view || 'flip' === view ) ? 2 : 1;
-
-				function paint( source, target, scale ) {
-					var ratio = window.devicePixelRatio || 1;
-					var viewport = source.getViewport( { scale: scale * ratio } );
-					target.width = Math.floor( viewport.width );
-					target.height = Math.floor( viewport.height );
-					target.style.width = Math.floor( viewport.width / ratio ) + 'px';
-					target.style.height = Math.floor( viewport.height / ratio ) + 'px';
-					var task = source.render( { canvas: target, viewport: viewport } );
-					task.promise.catch( function () {
-						return undefined;
-					} );
-					tasks.push( task );
-				}
-
-				function stopPainting() {
-					tasks.forEach( function ( task ) {
-						task.cancel();
-					} );
-					tasks = [];
-				}
-
-				function draw() {
-					var width = stage.clientWidth;
-					if ( cancelled || ! page || ! width ) {
-						return;
-					}
-					lastWidth = width;
-					var base = page.getViewport( { scale: 1 } );
-					var scrolling = ! cover && 'scroll' === view;
-					var gap = 2 === across ? 16 : 0;
-					var shape = String( attributes.ratio || '' ).match( /^\s*([\d.]+)\s*[:/]\s*([\d.]+)\s*$/ );
-					var stageHeight;
-
-					if ( cover ) {
-						stageHeight = COVER_HEIGHT;
-					} else if ( 'auto' === attributes.ratio ) {
-						stageHeight = ( ( width - 2 * STAGE_PADDING - gap ) / across ) * ( base.height / base.width ) + 2 * STAGE_PADDING;
-					} else if ( shape ) {
-						stageHeight = ( width * parseFloat( shape[ 2 ] ) ) / parseFloat( shape[ 1 ] ) - TOOLBAR_HEIGHT;
-					} else {
-						stageHeight = heightToPx( attributes.height ) - TOOLBAR_HEIGHT;
-					}
-					var limit = cover ? 0 : parseLimit( attributes.max_height );
-					if ( limit ) {
-						stageHeight = Math.min( stageHeight, limit - TOOLBAR_HEIGHT );
-					}
-					stageHeight = Math.max( 160, Math.round( stageHeight ) );
-					stage.style.height = stageHeight + 'px';
-					stage.style.alignItems = scrolling ? 'flex-start' : 'center';
-
-					var boxW = width - 2 * STAGE_PADDING;
-					var boxH = stageHeight - 2 * STAGE_PADDING;
-					var scale = scrolling
-						? boxW / base.width
-						: Math.min( ( boxW - gap ) / across / base.width, boxH / base.height );
-					stopPainting();
-					paint( page, canvas, scale );
-					second.style.display = nextPage ? 'block' : 'none';
-					if ( nextPage ) {
-						paint( nextPage, second, scale );
-					}
-				}
-
-				var pair = 2 === across && first < pdf.numPages && ! ( 'flip' === view && 1 === first );
-				Promise.all( [ pdf.getPage( first ), pair ? pdf.getPage( first + 1 ) : null ] )
-					.then( function ( pages ) {
-						page = pages[ 0 ];
-						nextPage = pages[ 1 ];
-						draw();
-						if ( typeof window.ResizeObserver === 'function' ) {
-							observer = new window.ResizeObserver( function () {
-								if ( stage.clientWidth !== lastWidth ) {
-									draw();
-								}
-							} );
-							observer.observe( stage );
-						}
-					} )
-					.catch( function () {
-						return undefined;
-					} );
-
-				return function () {
-					cancelled = true;
-					if ( observer ) {
-						observer.disconnect();
-					}
-					stopPainting();
-				};
-			},
-			[ pdf, first, view, mode, attributes.ratio, attributes.height, attributes.max_height ]
-		);
-
-		var theme = attributes.theme || defaults.theme || 'light';
-		var bar = attributes.toolbar || defaults.toolbar || 'dark';
-		var accent = 'contrast' === theme ? '#ffe500' : attributes.accent || defaults.accent || '#2271b1';
-		var poster = 'true' === attributes.poster || ( 'false' !== attributes.poster && !! defaults.poster );
-		var openLabel = attributes.label || __( 'Open document', 'flipset' );
-		var name = attributes.title || decodeURIComponent( String( file ).split( /[?#]/ )[ 0 ].split( '/' ).pop() || '' );
-		var button = el( 'span', { className: 'flipset-bp-button' }, openLabel );
-		var stage = el(
-			'div',
-			{ ref: stageRef, className: 'flipset-block-preview-stage' + ( 'rtl' === attributes.direction ? ' is-rtl' : '' ) },
-			el( 'canvas', { ref: canvasRef, className: 'flipset-block-preview-canvas' } ),
-			el( 'canvas', { ref: secondRef, className: 'flipset-block-preview-canvas', style: { display: 'none' } } )
-		);
-
-		var body;
-		if ( 'button' === mode ) {
-			body = el( 'div', { key: 'button', className: 'flipset-bp-popup' }, button );
-		} else if ( 'link' === mode ) {
-			body = el( 'div', { key: 'link', className: 'flipset-bp-popup' }, el( 'span', { className: 'flipset-bp-link' }, attributes.label || name ) );
-		} else if ( 'cover' === mode ) {
-			body = el( 'div', { key: 'cover', className: 'flipset-bp-frame' }, stage, el( 'div', { className: 'flipset-bp-covertext' }, el( 'span', null, name ), button ) );
-		} else {
-			body = el(
-				'div',
-				{ key: 'viewer', className: 'flipset-bp-frame' },
-				el(
-					'div',
-					{ className: 'flipset-bp-bar' },
-					icon( 'arrow-left-alt2' ),
-					el( 'span', { className: 'flipset-bp-count' }, total ? first + ' / ' + total : '…' ),
-					icon( 'arrow-right-alt2' ),
-					icon( 'minus' ),
-					icon( 'plus-alt2' ),
-					el( 'span', { className: 'flipset-bp-space' } ),
-					attributes.autoflip > 0 ? icon( 'controls-play' ) : null,
-					false !== attributes.print ? icon( 'printer' ) : null,
-					false !== attributes.download ? icon( 'download' ) : null,
-					icon( 'fullscreen-alt' )
-				),
-				el(
-					'div',
-					{ className: 'flipset-bp-track' },
-					el( 'i', { style: { left: 'calc(12px + (100% - 24px) * ' + ( total > 1 ? ( first - 1 ) / ( total - 1 ) : 0 ) + ')' } } )
-				),
-				el( 'div', { className: 'flipset-bp-view' }, stage, poster ? el( 'div', { className: 'flipset-bp-poster' }, button ) : null )
-			);
-		}
-
-		return el(
-			'div',
-			{
-				ref: rootRef,
-				className: 'flipset-bp is-theme-' + theme + ' is-bar-' + bar,
-				style: { width: cssWidth( attributes.width ), '--flipset-bp-accent': accent, '--flipset-bp-on-accent': textOn( accent ) },
-				'aria-hidden': 'true',
-			},
-			attributes.title && 'link' !== mode && 'cover' !== mode ? el( 'p', { className: 'flipset-bp-title' }, attributes.title ) : null,
-			body
-		);
-	}
-
-	// What the inserter shows when a block is hovered: a picture, no PDF needed.
-	function previewPicture() {
-		var page = { flex: '1', background: '#fff', borderRadius: '4px', boxShadow: '0 1px 3px rgba(0,0,0,.2)' };
-		return el(
-			'div',
-			{ style: { position: 'relative', height: '190px', borderRadius: '10px', background: 'linear-gradient(135deg,#4f46e5,#7c3aed 55%,#a855f7)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', padding: '28px 40px 44px' } },
-			el( 'div', { style: page } ),
-			el( 'div', { style: Object.assign( {}, page, { background: '#ddd6fe' } ) } ),
-			el( 'span', { style: { position: 'absolute', right: '22px', bottom: '16px', background: 'linear-gradient(#ff7a59,#f43f5e)', color: '#fff', fontWeight: '800', fontSize: '15px', padding: '4px 12px', borderRadius: '8px', border: '2px solid #fff', letterSpacing: '.5px' } }, 'PDF' )
-		);
-	}
-
-	registerBlockType( 'flipset/viewer', {
-		icon: viewerIcon,
-		edit: function ( props ) {
-			var blockProps = useBlockProps();
-			// The inserter hover preview renders the block in a preview mode; show a picture there.
-			var previewMode = useSelect( function ( select ) {
-				var settings = select( 'core/block-editor' ).getSettings();
-				return !! ( settings && settings.__unstableIsPreviewMode );
-			}, [] );
-			var attributes = props.attributes;
-			var setAttributes = props.setAttributes;
-			var heightPx = heightToPx( attributes.height );
-			var embedId = parseInt( attributes.id, 10 ) || 0;
-
-			if ( props.isPreview || previewMode ) {
-				return el( 'div', blockProps, previewPicture() );
-			}
-
-			return el(
-				'div',
-				blockProps,
-				el(
-					InspectorControls,
-					null,
-					el(
-						PanelBody,
-						{ title: __( 'Document', 'flipset' ), initialOpen: true },
-						embedId > 0
-							? el( 'p', { style: { fontStyle: 'italic', marginBottom: '12px' } }, sprintf( /* translators: %d: saved embed ID number. */ __( 'Using saved embed #%d. Anything you change below replaces that saved setting.', 'flipset' ), embedId ) )
-							: null,
-						el( TextControl, {
-							label: __( 'Title', 'flipset' ),
-							help: __( 'Shown above the PDF (optional).', 'flipset' ),
-							value: attributes.title || '',
-							onChange: function ( value ) {
-								setAttributes( { title: value } );
-							},
-						} ),
-						el( RangeControl, {
-							label: __( 'Open on page', 'flipset' ),
-							value: attributes.page || 1,
-							min: 1,
-							max: 999,
-							onChange: function ( value ) {
-								setAttributes( { page: value } );
-							},
-						} ),
-						el( SelectControl, {
-							label: __( 'Reading direction', 'flipset' ),
-							help: __( 'Right to left is for Arabic, Hebrew, Persian and Urdu books: the first page is on the right. Automatic follows the PDF.', 'flipset' ),
-							value: 'rtl' === attributes.direction || 'ltr' === attributes.direction ? attributes.direction : 'auto',
-							options: [
-								{ label: __( 'Automatic (follow the PDF)', 'flipset' ), value: 'auto' },
-								{ label: __( 'Left to right', 'flipset' ), value: 'ltr' },
-								{ label: __( 'Right to left', 'flipset' ), value: 'rtl' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { direction: value } );
-							},
-						} )
-					),
-					el(
-						PanelBody,
-						{ title: __( 'Reading', 'flipset' ), initialOpen: false },
-						el( SelectControl, {
-							label: __( 'How should it open?', 'flipset' ),
-								value: attributes.view || 'page',
-							options: [
-								{ label: __( 'One page at a time', 'flipset' ), value: 'page' },
-								{ label: __( 'Scroll down', 'flipset' ), value: 'scroll' },
-								{ label: __( 'Two pages side by side', 'flipset' ), value: 'spread' },
-								{ label: __( '3D flip book', 'flipset' ), value: 'flip' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { view: value } );
-							},
-						} ),
-						el( RangeControl, {
-							label: __( 'Turn pages by itself every (seconds)', 'flipset' ),
-							help: __( '0 keeps it off. A visitor who asks their device for less motion has to press play.', 'flipset' ),
-							value: attributes.autoflip || 0,
-							min: 0,
-							max: 60,
-							onChange: function ( value ) {
-								setAttributes( { autoflip: value || 0 } );
-							},
-						} ),
-						attributes.autoflip > 0
-							? el( ToggleControl, {
-								label: __( 'Start over after the last page', 'flipset' ),
-								checked: !! attributes.autoflip_loop,
-								onChange: function ( value ) {
-									setAttributes( { autoflip_loop: value } );
-								},
-							} )
-							: null,
-						el( ToggleControl, {
-							label: __( 'Remember where the visitor stopped', 'flipset' ),
-							checked: false !== attributes.resume,
-							onChange: function ( value ) {
-								setAttributes( { resume: value } );
-							},
-						} )
-					),
-					el(
-						PanelBody,
-						{ title: __( 'Size', 'flipset' ), initialOpen: false },
-						el( TextControl, {
-							label: __( 'Width', 'flipset' ),
-							help: __( 'For example 100% or 720px.', 'flipset' ),
-							value: attributes.width,
-							onChange: function ( value ) {
-								setAttributes( { width: value } );
-							},
-						} ),
-						el( SelectControl, {
-							label: __( 'Shape', 'flipset' ),
-							help: __( 'A fixed shape keeps the PDF in proportion on every screen. "Fit to the book" makes the viewer exactly as tall as the open pages, with no empty space.', 'flipset' ),
-							value: attributes.ratio || '',
-							options: [
-									{ label: __( 'Fixed height', 'flipset' ), value: '' },
-									{ label: __( 'Fit to the book', 'flipset' ), value: 'auto' },
-								{ label: __( 'Widescreen 16:9', 'flipset' ), value: '16:9' },
-								{ label: __( 'Landscape 4:3', 'flipset' ), value: '4:3' },
-								{ label: __( 'Square 1:1', 'flipset' ), value: '1:1' },
-								{ label: __( 'Portrait 3:4', 'flipset' ), value: '3:4' },
-								{ label: __( 'A4 page', 'flipset' ), value: '210:297' },
-							].concat(
-								attributes.ratio && [ 'auto', '16:9', '4:3', '1:1', '3:4', '210:297' ].indexOf( attributes.ratio ) < 0
-									? [ { label: attributes.ratio, value: attributes.ratio } ]
-									: []
-							),
-							onChange: function ( value ) {
-								setAttributes( { ratio: value } );
-							},
-						} ),
-						attributes.ratio
-							? null
-							: el( RangeControl, {
-								label: __( 'Height', 'flipset' ),
-								value: heightPx,
-								min: 280,
-								max: 1200,
-								step: 20,
-								onChange: function ( value ) {
-									setAttributes( { height: String( value ) + 'px' } );
-								},
-							} ),
-						el( TextControl, {
-							label: __( 'Maximum height', 'flipset' ),
-							help: __( 'Optional. For example 900px, or 80vh for 80% of the screen height.', 'flipset' ),
-							value: attributes.max_height || '',
-							onChange: function ( value ) {
-								setAttributes( { max_height: value } );
-							},
-						} ),
-						el( ToggleControl, {
-							label: __( 'Keep the buttons in view', 'flipset' ),
-							help: __( 'The buttons stay on screen while visitors scroll past a tall PDF.', 'flipset' ),
-							checked: !! attributes.sticky,
-							onChange: function ( value ) {
-								setAttributes( { sticky: value } );
-							},
-						} )
-					),
-					el(
-						PanelBody,
-						{ title: __( 'Colors', 'flipset' ), initialOpen: false },
-						el( SelectControl, {
-							label: __( 'Reader colors', 'flipset' ),
-							help: __( 'Auto follows whether the visitor prefers light or dark.', 'flipset' ),
-							value: attributes.theme || '',
-							options: [
-								{ label: __( 'Site default', 'flipset' ), value: '' },
-								{ label: __( 'Light', 'flipset' ), value: 'light' },
-								{ label: __( 'Dark', 'flipset' ), value: 'dark' },
-								{ label: __( 'Sepia', 'flipset' ), value: 'sepia' },
-								{ label: __( 'High contrast', 'flipset' ), value: 'contrast' },
-								{ label: __( 'Auto', 'flipset' ), value: 'auto' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { theme: value } );
-							},
-						} ),
-						el(
-							BaseControl,
-							{ label: __( 'Accent color', 'flipset' ), help: __( 'For this PDF only. Clear it to use the site color.', 'flipset' ), id: 'flipset-accent' },
-							el( ColorPalette, {
-								colors: [
-									{ name: __( 'Blue', 'flipset' ), color: '#2271b1' },
-									{ name: __( 'Green', 'flipset' ), color: '#0a7d5c' },
-									{ name: __( 'Red', 'flipset' ), color: '#b32d2e' },
-									{ name: __( 'Purple', 'flipset' ), color: '#6d28d9' },
-								],
-								value: attributes.accent || undefined,
-								onChange: function ( value ) {
-									setAttributes( { accent: value || '' } );
-								},
-							} )
-						),
-						el( SelectControl, {
-							label: __( 'Button bar style', 'flipset' ),
-							value: attributes.toolbar || '',
-							options: [
-								{ label: __( 'Site default', 'flipset' ), value: '' },
-								{ label: __( 'Dark', 'flipset' ), value: 'dark' },
-								{ label: __( 'Light', 'flipset' ), value: 'light' },
-								{ label: __( 'Glass', 'flipset' ), value: 'glass' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { toolbar: value } );
-							},
-						} )
-					),
-					el(
-						PanelBody,
-						{ title: __( 'Pop-up, cover and buttons', 'flipset' ), initialOpen: false },
-						el( SelectControl, {
-							label: __( 'Where to show it', 'flipset' ),
-								help: __( 'In the page, or in a pop-up that a visitor opens from a button, the cover or a text link.', 'flipset' ),
-							value: attributes.lightbox || '',
-							options: [
-								{ label: __( 'In the page', 'flipset' ), value: '' },
-								{ label: __( 'In a pop-up, from a button', 'flipset' ), value: 'button' },
-								{ label: __( 'In a pop-up, from the cover', 'flipset' ), value: 'cover' },
-								{ label: __( 'In a pop-up, from a text link', 'flipset' ), value: 'link' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { lightbox: value } );
-							},
-						} ),
-						attributes.lightbox
-							? el( TextControl, {
-								label: __( 'Button or link text', 'flipset' ),
-								help: __( 'Leave empty for "Open document", or the title for a text link.', 'flipset' ),
-								value: attributes.label || '',
-								onChange: function ( value ) {
-									setAttributes( { label: value } );
-								},
-							} )
-							: null,
-						el( SelectControl, {
-							label: __( 'Show a cover first', 'flipset' ),
-							help: __( 'Shows the cover with an Open button. The PDF loads only when a visitor clicks.', 'flipset' ),
-							value: 'true' === attributes.poster || 'false' === attributes.poster ? attributes.poster : '',
-							options: [
-								{ label: __( 'Site default', 'flipset' ), value: '' },
-								{ label: __( 'On', 'flipset' ), value: 'true' },
-								{ label: __( 'Off', 'flipset' ), value: 'false' },
-							],
-							onChange: function ( value ) {
-								setAttributes( { poster: value } );
-							},
-						} ),
-						el( ToggleControl, {
-							label: __( 'Show a download button', 'flipset' ),
-							checked: false !== attributes.download,
-							onChange: function ( value ) {
-								setAttributes( { download: value } );
-							},
-						} ),
-						el( ToggleControl, {
-							label: __( 'Show a print button', 'flipset' ),
-							checked: false !== attributes.print,
-							onChange: function ( value ) {
-								setAttributes( { print: value } );
-							},
-						} )
-					)
-				),
-				embedId > 0 && ! attributes.file
-					? el(
-							'div',
-							{
-								className: 'flipset-block-editor-preview is-saved-embed',
-								style: {
-									textAlign: 'center',
-									padding: '36px 20px',
-									background: '#f6f7f7',
-									border: '1px dashed #c3c4c7',
-									borderRadius: '4px',
-								},
-							},
-							el( 'span', {
-								className: 'dashicons dashicons-media-document',
-								style: {
-									fontSize: '36px',
-									width: '36px',
-									height: '36px',
-									color: '#2271b1',
-									margin: '0 auto 8px',
-									display: 'block',
-								},
-							} ),
-							el(
-								'p',
-								{
-									style: {
-										fontWeight: '600',
-										margin: '0 0 6px',
-										fontSize: '14px',
-										color: '#1d2327',
-									},
-								},
-								sprintf( /* translators: %d: saved embed ID number. */ __( 'Saved embed #%d', 'flipset' ), embedId )
-							),
-							el(
-								'p',
-								{
-									className: 'description',
-									style: { margin: 0, color: '#646970' },
-								},
-								__( 'Set up in Flipset → Embed a PDF. Visitors will see the full viewer.', 'flipset' )
-							)
-					  )
-					: el(
-							'div',
-							{
-								className: 'flipset-block-editor-preview' + ( attributes.file ? ' is-selected-file' : '' ),
-							},
-							el(
-								MediaUploadCheck,
-								null,
-								el( MediaUpload, {
-									onSelect: function ( media ) {
-										if ( media && media.url ) {
-											setAttributes( { file: media.url } );
-										}
-									},
-									allowedTypes: [ 'application/pdf' ],
-									value: attributes.file,
-									render: function ( obj ) {
-										return el(
-											'div',
-											{ className: 'flipset-block-editor-bar' },
-											el(
-												Button,
-												{
-													onClick: obj.open,
-													variant: 'secondary',
-												},
-												attributes.file
-													? __( 'Replace PDF', 'flipset' )
-													: __( 'Select PDF', 'flipset' )
-											),
-											attributes.file
-												? el(
-														'p',
-														{ className: 'flipset-block-editor-filename' },
-														attributes.file
-												  )
-												: null
-										);
-									},
-								} )
-							),
-							attributes.file
-								? el( ViewerPreview, { attributes: attributes } )
-								: el(
-										'p',
-										{ className: 'flipset-block-editor-placeholder' },
-										__( 'Select a PDF to see its first page here. Visitors will see the full viewer.', 'flipset' )
-								  )
-					  )
-			);
-		},
-
-		// One click from the core File block: the PDF it points at becomes a Flipset viewer.
-		transforms: {
-			from: [
-				{
-					type: 'block',
-					blocks: [ 'core/file' ],
-					isMatch: isPdfFile,
-					transform: function ( attributes ) {
-						return blocks.createBlock( 'flipset/viewer', {
-							file: attributes.href,
-							title: captionFrom( attributes ),
-							download: false !== attributes.showDownloadButton,
-						} );
-					},
-				},
-			],
-		},
-
-		// Three starting points in the inserter and the block switcher.
-		variations: [
-			{
-				name: 'viewer',
-				title: __( 'Flipset Viewer', 'flipset' ),
-				description: __( 'A PDF in the page, one page at a time.', 'flipset' ),
-				icon: viewerIcon,
-				isDefault: true,
-				attributes: {},
-				scope: [ 'inserter', 'block', 'transform' ],
-				isActive: function ( blockAttributes ) {
-					return ! blockAttributes.lightbox && 'flip' !== blockAttributes.view;
-				},
-			},
-			{
-				name: 'flipbook',
-				title: __( 'Flipset Flipbook', 'flipset' ),
-				description: __( 'A PDF as a 3D book that turns its pages.', 'flipset' ),
-				icon: flipbookIcon,
-				keywords: [ 'book', '3d', 'flip' ],
-				attributes: { view: 'flip' },
-				scope: [ 'inserter', 'block', 'transform' ],
-				isActive: function ( blockAttributes ) {
-					return ! blockAttributes.lightbox && 'flip' === blockAttributes.view;
-				},
-			},
-			{
-				name: 'lightbox-button',
-				title: __( 'Flipset Lightbox Button', 'flipset' ),
-				description: __( 'A button that opens the PDF in a pop-up.', 'flipset' ),
-				icon: lightboxIcon,
-				keywords: [ 'popup', 'modal', 'button' ],
-				attributes: { lightbox: 'button' },
-				scope: [ 'inserter', 'block', 'transform' ],
-				isActive: function ( blockAttributes ) {
-					return 'button' === blockAttributes.lightbox;
-				},
-			},
-		],
-
-		save: function () {
-			return null;
-		},
-	} );
-} )(
-	window.wp.blocks,
-	window.wp.element,
-	window.wp.blockEditor,
-	window.wp.components,
-	window.wp.i18n
-);
+  // src/blocks/viewer/index.js
+  var { useBlockProps, MediaPlaceholder, BlockIcon, PlainText } = blockEditor;
+  function PreviewPicture() {
+    return /* @__PURE__ */ createElement("div", { className: "flipset-inserter-picture", "aria-hidden": "true" }, /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__page" }), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__page is-tinted" }), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__badge" }, "PDF"));
+  }
+  function notifyError(message) {
+    const notices = window.wp.data.dispatch("core/notices");
+    if (notices && notices.createErrorNotice) {
+      notices.createErrorNotice(message, { type: "snackbar" });
+    }
+  }
+  function placeholderTitle(attributes) {
+    if (attributes.lightbox) {
+      return __("Flipset Lightbox Button", "flipset");
+    }
+    return "flip" === attributes.view ? __("Flipset Flipbook", "flipset") : __("Flipset Viewer", "flipset");
+  }
+  function placeholderIcon(attributes) {
+    if (attributes.lightbox) {
+      return lightboxIcon;
+    }
+    return "flip" === attributes.view ? flipbookIcon : viewerIcon;
+  }
+  function Edit(props) {
+    const { attributes, setAttributes, isSelected } = props;
+    const blockProps = useBlockProps();
+    const [total, setTotal] = useState(0);
+    const previewMode = useSelect((select) => {
+      const settings = select("core/block-editor").getSettings();
+      return !!(settings && settings.__unstableIsPreviewMode);
+    }, []);
+    const embedId = parseInt(attributes.id, 10) || 0;
+    if (props.isPreview || previewMode) {
+      return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(PreviewPicture, null));
+    }
+    const onPick = (media) => {
+      if (media && media.url) {
+        setAttributes({ file: media.url, page: 1 });
+      }
+    };
+    let canvas;
+    if (embedId > 0 && !attributes.file) {
+      canvas = /* @__PURE__ */ createElement("div", { className: "flipset-block-saved" }, /* @__PURE__ */ createElement("span", { className: "dashicons dashicons-media-document", "aria-hidden": "true" }), /* @__PURE__ */ createElement("p", { className: "flipset-block-saved__title" }, sprintf(
+        /* translators: %d: saved embed ID number. */
+        __("Saved embed #%d", "flipset"),
+        embedId
+      )), /* @__PURE__ */ createElement("p", { className: "flipset-block-saved__text" }, __("Set up in Flipset → Embed a PDF. Visitors will see the full viewer.", "flipset")));
+    } else if (!attributes.file) {
+      canvas = /* @__PURE__ */ createElement(
+        MediaPlaceholder,
+        {
+          icon: /* @__PURE__ */ createElement(BlockIcon, { icon: placeholderIcon(attributes) }),
+          labels: {
+            title: placeholderTitle(attributes),
+            instructions: __("Drop a PDF here, upload one, pick one from the Media Library, or paste its link.", "flipset")
+          },
+          accept: "application/pdf",
+          allowedTypes: ["application/pdf"],
+          onSelect: onPick,
+          onSelectURL: (url) => setAttributes({ file: url, page: 1 }),
+          onError: notifyError
+        }
+      );
+    } else {
+      const showTitle = !!attributes.title || isSelected;
+      const titleSlot = showTitle ? /* @__PURE__ */ createElement(
+        PlainText,
+        {
+          className: "flipset-bp-title flipset-bp-editable",
+          value: attributes.title || "",
+          onChange: (value) => setAttributes({ title: value }),
+          placeholder: __("Add a title (optional)", "flipset"),
+          "aria-label": __("Title above the PDF", "flipset"),
+          rows: 1
+        }
+      ) : null;
+      let labelSlot = null;
+      if (attributes.lightbox) {
+        labelSlot = /* @__PURE__ */ createElement("span", { className: "link" === attributes.lightbox ? "flipset-bp-link" : "flipset-bp-button" }, /* @__PURE__ */ createElement(
+          PlainText,
+          {
+            className: "flipset-bp-editable",
+            value: attributes.label || "",
+            onChange: (value) => setAttributes({ label: value }),
+            placeholder: "link" === attributes.lightbox ? attributes.title || __("Link text", "flipset") : __("Open document", "flipset"),
+            "aria-label": __("Button or link text", "flipset"),
+            rows: 1
+          }
+        ));
+      }
+      canvas = /* @__PURE__ */ createElement(ViewerPreview, { attributes, onLoad: setTotal, titleSlot, labelSlot });
+    }
+    return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(Inspector, { attributes, setAttributes, total }), /* @__PURE__ */ createElement(Toolbar, { attributes, setAttributes, total }), canvas);
+  }
+  registerBlockType("flipset/viewer", {
+    icon: viewerIcon,
+    edit: Edit,
+    // One click from the core File block: the PDF it points at becomes a Flipset viewer.
+    transforms: {
+      from: [
+        {
+          type: "block",
+          blocks: ["core/file"],
+          isMatch: isPdfFile,
+          transform: (attributes) => createBlock("flipset/viewer", {
+            file: attributes.href,
+            title: captionFrom(attributes),
+            download: false !== attributes.showDownloadButton
+          })
+        }
+      ]
+    },
+    // Three starting points in the inserter and the block switcher.
+    variations: [
+      {
+        name: "viewer",
+        title: __("Flipset Viewer", "flipset"),
+        description: __("A PDF in the page, one page at a time.", "flipset"),
+        icon: viewerIcon,
+        isDefault: true,
+        attributes: {},
+        scope: ["inserter", "block", "transform"],
+        isActive: (blockAttributes) => !blockAttributes.lightbox && "flip" !== blockAttributes.view
+      },
+      {
+        name: "flipbook",
+        title: __("Flipset Flipbook", "flipset"),
+        description: __("A PDF as a 3D book that turns its pages.", "flipset"),
+        icon: flipbookIcon,
+        keywords: ["book", "3d", "flip"],
+        attributes: { view: "flip" },
+        scope: ["inserter", "block", "transform"],
+        isActive: (blockAttributes) => !blockAttributes.lightbox && "flip" === blockAttributes.view
+      },
+      {
+        name: "lightbox-button",
+        title: __("Flipset Lightbox Button", "flipset"),
+        description: __("A button that opens the PDF in a pop-up.", "flipset"),
+        icon: lightboxIcon,
+        keywords: ["popup", "modal", "button"],
+        attributes: { lightbox: "button" },
+        scope: ["inserter", "block", "transform"],
+        isActive: (blockAttributes) => "button" === blockAttributes.lightbox
+      }
+    ],
+    save: () => null
+  });
+})();

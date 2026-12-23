@@ -1,17 +1,3 @@
-.flipset-block-editor-preview {
-	padding: 16px;
-	border: 1px dashed #c3c4c7;
-	border-radius: 8px;
-	background: #f6f7f7;
-}
-
-.flipset-block-editor-preview.is-selected-file {
-	border-style: solid;
-	background: #2c3338;
-	padding: 0;
-	overflow: hidden;
-}
-
 .flipset-block-preview-stage {
 	display: flex;
 	gap: 2px;
@@ -29,32 +15,6 @@
 	flex: none;
 	background: #fff;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-.flipset-block-editor-bar {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 10px 12px;
-	background: #1d2327;
-}
-
-.flipset-block-editor-bar .components-button {
-	color: #f0f0f1;
-}
-
-.flipset-block-editor-filename {
-	margin: 0;
-	font-size: 12px;
-	color: #c3c4c7;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.flipset-block-editor-placeholder {
-	margin: 8px 0 0;
-	color: #646970;
 }
 
 /* The live preview: colours follow the viewer's themes and button bar styles. */
@@ -248,4 +208,238 @@
 	font-weight: 600;
 	text-align: center;
 	overflow-wrap: anywhere;
+}
+
+/* Title and pop-up button text, typed in the page. */
+.flipset-bp-editable {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 6ch;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: 1.4;
+	resize: none;
+	box-shadow: none;
+	outline: none;
+}
+
+textarea.flipset-bp-title {
+	padding: 10px 12px;
+	background: #fff;
+}
+
+.flipset-bp-editable:focus {
+	box-shadow: inset 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+	border-radius: 2px;
+}
+
+.flipset-bp-button .flipset-bp-editable,
+.flipset-bp-link .flipset-bp-editable {
+	display: inline-block;
+	width: auto;
+	field-sizing: content;
+	text-align: center;
+}
+
+.flipset-bp-editable::placeholder {
+	color: inherit;
+	opacity: 0.6;
+}
+
+/* A block that uses a saved embed (Flipset → Embed a PDF). */
+.flipset-block-saved {
+	padding: 36px 20px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 8px;
+	background: #f6f7f7;
+	text-align: center;
+}
+
+.flipset-block-saved .dashicons {
+	display: block;
+	width: 36px;
+	height: 36px;
+	margin: 0 auto 8px;
+	font-size: 36px;
+	color: #6d28d9;
+}
+
+.flipset-block-saved__title {
+	margin: 0 0 6px;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.flipset-block-saved__text {
+	margin: 0;
+	color: #646970;
+}
+
+/* The picture in the inserter's hover preview. */
+.flipset-inserter-picture {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: 190px;
+	padding: 28px 40px 44px;
+	box-sizing: border-box;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #a855f7);
+}
+
+.flipset-inserter-picture__page {
+	flex: 1;
+	align-self: stretch;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.flipset-inserter-picture__page.is-tinted {
+	background: #ddd6fe;
+}
+
+.flipset-inserter-picture__badge {
+	position: absolute;
+	right: 22px;
+	bottom: 16px;
+	padding: 4px 12px;
+	border: 2px solid #fff;
+	border-radius: 8px;
+	background: linear-gradient(#ff7a59, #f43f5e);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: 0.5px;
+}
+
+/* ---- Block sidebar -------------------------------------------------------- */
+.flipset-inspector-note {
+	margin: 0 0 12px;
+	color: #757575;
+	font-size: 12px;
+	font-style: italic;
+}
+
+.flipset-choice__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.flipset-choice__card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 6px 8px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	background: #fff;
+	color: #757575;
+	font: inherit;
+	font-size: 12px;
+	line-height: 1.3;
+	cursor: pointer;
+	transition: border-color 0.12s, color 0.12s, box-shadow 0.12s;
+}
+
+.flipset-choice__card:hover {
+	border-color: #6d28d9;
+	color: #1e1e1e;
+}
+
+.flipset-choice__card:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1px;
+}
+
+.flipset-choice__card.is-selected {
+	border-color: #6d28d9;
+	box-shadow: inset 0 0 0 1px #6d28d9;
+	background: #f5f3ff;
+	color: #4c1d95;
+}
+
+.flipset-choice__art {
+	fill: currentColor;
+	opacity: 0.85;
+}
+
+.flipset-choice__card.is-selected .flipset-choice__art {
+	fill: #6d28d9;
+	opacity: 1;
+}
+
+.flipset-choice__label {
+	font-weight: 500;
+}
+
+.flipset-swatches__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 6px;
+}
+
+.flipset-swatches__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	width: 50px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #757575;
+	font: inherit;
+	font-size: 11px;
+	line-height: 1.2;
+	text-align: center;
+	cursor: pointer;
+}
+
+.flipset-swatches__dot {
+	display: block;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+	transition: box-shadow 0.12s;
+}
+
+.flipset-swatches__item:hover .flipset-swatches__dot {
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 0 0 2px #fff, 0 0 0 3px #c4b5fd;
+}
+
+.flipset-swatches__item.is-selected {
+	color: #1e1e1e;
+	font-weight: 600;
+}
+
+.flipset-swatches__item.is-selected .flipset-swatches__dot {
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 0 0 2px #fff, 0 0 0 4px #6d28d9;
+}
+
+.flipset-swatches__item:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* Toolbar menu icons drawn with the choice-card art. */
+.components-dropdown-menu .flipset-choice__art,
+.components-toolbar .flipset-choice__art,
+.components-menu-item__button .flipset-choice__art {
+	width: 24px;
+	height: 24px;
+	fill: currentColor;
+	opacity: 1;
 }

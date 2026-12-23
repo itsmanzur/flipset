@@ -80,7 +80,9 @@ class Flipset_Block {
 			'flipset-block-editor',
 			'FlipsetBlock',
 			array(
-				'defaults' => $this->preview_defaults(),
+				'defaults'  => $this->preview_defaults(),
+				// The block sidebar has a Styles tab from WordPress 6.2; before that every panel is in one list.
+				'stylesTab' => version_compare( (string) get_bloginfo( 'version' ), '6.2', '>=' ),
 			)
 		);
 
