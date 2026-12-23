@@ -900,7 +900,7 @@ Sections of the Welcome screen (Flipset → Welcome), below the hero. Add, reord
 
 | Name | Type | Meaning |
 |------|------|---------|
-| `$sections` | `array` | `id => [ 'kicker', 'title', 'sub', 'priority', 'callback' ]`. Built-in ids and priorities: `start` 10, `features` 20, `changelog` 30, `faq` 40, `help` 50. `kicker` is the short name in the page menu |
+| `$sections` | `array` | `id => [ 'kicker', 'title', 'sub', 'priority', 'callback' ]`. Built-in ids and priorities: `start` 10, `features` 20, `changelog` 30, `faq` 40, `help` 50, `get-pro` 55 (only while Flipset Pro is not active), `family` 60. `kicker` is the short name in the page menu |
 
 ```php
 add_filter( 'flipset/welcome/sections', function ( $sections ) {
@@ -967,6 +967,34 @@ The "More from The Readscope" list at the end of the Welcome screen. The list sh
 | Name | Type | Meaning |
 |------|------|---------|
 | `$plugins` | `array[]` | Each: `slug` (WordPress.org slug), `file` (main plugin file name), `name`, `text`, `icon` (dashicon name without `dashicons-`) |
+
+---
+
+## `flipset/pro_pricing_url`
+
+**Type:** filter
+**Since:** 2.0.1
+**Fired from:** `Flipset_Admin_Pro::pricing_url()` in `includes/admin/class-flipset-admin-pro.php`
+
+The address the "See plans and prices" and "Plans and prices" links open on Flipset → Get Pro and on the Welcome screen card. Both are shown only while Flipset Pro is not active.
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$url` | `string` | Default `https://flipset.thereadscope.com/#pricing` |
+
+---
+
+## `flipset/pro_feature_groups`
+
+**Type:** filter
+**Since:** 2.0.1
+**Fired from:** `Flipset_Admin_Pro::feature_groups()` in `includes/admin/class-flipset-admin-pro.php`
+
+The groups of features listed on Flipset → Get Pro and, as one line each, on the Welcome screen card. Shown only while Flipset Pro is not active.
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$groups` | `array[]` | Each: `icon` (dashicon class), `tint` (`is-violet`, `is-sky`, `is-green` or empty), `title`, `items` (array of `[ name, description ]`) |
 
 ---
 
