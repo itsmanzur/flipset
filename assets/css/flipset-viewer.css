@@ -313,7 +313,7 @@
 .flipset-viewer[aria-busy="true"]:not([data-flipset-bound]) {
 	background: linear-gradient(90deg, #2c3338 0%, #3c434a 40%, #2c3338 80%);
 	background-size: 200% 100%;
-	animation: flipset-shimmer 1.2s ease infinite;
+	animation: flipset-shimmer 1.2s linear infinite;
 }
 
 @keyframes flipset-shimmer {

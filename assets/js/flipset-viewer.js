@@ -1830,15 +1830,25 @@
         });
         return slot.task.promise.then(function() {
           slot.rendered = true;
-          Promise.resolve(renderTextLayer(page, viewport, slot.textLayer)).then(function() {
-            return renderAnnotations(page, viewport, slot.annotLayer);
-          }).then(function() {
-            if (state.query) {
-              highlightQuery(state.query, slot.textLayer);
+          var layers = function() {
+            if (slot.retired || gen !== slot.renderGen) {
+              return;
             }
-          }).catch(function() {
-            return void 0;
-          });
+            Promise.resolve(renderTextLayer(page, viewport, slot.textLayer)).then(function() {
+              return renderAnnotations(page, viewport, slot.annotLayer);
+            }).then(function() {
+              if (state.query) {
+                highlightQuery(state.query, slot.textLayer);
+              }
+            }).catch(function() {
+              return void 0;
+            });
+          };
+          if (viewer.whenFlipDone) {
+            viewer.whenFlipDone(layers);
+          } else {
+            layers();
+          }
         }).catch(function(err) {
           if (err && err.name === "RenderingCancelledException") {
             return;
@@ -1926,6 +1936,10 @@
       }
       var run = function() {
         prefetchHandle = 0;
+        if (viewer.flipBusy && viewer.whenFlipDone) {
+          viewer.whenFlipDone(run);
+          return;
+        }
         nums.forEach(function(num) {
           if (prefetched[num] || !state.pdf) {
             return;
@@ -2025,6 +2039,8 @@
     viewer.endFlip = endFlip;
     viewer.reducedMotion = reducedMotion;
     viewer.runFlip = runFlip;
+    viewer.whenFlipDone = whenFlipDone;
+    viewer.afterFlip = [];
     function reducedMotion() {
       return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     }
@@ -2132,12 +2148,47 @@
       }
       return c;
     }
-    function canvasUrl(src) {
-      try {
-        return src && src.width > 1 ? src.toDataURL("image/jpeg", 0.9) : "";
-      } catch (err) {
-        return "";
+    function sliceCanvas(src, index, count) {
+      if (count <= 1) {
+        return snapCanvas(src);
       }
+      var x0 = Math.floor(src.width * index / count);
+      var x1 = Math.min(src.width, Math.ceil(src.width * (index + 1) / count) + 1);
+      var c = document.createElement("canvas");
+      c.width = Math.max(1, x1 - x0);
+      c.height = src.height;
+      c.style.width = "100%";
+      c.style.height = "100%";
+      c.style.display = "block";
+      var ctx = c.getContext("2d");
+      if (ctx && src.width > 1) {
+        ctx.drawImage(src, x0, 0, c.width, src.height, 0, 0, c.width, src.height);
+      }
+      return c;
+    }
+    function whenFlipDone(fn) {
+      if (viewer.flipBusy) {
+        viewer.afterFlip.push(fn);
+      } else {
+        fn();
+      }
+    }
+    function flushAfterFlip() {
+      var queue = viewer.afterFlip;
+      viewer.afterFlip = [];
+      if (!queue.length) {
+        return;
+      }
+      window.setTimeout(function() {
+        queue.forEach(function(fn) {
+          whenFlipDone(function() {
+            try {
+              fn();
+            } catch (err) {
+            }
+          });
+        });
+      }, 30);
     }
     function endFlip() {
       if (viewer.flipRaf) {
@@ -2157,6 +2208,7 @@
       viewer.slots.forEach(function(s) {
         s.wrap.classList.remove("is-flip-hidden");
       });
+      flushAfterFlip();
     }
     function beginFlip(dir) {
       endFlip();
@@ -2178,8 +2230,7 @@
       var hardBack = !!backSlot && (backSlot.pageNum === 1 || backSlot.pageNum === state.numPages);
       var rigid = hardFront || hardBack;
       var simple = tier <= 1;
-      var frontUrl = simple ? "" : canvasUrl(leafSlot.canvas);
-      if (!simple && !frontUrl) {
+      if (!leafSlot.canvas || leafSlot.canvas.width <= 1) {
         return null;
       }
       if (window.getComputedStyle(pagesEl).position === "static") {
@@ -2238,25 +2289,11 @@
         fShade.className = "flipset-flip-shade";
         var bShade = document.createElement("div");
         bShade.className = "flipset-flip-shade";
-        var fHighlight = document.createElement("div");
-        fHighlight.className = "flipset-flip-highlight";
-        var bHighlight = document.createElement("div");
-        bHighlight.className = "flipset-flip-highlight";
-        if (simple) {
-          front.appendChild(snapCanvas(leafSlot.canvas));
-        } else {
-          front.style.backgroundSize = w + "px " + h + "px";
-          back.style.backgroundSize = w + "px " + h + "px";
-          var sliceF = dir > 0 ? i : N - 1 - i;
-          var sliceB = dir > 0 ? N - 1 - i : i;
-          front.style.backgroundImage = "url(" + frontUrl + ")";
-          front.style.backgroundPosition = -sliceF * sw + "px 0";
-          back.style.backgroundPosition = -sliceB * sw + "px 0";
-        }
+        var sliceF = dir > 0 ? i : N - 1 - i;
+        var sliceB = dir > 0 ? N - 1 - i : i;
+        front.appendChild(sliceCanvas(leafSlot.canvas, sliceF, N));
         front.appendChild(fShade);
-        front.appendChild(fHighlight);
         back.appendChild(bShade);
-        back.appendChild(bHighlight);
         el.appendChild(front);
         el.appendChild(back);
         if (parent) {
@@ -2269,7 +2306,7 @@
           el.style.left = (dir > 0 ? spine : spine - sw) + "px";
           stage.appendChild(el);
         }
-        strips.push({ el, back, fShade, bShade, fHighlight, bHighlight });
+        strips.push({ el, back, fShade, bShade, sliceB, shade: -1 });
         parent = el;
       }
       pagesEl.appendChild(stage);
@@ -2291,13 +2328,12 @@
         var rel = i === 0 ? sgn * (ang - bendStrength * 0.35) : -sgn * (bend * (1 + weight * 0.5));
         cum += rel;
         s.el.style.transform = "rotateY(" + rel.toFixed(3) + "deg)";
-        var sinVal = Math.sin(cum * Math.PI / 180);
-        var shade = Math.max(0, 0.45 * Math.abs(sinVal)).toFixed(3);
-        var highlight = Math.max(0, 0.38 * (1 - Math.abs(sinVal)) * Math.sin(Math.PI * e)).toFixed(3);
-        s.fShade.style.opacity = shade;
-        s.bShade.style.opacity = shade;
-        s.fHighlight.style.opacity = highlight;
-        s.bHighlight.style.opacity = highlight;
+        var shade = Math.round(45 * Math.abs(Math.sin(cum * Math.PI / 180))) / 100;
+        if (shade !== s.shade) {
+          s.shade = shade;
+          s.fShade.style.opacity = shade;
+          s.bShade.style.opacity = shade;
+        }
       });
       ctx.cast.style.opacity = (0.65 * Math.sin(Math.PI * e)).toFixed(3);
     }
@@ -2308,16 +2344,9 @@
       var nr = slotRoles(viewer.slots);
       var landSlot = ctx.dir > 0 ? nr.left : nr.right;
       var landReady = landSlot && landSlot.rendered;
-      if (ctx.simple) {
-        if (landReady) {
-          ctx.strips[0].back.insertBefore(snapCanvas(landSlot.canvas), ctx.strips[0].back.firstChild);
-        }
-      } else {
-        var backUrl = landReady ? canvasUrl(landSlot.canvas) : "";
+      if (landReady && landSlot.canvas.width > 1) {
         ctx.strips.forEach(function(s) {
-          if (backUrl) {
-            s.back.style.backgroundImage = "url(" + backUrl + ")";
-          }
+          s.back.insertBefore(sliceCanvas(landSlot.canvas, s.sliceB, ctx.N), s.back.firstChild);
         });
       }
       ctx.land = landSlot;
@@ -2329,7 +2358,7 @@
         runSimpleFlip(ctx);
         return;
       }
-      var duration = 920;
+      var duration = 900;
       var start = null;
       var last = null;
       var frames = [];
@@ -2345,7 +2374,7 @@
         }
         last = now;
         var t = Math.min(1, (now - start) / duration);
-        var e = t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+        var e = 0.5 - Math.cos(Math.PI * t) / 2;
         applyLeaf(ctx, e);
         if (e >= 0.5) {
           swapFlipPages(ctx);

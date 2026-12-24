@@ -212,18 +212,30 @@ export function setupRender( viewer ) {
 			return slot.task.promise
 				.then( function () {
 					slot.rendered = true;
-					Promise.resolve( renderTextLayer( page, viewport, slot.textLayer ) )
-						.then( function () {
-							return renderAnnotations( page, viewport, slot.annotLayer );
-						} )
-						.then( function () {
-							if ( state.query ) {
-								highlightQuery( state.query, slot.textLayer );
-							}
-						} )
-						.catch( function () {
-							return undefined;
-						} );
+					var layers = function () {
+						if ( slot.retired || gen !== slot.renderGen ) {
+							return; // The reader has moved on; this page is gone.
+						}
+						Promise.resolve( renderTextLayer( page, viewport, slot.textLayer ) )
+							.then( function () {
+								return renderAnnotations( page, viewport, slot.annotLayer );
+							} )
+							.then( function () {
+								if ( state.query ) {
+									highlightQuery( state.query, slot.textLayer );
+								}
+							} )
+							.catch( function () {
+								return undefined;
+							} );
+					};
+					// The text layer is heavy main-thread work: while a page is turning
+					// it waits, so the turn runs smoothly.
+					if ( viewer.whenFlipDone ) {
+						viewer.whenFlipDone( layers );
+					} else {
+						layers();
+					}
 				} )
 				.catch( function ( err ) {
 					if ( err && err.name === 'RenderingCancelledException' ) {
@@ -328,6 +340,10 @@ export function setupRender( viewer ) {
 		}
 		var run = function () {
 			prefetchHandle = 0;
+			if ( viewer.flipBusy && viewer.whenFlipDone ) {
+				viewer.whenFlipDone( run ); // Not while a page is turning.
+				return;
+			}
 			nums.forEach( function ( num ) {
 				if ( prefetched[ num ] || ! state.pdf ) {
 					return;
