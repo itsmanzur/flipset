@@ -1007,6 +1007,7 @@
   var BODY_CLASS = "flipset-block-selected";
   var MOUNT_CLASS = "flipset-topbar";
   var TOOLBARS = [".editor-header__toolbar", ".edit-post-header-toolbar", ".edit-post-header__toolbar"];
+  var TOOLS = ".editor-document-tools, .edit-post-header-toolbar";
   function placeTemplate(blocks) {
     const select = wp2.data.select("core/block-editor");
     const dispatch = wp2.data.dispatch("core/block-editor");
@@ -1056,9 +1057,37 @@
     return null;
   }
   var host = null;
+  function toolsIn(toolbar) {
+    for (let i = 0; i < toolbar.children.length; i++) {
+      const child = toolbar.children[i];
+      if (child !== host && child.matches(TOOLS)) {
+        return child;
+      }
+    }
+    return null;
+  }
+  function inPlace(toolbar) {
+    if (!host || host.parentNode !== toolbar) {
+      return false;
+    }
+    const tools = toolsIn(toolbar);
+    return !tools || !!(tools.compareDocumentPosition(host) & window.Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+  function place(toolbar) {
+    const tools = toolsIn(toolbar);
+    if (tools) {
+      tools.after(host);
+    } else {
+      toolbar.appendChild(host);
+    }
+  }
   function mount() {
     const toolbar = findToolbar();
-    if (!toolbar || host && toolbar.contains(host)) {
+    if (!toolbar || inPlace(toolbar)) {
+      return;
+    }
+    if (host && host.isConnected && host.firstChild) {
+      place(toolbar);
       return;
     }
     if (host) {
@@ -1066,7 +1095,7 @@
     }
     host = document.createElement("div");
     host.className = MOUNT_CLASS;
-    toolbar.appendChild(host);
+    place(toolbar);
     const element = /* @__PURE__ */ createElement(TopbarButton, null);
     if (wp2.element.createRoot) {
       wp2.element.createRoot(host).render(element);

@@ -17,6 +17,12 @@ const MOUNT_CLASS = 'flipset-topbar';
 // The header toolbar: WordPress 6.6+ first, then the older post editor names.
 const TOOLBARS = [ '.editor-header__toolbar', '.edit-post-header-toolbar', '.edit-post-header__toolbar' ];
 
+// The document tools group (inserter, undo, list view, and buttons other plugins
+// such as Elementor add to it). Ours goes right after it. Not inside it: the
+// group is a React toolbar that draws itself again when a foreign button lands
+// in it, and when it does, React puts the new group after our button.
+const TOOLS = '.editor-document-tools, .edit-post-header-toolbar';
+
 /**
  * Put the chosen template where it fits best:
  * - a Flipset viewer is selected: the template replaces it, with its PDF;
@@ -88,9 +94,59 @@ function findToolbar() {
 
 let host = null;
 
+/**
+ * The document tools group directly in the toolbar, if there is one.
+ *
+ * @param {Element} toolbar Toolbar element.
+ * @return {Element|null} The group.
+ */
+function toolsIn( toolbar ) {
+	for ( let i = 0; i < toolbar.children.length; i++ ) {
+		const child = toolbar.children[ i ];
+		if ( child !== host && child.matches( TOOLS ) ) {
+			return child;
+		}
+	}
+	return null;
+}
+
+/**
+ * Whether the button is in the toolbar and after the document tools.
+ *
+ * @param {Element} toolbar Toolbar element.
+ * @return {boolean} True when nothing needs to move.
+ */
+function inPlace( toolbar ) {
+	if ( ! host || host.parentNode !== toolbar ) {
+		return false;
+	}
+	const tools = toolsIn( toolbar );
+	// eslint-disable-next-line no-bitwise
+	return ! tools || !! ( tools.compareDocumentPosition( host ) & window.Node.DOCUMENT_POSITION_FOLLOWING );
+}
+
+/**
+ * Put the host in the toolbar: right after the document tools, or at the end.
+ *
+ * @param {Element} toolbar Toolbar element.
+ */
+function place( toolbar ) {
+	const tools = toolsIn( toolbar );
+	if ( tools ) {
+		tools.after( host );
+	} else {
+		toolbar.appendChild( host );
+	}
+}
+
 function mount() {
 	const toolbar = findToolbar();
-	if ( ! toolbar || ( host && toolbar.contains( host ) ) ) {
+	if ( ! toolbar || inPlace( toolbar ) ) {
+		return;
+	}
+	// Moving the same host keeps the open library and its state.
+	if ( host && host.isConnected && host.firstChild ) {
+		place( toolbar );
 		return;
 	}
 	if ( host ) {
@@ -98,7 +154,7 @@ function mount() {
 	}
 	host = document.createElement( 'div' );
 	host.className = MOUNT_CLASS;
-	toolbar.appendChild( host );
+	place( toolbar );
 	const element = <TopbarButton />;
 	if ( wp.element.createRoot ) {
 		wp.element.createRoot( host ).render( element );

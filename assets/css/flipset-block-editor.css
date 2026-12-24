@@ -920,34 +920,39 @@ body.flipset-block-selected .block-editor-block-contextual-toolbar .block-editor
 
 .flipset-topbar {
 	display: inline-flex;
+	flex: 0 0 auto;
 	align-items: center;
-	margin-inline-start: 8px;
-	padding-inline-start: 12px;
-	border-inline-start: 1px solid #e0e0e0;
+	margin-inline: 8px;
+}
+
+/* Elementor's button already keeps 15px on each side. */
+.editor-document-tools:has(#elementor-switch-mode) + .flipset-topbar,
+.edit-post-header-toolbar:has(#elementor-switch-mode) + .flipset-topbar {
+	margin-inline-start: 0;
 }
 
 .flipset-topbar__button {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	height: 36px;
-	padding: 0 14px 0 4px;
+	height: 40px;
+	padding: 0 16px;
 	border: 0;
-	border-radius: 10px;
+	border-radius: 8px;
 	background: linear-gradient(135deg, #4f46e5, #7c3aed);
-	box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.8);
 	color: #fff;
 	font-family: inherit;
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 500;
+	line-height: 1;
 	white-space: nowrap;
 	cursor: pointer;
-	transition: transform 0.12s ease, box-shadow 0.15s ease;
+	transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .flipset-topbar__button:hover {
 	background: linear-gradient(135deg, #4338ca, #6d28d9);
-	transform: translateY(-1px);
+	box-shadow: 0 6px 14px -6px rgba(79, 70, 229, 0.7);
 }
 
 .flipset-topbar__button:focus-visible {
@@ -959,10 +964,14 @@ body.flipset-block-selected .block-editor-block-contextual-toolbar .block-editor
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 28px;
-	height: 28px;
-	border-radius: 8px;
-	background: rgba(255, 255, 255, 0.18);
+	width: 20px;
+	height: 20px;
+}
+
+.flipset-topbar__icon svg {
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
 }
 
 @media (max-width: 1080px) {
