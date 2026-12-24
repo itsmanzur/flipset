@@ -87,17 +87,73 @@ const layoutIcon = (
 
 export { layoutIcon };
 
+// Card colours: a light tint and an ink colour. Flipset's own templates have
+// theirs; any other (an add-on's) gets one of these, picked by its name.
+const TINTS = {
+	'hero-flipbook': [ '#eef2ff', '#4f46e5' ],
+	brochure: [ '#f5f3ff', '#7c3aed' ],
+	menu: [ '#fff7ed', '#c2410c' ],
+	'magazine-issue': [ '#fdf2f8', '#be185d' ],
+	'lead-magnet': [ '#f0f9ff', '#0369a1' ],
+	'catalog-grid': [ '#ecfdf5', '#047857' ],
+	'annual-report': [ '#eef2ff', '#3730a3' ],
+	'research-paper': [ '#f8fafc', '#334155' ],
+	'event-programme': [ '#fefce8', '#a16207' ],
+	'newsletter-archive': [ '#f5f3ff', '#6d28d9' ],
+};
+const SPARE_TINTS = [
+	[ '#eef2ff', '#4f46e5' ],
+	[ '#f5f3ff', '#7c3aed' ],
+	[ '#f0f9ff', '#0369a1' ],
+	[ '#ecfdf5', '#047857' ],
+	[ '#fdf2f8', '#be185d' ],
+	[ '#fff7ed', '#c2410c' ],
+];
+
+function tintOf( name ) {
+	const slug = String( name ).split( '/' ).pop();
+	if ( TINTS[ slug ] ) {
+		return TINTS[ slug ];
+	}
+	let sum = 0;
+	for ( let i = 0; i < slug.length; i++ ) {
+		sum += slug.charCodeAt( i );
+	}
+	return SPARE_TINTS[ sum % SPARE_TINTS.length ];
+}
+
+/**
+ * The card's picture: a sketch of a page with an open flip book in it. Light to
+ * draw, so the library opens fast; Preview shows the real layout.
+ *
+ * @param {Object} props      Props.
+ * @param {string} props.name Pattern name.
+ * @return {Object} Element.
+ */
+function TemplateSketch( { name } ) {
+	const [ tint, ink ] = tintOf( name );
+	return (
+		<div className="flipset-templates__preview" aria-hidden="true" style={ { background: tint, '--flipset-ink': ink } }>
+			<span className="flipset-templates__line is-ink" style={ { width: '60%' } } />
+			<span className="flipset-templates__line" style={ { width: '40%' } } />
+			<span className="flipset-templates__book">
+				<span className="flipset-templates__page" />
+				<span className="flipset-templates__page is-ink" />
+			</span>
+			<span className="flipset-templates__line" style={ { width: '80%' } } />
+		</div>
+	);
+}
+
 function TemplateCard( { pattern, onChoose, onPreview } ) {
-	const blocks = useMemo( () => parse( pattern.content ), [ pattern.content ] );
 	const describedBy = 'flipset-tpl-' + pattern.name.replace( /\W/g, '-' );
 	const isPro = ( pattern.keywords || [] ).indexOf( 'pro' ) !== -1;
+	const group = GROUPS.find( ( item ) => inGroup( pattern, item ) );
 	return (
 		<li className="flipset-templates__item">
-			<div className="flipset-templates__preview" aria-hidden="true">
-				<BlockPreview blocks={ blocks } viewportWidth={ pattern.viewportWidth || 1280 } />
-			</div>
+			<TemplateSketch name={ pattern.name } />
 			<div className="flipset-templates__actions">
-				<Button className="flipset-templates__insert" onClick={ () => onChoose( blocks ) } aria-describedby={ describedBy }
+				<Button className="flipset-templates__insert" onClick={ () => onChoose( parse( pattern.content ) ) } aria-describedby={ describedBy }
 					/* translators: %s: template name. */
 					aria-label={ sprintf( __( 'Insert %s', 'flipset' ), pattern.title ) }
 				>
@@ -117,8 +173,9 @@ function TemplateCard( { pattern, onChoose, onPreview } ) {
 					{ pattern.title }
 					{ isPro ? <span className="flipset-templates__badge">Pro</span> : null }
 				</span>
+				<span className="flipset-templates__text">{ group ? group.label : __( 'Flipset', 'flipset' ) }</span>
 				{ pattern.description ? (
-					<span className="flipset-templates__text" id={ describedBy }>
+					<span className="screen-reader-text" id={ describedBy }>
 						{ pattern.description }
 					</span>
 				) : null }
@@ -229,7 +286,12 @@ export function TemplateModal( { onClose, onChoose } ) {
 							<p className="flipset-templates__empty">{ templates.length ? __( 'No templates match.', 'flipset' ) : __( 'No templates found.', 'flipset' ) }</p>
 						) : null }
 					</div>
-					<p className="flipset-templates__foot">{ __( 'The PDF of the selected Viewer block goes into the template you insert.', 'flipset' ) }</p>
+					<p className="flipset-templates__foot">
+							<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9" />
+								<path d="M12 8v5M12 16h.01" />
+							</svg>
+							{ __( 'The PDF of the selected Viewer block goes into the template you insert.', 'flipset' ) }</p>
 				</div>
 			) }
 		</Modal>

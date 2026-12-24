@@ -16,12 +16,48 @@ import './topbar';
 
 const { useBlockProps, MediaPlaceholder, BlockIcon, PlainText } = blockEditor;
 
-// What the inserter shows when a block is hovered: a picture, no PDF needed.
-function PreviewPicture() {
+/**
+ * What the inserter (and a template preview) shows for the block: a picture, no
+ * PDF needed. One for each way the block shows a PDF, so the three inserter
+ * items look different: a viewer with one page, an open book, or a button.
+ *
+ * @param {Object} props            Props.
+ * @param {Object} props.attributes Block attributes.
+ * @return {Object} Element.
+ */
+function PreviewPicture( { attributes } ) {
+	if ( attributes.lightbox ) {
+		return (
+			<div className="flipset-inserter-picture is-lightbox" aria-hidden="true">
+				<span className="flipset-inserter-picture__button">
+					{ lightboxIcon.src || lightboxIcon }
+					{ __( 'Read the PDF', 'flipset' ) }
+				</span>
+				<span className="flipset-inserter-picture__badge">PDF</span>
+			</div>
+		);
+	}
+	if ( 'flip' === attributes.view ) {
+		return (
+			<div className="flipset-inserter-picture" aria-hidden="true">
+				<span className="flipset-inserter-picture__page" />
+				<span className="flipset-inserter-picture__page is-tinted" />
+				<span className="flipset-inserter-picture__badge">PDF</span>
+			</div>
+		);
+	}
 	return (
-		<div className="flipset-inserter-picture" aria-hidden="true">
-			<span className="flipset-inserter-picture__page" />
-			<span className="flipset-inserter-picture__page is-tinted" />
+		<div className="flipset-inserter-picture is-viewer" aria-hidden="true">
+			<span className="flipset-inserter-picture__frame">
+				<span className="flipset-inserter-picture__bar">
+					<i />
+					<i />
+					<i />
+				</span>
+				<span className="flipset-inserter-picture__stage">
+					<span className="flipset-inserter-picture__page is-single" />
+				</span>
+			</span>
 			<span className="flipset-inserter-picture__badge">PDF</span>
 		</div>
 	);
@@ -65,7 +101,7 @@ function Edit( props ) {
 	if ( props.isPreview || previewMode ) {
 		return (
 			<div { ...blockProps }>
-				<PreviewPicture />
+				<PreviewPicture attributes={ attributes } />
 			</div>
 		);
 	}
@@ -182,6 +218,7 @@ registerBlockType( 'flipset/viewer', {
 			icon: viewerIcon,
 			isDefault: true,
 			attributes: {},
+			example: { attributes: {}, viewportWidth: 600 },
 			scope: [ 'inserter', 'block', 'transform' ],
 			isActive: ( blockAttributes ) => ! blockAttributes.lightbox && 'flip' !== blockAttributes.view,
 		},
@@ -192,6 +229,7 @@ registerBlockType( 'flipset/viewer', {
 			icon: flipbookIcon,
 			keywords: [ 'book', '3d', 'flip' ],
 			attributes: { view: 'flip' },
+			example: { attributes: { view: 'flip' }, viewportWidth: 600 },
 			scope: [ 'inserter', 'block', 'transform' ],
 			isActive: ( blockAttributes ) => ! blockAttributes.lightbox && 'flip' === blockAttributes.view,
 		},
@@ -202,6 +240,7 @@ registerBlockType( 'flipset/viewer', {
 			icon: lightboxIcon,
 			keywords: [ 'popup', 'modal', 'button' ],
 			attributes: { lightbox: 'button' },
+			example: { attributes: { lightbox: 'button' }, viewportWidth: 600 },
 			scope: [ 'inserter', 'block', 'transform' ],
 			isActive: ( blockAttributes ) => 'button' === blockAttributes.lightbox,
 		},

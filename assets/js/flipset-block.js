@@ -933,15 +933,50 @@
     });
   }
   var layoutIcon = /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("rect", { x: "3", y: "3", width: "7", height: "9", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "14", y: "3", width: "7", height: "5", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "14", y: "12", width: "7", height: "9", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "3", y: "16", width: "7", height: "5", rx: "1.5" }));
+  var TINTS = {
+    "hero-flipbook": ["#eef2ff", "#4f46e5"],
+    brochure: ["#f5f3ff", "#7c3aed"],
+    menu: ["#fff7ed", "#c2410c"],
+    "magazine-issue": ["#fdf2f8", "#be185d"],
+    "lead-magnet": ["#f0f9ff", "#0369a1"],
+    "catalog-grid": ["#ecfdf5", "#047857"],
+    "annual-report": ["#eef2ff", "#3730a3"],
+    "research-paper": ["#f8fafc", "#334155"],
+    "event-programme": ["#fefce8", "#a16207"],
+    "newsletter-archive": ["#f5f3ff", "#6d28d9"]
+  };
+  var SPARE_TINTS = [
+    ["#eef2ff", "#4f46e5"],
+    ["#f5f3ff", "#7c3aed"],
+    ["#f0f9ff", "#0369a1"],
+    ["#ecfdf5", "#047857"],
+    ["#fdf2f8", "#be185d"],
+    ["#fff7ed", "#c2410c"]
+  ];
+  function tintOf(name) {
+    const slug = String(name).split("/").pop();
+    if (TINTS[slug]) {
+      return TINTS[slug];
+    }
+    let sum = 0;
+    for (let i = 0; i < slug.length; i++) {
+      sum += slug.charCodeAt(i);
+    }
+    return SPARE_TINTS[sum % SPARE_TINTS.length];
+  }
+  function TemplateSketch({ name }) {
+    const [tint, ink] = tintOf(name);
+    return /* @__PURE__ */ createElement("div", { className: "flipset-templates__preview", "aria-hidden": "true", style: { background: tint, "--flipset-ink": ink } }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__line is-ink", style: { width: "60%" } }), /* @__PURE__ */ createElement("span", { className: "flipset-templates__line", style: { width: "40%" } }), /* @__PURE__ */ createElement("span", { className: "flipset-templates__book" }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__page" }), /* @__PURE__ */ createElement("span", { className: "flipset-templates__page is-ink" })), /* @__PURE__ */ createElement("span", { className: "flipset-templates__line", style: { width: "80%" } }));
+  }
   function TemplateCard({ pattern, onChoose, onPreview }) {
-    const blocks = useMemo(() => parse(pattern.content), [pattern.content]);
     const describedBy = "flipset-tpl-" + pattern.name.replace(/\W/g, "-");
     const isPro = (pattern.keywords || []).indexOf("pro") !== -1;
-    return /* @__PURE__ */ createElement("li", { className: "flipset-templates__item" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__preview", "aria-hidden": "true" }, /* @__PURE__ */ createElement(BlockPreview, { blocks, viewportWidth: pattern.viewportWidth || 1280 })), /* @__PURE__ */ createElement("div", { className: "flipset-templates__actions" }, /* @__PURE__ */ createElement(
+    const group = GROUPS.find((item) => inGroup(pattern, item));
+    return /* @__PURE__ */ createElement("li", { className: "flipset-templates__item" }, /* @__PURE__ */ createElement(TemplateSketch, { name: pattern.name }), /* @__PURE__ */ createElement("div", { className: "flipset-templates__actions" }, /* @__PURE__ */ createElement(
       Button,
       {
         className: "flipset-templates__insert",
-        onClick: () => onChoose(blocks),
+        onClick: () => onChoose(parse(pattern.content)),
         "aria-describedby": describedBy,
         "aria-label": sprintf(__("Insert %s", "flipset"), pattern.title)
       },
@@ -954,7 +989,7 @@
         "aria-label": sprintf(__("Preview %s", "flipset"), pattern.title)
       },
       __("Preview", "flipset")
-    )), /* @__PURE__ */ createElement("div", { className: "flipset-templates__meta" }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__title" }, pattern.title, isPro ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__badge" }, "Pro") : null), pattern.description ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__text", id: describedBy }, pattern.description) : null));
+    )), /* @__PURE__ */ createElement("div", { className: "flipset-templates__meta" }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__title" }, pattern.title, isPro ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__badge" }, "Pro") : null), /* @__PURE__ */ createElement("span", { className: "flipset-templates__text" }, group ? group.label : __("Flipset", "flipset")), pattern.description ? /* @__PURE__ */ createElement("span", { className: "screen-reader-text", id: describedBy }, pattern.description) : null));
   }
   function TemplatePreview({ pattern, onBack, onChoose }) {
     const blocks = useMemo(() => parse(pattern.content), [pattern.content]);
@@ -984,7 +1019,7 @@
         __("%d templates", "flipset"),
         templates.length
       )), /* @__PURE__ */ createElement(Button, { className: "flipset-templates__close", icon: "no-alt", label: __("Close", "flipset"), onClick: onClose })),
-      peek ? /* @__PURE__ */ createElement(TemplatePreview, { pattern: peek, onBack: () => setPeek(null), onChoose }) : /* @__PURE__ */ createElement("div", { className: "flipset-templates__browse" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__filters" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__chips", role: "group", "aria-label": __("Filter templates", "flipset") }, chip("", __("All", "flipset"), templates.length), groups.map((item) => chip(item.key, item.label, item.count))), /* @__PURE__ */ createElement("label", { className: "flipset-templates__search" }, /* @__PURE__ */ createElement("span", { className: "screen-reader-text" }, __("Search templates", "flipset")), /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("circle", { cx: "11", cy: "11", r: "7" }), /* @__PURE__ */ createElement("path", { d: "M20 20l-3.5-3.5" })), /* @__PURE__ */ createElement("input", { type: "search", value: query, placeholder: __("Search templates", "flipset"), onChange: (event) => setQuery(event.target.value) }))), /* @__PURE__ */ createElement("div", { className: "flipset-templates__body" }, shown.length ? /* @__PURE__ */ createElement("ul", { className: "flipset-templates__grid" }, shown.map((pattern) => /* @__PURE__ */ createElement(TemplateCard, { key: pattern.name, pattern, onChoose, onPreview: setPeek }))) : null, !shown.length && loading ? /* @__PURE__ */ createElement("p", { className: "flipset-templates__empty" }, /* @__PURE__ */ createElement(Spinner, null), __("Loading templates…", "flipset")) : null, !shown.length && !loading ? /* @__PURE__ */ createElement("p", { className: "flipset-templates__empty" }, templates.length ? __("No templates match.", "flipset") : __("No templates found.", "flipset")) : null), /* @__PURE__ */ createElement("p", { className: "flipset-templates__foot" }, __("The PDF of the selected Viewer block goes into the template you insert.", "flipset")))
+      peek ? /* @__PURE__ */ createElement(TemplatePreview, { pattern: peek, onBack: () => setPeek(null), onChoose }) : /* @__PURE__ */ createElement("div", { className: "flipset-templates__browse" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__filters" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__chips", role: "group", "aria-label": __("Filter templates", "flipset") }, chip("", __("All", "flipset"), templates.length), groups.map((item) => chip(item.key, item.label, item.count))), /* @__PURE__ */ createElement("label", { className: "flipset-templates__search" }, /* @__PURE__ */ createElement("span", { className: "screen-reader-text" }, __("Search templates", "flipset")), /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("circle", { cx: "11", cy: "11", r: "7" }), /* @__PURE__ */ createElement("path", { d: "M20 20l-3.5-3.5" })), /* @__PURE__ */ createElement("input", { type: "search", value: query, placeholder: __("Search templates", "flipset"), onChange: (event) => setQuery(event.target.value) }))), /* @__PURE__ */ createElement("div", { className: "flipset-templates__body" }, shown.length ? /* @__PURE__ */ createElement("ul", { className: "flipset-templates__grid" }, shown.map((pattern) => /* @__PURE__ */ createElement(TemplateCard, { key: pattern.name, pattern, onChoose, onPreview: setPeek }))) : null, !shown.length && loading ? /* @__PURE__ */ createElement("p", { className: "flipset-templates__empty" }, /* @__PURE__ */ createElement(Spinner, null), __("Loading templates…", "flipset")) : null, !shown.length && !loading ? /* @__PURE__ */ createElement("p", { className: "flipset-templates__empty" }, templates.length ? __("No templates match.", "flipset") : __("No templates found.", "flipset")) : null), /* @__PURE__ */ createElement("p", { className: "flipset-templates__foot" }, /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("circle", { cx: "12", cy: "12", r: "9" }), /* @__PURE__ */ createElement("path", { d: "M12 8v5M12 16h.01" })), __("The PDF of the selected Viewer block goes into the template you insert.", "flipset")))
     );
   }
   function useTemplatePicker({ clientId, attributes }) {
@@ -1145,8 +1180,14 @@
 
   // src/blocks/viewer/index.js
   var { useBlockProps, MediaPlaceholder, BlockIcon, PlainText } = blockEditor;
-  function PreviewPicture() {
-    return /* @__PURE__ */ createElement("div", { className: "flipset-inserter-picture", "aria-hidden": "true" }, /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__page" }), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__page is-tinted" }), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__badge" }, "PDF"));
+  function PreviewPicture({ attributes }) {
+    if (attributes.lightbox) {
+      return /* @__PURE__ */ createElement("div", { className: "flipset-inserter-picture is-lightbox", "aria-hidden": "true" }, /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__button" }, lightboxIcon.src || lightboxIcon, __("Read the PDF", "flipset")), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__badge" }, "PDF"));
+    }
+    if ("flip" === attributes.view) {
+      return /* @__PURE__ */ createElement("div", { className: "flipset-inserter-picture", "aria-hidden": "true" }, /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__page" }), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__page is-tinted" }), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__badge" }, "PDF"));
+    }
+    return /* @__PURE__ */ createElement("div", { className: "flipset-inserter-picture is-viewer", "aria-hidden": "true" }, /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__frame" }, /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__bar" }, /* @__PURE__ */ createElement("i", null), /* @__PURE__ */ createElement("i", null), /* @__PURE__ */ createElement("i", null)), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__stage" }, /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__page is-single" }))), /* @__PURE__ */ createElement("span", { className: "flipset-inserter-picture__badge" }, "PDF"));
   }
   function notifyError(message) {
     const notices = window.wp.data.dispatch("core/notices");
@@ -1179,7 +1220,7 @@
     const images = useImagePages(attributes.images);
     const hasImages = !!attributes.images;
     if (props.isPreview || previewMode) {
-      return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(PreviewPicture, null));
+      return /* @__PURE__ */ createElement("div", __spreadValues({}, blockProps), /* @__PURE__ */ createElement(PreviewPicture, { attributes }));
     }
     const onPick = (media) => {
       if (media && media.url) {
@@ -1269,6 +1310,7 @@
         icon: viewerIcon,
         isDefault: true,
         attributes: {},
+        example: { attributes: {}, viewportWidth: 600 },
         scope: ["inserter", "block", "transform"],
         isActive: (blockAttributes) => !blockAttributes.lightbox && "flip" !== blockAttributes.view
       },
@@ -1279,6 +1321,7 @@
         icon: flipbookIcon,
         keywords: ["book", "3d", "flip"],
         attributes: { view: "flip" },
+        example: { attributes: { view: "flip" }, viewportWidth: 600 },
         scope: ["inserter", "block", "transform"],
         isActive: (blockAttributes) => !blockAttributes.lightbox && "flip" === blockAttributes.view
       },
@@ -1289,6 +1332,7 @@
         icon: lightboxIcon,
         keywords: ["popup", "modal", "button"],
         attributes: { lightbox: "button" },
+        example: { attributes: { lightbox: "button" }, viewportWidth: 600 },
         scope: ["inserter", "block", "transform"],
         isActive: (blockAttributes) => "button" === blockAttributes.lightbox
       }
