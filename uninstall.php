@@ -27,6 +27,12 @@ function flipset_uninstall_site() {
 	delete_option( 'flipset_fresh_install' );
 	delete_transient( 'flipset_activation_redirect' );
 
+	// Remembered Vimeo cover addresses (Flipset Video block): one transient per video.
+	$flipset_cover_rows = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_flipset_vimeo_cover_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off uninstall cleanup.
+	foreach ( $flipset_cover_rows as $flipset_cover_row ) {
+		delete_transient( substr( $flipset_cover_row, strlen( '_transient_' ) ) );
+	}
+
 	// Thumbnails are real image attachments parented to the PDF; the meta key
 	// holding their IDs is about to be wiped, so delete the attachments first.
 	$flipset_thumbnail_ids = $wpdb->get_col( "SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_flipset_thumbnail_id'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off uninstall cleanup.
