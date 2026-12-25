@@ -1,6 +1,6 @@
 # Flipset developer hooks
 
-Flipset (free) is a complete PDF viewer with no locked features, no upsell UI, and no bundled paid features. It exposes WordPress filters and actions so a separate add-on or theme can replace rendering, inject a toolbar, change the credit link, or extend functionality without modifying this plugin.
+Flipset (free) is a complete PDF viewer with nothing locked or limited, and no paid features bundled. It exposes WordPress filters and actions so a separate add-on or theme can replace rendering, inject a toolbar, change the credit link, or extend functionality without modifying this plugin.
 
 You can build your own companion extension with this public contract. You do not need undocumented internals.
 
@@ -145,7 +145,7 @@ Per-feature extension gate. Flipset free has no bundled paid features. If an add
 | Name | Type | Meaning |
 |------|------|---------|
 | `$enabled` | `bool` | Default `true` when an add-on is active |
-| `$feature_key` | `string` | The feature key your add-on asks about. Free defines none, sells no paid features, and shows no locked or upsell UI |
+| `$feature_key` | `string` | The feature key your add-on asks about. Free defines none and locks nothing |
 
 ```php
 add_filter( 'flipset/feature_enabled', function ( $enabled, $feature_key ) {

@@ -169,7 +169,7 @@ class Flipset_Welcome {
 			'features'  => array(
 				'kicker'   => __( 'Features', 'flipset' ),
 				'title'    => __( 'Included in Flipset', 'flipset' ),
-				'sub'      => __( 'No paid features are sold or locked in this plugin.', 'flipset' ),
+				'sub'      => __( 'Nothing in this plugin is locked or limited.', 'flipset' ),
 				'priority' => 20,
 				'callback' => array( $this, 'section_features' ),
 			),

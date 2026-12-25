@@ -11,7 +11,7 @@
 <header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
 <main>
 <h1>Flipset developer hooks</h1>
-<p>Flipset (free) is a complete PDF viewer with no locked features, no upsell UI, and no bundled paid features. It exposes WordPress filters and actions so a separate add-on or theme can replace rendering, inject a toolbar, change the credit link, or extend functionality without modifying this plugin.</p>
+<p>Flipset (free) is a complete PDF viewer with nothing locked or limited, and no paid features bundled. It exposes WordPress filters and actions so a separate add-on or theme can replace rendering, inject a toolbar, change the credit link, or extend functionality without modifying this plugin.</p>
 <p>You can build your own companion extension with this public contract. You do not need undocumented internals.</p>
 <p>The front-end JavaScript API (<code>Flipset.get()</code>) and the <code>flipset:*</code> browser events are at the end of this file. Every entry says in which version it was added. What Flipset promises about these hooks, and how one is retired, is in <a href="#compatibility-promise">Compatibility promise</a>.</p>
 <p>Hook names use a slash namespace (<code>flipset/did_thing</code>) by design. All live PHP hooks follow that style.</p>
@@ -76,7 +76,7 @@
 <p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_Loader::is_feature_enabled()</code> in <code>includes/class-flipset-loader.php</code></p>
 <p>Per-feature extension gate. Flipset free has no bundled paid features. If an add-on is not active, this filter never runs — the method returns <code>false</code>. If an add-on <strong>is</strong> active, the default passed in is <code>true</code> for <strong>every</strong> key; return <code>false</code> for any feature the add-on does not enable.</p>
 <p><strong>Parameters</strong></p>
-<div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$enabled</code></td><td><code>bool</code></td><td>Default <code>true</code> when an add-on is active</td></tr><tr><td><code>$feature_key</code></td><td><code>string</code></td><td>The feature key your add-on asks about. Free defines none, sells no paid features, and shows no locked or upsell UI</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$enabled</code></td><td><code>bool</code></td><td>Default <code>true</code> when an add-on is active</td></tr><tr><td><code>$feature_key</code></td><td><code>string</code></td><td>The feature key your add-on asks about. Free defines none and locks nothing</td></tr></tbody></table></div>
 <pre><code>add_filter( 'flipset/feature_enabled', function ( $enabled, $feature_key ) {
 	$licensed = array( 'bookmarks' );
 	return in_array( $feature_key, $licensed, true );
