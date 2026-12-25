@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in Flipset 2.1 | Flipset docs</title>
+<meta name="description" content="Flipset 2.1: a rebuilt block, page templates, flipbooks from pictures and a click-to-load video block.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Flipset docs</a><a href="https://wordpress.org/plugins/flipset/">Get the plugin</a></header>
+<main>
+<h1>What's new in Flipset 2.1</h1>
+<p>Flipset 2.1 is about the block editor: a rebuilt Flipset Viewer block, ready-made page templates, flipbooks made from pictures, and a video block that waits for a click. The 3D page turn is smoother too. Existing pages keep working and need no change.</p>
+<nav class="toc" aria-label="On this page"><ul><li><a href="#a-new-flipset-viewer-block">A new Flipset Viewer block</a></li><li><a href="#page-templates">Page templates</a></li><li><a href="#a-flipbook-from-pictures">A flipbook from pictures</a></li><li><a href="#the-flipset-video-block">The Flipset Video block</a></li><li><a href="#a-smoother-page-turn">A smoother page turn</a></li><li><a href="#for-developers">For developers</a></li><li><a href="#before-you-update">Before you update</a></li></ul></nav>
+<h2 id="a-new-flipset-viewer-block">A new Flipset Viewer block</h2>
+<ul><li><strong>Add a PDF your way.</strong> Drop it on the empty block, upload it, pick it from the Media Library, or paste its link.</li><li><strong>Choose from pictures.</strong> How the PDF opens (one page, two pages, 3D book, scroll) and where it shows (in the page, or behind a pop-up button, cover or link) are picture cards.</li><li><strong>Type in the page.</strong> The title and the button or link text are edited where they show.</li><li><strong>Block toolbar.</strong> Change how it opens, set the page it opens on, or replace the PDF.</li><li><strong>Settings and Styles.</strong> On WordPress 6.2 and newer the sidebar has a Settings tab (document, reading, where it shows) and a Styles tab (size, reader look). Older versions show one list.</li></ul>
+<h2 id="page-templates">Page templates</h2>
+<p>Ten layouts: a hero with a flipbook, brochure, restaurant menu, magazine issue, report with download, catalogue grid, annual report, research paper, event programme and newsletter archive.</p>
+<ol><li>In the block editor, press <strong>Flipset Templates</strong> in the top bar. In an empty Flipset Viewer block you can also press <strong>Start from a template</strong>.</li><li>Search, or filter by category. <strong>Preview</strong> shows a template in full.</li><li>Press <strong>Insert</strong>, then change the texts, colours and PDF as you like.</li></ol>
+<p>If a Flipset Viewer block with a PDF is selected, the template takes its place and gets that PDF.</p>
+<h2 id="a-flipbook-from-pictures">A flipbook from pictures</h2>
+<ol><li>Add the Flipset Viewer block and choose <strong>Use images instead</strong>.</li><li>Pick pictures from the Media Library. Their order is the page order; <strong>Edit images</strong> changes it later.</li><li>Choose how it opens, for example as a 3D book.</li></ol>
+<p>In a shortcode, list the attachment IDs: <code>[flipset images=&quot;12,34,56&quot; view=&quot;flip&quot;]</code>. A flipbook can have up to 500 pictures.</p>
+<p>Download, search and Text View are off, because there is no PDF behind the pages. Give each picture alternative text in the Media Library, so that people who use a screen reader know what is on it.</p>
+<h2 id="the-flipset-video-block">The Flipset Video block</h2>
+<p>Paste a YouTube or Vimeo link, or use a video file (MP4, WebM or OGG). Visitors see a cover with a Play button. The player loads only when they press Play: YouTube from its no-cookie address, Vimeo with its &quot;do not track&quot; option on.</p>
+<ul><li><strong>Cover.</strong> Pick a picture from your Media Library. Using YouTube's or Vimeo's own picture is possible, but off by default: visitors' browsers then load that picture when the page opens, before anyone presses Play.</li><li><strong>Shape.</strong> Wide, classic, square, tall (for Shorts and Reels) or cinema.</li><li><strong>Without JavaScript</strong> the Play link opens the video on its own site.</li></ul>
+<p>If your privacy policy lists outside services, add YouTube or Vimeo when you start using this block.</p>
+<h2 id="a-smoother-page-turn">A smoother page turn</h2>
+<p>The page in the 3D book used to stop at the start of a turn and rush through the middle. It now lifts and lands evenly, and the work for the next pages waits until the page has landed.</p>
+<h2 id="for-developers">For developers</h2>
+<ul><li><code>flipset/video_embed_url</code> changes the address the video player loads. See <a href="hooks.html">Hooks</a>.</li><li><code>flipset/viewer_atts</code> also receives <code>images</code>.</li><li>The Flipset Viewer block is written as ES modules in <code>src/blocks/viewer</code>, bundled into <code>assets/js/flipset-block.js</code> by <code>npm run build</code>. Change the modules, not the built file.</li></ul>
+<h2 id="before-you-update">Before you update</h2>
+<p>Most sites need to do nothing. The five old block patterns are replaced by the ten templates; pages made from the old ones stay as they are. The full list is under <a href="changelog.html#upgrading">Upgrading</a> in the changelog.</p>
+</main>
+</body>
+</html>

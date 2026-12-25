@@ -48,7 +48,7 @@ class Flipset_Admin_Help {
 			),
 			array(
 				'q'       => __( 'Does this send my documents to a third-party server?', 'flipset' ),
-				'a'       => __( 'No. Rendering happens in the visitor\'s browser with the PDF.js library bundled in this plugin. Share links open outside sites only when a visitor clicks them.', 'flipset' ),
+				'a'       => __( 'No. Rendering happens in the visitor\'s browser with the PDF.js library bundled in this plugin. Share links open outside sites only when a visitor clicks them. The Flipset Video block loads YouTube or Vimeo only when a visitor presses Play, unless you choose to use their picture as the cover.', 'flipset' ),
 				'welcome' => true,
 			),
 			array(

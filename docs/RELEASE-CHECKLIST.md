@@ -1,11 +1,11 @@
-# Flipset 2.0.0 — manual release checklist
+# Flipset 2.1.0 — manual release checklist
 
 CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.5 and WordPress from 6.0 to the newest, with multisite, once a week), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
 
 ## Version
 
-- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 2.0.0.
-- [ ] `readme.txt` has a `= 2.0.0 =` changelog entry, an upgrade notice and a `= To 2.0.0 =` entry under Upgrading.
+- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 2.1.0.
+- [ ] `readme.txt` has a `= 2.1.0 =` changelog entry, an upgrade notice and a `= To 2.1.0 =` entry under Upgrading.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
 - [ ] Before a major release: the minimum PHP was checked against https://api.wordpress.org/stats/php/1.0/ (policy in `SECURITY.md`, "PHP and WordPress").
@@ -24,9 +24,9 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 - [ ] Upload a PDF, click **Embed**, paste the shortcode into a page. It renders on the front end.
 - [ ] No "Powered by Flipset" link under any viewer unless Settings → Credit link is ticked.
 
-## Upgrade from 1.5.0
+## Upgrade from 2.0.0
 
-- [ ] On a site with 1.5.0, saved embeds and settings, upload the 2.0.0 zip and choose **Replace current with uploaded**.
+- [ ] On a site with 2.0.0, saved embeds and settings, upload the 2.1.0 zip and choose **Replace current with uploaded**.
 - [ ] Settings, saved embeds, hidden-from-library flags and pages look as before.
 - [ ] No redirect to the Welcome screen and nothing new in `debug.log`.
 - [ ] Pages with Flipset blocks open in the editor without a "block contains unexpected content" message.
@@ -37,7 +37,15 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 - [ ] Block editor: insert **Flipset Viewer**, pick a PDF, preview shows page 1. Insert it with a saved embed.
 - [ ] A core File block with a PDF turns into Flipset Viewer from the block switcher. The Viewer, Flipbook and Lightbox Button variations insert.
 
-## New in 2.0.0
+## New in 2.1.0
+
+- [ ] **Viewer block**: on the newest WordPress and on 6.0, add a PDF by drop, upload, Media Library and link; change every sidebar control; type the title in the page; save, reload and check the front end.
+- [ ] **Templates**: "Flipset Templates" shows in the top bar next to the document tools (also with Elementor active). Search, filter, preview and insert; a selected Viewer block's PDF goes into the template.
+- [ ] **Image flipbook**: pick pictures, reorder them, open as a 3D book and in scroll view; thumbnails, lightbox cover and Print work; Download, search and Text View are not offered.
+- [ ] **Video block**: YouTube, Vimeo and an MP4. In the Network tab nothing loads from the video's site before Play. With the site's own picture as the cover, only that picture loads.
+- [ ] **3D page turn** on a real phone and an older laptop: even, without a stop at the start; pressing Next quickly several times ends on the right page.
+
+## From 2.0.0
 
 - [ ] **New engine on real browsers**: Chrome, Edge, Firefox and Safari (desktop and phone) open a PDF in every view; zoom, search, Text View, thumbnails, Print and Download work. Small text looks right on a normal (1x) desktop screen.
 - [ ] **Older browser** (Chrome or Edge older than 125, or Safari older than 18; BrowserStack is fine): the card "This browser cannot show the PDF here" shows, and its link opens the file.
@@ -106,7 +114,7 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 
 ## Languages
 
-- [ ] Site Language = **বাংলা**: note which new 2.0.0 strings are still English until translate.wordpress.org has them.
+- [ ] Site Language = **বাংলা**: note which new 2.1.0 strings are still English until translate.wordpress.org has them.
 - [ ] Upload the drafts in `translations-src/` to translate.wordpress.org for review (they are not in the zip).
 
 ## Uninstall (disposable site)
@@ -122,11 +130,10 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 
 - [ ] Plugin Check on the uploaded zip shows 0 errors.
 - [ ] `readme.txt` passes the WordPress.org readme validator.
-- [ ] SVN: `trunk/` matches the zip, `tags/2.0.0/` copied from it.
+- [ ] SVN: `trunk/` matches the zip, `tags/2.1.0/` copied from it.
 - [ ] SVN `assets/` matches `.wordpress-org/`, including the new banner, `screenshot-1.png` to `screenshot-11.png` and `blueprints/blueprint.json`. Live Preview opens the demo.
-- [ ] The plugin page shows 2.0.0 and an update appears on a 1.5.0 site.
-- [ ] `git tag 2.0.0` on the released commit and push the tag.
-- [ ] Post `docs/ANNOUNCEMENT-2.0.md` in GitHub Discussions → Announcements.
+- [ ] The plugin page shows 2.1.0 and an update appears on a 2.0.0 site.
+- [ ] `git tag 2.1.0` on the released commit and push the tag.
 
 ## What Print should produce
 

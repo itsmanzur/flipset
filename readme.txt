@@ -4,7 +4,7 @@ Tags: pdf, pdf viewer, pdf embed, flipbook, document library
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Embed PDFs with a fast PDF viewer, 3D flipbook and document library. Searchable 
 
 == Description ==
 
-Flipset embeds PDF documents in posts, pages and widgets with a PDF.js build that ships inside the plugin. Use a shortcode, a Gutenberg block, a page-builder widget, or paste a PDF link on its own line. There is no CDN, no external service and no API key: rendering happens in the visitor's browser, from files on your own site.
+Flipset embeds PDF documents in posts, pages and widgets with a PDF.js build that ships inside the plugin. Use a shortcode, a Gutenberg block, a page-builder widget, or paste a PDF link on its own line. There is no CDN and no API key: PDFs are drawn in the visitor's browser, from files on your own site.
 
 https://youtu.be/RGBoQxO4mUM
 
@@ -23,9 +23,12 @@ https://youtu.be/RGBoQxO4mUM
 * **What it is:** a free WordPress PDF viewer, PDF embed plugin, 3D flipbook and PDF document library.
 * **How to add a PDF:** shortcode `[flipset file="https://example.com/document.pdf"]`, the "Flipset Viewer" block, a page-builder widget, or a PDF link pasted on its own line.
 * **View modes:** single page, continuous scroll, two-page spread, 3D flipbook (`view="page|scroll|spread|flip"`).
+* **Image flipbooks:** turn pictures from the Media Library into the pages of a flipbook.
+* **Page templates:** ten ready-made layouts for the block editor, such as a brochure, a menu and an annual report.
+* **Video:** a Flipset Video block for YouTube, Vimeo and video files that loads the player only when a visitor presses Play.
 * **Document library:** `[flipset_library]` – a grid or list of your Media Library PDFs with search, sort and pagination.
 * **Works with:** Gutenberg, Elementor, Divi, Beaver Builder, WPML, Polylang, WP Rocket, W3 Total Cache, Autoptimize, LiteSpeed Cache, SiteGround Optimizer.
-* **Privacy:** no CDN, no external requests, no cookies, no tracking. PDF.js is bundled.
+* **Privacy:** no CDN, no cookies, no tracking. PDF.js is bundled. Only the optional Flipset Video block contacts another site (YouTube or Vimeo); see "External services".
 * **Security:** only `http` and `https` PDF addresses are accepted, PDF-embedded font code is not run, and there is a private way to report vulnerabilities.
 * **SEO:** PDF text is searchable in WordPress search; Open Graph / Twitter cover image; Schema.org `DigitalDocument`; plain PDF link when JavaScript is off.
 * **Accessibility:** a text view that shows the page as text in reading order, full keyboard control, screen reader page announcements, reduced-motion support, untagged-PDF check. Checked against WCAG 2.2 AA with axe-core on every change.
@@ -50,6 +53,9 @@ https://youtu.be/RGBoQxO4mUM
 = Features =
 
 * **Viewer:** zoom, find, thumbnails, document outline, reading themes, deep links, poster mode, lightbox and a share dialog.
+* **Block editor:** a Flipset Viewer block with picture choices, a live preview and titles you type in the page, and a template library you open from the editor's top bar.
+* **Image flipbooks:** pick pictures, put them in order, and they open in any view, with no PDF needed.
+* **Video block:** a cover with a Play button; the player loads on click.
 * **Document library:** search, sort, categories and tags, a "Load more" button, card styles, and your choice of which PDFs to show.
 * **Admin tools:** a live-preview builder with saved embeds, bulk actions, a setup wizard, settings export and Site Health checks.
 * **Switch to Flipset:** convert PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook or PDF.js Viewer, with preview and undo.
@@ -106,7 +112,10 @@ Flipset exposes public WordPress filters and actions (see Developer Hooks below)
 
 = External services =
 
-Flipset does not contact any outside server on its own. It has no analytics, no licence check, no update ping and no remote scripts, fonts or images. The visitor's browser opens an outside address only when the visitor clicks one of these links:
+Viewing PDFs and image flipbooks does not use any outside service. Flipset has no analytics, no licence check, no update ping and no remote scripts or fonts. An outside address is contacted only in these cases:
+
+* **Flipset Video block, YouTube** – only on pages where you add the block with a YouTube link. When the visitor presses Play, their browser loads the player from `www.youtube-nocookie.com`, and YouTube (Google) receives their IP address, browser details, the address of your site and which video it is. If you turn on "Use YouTube's picture when there is no cover" (off by default), their browser loads the picture from `i.ytimg.com` when the page opens, before anyone presses Play, which gives Google their IP address and browser details. [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy)
+* **Flipset Video block, Vimeo** – only on pages where you add the block with a Vimeo link. When the visitor presses Play, their browser loads the player from `player.vimeo.com` with Vimeo's "do not track" option on, and Vimeo receives their IP address, browser details, the address of your site and which video it is. If you turn on "Use Vimeo's picture when there is no cover" (off by default), your server sends the video's address to Vimeo's oEmbed service to find the picture (the answer is kept for up to a week), and the visitor's browser loads the picture from `i.vimeocdn.com` when the page opens. [Terms](https://vimeo.com/terms), [Privacy](https://vimeo.com/privacy)
 
 * **Share dialog (X, Facebook, LinkedIn, WhatsApp)** – the "Share" button in the viewer builds share links. Nothing is sent until the visitor clicks one; then the address of the current page (optionally with the page number) and, for X and WhatsApp, the document title are passed to that network in the link:
   * X (Twitter), `twitter.com/intent/tweet` – [Terms](https://twitter.com/en/tos), [Privacy](https://twitter.com/en/privacy)
@@ -115,7 +124,7 @@ Flipset does not contact any outside server on its own. It has no analytics, no 
   * WhatsApp, `api.whatsapp.com/send` – [Terms](https://www.whatsapp.com/legal/terms-of-service), [Privacy](https://www.whatsapp.com/legal/privacy-policy)
 * **Email share** uses a `mailto:` link and opens the visitor's own email program; no server is involved.
 * **"Powered by Flipset" credit** – off by default. If an administrator turns it on under Flipset → Settings → Credit link, a normal link to https://flipset.thereadscope.com is shown under each viewer. The plugin sends nothing there; the visitor's browser makes an ordinary page request only if the link is clicked.
-* **PDFs hosted on another domain** – if you embed a PDF from another website, the visitor's browser downloads it directly from that host, which receives the visitor's IP address. PDFs in your own Media Library are served by your own site.
+* **PDFs and video files hosted on another domain** – if you embed a PDF or a video file from another website, the visitor's browser downloads it directly from that host (a video file when they press Play), which receives the visitor's IP address. PDFs in your own Media Library are served by your own site.
 
 = Third-party libraries =
 
@@ -141,6 +150,7 @@ Add `[flipset file="https://example.com/document.pdf"]` to a post or page, inser
 **`[flipset]` – PDF viewer.** Only `file` (or `id`) is required.
 
 * `file` – URL of the PDF. `id` – ID of an embed saved in Flipset → Embed a PDF.
+* `images` – Media Library image IDs, separated by commas, to make a flipbook from pictures instead of a PDF, for example `images="12,34,56"`.
 * `view` – `page` (default), `scroll`, `spread` or `flip` (3D flipbook).
 * `page` – start page (default `1`). `title` – caption for the viewer, also used as its accessible name.
 * `width`, `height` – a number with a CSS unit, for example `100%` or `700px` (defaults come from Flipset → Settings).
@@ -241,7 +251,19 @@ https://flipset.thereadscope.com/flipset-docs/ – with guides for the [shortcod
 
 = Does this send my documents to a third-party server? =
 
-No. Rendering happens in the visitor's browser with the PDF.js library bundled in this plugin. See "External services" above for the few links that open outside sites only when clicked.
+No. Rendering happens in the visitor's browser with the PDF.js library bundled in this plugin. See "External services" above for the share links and the optional Flipset Video block.
+
+= Can I make a flipbook from images? =
+
+Yes. Add the Flipset Viewer block, choose "Use images instead" and pick pictures from the Media Library; their order is the page order. In a shortcode, list the attachment IDs: `[flipset images="12,34,56" view="flip"]`. Up to 500 pictures. Download, search and Text View are off for image flipbooks, because there is no PDF behind them. Give each picture alternative text in the Media Library.
+
+= Are there ready-made page layouts? =
+
+Yes, ten: a hero with a flipbook, brochure, restaurant menu, magazine issue, report with download, catalogue grid, annual report, research paper, event programme and newsletter archive. Press "Flipset Templates" in the block editor's top bar, or "Start from a template" in an empty Flipset Viewer block. Everything in a template can be changed after you insert it.
+
+= Does the video block load YouTube before the visitor presses Play? =
+
+No. The Flipset Video block shows a cover and a Play button, and the YouTube or Vimeo player loads only on click. The one exception is a setting you turn on yourself: using YouTube's or Vimeo's own picture as the cover loads that picture when the page opens. Pick a cover from your Media Library to avoid that.
 
 = How do I use the 3D flipbook? =
 
@@ -363,7 +385,7 @@ Public filters and actions, with parameters and examples: https://flipset.therea
 
 = Source code and minified files =
 
-Flipset loads minified scripts and stylesheets (`*.min.js`, `*.min.css`). The readable source of every one of them ships in the same folder (for example `assets/js/flipset-viewer.js` next to `assets/js/flipset-viewer.min.js`), with a source map, and is on GitHub: https://github.com/itsmanzur/flipset. The minified files are built with esbuild by `npm run build` (`bin/build-assets.js`). The viewer is written as ES modules in `src/viewer`, which also ship in the plugin; `assets/js/flipset-viewer.js` is those modules bundled into one readable script. With `define( 'SCRIPT_DEBUG', true );` in `wp-config.php`, WordPress loads the readable files instead. The bundled PDF.js in `assets/vendor/pdfjs` is Mozilla's own release build.
+Flipset loads minified scripts and stylesheets (`*.min.js`, `*.min.css`). The readable source of every one of them ships in the same folder (for example `assets/js/flipset-viewer.js` next to `assets/js/flipset-viewer.min.js`), with a source map, and is on GitHub: https://github.com/itsmanzur/flipset. The minified files are built with esbuild by `npm run build` (`bin/build-assets.js`). The viewer is written as ES modules in `src/viewer` and the Flipset Viewer block in `src/blocks`, which also ship in the plugin; `assets/js/flipset-viewer.js` and `assets/js/flipset-block.js` are those modules bundled into one readable script each. With `define( 'SCRIPT_DEBUG', true );` in `wp-config.php`, WordPress loads the readable files instead. The bundled PDF.js in `assets/vendor/pdfjs` is Mozilla's own release build.
 
 == Screenshots ==
 
@@ -381,7 +403,7 @@ Flipset loads minified scripts and stylesheets (`*.min.js`, `*.min.css`). The re
 
 == Privacy ==
 
-Flipset collects no visitor data, sets no cookies, has no analytics or tracking and sends no data to any other site. Its only request is the Site Health range-request test: the site asks for the first kilobyte of one of its own PDFs (a loopback request), when an administrator opens Site Health and in WordPress's weekly background check.
+Flipset collects no visitor data, sets no cookies and has no analytics or tracking. Only the optional Flipset Video block contacts other sites: YouTube or Vimeo, when a visitor presses Play or when you choose to use their picture as the cover (see "External services"). Those sites may set their own cookies once the player loads. The plugin also runs the Site Health range-request test: the site asks for the first kilobyte of one of its own PDFs (a loopback request), when an administrator opens Site Health and in WordPress's weekly background check.
 
 What the plugin stores on your site:
 
@@ -394,6 +416,7 @@ What the plugin stores on your site:
 * **Sample PDF** – added to the Media Library only if you try it on the Welcome screen.
 * **PDF categories and tags** – taxonomy terms (`flipset_category`, `flipset_tag`), removed when you delete the plugin.
 * **REST endpoint** – off unless turned on with the `flipset/rest_library` filter. It then lists public PDFs (title, address, cover, description, categories) at `/wp-json/flipset/v1/library`, leaving out hidden PDFs and those attached to private or password-protected posts.
+* **Vimeo covers** – if you turn on Vimeo's own picture for a video, the picture's address is kept in a transient for up to a week.
 * **Admin notice state** – user meta for each administrator who dismisses the welcome or library notice, a short-lived transient for the redirect after activation, and three options: `flipset_welcome_seen` (the Welcome screen was shown), `flipset_review` (when the review question was asked or turned down) and `flipset_fresh_install` (a new install, so upgrade notices are skipped).
 
 In the visitor's browser, `localStorage` (not cookies) remembers the last page (`flipset:page:<file URL>`), zoom (`flipset:zoom:<file URL>`), reading theme (`flipset_theme_choice`) and gallery layout (`flipset-library-layout`); `sessionStorage` keeps how detailed a page turn the device can draw (`flipset-flip-tier`). These never leave the browser and can be cleared at any time.
@@ -423,6 +446,13 @@ Flipset is developed and maintained by itsmanzur.
 
 Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is what works differently after recent updates, newest first. Versions not listed need nothing.
 
+= To 2.1.0 =
+
+* Pages with Flipset blocks keep working and need no change. In the editor the block's settings are in a new order; on WordPress 6.2 and newer they are split into a Settings and a Styles tab.
+* The five old block patterns are replaced by ten new templates. Pages already made from the old ones stay as they are.
+* The 3D page turn moves at an even pace and takes 0.9 seconds.
+* If your privacy policy lists outside services, add YouTube or Vimeo when you start using the Flipset Video block.
+
 = To 2.0.0 =
 
 * Older browsers: the new PDF.js needs Chrome or Edge 125, Safari 18, or a current Firefox. Older ones see "This browser cannot show the PDF here" with a link to open the file.
@@ -444,6 +474,16 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is
 Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 
 == Changelog ==
+
+= 2.1.0 =
+* New: the Flipset Viewer block is rebuilt. Choose how the PDF opens and where it shows from pictures, pick reader colours from swatches, type the title and button text in the page, and replace the PDF or set the page it opens on from the block toolbar. Drop a PDF on the empty block, upload one, or paste its link.
+* New: ten page templates for the block editor: hero with a flipbook, brochure, restaurant menu, magazine issue, report with download, catalogue grid, annual report, research paper, event programme and newsletter archive. Open them with "Flipset Templates" in the editor's top bar, with search, categories and a large preview. A PDF you already picked goes into the template.
+* New: image flipbooks. Pick pictures from the Media Library in the block ("Use images instead"), or use `[flipset images="12,34,56" view="flip"]`. Every view, thumbnails, the pop-up cover and printing work.
+* New: a Flipset Video block for YouTube, Vimeo and video files. It shows a cover with a Play button and loads the player only when the visitor presses Play. Using YouTube's or Vimeo's own picture as the cover is off by default.
+* Improved: the 3D page turn is smoother. It no longer stops at the start or rushes through the middle, and the work for the next pages waits until the page has landed.
+* Improved: the loading animation moves at an even speed.
+* Fix: on WordPress 6.0, selecting a Flipset Viewer block no longer stops the editor with an error.
+* Developers: the `flipset/video_embed_url` filter changes the address the video player loads. The block's source is in `src/blocks/viewer`, bundled into `assets/js/flipset-block.js` by `npm run build`.
 
 = 2.0.0 =
 * New engine: the bundled PDF.js is now 6.5.438, up from 3.11.174, with its WebAssembly decoders for JPEG 2000 and JBIG2 images and a colour profile for CMYK colours. Flipset loads the modern build where the browser can run it and the legacy build otherwise. Everything is still bundled; nothing is loaded from another site.
@@ -598,6 +638,9 @@ Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+A rebuilt block, ten page templates, image flipbooks, a click-to-load video block and a smoother 3D page turn. No settings change needed.
 
 = 2.0.0 =
 A new PDF engine (PDF.js 6.5). Browsers older than Chrome/Edge 125 or Safari 18 get a link to open the PDF. If you excluded Flipset's scripts from an optimisation plugin by hand, see Upgrading. No settings change needed.
