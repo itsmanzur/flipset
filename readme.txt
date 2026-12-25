@@ -21,18 +21,9 @@ https://youtu.be/RGBoQxO4mUM
 **At a glance**
 
 * **What it is:** a free WordPress PDF viewer, PDF embed plugin, 3D flipbook and PDF document library.
-* **How to add a PDF:** shortcode `[flipset file="https://example.com/document.pdf"]`, the "Flipset Viewer" block, a page-builder widget, or a PDF link pasted on its own line.
 * **View modes:** single page, continuous scroll, two-page spread, 3D flipbook (`view="page|scroll|spread|flip"`).
-* **Image flipbooks:** turn pictures from the Media Library into the pages of a flipbook.
-* **Page templates:** ten ready-made layouts for the block editor, such as a brochure, a menu and an annual report.
-* **Video:** a Flipset Video block for YouTube, Vimeo and video files that loads the player only when a visitor presses Play.
-* **Document library:** `[flipset_library]` – a grid or list of your Media Library PDFs with search, sort and pagination.
 * **Works with:** Gutenberg, Elementor, Divi, Beaver Builder, WPML, Polylang, WP Rocket, W3 Total Cache, Autoptimize, LiteSpeed Cache, SiteGround Optimizer.
-* **Privacy:** no CDN, no cookies, no tracking. PDF.js is bundled. Only the optional Flipset Video block contacts another site (YouTube or Vimeo); see "External services".
-* **Security:** only `http` and `https` PDF addresses are accepted, PDF-embedded font code is not run, and there is a private way to report vulnerabilities.
-* **SEO:** PDF text is searchable in WordPress search; Open Graph / Twitter cover image; Schema.org `DigitalDocument`; plain PDF link when JavaScript is off.
-* **Accessibility:** a text view that shows the page as text in reading order, full keyboard control, screen reader page announcements, reduced-motion support, untagged-PDF check. Checked against WCAG 2.2 AA with axe-core on every change.
-* **Requirements:** WordPress 6.0+, PHP 7.4+.
+* **Privacy:** no CDN, no cookies, no tracking. PDF.js is bundled. See "External services" for the few exceptions.
 
 **Quick start**
 
@@ -40,75 +31,65 @@ https://youtu.be/RGBoQxO4mUM
 2. Embed one PDF: `[flipset file="https://example.com/document.pdf"]`
 3. Open it as a 3D flipbook: `[flipset file="https://example.com/document.pdf" view="flip"]`
 4. Show every PDF in your Media Library: `[flipset_library]`
-5. Prefer clicks to code? Use the "Flipset Viewer" or "Flipset Gallery" block, or Flipset → Embed a PDF with its live preview.
+5. No code: use the "Flipset Viewer" or "Flipset Gallery" block, or Flipset → Embed a PDF.
 
 **Common use cases**
 
-* Brochures, catalogues and menus – a 3D flipbook that opens on the first page.
-* Reports, white papers and e-books – a searchable PDF reader with a document outline and last-page resume.
-* Manuals, forms and price lists – a PDF document library visitors can search and sort.
-* Course material and handouts – an accessible PDF viewer with download and print switched on or off per embed.
-* Magazines and newsletters – a flipbook in spread view with a share dialog.
+* 3D flipbook: brochures, catalogues, menus and magazines.
+* Searchable PDF reader: reports, white papers, e-books and course material.
+* PDF document library: manuals, forms and price lists.
 
 = Features =
 
-* **Viewer:** zoom, find, thumbnails, document outline, reading themes, deep links, poster mode, lightbox and a share dialog.
-* **Block editor:** a Flipset Viewer block with picture choices, a live preview and titles you type in the page, and a template library you open from the editor's top bar.
-* **Image flipbooks:** pick pictures, put them in order, and they open in any view, with no PDF needed.
-* **Video block:** a cover with a Play button; the player loads on click.
-* **Document library:** search, sort, categories and tags, a "Load more" button, card styles, and your choice of which PDFs to show.
+* **Viewer:** zoom, find, thumbnails, document outline, reading themes, deep links, last-page resume, poster mode, lightbox and a share dialog.
+* **Block editor:** a Flipset Viewer block with a live preview and ten page templates, such as a brochure, a menu and an annual report.
+* **Image flipbooks:** turn pictures from the Media Library into a flipbook, no PDF needed.
+* **Video block:** YouTube, Vimeo and video files; the player loads only when a visitor presses Play.
+* **Document library:** a grid or list of your PDFs with search, sort, categories, tags and pagination.
 * **Admin tools:** a live-preview builder with saved embeds, bulk actions, a setup wizard, settings export and Site Health checks.
 * **Switch to Flipset:** convert PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook or PDF.js Viewer, with preview and undo.
-* **Developers:** filters, actions, DOM events, a JavaScript API, an optional REST endpoint, WP-CLI and multisite support.
+* **Developers:** filters, actions, DOM events, a JavaScript API, a REST API, WP-CLI and multisite support.
 
-The FAQ below describes each of these in detail.
+The FAQ below has the details.
 
 **Flipbook and view modes**
 
-* Single page, continuous scroll, two-page spread and 3D flipbook (`view="flip"`).
-* Realistic page curl with a short page-turn sound generated in the browser, no audio files.
-* Hard covers and page stacks that show how far you are through the book.
-* Right-to-left books for Arabic, Hebrew, Persian and Urdu.
-* Auto-flip slideshow with play and pause.
-* Spread and flipbook fall back to a single page on narrow screens.
-* Touch support: pinch or double-tap to zoom, drag to pan and swipe to turn pages.
+* Realistic page curl with hard covers, page stacks and a page-turn sound.
+* Right-to-left books for Arabic, Hebrew, Persian and Urdu, and an auto-flip slideshow.
+* Pinch or double-tap to zoom, drag to pan, swipe to turn. Narrow screens show a single page.
 
 **SEO and search**
 
-* PDF text is extracted in your browser from Flipset → My PDFs and stored on your site, so posts and pages that embed a PDF match in WordPress search.
-* Open Graph and Twitter image from the PDF's first page, unless an SEO plugin already provides one.
-* Schema.org DigitalDocument structured data.
-* A plain link to the PDF is shown when JavaScript is off.
+* WordPress search finds posts and pages by the text of the PDFs they embed.
+* Open Graph and Twitter cover image, unless an SEO plugin already sets one, and Schema.org `DigitalDocument` data.
+* A plain link to the PDF when JavaScript is off.
 
 **Accessibility**
 
-* Labelled toolbar buttons, visible keyboard focus and full keyboard control.
-* Page changes are announced to screen readers; reduced-motion preference is respected.
-* Text View (More tools menu, or `T`) shows the page as HTML text in reading order, with the PDF's own headings, lists and tables when the file is tagged. The text wraps, so it can be zoomed and read on a phone.
-* Links inside a PDF are named after the words they cover, and a Back button (or `Alt` + `←`) returns to where the reader was.
-* Flipset → My PDFs marks PDFs that are not tagged for accessibility.
-* Accessibility statement, with known gaps and how to report a problem: https://flipset.thereadscope.com/docs/accessibility.html
+* Full keyboard control, screen reader page announcements and reduced-motion support. Checked against WCAG 2.2 AA with axe-core on every change.
+* Text View shows the page as text in reading order, with headings, lists and tables from tagged PDFs.
+* Links inside a PDF are named after the words they cover, and Flipset → My PDFs marks untagged PDFs.
+* Accessibility statement, with known gaps: https://flipset.thereadscope.com/docs/accessibility.html
 
 **Security**
 
-* A PDF address must be `http`, `https` or a site-relative path; `javascript:`, `data:`, `file:` and other schemes are refused everywhere, including in filters and saved embeds.
-* The bundled PDF.js runs with `isEvalSupported: false`, so a PDF cannot run code generated from its fonts.
+* Only `http`, `https` and site-relative PDF addresses are accepted, and code in a PDF's fonts is not run.
 * Admin actions check a nonce and the user's capability.
 * Vulnerabilities can be reported privately: https://github.com/itsmanzur/flipset/security/policy
 
 **Builders and integrations**
 
-* Native Elementor, Divi and Beaver Builder widgets for the viewer and the library.
-* WPML and Polylang: a translated Media Library PDF is swapped in for the current language.
-* Script exclusions for WP Rocket, W3 Total Cache, Autoptimize, LiteSpeed Cache and SiteGround Optimizer, so PDF.js is not minified, combined or delayed.
+* Elementor, Divi and Beaver Builder widgets for the viewer and the library.
+* WPML and Polylang: a translated PDF is swapped in for the current language.
+* Cache plugins listed above are kept away from PDF.js automatically.
 
 = Shortcode reference =
 
-Every `[flipset]` and `[flipset_library]` attribute is listed in the FAQ under "Which attributes do the shortcodes accept?" and at https://flipset.thereadscope.com/flipset-docs/shortcode/
+Every attribute is listed in the FAQ under "Which attributes do the shortcodes accept?" and at https://flipset.thereadscope.com/flipset-docs/shortcode/
 
 = Extending Flipset =
 
-Flipset exposes public WordPress filters and actions (see Developer Hooks below) so add-ons and themes can extend the viewer without modifying core code. No paid features are sold or locked in this plugin.
+Public WordPress filters and actions (see Developer Hooks below) let add-ons and themes extend the viewer. Nothing in this plugin is locked or limited. A separate paid add-on, Flipset Pro, is described on Flipset → Get Pro.
 
 = External services =
 
@@ -192,7 +173,7 @@ Full reference with every value: https://flipset.thereadscope.com/flipset-docs/s
 
 = Is Flipset a free PDF viewer plugin? =
 
-Yes. The viewer, the 3D flipbook, the document library, PDF text search and the page-builder widgets are all in this plugin. No paid features are sold or locked here.
+Yes. The viewer, the 3D flipbook, the document library, PDF text search and the page-builder widgets are all in this plugin. Nothing in this plugin is locked or limited. A separate paid add-on, Flipset Pro, is described on Flipset → Get Pro.
 
 = What can the viewer do? =
 
@@ -381,7 +362,7 @@ Please do not post it in the public forum. Use GitHub's private reporting: https
 
 == Developer Hooks ==
 
-Public filters and actions, with parameters and examples: https://flipset.thereadscope.com/flipset-docs/hooks/ (also `docs/HOOKS.md` on GitHub). DOM events: https://flipset.thereadscope.com/flipset-docs/dom-events-js/. CSS custom properties for restyling the viewer: the [theming guide](https://github.com/itsmanzur/flipset/blob/main/docs/THEMING.md).
+Filters and actions, with examples: https://flipset.thereadscope.com/flipset-docs/hooks/ (also `docs/HOOKS.md` on GitHub). DOM events: https://flipset.thereadscope.com/flipset-docs/dom-events-js/. Restyling the viewer with CSS: the [theming guide](https://github.com/itsmanzur/flipset/blob/main/docs/THEMING.md).
 
 = Source code and minified files =
 
@@ -403,23 +384,23 @@ Flipset loads minified scripts and stylesheets (`*.min.js`, `*.min.css`). The re
 
 == Privacy ==
 
-Flipset collects no visitor data, sets no cookies and has no analytics or tracking. Only the optional Flipset Video block contacts other sites: YouTube or Vimeo, when a visitor presses Play or when you choose to use their picture as the cover (see "External services"). Those sites may set their own cookies once the player loads. The plugin also runs the Site Health range-request test: the site asks for the first kilobyte of one of its own PDFs (a loopback request), when an administrator opens Site Health and in WordPress's weekly background check.
+Flipset collects no visitor data, sets no cookies and has no analytics or tracking. The optional Flipset Video block contacts YouTube or Vimeo when a visitor presses Play, or when you use their picture as the cover (see "External services"); they may set their own cookies once the player loads. For the Site Health range-request test, the site asks for the first kilobyte of one of its own PDFs (a loopback request) when an administrator opens Site Health and in WordPress's weekly background check.
 
 What the plugin stores on your site:
 
 * **Settings** – one option, `flipset_settings`.
-* **Saved embeds** – a private custom post type, `flipset_embed`, with the embed's configuration in post meta.
+* **Saved embeds** – a private post type, `flipset_embed`, with its configuration in post meta.
 * **PDF data** – post meta on PDFs (extracted text, page count, indexed and accessibility flags, thumbnail ID) and a search index on posts and pages that embed a PDF.
-* **Thumbnails** – first-page PNG images made in your browser and saved in the Media Library.
-* **Library visibility** – a `_flipset_library_hidden` flag on each PDF you hide from the library.
+* **Thumbnails** – first-page images made in your browser and saved in the Media Library.
+* **Library visibility** – a `_flipset_library_hidden` flag on each PDF you hide.
 * **Switch to Flipset** – a converted page keeps its original content as post meta, so you can undo.
 * **Sample PDF** – added to the Media Library only if you try it on the Welcome screen.
 * **PDF categories and tags** – taxonomy terms (`flipset_category`, `flipset_tag`), removed when you delete the plugin.
-* **REST endpoint** – off unless turned on with the `flipset/rest_library` filter. It then lists public PDFs (title, address, cover, description, categories) at `/wp-json/flipset/v1/library`, leaving out hidden PDFs and those attached to private or password-protected posts.
-* **Vimeo covers** – if you turn on Vimeo's own picture for a video, the picture's address is kept in a transient for up to a week.
+* **REST endpoint** – off unless turned on with the `flipset/rest_library` filter. It then lists public PDFs (title, address, cover, description, categories) at `/wp-json/flipset/v1/library`, without hidden PDFs and those attached to private or password-protected posts.
+* **Vimeo covers** – if you use Vimeo's own picture for a video, its address is kept in a transient for up to a week.
 * **Admin notice state** – user meta for each administrator who dismisses the welcome or library notice, a short-lived transient for the redirect after activation, and three options: `flipset_welcome_seen` (the Welcome screen was shown), `flipset_review` (when the review question was asked or turned down) and `flipset_fresh_install` (a new install, so upgrade notices are skipped).
 
-In the visitor's browser, `localStorage` (not cookies) remembers the last page (`flipset:page:<file URL>`), zoom (`flipset:zoom:<file URL>`), reading theme (`flipset_theme_choice`) and gallery layout (`flipset-library-layout`); `sessionStorage` keeps how detailed a page turn the device can draw (`flipset-flip-tier`). These never leave the browser and can be cleared at any time.
+In the visitor's browser, `localStorage` (not cookies) remembers the last page (`flipset:page:<file URL>`), zoom (`flipset:zoom:<file URL>`), reading theme (`flipset_theme_choice`) and gallery layout (`flipset-library-layout`); `sessionStorage` keeps how detailed a page turn the device can draw (`flipset-flip-tier`). These never leave the browser.
 
 Share buttons only build links; nothing is contacted until a visitor clicks one.
 
@@ -432,7 +413,7 @@ Flipset is developed and maintained by itsmanzur.
 * Website and live demo: https://flipset.thereadscope.com
 * Documentation: https://flipset.thereadscope.com/flipset-docs/
 * Source code: https://github.com/itsmanzur/flipset
-* Support forum: https://wordpress.org/support/plugin/flipset/ (first answer within 2 working days)
+* Support forum: https://wordpress.org/support/plugin/flipset/
 * Getting help: https://flipset.thereadscope.com/docs/support.html
 * Changelog: https://flipset.thereadscope.com/docs/changelog.html
 * Roadmap: https://flipset.thereadscope.com/docs/roadmap.html
@@ -444,7 +425,7 @@ Flipset is developed and maintained by itsmanzur.
 
 == Upgrading ==
 
-Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is what works differently after recent updates, newest first. Versions not listed need nothing.
+Updates keep your settings, saved embeds, shortcodes, blocks and pages. This is what works differently, newest first. Versions not listed need nothing.
 
 = To 2.1.0 =
 
@@ -466,10 +447,6 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. Below is
 = To 1.4.0 =
 
 * Gallery search results show the matching text from inside each PDF. Add `snippets="false"` to a gallery to turn that off.
-
-= To 1.3.1 =
-
-* The admin menus are now called Embed a PDF, Document Gallery and My PDFs, and the Flipset Library block is called Flipset Gallery. Shortcodes, block names and page addresses did not change.
 
 Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 

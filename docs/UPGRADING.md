@@ -1,6 +1,10 @@
 # Upgrading from older versions
 
-Updates keep your settings, saved embeds, shortcodes, blocks and pages. This page lists what works differently after updating to 1.3.0 or an older version, newest first. Versions not listed need nothing. Newer versions are in the Upgrading section of the [readme](../readme.txt) and on the [changelog page](https://flipset.thereadscope.com/docs/changelog.html#upgrading).
+Updates keep your settings, saved embeds, shortcodes, blocks and pages. This page lists what works differently after updating to 1.3.1 or an older version, newest first. Versions not listed need nothing. Newer versions are in the Upgrading section of the [readme](../readme.txt) and on the [changelog page](https://flipset.thereadscope.com/docs/changelog.html#upgrading).
+
+## To 1.3.1
+
+* The admin menus are now called Embed a PDF, Document Gallery and My PDFs, and the Flipset Library block is called Flipset Gallery. Shortcodes, block names and page addresses did not change.
 
 ## To 1.3.0
 
