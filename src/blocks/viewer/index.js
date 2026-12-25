@@ -210,12 +210,15 @@ registerBlockType( 'flipset/viewer', {
 	},
 
 	// Three starting points in the inserter and the block switcher.
+	// Their icons are plain elements: the sidebar of WordPress 6.0 passes a variation's
+	// icon straight to a button, and an icon with colours ({ src, foreground }) breaks
+	// the whole editor there. The drawings bring their own colours.
 	variations: [
 		{
 			name: 'viewer',
 			title: __( 'Flipset Viewer', 'flipset' ),
 			description: __( 'A PDF in the page, one page at a time.', 'flipset' ),
-			icon: viewerIcon,
+			icon: viewerIcon.src,
 			isDefault: true,
 			attributes: {},
 			example: { attributes: {}, viewportWidth: 600 },
@@ -226,7 +229,7 @@ registerBlockType( 'flipset/viewer', {
 			name: 'flipbook',
 			title: __( 'Flipset Flipbook', 'flipset' ),
 			description: __( 'A PDF as a 3D book that turns its pages.', 'flipset' ),
-			icon: flipbookIcon,
+			icon: flipbookIcon.src,
 			keywords: [ 'book', '3d', 'flip' ],
 			attributes: { view: 'flip' },
 			example: { attributes: { view: 'flip' }, viewportWidth: 600 },
@@ -237,7 +240,7 @@ registerBlockType( 'flipset/viewer', {
 			name: 'lightbox-button',
 			title: __( 'Flipset Lightbox Button', 'flipset' ),
 			description: __( 'A button that opens the PDF in a pop-up.', 'flipset' ),
-			icon: lightboxIcon,
+			icon: lightboxIcon.src,
 			keywords: [ 'popup', 'modal', 'button' ],
 			attributes: { lightbox: 'button' },
 			example: { attributes: { lightbox: 'button' }, viewportWidth: 600 },

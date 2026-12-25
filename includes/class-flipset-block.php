@@ -241,7 +241,7 @@ class Flipset_Block {
 			}
 			ob_start();
 			include $file;
-			$content = (string) ob_get_clean();
+			$content = self::pattern_content_for( (string) ob_get_clean(), get_bloginfo( 'version' ) );
 
 			register_block_pattern(
 				'flipset/' . $slug,
@@ -255,6 +255,22 @@ class Flipset_Block {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Pattern markup this WordPress understands. The "constrained" layout came with
+	 * WordPress 6.1; 6.0 calls the same thing "inherit", and its editor fails on a block
+	 * with a layout it does not know.
+	 *
+	 * @param string $content    Block markup.
+	 * @param string $wp_version WordPress version.
+	 * @return string
+	 */
+	public static function pattern_content_for( $content, $wp_version ) {
+		if ( version_compare( $wp_version, '6.1-alpha', '>=' ) ) {
+			return $content;
+		}
+		return str_replace( '"layout":{"type":"constrained"}', '"layout":{"inherit":true}', $content );
 	}
 
 	/**

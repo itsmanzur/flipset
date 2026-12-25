@@ -932,6 +932,16 @@
       return cloneBlock(block, empty ? source : {}, inner);
     });
   }
+  function repaired(blocks) {
+    return blocks.map((block) => {
+      const inner = repaired(block.innerBlocks || []);
+      if (false === block.isValid && "core/missing" !== block.name) {
+        return createBlock(block.name, block.attributes, inner);
+      }
+      return __spreadProps(__spreadValues({}, block), { innerBlocks: inner });
+    });
+  }
+  var parseTemplate = (content) => repaired(parse(content));
   var layoutIcon = /* @__PURE__ */ createElement("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ createElement("rect", { x: "3", y: "3", width: "7", height: "9", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "14", y: "3", width: "7", height: "5", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "14", y: "12", width: "7", height: "9", rx: "1.5" }), /* @__PURE__ */ createElement("rect", { x: "3", y: "16", width: "7", height: "5", rx: "1.5" }));
   var TINTS = {
     "hero-flipbook": ["#eef2ff", "#4f46e5"],
@@ -976,7 +986,7 @@
       Button,
       {
         className: "flipset-templates__insert",
-        onClick: () => onChoose(parse(pattern.content)),
+        onClick: () => onChoose(parseTemplate(pattern.content)),
         "aria-describedby": describedBy,
         "aria-label": sprintf(__("Insert %s", "flipset"), pattern.title)
       },
@@ -992,7 +1002,7 @@
     )), /* @__PURE__ */ createElement("div", { className: "flipset-templates__meta" }, /* @__PURE__ */ createElement("span", { className: "flipset-templates__title" }, pattern.title, isPro ? /* @__PURE__ */ createElement("span", { className: "flipset-templates__badge" }, "Pro") : null), /* @__PURE__ */ createElement("span", { className: "flipset-templates__text" }, group ? group.label : __("Flipset", "flipset")), pattern.description ? /* @__PURE__ */ createElement("span", { className: "screen-reader-text", id: describedBy }, pattern.description) : null));
   }
   function TemplatePreview({ pattern, onBack, onChoose }) {
-    const blocks = useMemo(() => parse(pattern.content), [pattern.content]);
+    const blocks = useMemo(() => parseTemplate(pattern.content), [pattern.content]);
     return /* @__PURE__ */ createElement("div", { className: "flipset-templates__detail" }, /* @__PURE__ */ createElement("div", { className: "flipset-templates__detail-bar" }, /* @__PURE__ */ createElement(Button, { className: "flipset-templates__back", icon: "arrow-left-alt2", onClick: onBack }, __("All templates", "flipset")), /* @__PURE__ */ createElement("strong", { className: "flipset-templates__detail-title" }, pattern.title), /* @__PURE__ */ createElement(Button, { className: "flipset-templates__insert is-inline", onClick: () => onChoose(blocks) }, __("Insert this template", "flipset"))), /* @__PURE__ */ createElement("div", { className: "flipset-templates__detail-view" }, /* @__PURE__ */ createElement(BlockPreview, { blocks, viewportWidth: pattern.viewportWidth || 1280 })));
   }
   function TemplateModal({ onClose, onChoose }) {
@@ -1041,7 +1051,7 @@
   var wp2 = window.wp;
   var BODY_CLASS = "flipset-block-selected";
   var MOUNT_CLASS = "flipset-topbar";
-  var TOOLBARS = [".editor-header__toolbar", ".edit-post-header-toolbar", ".edit-post-header__toolbar"];
+  var TOOLBARS = [".editor-header__toolbar", ".edit-post-header__toolbar"];
   var TOOLS = ".editor-document-tools, .edit-post-header-toolbar";
   function placeTemplate(blocks) {
     const select = wp2.data.select("core/block-editor");
@@ -1302,12 +1312,15 @@
       ]
     },
     // Three starting points in the inserter and the block switcher.
+    // Their icons are plain elements: the sidebar of WordPress 6.0 passes a variation's
+    // icon straight to a button, and an icon with colours ({ src, foreground }) breaks
+    // the whole editor there. The drawings bring their own colours.
     variations: [
       {
         name: "viewer",
         title: __("Flipset Viewer", "flipset"),
         description: __("A PDF in the page, one page at a time.", "flipset"),
-        icon: viewerIcon,
+        icon: viewerIcon.src,
         isDefault: true,
         attributes: {},
         example: { attributes: {}, viewportWidth: 600 },
@@ -1318,7 +1331,7 @@
         name: "flipbook",
         title: __("Flipset Flipbook", "flipset"),
         description: __("A PDF as a 3D book that turns its pages.", "flipset"),
-        icon: flipbookIcon,
+        icon: flipbookIcon.src,
         keywords: ["book", "3d", "flip"],
         attributes: { view: "flip" },
         example: { attributes: { view: "flip" }, viewportWidth: 600 },
@@ -1329,7 +1342,7 @@
         name: "lightbox-button",
         title: __("Flipset Lightbox Button", "flipset"),
         description: __("A button that opens the PDF in a pop-up.", "flipset"),
-        icon: lightboxIcon,
+        icon: lightboxIcon.src,
         keywords: ["popup", "modal", "button"],
         attributes: { lightbox: "button" },
         example: { attributes: { lightbox: "button" }, viewportWidth: 600 },

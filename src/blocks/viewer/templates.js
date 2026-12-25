@@ -4,7 +4,7 @@
  * empty Viewer block, the block toolbar and the editor's top bar (topbar.js).
  * A PDF already picked goes into the layout's viewers.
  */
-import { createElement, useState, useMemo, useSelect, __, sprintf, blockEditor, components, parse, cloneBlock } from './wp';
+import { createElement, useState, useMemo, useSelect, __, sprintf, blockEditor, components, parse, cloneBlock, createBlock } from './wp';
 
 const { BlockPreview, BlockControls } = blockEditor;
 const { Modal, Button, Spinner, ToolbarGroup, ToolbarButton } = components;
@@ -75,6 +75,26 @@ export function withSource( blocks, source ) {
 		return cloneBlock( block, empty ? source : {}, inner );
 	} );
 }
+
+/**
+ * Make blocks that this WordPress calls invalid again from their settings. The
+ * templates hold the markup of a current WordPress; an older one (6.0) saves some
+ * core blocks a little differently, and would show them as broken.
+ *
+ * @param {Object[]} blocks Parsed blocks.
+ * @return {Object[]} Blocks the editor accepts.
+ */
+function repaired( blocks ) {
+	return blocks.map( ( block ) => {
+		const inner = repaired( block.innerBlocks || [] );
+		if ( false === block.isValid && 'core/missing' !== block.name ) {
+			return createBlock( block.name, block.attributes, inner );
+		}
+		return { ...block, innerBlocks: inner };
+	} );
+}
+
+const parseTemplate = ( content ) => repaired( parse( content ) );
 
 const layoutIcon = (
 	<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
@@ -153,7 +173,7 @@ function TemplateCard( { pattern, onChoose, onPreview } ) {
 		<li className="flipset-templates__item">
 			<TemplateSketch name={ pattern.name } />
 			<div className="flipset-templates__actions">
-				<Button className="flipset-templates__insert" onClick={ () => onChoose( parse( pattern.content ) ) } aria-describedby={ describedBy }
+				<Button className="flipset-templates__insert" onClick={ () => onChoose( parseTemplate( pattern.content ) ) } aria-describedby={ describedBy }
 					/* translators: %s: template name. */
 					aria-label={ sprintf( __( 'Insert %s', 'flipset' ), pattern.title ) }
 				>
@@ -185,7 +205,7 @@ function TemplateCard( { pattern, onChoose, onPreview } ) {
 }
 
 function TemplatePreview( { pattern, onBack, onChoose } ) {
-	const blocks = useMemo( () => parse( pattern.content ), [ pattern.content ] );
+	const blocks = useMemo( () => parseTemplate( pattern.content ), [ pattern.content ] );
 	return (
 		<div className="flipset-templates__detail">
 			<div className="flipset-templates__detail-bar">

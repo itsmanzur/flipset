@@ -14,8 +14,11 @@ const wp = window.wp;
 const BODY_CLASS = 'flipset-block-selected';
 const MOUNT_CLASS = 'flipset-topbar';
 
-// The header toolbar: WordPress 6.6+ first, then the older post editor names.
-const TOOLBARS = [ '.editor-header__toolbar', '.edit-post-header-toolbar', '.edit-post-header__toolbar' ];
+// The box around the document tools: WordPress 6.5+ first, then the older post
+// editor's name. Never `.edit-post-header-toolbar`: in the older editor that is the
+// React toolbar itself, and a foreign button inside it turns off its arrow-key
+// navigation.
+const TOOLBARS = [ '.editor-header__toolbar', '.edit-post-header__toolbar' ];
 
 // The document tools group (inserter, undo, list view, and buttons other plugins
 // such as Elementor add to it). Ours goes right after it. Not inside it: the
