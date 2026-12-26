@@ -16,6 +16,7 @@ Building pages with Flipset in the block editor is easier, and a flipbook no lon
 
 ## Recently released
 
+- **2.1.1** (December 2026): a new order of words in the plugin's name on WordPress.org, and a rewritten plugin page. Nothing changes in the viewer.
 - **2.0.0** (December 2026): a new PDF engine (PDF.js 6.5) with a separate build for older browsers, the code split into modules, upgrade notes for every version, and a public roadmap, changelog and support page. Drawing pages in a background worker is ready but off by default, until PDF.js draws small text correctly with it on ordinary desktop screens; developers can try it with the `flipset/worker_rendering` filter.
 - **1.5.0** (December 2026): Text View, links inside a PDF that go to the exact spot, a REST API for developers, and a WCAG 2.2 AA review.
 - **1.4.0** (December 2026): PDF categories and tags, Load more and search snippets in galleries, bulk actions in My PDFs, saved-embed tags, and Switch to Flipset for moving from other PDF plugins.

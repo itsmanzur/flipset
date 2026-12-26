@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switching from EmbedPress to Flipset | Flipset docs</title>
-<meta name="description" content="How to move your EmbedPress PDFs to Flipset: what is converted, what you do by hand, and how to undo.">
+<meta name="description" content="How to switch from EmbedPress to Flipset in WordPress: which PDFs are converted, what you do by hand, and how to undo a page.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,10 +17,10 @@
 <div class="table"><table><thead><tr><th>In EmbedPress</th><th>In Flipset</th></tr></thead><tbody><tr><td>EmbedPress PDF block, or the general block showing a PDF</td><td>Flipset block</td></tr><tr><td><code>[embedpress]</code> with a PDF address, <code>[embedpress_pdf]</code></td><td><code>[flipset file=&quot;…&quot;]</code></td></tr><tr><td><code>width</code>, <code>height</code></td><td>The same size</td></tr><tr><td>Flipbook viewer style</td><td>Flip view</td></tr><tr><td>Lightbox, button or text link display</td><td>The same, with your button or link text</td></tr><tr><td>Download turned off</td><td>Download turned off</td></tr></tbody></table></div>
 <h2 id="what-you-do-by-hand">What you do by hand</h2>
 <ul><li>A locked or scheduled PDF, or one with content protection: switching would show it to everyone, so it is listed and left alone.</li><li>A PDF whose address does not end in <code>.pdf</code> is not recognised in the general block or <code>[embedpress]</code>.</li></ul>
-<h2 id="how-to-switch">How to switch</h2>
+<h2 id="how-to-switch-from-embedpress-to-flipset">How to switch from EmbedPress to Flipset</h2>
 <ol><li>Install and activate Flipset. Leave EmbedPress active for now.</li><li>Open <strong>Flipset → Switch to Flipset</strong>. It lists the posts and pages with an embed, and shows what each one would become.</li><li>Tick the pages you want to change and press <strong>Switch the ticked pages</strong>.</li><li>Look at those pages. Each one has an <strong>Undo</strong> button on the same screen.</li><li>When nothing on your site needs EmbedPress any more, deactivate it.</li></ol>
 <p>Only the pages you tick are changed, and only their content. The original is kept for Undo. EmbedPress and its data are not touched. Undo is refused for a page you edited after switching, so your edits are not lost: use the page's revisions there.</p>
-<h2 id="what-the-screen-does-not-reach">What the screen does not reach</h2>
+<h2 id="what-the-switch-to-flipset-screen-does-not-change">What the Switch to Flipset screen does not change</h2>
 <ul><li>Widgets, theme template files and page builder layouts are not searched.</li><li>Pages built with Elementor or Beaver Builder are listed, but you change them in the builder.</li><li>One scan lists up to 200 pages, newest first. Switch those and reload to see the rest.</li><li>Your account needs permission to save unfiltered HTML. On a multisite network that usually means a network administrator.</li><li>Colours, toolbar choices and other design settings of the old plugin are not copied. Set them once under <strong>Flipset → Settings</strong>.</li></ul>
 <hr>
 <p>Tested with EmbedPress 4.8.0 (the free version). EmbedPress Pro was not tested. Flipset is not affiliated with the makers of EmbedPress.</p>

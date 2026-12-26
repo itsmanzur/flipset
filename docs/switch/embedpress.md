@@ -18,7 +18,7 @@ Flipset replaces only the PDFs. Videos, maps and everything else you embed with 
 - A locked or scheduled PDF, or one with content protection: switching would show it to everyone, so it is listed and left alone.
 - A PDF whose address does not end in `.pdf` is not recognised in the general block or `[embedpress]`.
 
-## How to switch
+## How to switch from EmbedPress to Flipset
 
 1. Install and activate Flipset. Leave EmbedPress active for now.
 2. Open **Flipset → Switch to Flipset**. It lists the posts and pages with an embed, and shows what each one would become.
@@ -28,7 +28,7 @@ Flipset replaces only the PDFs. Videos, maps and everything else you embed with 
 
 Only the pages you tick are changed, and only their content. The original is kept for Undo. EmbedPress and its data are not touched. Undo is refused for a page you edited after switching, so your edits are not lost: use the page's revisions there.
 
-## What the screen does not reach
+## What the Switch to Flipset screen does not change
 
 - Widgets, theme template files and page builder layouts are not searched.
 - Pages built with Elementor or Beaver Builder are listed, but you change them in the builder.

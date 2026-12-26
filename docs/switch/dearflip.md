@@ -19,7 +19,7 @@ Flipset can find the DearFlip books in your posts and pages and rewrite them as 
 - A book made of images rather than a PDF: upload it as a PDF first.
 - A hidden, draft, private or password protected book: switching it would make the PDF public, so it is listed and left alone.
 
-## How to switch
+## How to switch from DearFlip to Flipset
 
 1. Install and activate Flipset. Leave DearFlip active for now.
 2. Open **Flipset → Switch to Flipset**. It lists the posts and pages with an embed, and shows what each one would become.
@@ -29,7 +29,7 @@ Flipset can find the DearFlip books in your posts and pages and rewrite them as 
 
 Only the pages you tick are changed, and only their content. The original is kept for Undo. DearFlip and its data are not touched. Undo is refused for a page you edited after switching, so your edits are not lost: use the page's revisions there.
 
-## What the screen does not reach
+## What the Switch to Flipset screen does not change
 
 - Widgets, theme template files and page builder layouts are not searched.
 - Pages built with Elementor or Beaver Builder are listed, but you change them in the builder.

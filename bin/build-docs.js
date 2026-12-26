@@ -3,7 +3,8 @@
  *
  *   node bin/build-docs.js
  *
- * Writes the pages into docs/site/; upload that folder as it is. The changelog page is made from
+ * Writes the pages into docs/site/, and copies docs/llms.txt (a short summary for AI assistants, served
+ * at the root of the site) next to them; upload that folder as it is. The changelog page is made from
  * readme.txt, so it never disagrees with the plugin page; versions newer than its Stable tag are
  * left out until they are released. It understands the markdown the
  * sources use: headings, paragraphs, lists, tables, fenced code, rules, inline code, bold and links.
@@ -16,18 +17,18 @@ const out = path.join( root, 'docs', 'site' );
 const REPO = 'https://github.com/itsmanzur/flipset/blob/main/docs/';
 
 const PAGES = [
-	{ source: 'HOOKS.md', file: 'hooks.html', description: 'Every filter and action of the Flipset PDF viewer for WordPress, with parameters and examples.' },
-	{ source: 'REST-API.md', file: 'rest-api.html', description: 'The Flipset REST API: manage saved PDF embeds and documents from a script, an app or another site.' },
-	{ source: 'JS-API.md', file: 'js-api.html', description: 'Control a Flipset PDF viewer from JavaScript: Flipset.get, page and zoom methods, and flipset:* events.' },
-	{ source: 'switch/index.md', file: 'index.html', description: 'Documentation for the Flipset PDF viewer and flipbook plugin for WordPress.' },
-	{ source: 'ACCESSIBILITY.md', file: 'accessibility.html', description: 'Accessibility statement for the Flipset PDF viewer: the WCAG 2.2 AA target, what works, known gaps and how to report a problem.' },
-	{ source: 'ACCESSIBILITY-AUDIT.md', file: 'accessibility-review.html', description: 'The WCAG 2.2 AA review of the Flipset PDF viewer, gallery and admin: how it was checked, what was found and fixed.' },
-	{ source: 'KEYBOARD.md', file: 'keyboard.html', description: 'Keyboard shortcuts of the Flipset PDF viewer for WordPress.' },
-	{ source: 'WHATS-NEW-2-1.md', file: 'whats-new-2-1.html', description: 'Flipset 2.1: a rebuilt block, page templates, flipbooks from pictures and a click-to-load video block.' },
-	{ source: 'WHATS-NEW-2-0.md', file: 'whats-new-2-0.html', description: 'Flipset 2.0: a new PDF engine, which browsers it needs, and what to check before you update.' },
-	{ source: 'readme.txt#changelog', file: 'changelog.html', description: 'Every Flipset release: what changed, and what to know when you update from an earlier version.', make: changelog },
-	{ source: 'ROADMAP.md', file: 'roadmap.html', description: 'What is being built for the free Flipset PDF viewer next, and what came out recently.' },
-	{ source: '../SUPPORT.md', file: 'support.html', description: 'Where to get help with Flipset, how quickly you get an answer, and what to include.' },
+	{ source: 'HOOKS.md', file: 'hooks.html', description: 'Every filter and action in the Flipset PDF viewer for WordPress, with parameters, examples and a written promise about what stays compatible.' },
+	{ source: 'REST-API.md', file: 'rest-api.html', description: 'The Flipset REST API for WordPress: create, change and delete saved PDF embeds, and manage PDF documents, from a script, an app or another site.' },
+	{ source: 'JS-API.md', file: 'js-api.html', description: 'Control a Flipset PDF viewer from JavaScript: get a viewer with Flipset.get, turn pages, zoom, and listen to flipset:* events on the page.' },
+	{ source: 'switch/index.md', file: 'index.html', description: 'Documentation for Flipset, the free PDF viewer and 3D flipbook plugin for WordPress: guides, keyboard shortcuts, accessibility and developer APIs.' },
+	{ source: 'ACCESSIBILITY.md', file: 'accessibility.html', description: 'Accessibility statement for the Flipset PDF viewer: the WCAG 2.2 AA target, what works today, the known gaps and how to report a problem.' },
+	{ source: 'ACCESSIBILITY-AUDIT.md', file: 'accessibility-review.html', description: 'The WCAG 2.2 AA review of the Flipset PDF viewer, gallery and admin screens: how each was checked, what was found and what was fixed.' },
+	{ source: 'KEYBOARD.md', file: 'keyboard.html', description: 'All keyboard shortcuts of the Flipset PDF viewer for WordPress: turn pages, zoom, search, rotate, full screen, presentation mode and Text View.' },
+	{ source: 'WHATS-NEW-2-1.md', file: 'whats-new-2-1.html', description: 'What is new in Flipset 2.1 for WordPress: a rebuilt block, ten page templates, flipbooks from pictures and a click-to-load video block.' },
+	{ source: 'WHATS-NEW-2-0.md', file: 'whats-new-2-0.html', description: 'What is new in Flipset 2.0 for WordPress: a new PDF.js engine, which browsers it needs, and what to check on your site before you update.' },
+	{ source: 'readme.txt#changelog', file: 'changelog.html', description: 'Every release of the Flipset PDF viewer for WordPress: new features, fixes and changes, and what to know when you update from an older version.', make: changelog },
+	{ source: 'ROADMAP.md', file: 'roadmap.html', description: 'The roadmap of the free Flipset PDF viewer for WordPress: what is being built next, what came out recently and how to suggest a feature.' },
+	{ source: '../SUPPORT.md', file: 'support.html', description: 'Where to get help with the Flipset PDF viewer for WordPress, how quickly you get an answer, and what to include so it can be solved faster.' },
 ];
 
 for ( const [ key, name ] of [
@@ -40,7 +41,7 @@ for ( const [ key, name ] of [
 	PAGES.push( {
 		source: 'switch/' + key + '.md',
 		file: 'switch-from-' + key + '.html',
-		description: 'How to move your ' + name + ' PDFs to Flipset: what is converted, what you do by hand, and how to undo.',
+		description: 'How to switch from ' + name + ' to Flipset in WordPress: which PDFs are converted, what you do by hand, and how to undo a page.',
 	} );
 }
 
@@ -225,8 +226,19 @@ ${ body }
 }
 
 fs.mkdirSync( out, { recursive: true } );
+const titles = new Set();
 for ( const item of PAGES ) {
 	const doc = convert( item.make ? item.make() : fs.readFileSync( path.join( root, 'docs', item.source ), 'utf8' ) );
+	if ( titles.has( doc.title ) ) {
+		throw new Error( item.file + ': another page already has the title "' + doc.title + '"' );
+	}
+	titles.add( doc.title );
+	if ( item.description.length < 120 || item.description.length > 160 ) {
+		throw new Error( item.file + ': the description has ' + item.description.length + ' characters, it needs 120 to 160' );
+	}
 	fs.writeFileSync( path.join( out, item.file ), page( item, doc ) );
 	console.log( 'docs/site/' + item.file + '  (' + doc.headings.length + ' sections)' );
 }
+
+fs.copyFileSync( path.join( root, 'docs', 'llms.txt' ), path.join( out, 'llms.txt' ) );
+console.log( 'docs/site/llms.txt' );

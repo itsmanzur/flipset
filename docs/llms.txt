@@ -1,0 +1,52 @@
+# Flipset
+
+> Flipset is a free WordPress plugin that embeds PDF files in posts, pages and widgets. It shows a PDF one page at a time, as a scrolling page, as a two-page spread or as a 3D flipbook, and it can list the PDFs in the Media Library as a searchable document library. PDFs are drawn in the visitor's browser by PDF.js, which is bundled with the plugin.
+
+On WordPress.org the plugin is listed as "PDF Viewer, PDF Embed, 3D Flipbook & Document Library – Flipset". Its slug is `flipset`.
+
+To embed a PDF, use the shortcode `[flipset file="https://example.com/document.pdf"]`, add `view="flip"` for a 3D flipbook, or insert the "Flipset Viewer" block. `[flipset_library]` shows a gallery of PDFs.
+
+## Docs
+
+- [Quick start](https://flipset.thereadscope.com/flipset-docs/quick-start/): embed your first PDF with the block, the shortcode or a pasted link
+- [Shortcode reference](https://flipset.thereadscope.com/flipset-docs/shortcode/): every attribute of `[flipset]`, with defaults and examples
+- [Blocks](https://flipset.thereadscope.com/flipset-docs/gutenberg-block/): the Flipset Viewer, Video and Gallery blocks and the page templates
+- [Document library](https://flipset.thereadscope.com/flipset-docs/document-library/): the `[flipset_library]` gallery with search, categories and tags
+- [View modes](https://flipset.thereadscope.com/flipset-docs/view-modes/): single page, scroll, two-page spread and 3D flipbook
+- [Page builders](https://flipset.thereadscope.com/flipset-docs/page-builders/): Elementor, Divi and Beaver Builder widgets
+- [Troubleshooting](https://flipset.thereadscope.com/flipset-docs/troubleshooting/): blank viewers, PDFs on another domain and cache plugins
+- [Hooks](https://flipset.thereadscope.com/docs/hooks.html): every filter and action for developers
+- [JavaScript API](https://flipset.thereadscope.com/docs/js-api.html): control a viewer and listen to its events
+- [REST API](https://flipset.thereadscope.com/docs/rest-api.html): manage saved embeds and PDFs from a script
+- [Keyboard shortcuts](https://flipset.thereadscope.com/docs/keyboard.html): every key the viewer understands
+- [Accessibility statement](https://flipset.thereadscope.com/docs/accessibility.html): the WCAG 2.2 AA target, what works and the known gaps
+
+## Features
+
+- PDF viewer with zoom, text search, thumbnails, document outline, full screen, print and download
+- 3D flipbook with page curl, page-turn sound and right-to-left books; flipbooks can also be made from images
+- Document library in a grid or list, with search inside the PDFs, categories and tags
+- WordPress search finds posts and pages by the text of the PDFs they embed
+- Keyboard control, screen reader announcements and Text View, which shows a page as text
+- Blocks for the WordPress editor, ten page templates, and widgets for Elementor, Divi and Beaver Builder
+- Works with WPML and Polylang
+- Converts PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook or PDF.js Viewer, with preview and undo
+
+## Requirements
+
+- WordPress 6.0 or newer and PHP 7.4 or newer
+- Browsers: Chrome or Edge 125 or newer, Safari 18 or newer, or a current Firefox; older browsers see a link to open the PDF
+- Price: free. License: GPLv2 or later
+- PDF.js is bundled: no CDN and no API key
+- The plugin sets no cookies and has no analytics
+- Outside services are optional: YouTube or Vimeo for the Video block, and share links that a visitor clicks. A PDF or video hosted on another website is loaded from that website
+
+## Links
+
+- [Plugin page on WordPress.org](https://wordpress.org/plugins/flipset/)
+- [Website and live demo](https://flipset.thereadscope.com/)
+- [Changelog](https://flipset.thereadscope.com/docs/changelog.html)
+- [Roadmap](https://flipset.thereadscope.com/docs/roadmap.html)
+- [Getting help](https://flipset.thereadscope.com/docs/support.html)
+- [Support forum](https://wordpress.org/support/plugin/flipset/)
+- [Source code on GitHub](https://github.com/itsmanzur/flipset)
