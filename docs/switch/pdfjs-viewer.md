@@ -15,7 +15,7 @@ Flipset can find PDF.js Viewer blocks and shortcodes and rewrite them as Flipset
 
 - An embed with no PDF address saved in it is listed with a note.
 
-## How to switch
+## How to switch from PDF.js Viewer to Flipset
 
 1. Install and activate Flipset. Leave PDF.js Viewer active for now.
 2. Open **Flipset → Switch to Flipset**. It lists the posts and pages with an embed, and shows what each one would become.
@@ -25,7 +25,7 @@ Flipset can find PDF.js Viewer blocks and shortcodes and rewrite them as Flipset
 
 Only the pages you tick are changed, and only their content. The original is kept for Undo. PDF.js Viewer and its data are not touched. Undo is refused for a page you edited after switching, so your edits are not lost: use the page's revisions there.
 
-## What the screen does not reach
+## What the Switch to Flipset screen does not change
 
 - Widgets, theme template files and page builder layouts are not searched.
 - Pages built with Elementor or Beaver Builder are listed, but you change them in the builder.

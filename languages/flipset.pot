@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library 2.1.0\n"
+"Project-Id-Version: PDF Viewer, PDF Embed, 3D Flipbook & Document Library 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flipset\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: flipset.php
-msgid "Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library"
+msgid "PDF Viewer, PDF Embed, 3D Flipbook & Document Library"
 msgstr ""
 
 #. Plugin URI of the plugin

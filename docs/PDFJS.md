@@ -11,7 +11,7 @@ Flipset renders PDFs with Mozilla PDF.js, shipped inside the plugin (no CDN).
 | Colour profile | `assets/vendor/pdfjs/iccs/CGATS001Compat-v2-micro.icc` (CMYK images) |
 | Loader | `assets/js/flipset-pdfjs-loader.js` (handle `flipset-pdfjs`) |
 | Licence | Apache-2.0 (see `assets/vendor/pdfjs/LICENSE-NOTICE.txt` and the licence files next to the decoders) |
-| Listed in | `readme.txt` → Third-party libraries |
+| Listed in | `readme.txt` → FAQ, "Which third-party libraries does the plugin use?" |
 | Checksums | `bin/vendor-checksums.json` (SHA-256 and upstream path of each file) |
 
 Not bundled: the CMap files (`cmaps/`) and standard fonts (`standard_fonts/`). PDF.js 3.11.174 was shipped without them too; PDFs that need them render as they did before.

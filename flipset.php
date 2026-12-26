@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library
+ * Plugin Name:       PDF Viewer, PDF Embed, 3D Flipbook & Document Library
  * Plugin URI:        https://flipset.thereadscope.com
  * Description:       Embed PDFs with a fast PDF viewer, 3D flipbook and document library. Searchable PDF text, accessible, no CDN. Works with Gutenberg, Elementor, Divi.
  * Version:           2.1.0

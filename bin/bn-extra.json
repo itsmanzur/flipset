@@ -390,7 +390,7 @@
 	"Copied: %s": "কপি হয়েছে: %s",
 	"Could not duplicate embed.": "এমবেড ডুপ্লিকেট করা যায়নি।",
 	"Are you sure you want to delete this embed? Any shortcode using id=\"%s\" will no longer work.": "আপনি কি নিশ্চিত যে এই এমবেড মুছতে চান? id=\"%s\" ব্যবহারকারী যেকোনো শর্টকোড আর কাজ করবে না।",
-	"Flipset – PDF Viewer, PDF Embed, 3D Flipbook & Document Library": "Flipset – PDF ভিউয়ার, PDF এমবেড, 3D ফ্লিপবুক ও ডকুমেন্ট লাইব্রেরি",
+	"PDF Viewer, PDF Embed, 3D Flipbook & Document Library": "PDF ভিউয়ার, PDF এমবেড, 3D ফ্লিপবুক ও ডকুমেন্ট লাইব্রেরি",
 	"Embed PDFs with a fast PDF viewer, 3D flipbook and document library. Searchable PDF text, accessible, no CDN. Gutenberg, Elementor, Divi ready.": "দ্রুত PDF ভিউয়ার, 3D ফ্লিপবুক ও ডকুমেন্ট লাইব্রেরিতে PDF এমবেড করুন। সার্চযোগ্য PDF টেক্সট, অ্যাকসেসিবল, CDN ছাড়া। Gutenberg, Elementor, Divi-র জন্য প্রস্তুত।",
 	"Credit link": "ক্রেডিট লিংক",
 	"Show a small “Powered by Flipset” link under each viewer. Off by default; turn it on if you would like to support the plugin.": "প্রতিটি ভিউয়ারের নিচে ছোট একটি “Powered by Flipset” লিংক দেখান। ডিফল্টে বন্ধ; প্লাগিনকে সমর্থন করতে চাইলে চালু করুন।",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switching from PDF.js Viewer to Flipset | Flipset docs</title>
-<meta name="description" content="How to move your PDF.js Viewer PDFs to Flipset: what is converted, what you do by hand, and how to undo.">
+<meta name="description" content="How to switch from PDF.js Viewer to Flipset in WordPress: which PDFs are converted, what you do by hand, and how to undo a page.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,10 +17,10 @@
 <div class="table"><table><thead><tr><th>In PDF.js Viewer</th><th>In Flipset</th></tr></thead><tbody><tr><td>PDF.js Viewer block</td><td>Flipset block</td></tr><tr><td><code>[pdfjs-viewer url=&quot;…&quot;]</code> or <code>attachment_id=&quot;…&quot;</code></td><td><code>[flipset file=&quot;…&quot;]</code></td></tr><tr><td>Viewer width and height</td><td>The same size</td></tr><tr><td>Download or print turned off</td><td>Turned off</td></tr></tbody></table></div>
 <h2 id="what-you-do-by-hand">What you do by hand</h2>
 <ul><li>An embed with no PDF address saved in it is listed with a note.</li></ul>
-<h2 id="how-to-switch">How to switch</h2>
+<h2 id="how-to-switch-from-pdf-js-viewer-to-flipset">How to switch from PDF.js Viewer to Flipset</h2>
 <ol><li>Install and activate Flipset. Leave PDF.js Viewer active for now.</li><li>Open <strong>Flipset → Switch to Flipset</strong>. It lists the posts and pages with an embed, and shows what each one would become.</li><li>Tick the pages you want to change and press <strong>Switch the ticked pages</strong>.</li><li>Look at those pages. Each one has an <strong>Undo</strong> button on the same screen.</li><li>When nothing on your site needs PDF.js Viewer any more, deactivate it.</li></ol>
 <p>Only the pages you tick are changed, and only their content. The original is kept for Undo. PDF.js Viewer and its data are not touched. Undo is refused for a page you edited after switching, so your edits are not lost: use the page's revisions there.</p>
-<h2 id="what-the-screen-does-not-reach">What the screen does not reach</h2>
+<h2 id="what-the-switch-to-flipset-screen-does-not-change">What the Switch to Flipset screen does not change</h2>
 <ul><li>Widgets, theme template files and page builder layouts are not searched.</li><li>Pages built with Elementor or Beaver Builder are listed, but you change them in the builder.</li><li>One scan lists up to 200 pages, newest first. Switch those and reload to see the rest.</li><li>Your account needs permission to save unfiltered HTML. On a multisite network that usually means a network administrator.</li><li>Colours, toolbar choices and other design settings of the old plugin are not copied. Set them once under <strong>Flipset → Settings</strong>.</li></ul>
 <hr>
 <p>Tested with PDF.js Viewer 3.2.0. Flipset is not affiliated with the makers of PDF.js Viewer.</p>
