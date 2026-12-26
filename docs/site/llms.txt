@@ -2,7 +2,7 @@
 
 > Flipset is a free WordPress plugin that embeds PDF files in posts, pages and widgets. It shows a PDF one page at a time, as a scrolling page, as a two-page spread or as a 3D flipbook, and it can list the PDFs in the Media Library as a searchable document library. PDFs are drawn in the visitor's browser by PDF.js, which is bundled with the plugin.
 
-On WordPress.org the plugin is listed as "PDF Viewer, PDF Embed, 3D Flipbook & Document Library". Its slug is `flipset`.
+On WordPress.org the plugin is listed as "PDF Viewer, PDF Embed, 3D Flipbook & Document Library – Flipset". Its slug is `flipset`.
 
 To embed a PDF, use the shortcode `[flipset file="https://example.com/document.pdf"]`, add `view="flip"` for a 3D flipbook, or insert the "Flipset Viewer" block. `[flipset_library]` shows a gallery of PDFs.
 

@@ -1,10 +1,10 @@
-=== PDF Viewer, PDF Embed, 3D Flipbook & Document Library ===
+=== PDF Viewer, PDF Embed, 3D Flipbook & Document Library – Flipset ===
 Contributors: itsmanzur
 Tags: pdf, pdf viewer, pdf embed, flipbook, document library
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -487,6 +487,10 @@ Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 
 == Changelog ==
 
+= 2.1.1 =
+* Changed: the plugin is now listed as "PDF Viewer, PDF Embed, 3D Flipbook & Document Library – Flipset". Only the order of the words is new: it is the same plugin, and your settings, embeds and pages stay as they are.
+* Improved: the plugin page is rewritten, with clearer steps for embedding a PDF and new answers about phones, supported browsers and cookies.
+
 = 2.1.0 =
 * New: the Flipset Viewer block is rebuilt. Choose how the PDF opens and where it shows from pictures, pick reader colors from swatches, type the title and button text in the page, and replace the PDF or set the page it opens on from the block toolbar. Drop a PDF on the empty block, upload one, or paste its link.
 * New: ten page templates for the block editor: hero with a flipbook, brochure, restaurant menu, magazine issue, report with download, catalogue grid, annual report, research paper, event programme and newsletter archive. Open them with "Flipset Templates" in the editor's top bar, with search, categories and a large preview. A PDF you already picked goes into the template.
@@ -650,6 +654,9 @@ Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+The plugin's name now ends with "Flipset", and the plugin page is rewritten. Nothing changes in how your PDFs are shown. No settings change needed.
 
 = 2.1.0 =
 A rebuilt block, ten page templates, image flipbooks, a click-to-load video block and a smoother 3D page turn. No settings change needed.
