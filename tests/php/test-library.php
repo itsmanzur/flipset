@@ -847,7 +847,7 @@ class Test_Flipset_Library extends Flipset_TestCase {
 
 		// Put back together, each viewer is what a full gallery prints, apart from the running number.
 		$plain = function ( $html ) {
-			return preg_replace( '/flipset-viewer-\d+/', 'flipset-viewer-N', $html );
+			return preg_replace( '/(flipset-viewer|flipset-shortcuts-title)-\d+/', '$1-N', $html );
 		};
 		foreach ( $viewers as $key => $viewer ) {
 			$this->assertStringContainsString( 'id="' . $key . '"', $small );

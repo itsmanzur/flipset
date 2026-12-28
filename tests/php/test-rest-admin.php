@@ -129,6 +129,33 @@ class Test_Flipset_REST_Admin extends Flipset_TestCase {
 		$this->assertSame( 404, $this->call( 'GET', '/embeds/' . $id, array(), $admin )->get_status() );
 	}
 
+	public function test_layout_settings_are_stored_and_survive_a_builder_save() {
+		$admin = $this->admin();
+		$sent  = array(
+			'toolbar'    => 'light',
+			'ratio'      => '16 / 9',
+			'max_height' => '700px',
+			'align'      => 'wide',
+			'accent'     => '#1a73e8',
+		);
+		$data  = $this->call( 'POST', '/embeds', $sent + array( 'file' => 'https://example.com/a.pdf', 'sticky' => true ), $admin )->get_data();
+		foreach ( $sent + array( 'sticky' => 'true', 'images' => '' ) as $name => $value ) {
+			$this->assertSame( $value, $data['settings'][ $name ], $name );
+		}
+		$html = do_shortcode( $data['shortcode'] );
+		$this->assertStringContainsString( 'alignwide', $html );
+		$this->assertStringContainsString( 'has-sticky-toolbar', $html );
+		$this->assertStringContainsString( '#1a73e8', $html );
+
+		// The Builder sends only the settings it shows.
+		Flipset_Embeds::save( array( 'file' => 'https://example.com/b.pdf', 'name' => 'B' ), $data['id'] );
+		$this->assertSame( 'light', Flipset_Embeds::get( $data['id'] )['toolbar'] );
+
+		$bad = $this->call( 'PATCH', '/embeds/' . $data['id'], array( 'accent' => 'red;}', 'ratio' => 'x' ), $admin )->get_data();
+		$this->assertSame( '', $bad['settings']['accent'] );
+		$this->assertSame( '', $bad['settings']['ratio'] );
+	}
+
 	public function test_embed_file_must_be_a_safe_address() {
 		$admin = $this->admin();
 		foreach ( array( 'javascript:alert(1)', 'data:application/pdf;base64,AAAA', '' ) as $file ) {

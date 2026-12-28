@@ -215,6 +215,10 @@ class Flipset_Embeds {
 			'fullscreen'   => Flipset_Viewer::sanitize_flag( $data['fullscreen'] ?? '' ),
 		);
 
+		// The Builder has no controls for these, so a save from there must not wipe them.
+		$stored = $id ? get_post_meta( $id, self::META_KEY, true ) : array();
+		$config = array_merge( $config, self::sanitize_layout( array_merge( is_array( $stored ) ? $stored : array(), $data ) ) );
+
 		update_post_meta( $post_id, self::META_KEY, $config );
 
 		// Left alone when the caller does not send tags.
@@ -223,6 +227,27 @@ class Flipset_Embeds {
 		}
 
 		return $post_id;
+	}
+
+	/**
+	 * Settings about how the embed sits on the page and looks. An empty value means the default.
+	 *
+	 * @param array $data Raw settings.
+	 * @return array
+	 */
+	private static function sanitize_layout( $data ) {
+		$toolbar = (string) ( $data['toolbar'] ?? '' );
+		$images  = $data['images'] ?? '';
+		$images  = array_filter( array_map( 'absint', is_array( $images ) ? $images : explode( ',', (string) $images ) ) );
+		return array(
+			'toolbar'    => '' === $toolbar ? '' : Flipset_Viewer::toolbar_style( $toolbar ),
+			'ratio'      => Flipset_Viewer::sanitize_ratio( $data['ratio'] ?? '' ),
+			'max_height' => Flipset_Viewer::sanitize_dimension( $data['max_height'] ?? '', '' ),
+			'align'      => Flipset_Viewer::sanitize_align( $data['align'] ?? '' ),
+			'sticky'     => Flipset_Viewer::sanitize_flag( $data['sticky'] ?? '' ),
+			'accent'     => (string) sanitize_hex_color( (string) ( $data['accent'] ?? '' ) ),
+			'images'     => implode( ',', array_slice( array_unique( $images ), 0, 500 ) ),
+		);
 	}
 
 	/**

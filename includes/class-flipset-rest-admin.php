@@ -24,10 +24,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Flipset_REST_Admin {
 
 	/** Settings of a saved embed, as the REST API names them. */
-	const EMBED_FIELDS = array( 'file', 'title', 'width', 'height', 'theme', 'page', 'view', 'hide', 'loading', 'hash', 'resume', 'poster', 'direction', 'autoflip', 'lightbox', 'label', 'autoflip_loop', 'download', 'print', 'search', 'theme_btn', 'share', 'shortcuts', 'presentation', 'fullscreen' );
+	const EMBED_FIELDS = array( 'file', 'title', 'width', 'height', 'theme', 'page', 'view', 'hide', 'loading', 'hash', 'resume', 'poster', 'direction', 'autoflip', 'lightbox', 'label', 'autoflip_loop', 'download', 'print', 'search', 'theme_btn', 'share', 'shortcuts', 'presentation', 'fullscreen', 'toolbar', 'ratio', 'max_height', 'align', 'sticky', 'accent', 'images' );
 
 	/** Embed settings that are on, off or inherited from Settings. */
-	const EMBED_FLAGS = array( 'poster', 'autoflip_loop', 'download', 'print', 'search', 'theme_btn', 'share', 'shortcuts', 'presentation', 'fullscreen' );
+	const EMBED_FLAGS = array( 'poster', 'autoflip_loop', 'download', 'print', 'search', 'theme_btn', 'share', 'shortcuts', 'presentation', 'fullscreen', 'sticky' );
 
 	/**
 	 * Hook registrations.
@@ -457,6 +457,25 @@ class Flipset_REST_Admin {
 				'enum' => array( '', 'button', 'cover', 'link' ),
 			),
 			'label'         => $text,
+			'toolbar'       => array(
+				'type' => 'string',
+				'enum' => array( '', 'dark', 'light', 'glass' ),
+			),
+			'ratio'         => $text,
+			'max_height'    => $text,
+			'align'         => array(
+				'type' => 'string',
+				'enum' => array( '', 'wide', 'full' ),
+			),
+			'accent'        => array(
+				'type'        => 'string',
+				'description' => __( 'Color of buttons and links in the viewer, such as #1a73e8.', 'flipset' ),
+			),
+			'images'        => array(
+				'type'        => array( 'array', 'string' ),
+				'items'       => array( 'type' => 'integer' ),
+				'description' => __( 'Media Library pictures that make an image flipbook, as IDs.', 'flipset' ),
+			),
 		);
 		foreach ( self::EMBED_FLAGS as $name ) {
 			$args[ $name ] = $flag;
