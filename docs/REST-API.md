@@ -78,7 +78,14 @@ A list of saved embeds, each as below.
     "share": "",
     "shortcuts": "",
     "presentation": "",
-    "fullscreen": ""
+    "fullscreen": "",
+    "toolbar": "",
+    "ratio": "",
+    "max_height": "",
+    "align": "",
+    "sticky": "",
+    "accent": "",
+    "images": ""
   },
   "shortcode": "[flipset id=\"12\"]",
   "block": "<!-- wp:flipset/viewer {\"id\":12} /-->",
@@ -90,7 +97,7 @@ A list of saved embeds, each as below.
 
 `used_in` lists the posts, pages and templates that show the embed, and how many widgets do. It is worked out from content and cached for up to five minutes.
 
-The settings mean the same as the [shortcode attributes](https://wordpress.org/plugins/flipset/#description). On/off settings (`poster`, `autoflip_loop`, `download`, `print`, `search`, `theme_btn`, `share`, `shortcuts`, `presentation`, `fullscreen`) are `"true"`, `"false"`, or `""` to follow Flipset → Settings.
+The settings mean the same as the [shortcode attributes](https://wordpress.org/plugins/flipset/#description). On/off settings (`poster`, `autoflip_loop`, `download`, `print`, `search`, `theme_btn`, `share`, `shortcuts`, `presentation`, `fullscreen`, `sticky`) are `"true"`, `"false"`, or `""` to follow Flipset → Settings. `toolbar`, `ratio`, `max_height`, `align`, `sticky`, `accent` and `images` were added in 2.2.0; `images` is a list of picture IDs, separated by commas.
 
 ### `POST /embeds`
 

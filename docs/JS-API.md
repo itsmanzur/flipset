@@ -58,6 +58,7 @@ The viewer dispatches bubbling `CustomEvent`s on the `.flipset-viewer` element. 
 | `flipset:ready` | `numPages`, `viewMode` |
 | `flipset:pagechange` | `page`, `numPages` |
 | `flipset:lightbox-open`, `flipset:lightbox-close` | Dispatched on `document` (not on the viewer, which is not bound until the first open); `detail.dialog` is the dialog element |
+| `flipset:inserted` | Dispatched on the element that holds viewer markup added after the page loaded: an opened gallery card, or a gallery after paging, searching or "Load more" (since 2.2.0). It bubbles. No `detail` |
 | `flipset:autoflip` | `playing` (boolean), `seconds` |
 | `flipset:zoom` | `zoom`, `fitMode` (`page`, `width` or `none`) |
 | `flipset:search` | `query`, `hitsCount`, `currentHit` (absent when there are no hits) |

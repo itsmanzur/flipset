@@ -54,7 +54,6 @@ const rootIgnores = new Set([
 	'playwright-report',
 	'test-results',
 	'.lighthouseci',
-	'PRODUCT_ROADMAP.md',
 	'SECURITY.md',
 	'SUPPORT.md',
 	'phpstan.neon.dist',

@@ -688,6 +688,24 @@ add_filter( 'flipset/library_snippet', function ( $html, $id, $terms ) {
 
 ---
 
+## `flipset/compact_library`
+
+**Type:** filter
+**Since:** 2.2.0
+**Fired from:** `Flipset_Compact::allowed()` in `includes/class-flipset-compact.php`
+
+Whether a gallery prints the parts its closed viewers share only once. A viewer's markup then enters the page when its card is opened, and `flipset:inserted` is dispatched (see [JS-API.md](JS-API.md)). It is off when something hooks `flipset/viewer_html` or `flipset/before_viewer`, because such code may look for the markup when the page loads. If yours listens to `flipset:inserted`, return `true`.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$compact` | `bool` | `true`, or `false` when one of those two hooks is used |
+
+**Returns:** `bool`
+
+---
+
 ## `flipset/library_excluded_ids`
 
 **Type:** filter

@@ -22,4 +22,4 @@ $flipset_atts = array(
 	'height'   => isset( $settings->height ) ? sanitize_text_field( (string) $settings->height ) : '',
 );
 
-echo wp_kses( Flipset::instance()->library->render_shortcode( $flipset_atts ), Flipset_Viewer::allowed_html() );
+echo Flipset::instance()->library->render_shortcode( $flipset_atts ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside; wp_kses() would drop its data element.

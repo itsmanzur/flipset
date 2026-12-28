@@ -232,6 +232,28 @@ class Flipset_Viewer {
 	}
 
 	/**
+	 * Whether the viewer being rendered waits for a script to start it.
+	 *
+	 * @var bool
+	 */
+	private $deferred = false;
+
+	/**
+	 * A viewer that starts only when a script binds it, e.g. inside a closed gallery card.
+	 *
+	 * @param array $atts Shortcode attributes.
+	 * @return string
+	 */
+	public function render_deferred( $atts ) {
+		$this->deferred = true;
+		try {
+			return $this->render_shortcode( $atts );
+		} finally {
+			$this->deferred = false;
+		}
+	}
+
+	/**
 	 * [flipset file="https://example.com/file.pdf" width="100%" height="600px"]
 	 *
 	 * @param array $atts Shortcode attributes.
@@ -474,7 +496,7 @@ class Flipset_Viewer {
 			$noscript,
 			( $poster ? ' has-poster' : '' ) . ( self::bottom_bar( $atts ) ? ' has-bottom-bar' : '' ) . ( 'rtl' === $direction ? ' is-rtl' : '' ) . self::toolbar_class( $atts ) . self::size_classes( $atts ) . ( $sticky ? ' has-sticky-toolbar' : '' ),
 			$poster_html,
-			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : ( $lightbox ? ' data-flipset-defer="1" data-flipset-lightbox="1"' : '' ),
+			$poster ? ' data-flipset-defer="1" data-flipset-poster="1"' : ( $lightbox ? ' data-flipset-defer="1" data-flipset-lightbox="1"' : ( $this->deferred ? ' data-flipset-defer="1"' : '' ) ),
 			'auto' === $direction ? '' : ' dir="' . $direction . '"',
 			$direction,
 			$extra,
