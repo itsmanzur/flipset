@@ -467,7 +467,7 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. This is 
 * The admin menu is shorter. Switch to Flipset and the welcome page are now tabs on the Settings screen; their addresses did not change.
 * On phones the reader is as tall as the PDF page needs, instead of filling most of the screen. A height you set yourself is still the limit.
 * Galleries leave out PDFs that are attached to a draft, private or password-protected post, for visitors who may not read private posts. A gallery on that same page still shows them. To list such a PDF elsewhere, detach it from the post in the Media Library.
-* New installs start with "Load PDFs as visitors scroll" on and the light toolbar. Existing sites keep their settings.
+* New installs start with the light toolbar. Existing sites keep their settings.
 * Developers: closed viewers in a gallery are printed once as shared markup and put in the page when a visitor opens one. Scripts that look for `.flipset-viewer` inside a gallery should listen for `flipset:inserted`, or turn this off with `add_filter( 'flipset/compact_library', '__return_false' );`.
 
 = To 2.1.0 =
@@ -500,7 +500,8 @@ Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 * New: My PDFs says how to fix a PDF that has a problem, and its filters count as you work.
 * Improved: galleries are much lighter. A page with 24 PDFs went from 510 KB of HTML to 75 KB.
 * Improved: on phones the reader is only as tall as the page of the PDF, so there is less empty space around it.
-* Improved: new installs load a PDF when the reader scrolls to it and start with the light toolbar. Existing sites keep their settings.
+* Improved: new installs start with the light toolbar. Existing sites keep their settings.
+* Fix: with the light toolbar, the title on a cover and the message for a missing PDF were too pale to read.
 * Security: stricter rules for which PDFs a gallery lists. We recommend updating soon.
 * REST API: saved embeds now also take `toolbar`, `ratio`, `max_height`, `align`, `sticky`, `accent` and `images`.
 * Developers: new filters `flipset/library_excluded_ids`, `flipset/compact_library`, `flipset/dashboard_attention`, `flipset/dashboard_metrics`, `flipset/document_access` and `flipset/settings_pages`, and the `flipset:inserted` event. See docs/HOOKS.md and docs/JS-API.md.
