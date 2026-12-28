@@ -203,10 +203,6 @@
 	transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
-.flipset-settings-wrap .flipset-pill-icon {
-	display: none;
-}
-
 .flipset-settings-wrap .flipset-theme-pill:hover .flipset-pill-box {
 	border-color: #c7d2fe;
 	transform: translateY(-1px);
@@ -225,65 +221,6 @@
 .flipset-settings-wrap .flipset-theme-pill input:focus-visible + .flipset-pill-box {
 	outline: 2px solid var(--fb-accent);
 	outline-offset: 2px;
-}
-
-.fa-swatch {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 3px;
-	width: 30px;
-	height: 38px;
-	padding: 6px 5px;
-	border: 1px solid rgba(15, 23, 42, 0.15);
-	border-radius: 4px;
-	box-sizing: border-box;
-}
-
-.fa-swatch i {
-	display: block;
-	height: 2px;
-	border-radius: 1px;
-	background: currentColor;
-	opacity: 0.55;
-}
-
-.fa-swatch i:last-child {
-	width: 60%;
-}
-
-.fa-swatch--light {
-	background: #fff;
-	color: #1f2937;
-}
-
-.fa-swatch--dark {
-	background: #1e293b;
-	color: #e2e8f0;
-}
-
-.fa-swatch--sepia {
-	background: #f4ecd8;
-	color: #5b4636;
-}
-
-.fa-swatch--contrast {
-	background: #000;
-	color: #ffe500;
-}
-
-.fa-swatch--contrast i {
-	opacity: 1;
-}
-
-.fa-swatch--auto {
-	background: linear-gradient(105deg, #fff 0 50%, #1e293b 50% 100%);
-	color: #64748b;
-}
-
-.fa-swatch--glass {
-	background: linear-gradient(135deg, #24365c, #46315c);
-	color: #fff;
 }
 
 .fa-color-row {
@@ -633,6 +570,11 @@
 /* Export and import. */
 .fa-transfer {
 	margin-top: 24px;
+}
+
+.fa-transfer > summary {
+	border-block-end: 0;
+	cursor: pointer;
 }
 
 .fa-transfer__body {

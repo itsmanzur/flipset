@@ -33,8 +33,40 @@ export function setupView( viewer ) {
 	var fitBookHeight = fitBook ? shell.style.height : '';
 	viewer.firstPageSize = null;
 
+	// On a phone the frame is most of a screen tall (flipset-viewer.css). A page that is wide for
+	// its height would float in it, so the frame comes down to the page and its toolbar.
+	var canShrink = !! ( shell && shell.classList && ! fitBook && ! shell.classList.contains( 'has-ratio' ) && ! ( shell.closest && shell.closest( '.flipset-lightbox' ) ) );
+	var phone = canShrink && window.matchMedia ? window.matchMedia( '(max-width: 720px)' ) : null;
+	viewer.wantsPhoneFit = function () {
+		return !! ( phone && phone.matches );
+	};
+
+	function fitPhone() {
+		if ( ! canShrink || ! viewer.firstPageSize || ! pagesEl ) {
+			return;
+		}
+		var width = pagesEl.clientWidth;
+		if ( ! viewer.wantsPhoneFit() || viewMode() !== 'page' || width <= 0 ) {
+			shell.style.removeProperty( '--flipset-phone-height' );
+			return;
+		}
+		var cs = window.getComputedStyle( pagesEl );
+		var padX = ( parseFloat( cs.paddingLeft ) || 0 ) + ( parseFloat( cs.paddingRight ) || 0 );
+		var padY = ( parseFloat( cs.paddingTop ) || 0 ) + ( parseFloat( cs.paddingBottom ) || 0 );
+		var turned = ( ( state.rotation || 0 ) % 180 ) !== 0;
+		var ratio = turned ? viewer.firstPageSize.w / viewer.firstPageSize.h : viewer.firstPageSize.h / viewer.firstPageSize.w;
+		var bar = shell.querySelector( '.flipset-chrome' );
+		// Menus and panels open inside the frame, so it never gets shorter than they need.
+		var target = Math.max( 420, Math.ceil( ( width - padX ) * ratio + padY + ( bar ? bar.offsetHeight : 0 ) + 2 ) );
+		shell.style.setProperty( '--flipset-phone-height', target + 'px' );
+	}
+
 	function fitShellToBook() {
-		if ( ! fitBook || ! viewer.firstPageSize || ! pagesEl ) {
+		if ( ! fitBook ) {
+			fitPhone();
+			return;
+		}
+		if ( ! viewer.firstPageSize || ! pagesEl ) {
 			return;
 		}
 		var mode = viewMode();

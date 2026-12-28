@@ -462,6 +462,14 @@ Flipset is developed and maintained by itsmanzur.
 
 Updates keep your settings, saved embeds, shortcodes, blocks and pages. This is what works differently, newest first. Versions not listed need nothing.
 
+= To 2.2.0 =
+
+* The admin menu is shorter. Switch to Flipset and the welcome page are now tabs on the Settings screen; their addresses did not change.
+* On phones the reader is as tall as the PDF page needs, instead of filling most of the screen. A height you set yourself is still the limit.
+* Galleries leave out PDFs that are attached to a draft, private or password-protected post, for visitors who may not read private posts. A gallery on that same page still shows them. To list such a PDF elsewhere, detach it from the post in the Media Library.
+* New installs start with the light toolbar. Existing sites keep their settings.
+* Developers: closed viewers in a gallery are printed once as shared markup and put in the page when a visitor opens one. Scripts that look for `.flipset-viewer` inside a gallery should listen for `flipset:inserted`, or turn this off with `add_filter( 'flipset/compact_library', '__return_false' );`.
+
 = To 2.1.0 =
 
 * Pages with Flipset blocks keep working and need no change. In the editor the block's settings are in a new order; on WordPress 6.2 and newer they are split into a Settings and a Styles tab.
@@ -486,6 +494,17 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. This is 
 Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 
 == Changelog ==
+
+= 2.2.0 =
+* New: a simpler admin. The Dashboard shows what needs your attention, your numbers and your latest PDFs, and the menu holds only the screens you use every day. Switch to Flipset and the welcome page are tabs under Settings.
+* New: My PDFs says how to fix a PDF that has a problem, and its filters count as you work.
+* Improved: galleries are much lighter. A page with 24 PDFs went from 510 KB of HTML to 75 KB.
+* Improved: on phones the reader is only as tall as the page of the PDF, so there is less empty space around it.
+* Improved: new installs start with the light toolbar. Existing sites keep their settings.
+* Fix: with the light toolbar, the title on a cover and the message for a missing PDF were too pale to read.
+* Security: stricter rules for which PDFs a gallery lists. We recommend updating soon.
+* REST API: saved embeds now also take `toolbar`, `ratio`, `max_height`, `align`, `sticky`, `accent` and `images`.
+* Developers: new filters `flipset/library_excluded_ids`, `flipset/compact_library`, `flipset/dashboard_attention`, `flipset/dashboard_metrics`, `flipset/document_access` and `flipset/settings_pages`, and the `flipset:inserted` event. See docs/HOOKS.md and docs/JS-API.md.
 
 = 2.1.1 =
 * Changed: the plugin is now listed as "PDF Viewer, PDF Embed, 3D Flipbook & Document Library – Flipset". Only the order of the words is new: it is the same plugin, and your settings, embeds and pages stay as they are.
@@ -654,6 +673,9 @@ Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Stricter rules for which PDFs a gallery lists, much lighter galleries, a better fit on phones and a simpler admin. We recommend updating soon.
 
 = 2.1.1 =
 The plugin's name now ends with "Flipset", and the plugin page is rewritten. Nothing changes in how your PDFs are shown. No settings change needed.

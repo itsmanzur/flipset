@@ -177,26 +177,6 @@
 		if ( barWrap ) {
 			barWrap.setAttribute( 'aria-valuenow', String( Math.round( ( done / total ) * 100 ) ) );
 		}
-		var metric = $( '#flipset-metric-setup .fa-metric__value' );
-		if ( metric ) {
-			metric.textContent = done + '/' + total;
-		}
-		var metricCard = $( '#flipset-metric-setup' );
-		if ( metricCard ) {
-			metricCard.classList.toggle( 'is-complete', complete );
-		}
-		var ringFg = $( '#flipset-ring-fg' );
-		var ringLabel = $( '#flipset-ring-label' );
-		var ringWrap = $( '#flipset-ring-wrap' );
-		if ( ringFg ) {
-			ringFg.setAttribute( 'stroke-dasharray', Math.round( ( done / total ) * 100 ) + ' 100' );
-		}
-		if ( ringLabel ) {
-			ringLabel.textContent = done + '/' + total;
-		}
-		if ( ringWrap ) {
-			ringWrap.classList.toggle( 'is-complete', complete );
-		}
 		var panel = $( '#flipset-setup-panel' );
 		var status = $( '#flipset-setup-status' );
 		if ( panel ) {
@@ -336,19 +316,21 @@
 		);
 	}
 
-	/** "Upload PDF" quick action: same upload flow as dropping a file on the stage. */
+	/** "Upload PDF" buttons: same upload flow as dropping a file on the stage. */
 	function bindUploadTrigger() {
-		var trigger = $( '#fa-upload-trigger' );
+		var triggers = $$( '[data-fa-upload]' );
 		var input = $( '#fa-upload-input' );
-		if ( ! trigger || ! input ) {
+		if ( ! triggers.length || ! input ) {
 			return;
 		}
-		trigger.addEventListener( 'click', function () {
-			if ( ! config.canUpload ) {
-				openMedia();
-				return;
-			}
-			input.click();
+		triggers.forEach( function ( trigger ) {
+			trigger.addEventListener( 'click', function () {
+				if ( ! config.canUpload ) {
+					openMedia();
+					return;
+				}
+				input.click();
+			} );
 		} );
 		input.addEventListener( 'change', function () {
 			var file = input.files && input.files[ 0 ];
@@ -361,37 +343,6 @@
 				return;
 			}
 			uploadPdf( file );
-		} );
-	}
-
-	/** Complete setup collapses to one line; the toggle remembers its state on this device. */
-	function bindSetupToggle() {
-		var panel = $( '#flipset-setup-panel' );
-		var toggle = $( '#flipset-setup-toggle' );
-		if ( ! panel || ! toggle ) {
-			return;
-		}
-		var KEY = 'flipset_setup_open';
-		var apply = function ( open ) {
-			panel.classList.toggle( 'is-open', open );
-			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
-			toggle.textContent = open ? ( toggle.getAttribute( 'data-hide' ) || 'Hide steps' ) : ( toggle.getAttribute( 'data-show' ) || 'Show steps' );
-		};
-		var saved = false;
-		try {
-			saved = '1' === window.localStorage.getItem( KEY );
-		} catch ( err ) {
-			saved = false;
-		}
-		apply( saved );
-		toggle.addEventListener( 'click', function () {
-			var open = ! panel.classList.contains( 'is-open' );
-			apply( open );
-			try {
-				window.localStorage.setItem( KEY, open ? '1' : '0' );
-			} catch ( err ) {
-				// Storage blocked; the state just won't persist.
-			}
 		} );
 	}
 
@@ -465,7 +416,6 @@
 			} );
 		} );
 		bindUploadTrigger();
-		bindSetupToggle();
 		bindCopyButtons();
 		bindDrop();
 		bindCountUp();
@@ -768,7 +718,7 @@
 		} );
 	}
 
-	/** Collapsible "4 ways to embed" card; the state is a per-browser convenience. */
+	/** Collapsible "4 ways to embed" card; closed until opened, and remembered per browser. */
 	function bindHowto() {
 		var card = $( '#fa-howto' );
 		var toggle = $( '#fa-howto-toggle' );
@@ -783,11 +733,11 @@
 			toggle.setAttribute( 'aria-expanded', collapsed ? 'false' : 'true' );
 			toggle.textContent = collapsed ? toggle.getAttribute( 'data-show' ) : toggle.getAttribute( 'data-hide' );
 		};
-		var stored = false;
+		var stored = true;
 		try {
-			stored = '1' === window.localStorage.getItem( KEY );
+			stored = '0' !== window.localStorage.getItem( KEY );
 		} catch ( err ) {
-			stored = false;
+			stored = true;
 		}
 		apply( stored );
 		toggle.addEventListener( 'click', function () {
@@ -1613,19 +1563,6 @@
 		updateOutput();
 	}
 
-	function bindWelcome() {
-		var wrap = $( '#flipset-welcome' );
-		var btn = $( '#flipset-welcome-dismiss' );
-		if ( ! wrap || ! btn ) {
-			return;
-		}
-		btn.addEventListener( 'click', function ( e ) {
-			e.preventDefault();
-			wrap.style.display = 'none';
-			post( 'flipset_dismiss_welcome', {}, function () {} );
-		} );
-	}
-
 	/**
 	 * Document Gallery screen: pick PDFs and options, see the gallery, copy the shortcode or make a page from it.
 	 */
@@ -1982,7 +1919,6 @@
 		bindShortcodeBuilder();
 		bindGalleryBuilder();
 		bindDocPicks();
-		bindWelcome();
 	} );
 } )();
 

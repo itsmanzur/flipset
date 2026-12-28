@@ -109,29 +109,29 @@ class Flipset_Admin_Builder {
 						<h1><?php esc_html_e( 'Embed a PDF', 'flipset' ); ?></h1>
 					</div>
 					<p class="flipset-builder-lede">
-						<?php esc_html_e( 'Pick a PDF, choose how it looks and watch the live preview, then save to get a short shortcode like [flipset id="1"]. To show many PDFs at once, use Document Gallery.', 'flipset' ); ?>
+						<?php esc_html_e( 'Pick a PDF, choose how it looks, then save to get a short code.', 'flipset' ); ?>
 					</p>
 				</div>
 				<div class="flipset-builder-presets">
-					<span class="flipset-presets-label"><?php esc_html_e( '1-Click Presets:', 'flipset' ); ?></span>
+					<span class="flipset-presets-label"><?php esc_html_e( 'Start from:', 'flipset' ); ?></span>
 					<div class="flipset-presets-chips">
 						<button type="button" class="flipset-preset-chip" data-preset="flipbook" title="<?php esc_attr_e( '3D realistic FlipBook with Web Audio page turn sound', 'flipset' ); ?>">
-							<span class="flipset-preset-icon">✨</span> <?php esc_html_e( '3D FlipBook', 'flipset' ); ?>
+							<span class="dashicons dashicons-book-alt" aria-hidden="true"></span> <?php esc_html_e( '3D FlipBook', 'flipset' ); ?>
 						</button>
 						<button type="button" class="flipset-preset-chip" data-preset="ebook" title="<?php esc_attr_e( 'Sepia theme, continuous scroll, search enabled', 'flipset' ); ?>">
-							<span class="flipset-preset-icon">📖</span> <?php esc_html_e( 'E-Book Reader', 'flipset' ); ?>
+							<span class="dashicons dashicons-book" aria-hidden="true"></span> <?php esc_html_e( 'E-Book Reader', 'flipset' ); ?>
 						</button>
 						<button type="button" class="flipset-preset-chip" data-preset="corporate" title="<?php esc_attr_e( 'Clean white theme, presentation and download enabled', 'flipset' ); ?>">
-							<span class="flipset-preset-icon">💼</span> <?php esc_html_e( 'Corporate Report', 'flipset' ); ?>
+							<span class="dashicons dashicons-portfolio" aria-hidden="true"></span> <?php esc_html_e( 'Corporate Report', 'flipset' ); ?>
 						</button>
 						<button type="button" class="flipset-preset-chip" data-preset="night" title="<?php esc_attr_e( 'Dark theme, fullscreen and zoom enabled', 'flipset' ); ?>">
-							<span class="flipset-preset-icon">🌙</span> <?php esc_html_e( 'Night Reader', 'flipset' ); ?>
+							<span class="dashicons dashicons-star-filled" aria-hidden="true"></span> <?php esc_html_e( 'Night Reader', 'flipset' ); ?>
 						</button>
-						<button type="button" class="flipset-preset-chip" data-preset="viewonly" title="<?php esc_attr_e( 'Download and print hidden, pan and zoom allowed', 'flipset' ); ?>">
-							<span class="flipset-preset-icon">🔒</span> <?php esc_html_e( 'View Only (Protected)', 'flipset' ); ?>
+						<button type="button" class="flipset-preset-chip" data-preset="viewonly" title="<?php esc_attr_e( 'Hides the download and print buttons. The file itself is not protected: people who know its address can still open it.', 'flipset' ); ?>">
+							<span class="dashicons dashicons-hidden" aria-hidden="true"></span> <?php esc_html_e( 'Hide download and print', 'flipset' ); ?>
 						</button>
 						<button type="button" class="flipset-preset-chip" data-preset="minimal" title="<?php esc_attr_e( 'Lazy loaded, compact toolbar, faster initial load', 'flipset' ); ?>">
-							<span class="flipset-preset-icon">⚡</span> <?php esc_html_e( 'Speed Optimized', 'flipset' ); ?>
+							<span class="dashicons dashicons-performance" aria-hidden="true"></span> <?php esc_html_e( 'Speed Optimized', 'flipset' ); ?>
 						</button>
 					</div>
 				</div>
@@ -264,7 +264,7 @@ class Flipset_Admin_Builder {
 									</button>
 								</div>
 
-								<p class="description flipset-output-help"><?php esc_html_e( 'Easiest: click "Show it on a new page" to see it live. To use it on your own page, click Copy and paste it into the page editor.', 'flipset' ); ?></p>
+								<p class="description flipset-output-help"><?php esc_html_e( 'Save this embed to get a short code. When you change the embed later, every page that uses the short code changes too.', 'flipset' ); ?></p>
 
 								<div class="flipset-code-mode-row">
 									<label class="flipset-code-mode-toggle">
@@ -369,7 +369,7 @@ class Flipset_Admin_Builder {
 									</td>
 									<td class="column-file">
 										<span class="flipset-file-name" title="<?php echo esc_attr( $emb['file'] ); ?>">
-											📄 <?php echo esc_html( wp_basename( (string) $emb['file'] ) ); ?>
+											<span class="dashicons dashicons-media-document" aria-hidden="true"></span> <?php echo esc_html( wp_basename( (string) $emb['file'] ) ); ?>
 										</span>
 									</td>
 									<td class="column-layout">

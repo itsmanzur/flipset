@@ -21,7 +21,7 @@ Flipset replaces only the PDFs. Videos, maps and everything else you embed with 
 ## How to switch from EmbedPress to Flipset
 
 1. Install and activate Flipset. Leave EmbedPress active for now.
-2. Open **Flipset → Switch to Flipset**. It lists the posts and pages with an embed, and shows what each one would become.
+2. Open **Flipset → Settings → Switch to Flipset**. It lists the posts and pages with an embed, and shows what each one would become.
 3. Tick the pages you want to change and press **Switch the ticked pages**.
 4. Look at those pages. Each one has an **Undo** button on the same screen.
 5. When nothing on your site needs EmbedPress any more, deactivate it.

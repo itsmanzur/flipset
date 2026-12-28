@@ -143,6 +143,12 @@ class Flipset_Admin_Gallery {
 													?>
 												</span>
 												<span class="fa-gallery__name"><?php echo esc_html( $title ); ?></span>
+												<?php if ( has_filter( 'flipset/document_access' ) ) : ?>
+													<?php $access = Flipset_Admin_Data::document_access( $pdf_id ); ?>
+													<?php if ( 'empty' !== $access['state'] ) : ?>
+														<span class="fa-status is-<?php echo esc_attr( $access['state'] ); ?>" title="<?php echo esc_attr( $access['hint'] ); ?>"><?php echo esc_html( $access['label'] ); ?></span>
+													<?php endif; ?>
+												<?php endif; ?>
 												<?php if ( Flipset_Library::is_hidden( $pdf_id ) ) : ?>
 													<span class="fa-status is-empty" title="<?php esc_attr_e( 'Hidden from galleries that list every PDF. It shows here because you picked it.', 'flipset' ); ?>"><?php esc_html_e( 'Hidden', 'flipset' ); ?></span>
 												<?php endif; ?>

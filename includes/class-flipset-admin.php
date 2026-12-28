@@ -113,13 +113,16 @@ class Flipset_Admin {
 	 */
 	public function init() {
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
+		add_action( 'admin_menu', array( $this, 'move_settings_last' ), 90 );
+		// The menu is printed after admin_head, and access to a page is checked before it.
+		add_action( 'admin_head', array( $this, 'hide_settings_pages' ) );
+		add_filter( 'submenu_file', array( $this, 'highlight_settings' ) );
 		add_action( 'admin_init', array( $this->settings, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this->assets, 'enqueue_admin_assets' ) );
 		add_action( 'wp_ajax_flipset_mark_setup_copied', array( $this->dashboard, 'ajax_mark_setup_copied' ) );
 		add_action( 'wp_ajax_flipset_create_test_page', array( $this->dashboard, 'ajax_create_test_page' ) );
 		add_action( 'wp_ajax_flipset_create_gallery_page', array( $this->gallery, 'ajax_create_gallery_page' ) );
 		add_action( 'wp_ajax_flipset_settings_preview', array( $this->settings_page, 'ajax_settings_preview' ) );
-		add_action( 'wp_ajax_flipset_dismiss_welcome', array( $this->dashboard, 'ajax_dismiss_welcome' ) );
 		add_action( 'wp_ajax_flipset_dismiss_library_notice', array( $this, 'ajax_dismiss_library_notice' ) );
 		add_action( 'admin_notices', array( $this, 'render_library_notice' ) );
 		// Invalidate the embed-count cache whenever a post is saved, trashed,
@@ -131,6 +134,74 @@ class Flipset_Admin {
 		add_action( 'delete_post', array( $this, 'flush_embed_count_cache' ) );
 		add_action( 'trashed_post', array( $this, 'flush_embed_count_cache' ) );
 		add_action( 'untrashed_post', array( $this, 'flush_embed_count_cache' ) );
+	}
+
+	/**
+	 * Screens reached from Flipset → Settings, by menu slug.
+	 *
+	 * @return string[] Slug => label. Settings itself comes first.
+	 */
+	public static function settings_pages() {
+		$pages = array(
+			self::SETTINGS_SLUG   => __( 'Viewer', 'flipset' ),
+			Flipset_Switch::SLUG  => __( 'Switch from another plugin', 'flipset' ),
+			Flipset_Welcome::SLUG => __( 'Welcome & what\'s new', 'flipset' ),
+		);
+
+		/**
+		 * Filter: flipset/settings_pages. Documented in docs/HOOKS.md.
+		 *
+		 * @param string[] $pages Menu slug => label.
+		 */
+		return array_filter( array_map( 'strval', (array) apply_filters( 'flipset/settings_pages', $pages ) ) );
+	}
+
+	/**
+	 * Print the row of links between the Settings screens.
+	 *
+	 * @param string $current Slug of the screen being shown.
+	 */
+	public static function settings_nav( $current ) {
+		?>
+		<nav class="fa-subnav" aria-label="<?php esc_attr_e( 'Settings screens', 'flipset' ); ?>">
+			<?php foreach ( self::settings_pages() as $slug => $label ) : ?>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $slug ) ); ?>"<?php echo $slug === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+			<?php endforeach; ?>
+		</nav>
+		<?php
+	}
+
+	/**
+	 * Put Settings after the screens that people use every day.
+	 */
+	public function move_settings_last() {
+		$item = remove_submenu_page( self::PAGE_SLUG, self::SETTINGS_SLUG );
+		if ( $item ) {
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- orders this plugin's own submenu.
+			$GLOBALS['submenu'][ self::PAGE_SLUG ][] = $item;
+		}
+	}
+
+	/**
+	 * Keep the screens that Settings links to out of the menu. Their addresses keep working.
+	 */
+	public function hide_settings_pages() {
+		foreach ( array_keys( self::settings_pages() ) as $slug ) {
+			if ( self::SETTINGS_SLUG !== $slug ) {
+				remove_submenu_page( self::PAGE_SLUG, $slug );
+			}
+		}
+	}
+
+	/**
+	 * Mark Settings as the current menu item on the screens it links to.
+	 *
+	 * @param string|null $submenu_file Current submenu item.
+	 * @return string|null
+	 */
+	public function highlight_settings( $submenu_file ) {
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which screen is open.
+		return '' !== $page && array_key_exists( $page, self::settings_pages() ) ? self::SETTINGS_SLUG : $submenu_file;
 	}
 
 	/**

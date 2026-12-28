@@ -132,7 +132,7 @@ export function setupDocument( viewer ) {
 			viewMode: viewMode(),
 		} );
 		restoreZoom();
-		if ( fitBook ) {
+		if ( fitBook || viewer.wantsPhoneFit() ) {
 			pdf.getPage( 1 ).then( function ( first ) {
 				var size = first.getViewport( { scale: 1 } );
 				viewer.firstPageSize = { w: size.width, h: size.height };

@@ -29,7 +29,6 @@ class Flipset_Admin_Settings_Page {
 		$theme       = (string) Flipset_Admin_Settings_Controls::setting_value( 'default_theme' );
 		$recent_pdfs = Flipset_Admin_Data::get_recent_pdfs( 12 );
 		$preview     = '';
-		$dash_url    = admin_url( 'admin.php?page=' . Flipset_Admin::PAGE_SLUG );
 		$docs_url    = admin_url( 'admin.php?page=' . Flipset_Admin::DOCS_SLUG );
 		$stats       = $this->settings_pdf_stats();
 
@@ -41,18 +40,18 @@ class Flipset_Admin_Settings_Page {
 		$tabs         = array(
 			'viewer'  => array(
 				'label' => __( 'Viewer defaults', 'flipset' ),
-				'emoji' => '🖥',
-				'keys'  => array( 'allow_download', 'allow_print', 'lazy_loading', 'poster_mode', 'pdf_link_lightbox', 'pdf_link_selector', 'pdf_link_domains', 'show_branding', 'default_theme', 'toolbar_style', 'accent_color' ),
+				'icon'  => 'desktop',
+				'keys'  => array( 'allow_download', 'allow_print', 'lazy_loading', 'poster_mode', 'show_branding', 'default_theme', 'toolbar_style', 'accent_color' ),
 			),
 			'toolbar' => array(
 				'label' => __( 'Toolbar', 'flipset' ),
-				'emoji' => '🧰',
+				'icon'  => 'editor-kitchensink',
 				'keys'  => $toolbar_keys,
 			),
 			'sharing' => array(
 				'label' => __( 'Search & sharing', 'flipset' ),
-				'emoji' => '🔎',
-				'keys'  => array( 'index_pdf_text', 'check_pdf_a11y', 'social_preview', 'autoembed_url', 'embed_attachment_pages' ),
+				'icon'  => 'search',
+				'keys'  => array( 'index_pdf_text', 'check_pdf_a11y', 'social_preview', 'pdf_link_lightbox', 'pdf_link_selector', 'pdf_link_domains', 'autoembed_url', 'embed_attachment_pages' ),
 			),
 		);
 
@@ -97,13 +96,8 @@ class Flipset_Admin_Settings_Page {
 					<div class="fa-hero__copy">
 						<div class="fa-hero__kicker">
 							<span class="fa-mark dashicons dashicons-admin-generic" aria-hidden="true"></span>
-							<nav class="fa-chip fa-crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'flipset' ); ?>">
-								<a href="<?php echo esc_url( $dash_url ); ?>"><?php esc_html_e( 'Flipset', 'flipset' ); ?></a>
-								<span aria-hidden="true">/</span>
-								<span aria-current="page"><?php esc_html_e( 'Settings', 'flipset' ); ?></span>
-							</nav>
+							<h1 class="fa-hero__title"><?php esc_html_e( 'Settings', 'flipset' ); ?></h1>
 						</div>
-						<h1 class="fa-hero__title"><?php esc_html_e( 'Settings', 'flipset' ); ?></h1>
 						<p class="fa-hero__lede"><?php esc_html_e( 'Site-wide defaults for every Flipset viewer. Individual embeds and saved shortcodes can still override them.', 'flipset' ); ?></p>
 					</div>
 					<div class="fa-hero__side">
@@ -116,6 +110,8 @@ class Flipset_Admin_Settings_Page {
 				</div>
 			</div>
 
+			<?php Flipset_Admin::settings_nav( Flipset_Admin::SETTINGS_SLUG ); ?>
+
 			<div class="fa-settings-find" hidden>
 				<label class="screen-reader-text" for="fa-settings-search"><?php esc_html_e( 'Search settings', 'flipset' ); ?></label>
 				<input type="search" id="fa-settings-search" placeholder="<?php esc_attr_e( 'Search settings…', 'flipset' ); ?>" autocomplete="off" />
@@ -125,7 +121,7 @@ class Flipset_Admin_Settings_Page {
 			<div class="fa-segmented fa-settings-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Settings sections', 'flipset' ); ?>" hidden>
 				<?php foreach ( $tabs as $slug => $tab ) : ?>
 					<button type="button" class="fa-segmented__btn<?php echo 'viewer' === $slug ? ' is-active' : ''; ?>" role="tab" id="fa-tab-<?php echo esc_attr( $slug ); ?>" aria-controls="fa-panel-<?php echo esc_attr( $slug ); ?>" aria-selected="<?php echo 'viewer' === $slug ? 'true' : 'false'; ?>" tabindex="<?php echo 'viewer' === $slug ? '0' : '-1'; ?>" data-fa-tab="<?php echo esc_attr( $slug ); ?>">
-						<span aria-hidden="true"><?php echo esc_html( $tab['emoji'] ); ?></span>
+						<span class="dashicons dashicons-<?php echo esc_attr( $tab['icon'] ); ?>" aria-hidden="true"></span>
 						<span><?php echo esc_html( $tab['label'] ); ?></span>
 						<span class="fa-pill" data-fa-count="<?php echo esc_attr( $slug ); ?>"></span>
 					</button>
@@ -156,11 +152,6 @@ class Flipset_Admin_Settings_Page {
 								<?php Flipset_Admin_Settings_Controls::render_field_row( 'accent_color' ); ?>
 								<?php Flipset_Admin_Settings_Controls::render_field_row( 'lazy_loading' ); ?>
 								<?php Flipset_Admin_Settings_Controls::render_field_row( 'poster_mode' ); ?>
-
-								<div class="fa-subhead"><h3><?php esc_html_e( 'Links to PDFs', 'flipset' ); ?></h3></div>
-								<?php Flipset_Admin_Settings_Controls::render_field_row( 'pdf_link_lightbox' ); ?>
-								<?php Flipset_Admin_Settings_Controls::render_field_row( 'pdf_link_selector' ); ?>
-								<?php Flipset_Admin_Settings_Controls::render_field_row( 'pdf_link_domains' ); ?>
 
 								<div class="fa-subhead"><h3><?php esc_html_e( 'Toolbar actions', 'flipset' ); ?></h3></div>
 								<?php Flipset_Admin_Settings_Controls::render_field_row( 'allow_download' ); ?>
@@ -213,6 +204,14 @@ class Flipset_Admin_Settings_Page {
 
 								<div class="fa-subhead"><h3><?php esc_html_e( 'Sharing', 'flipset' ); ?></h3></div>
 								<?php Flipset_Admin_Settings_Controls::render_field_row( 'social_preview' ); ?>
+
+								<div class="fa-subhead"><h3><?php esc_html_e( 'Links to PDFs', 'flipset' ); ?></h3></div>
+								<?php Flipset_Admin_Settings_Controls::render_field_row( 'pdf_link_lightbox' ); ?>
+								<details class="fa-advanced">
+									<summary><?php esc_html_e( 'Choose which links', 'flipset' ); ?></summary>
+									<?php Flipset_Admin_Settings_Controls::render_field_row( 'pdf_link_selector' ); ?>
+									<?php Flipset_Admin_Settings_Controls::render_field_row( 'pdf_link_domains' ); ?>
+								</details>
 
 								<div class="fa-subhead"><h3><?php esc_html_e( 'Auto-embed', 'flipset' ); ?></h3></div>
 								<?php Flipset_Admin_Settings_Controls::render_field_row( 'autoembed_url' ); ?>

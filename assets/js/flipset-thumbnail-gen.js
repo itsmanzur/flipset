@@ -30,6 +30,7 @@
 			continue;
 		}
 		jobs.push( {
+			row: row,
 			id: row.getAttribute( 'data-pdf-id' ),
 			url: row.getAttribute( 'data-pdf-url' ),
 			title: row.getAttribute( 'data-pdf-title' ) || '',
@@ -194,9 +195,30 @@
 		} );
 	}
 
+	/** Move a finished PDF from "Getting ready" to its new filter, so the counts match the rows. */
+	function settle( job ) {
+		var left = job.row.querySelector( '.flipset-thumb-placeholder, .flipset-index-status.is-pending, .flipset-a11y-status.is-pending' );
+		var next = job.row.querySelector( '.flipset-a11y-status.is-warn' ) ? 'attention' : 'ready';
+		var was = job.row.getAttribute( 'data-status' );
+		if ( ( left && next === 'ready' ) || was === next ) {
+			return;
+		}
+		job.row.setAttribute( 'data-status', next );
+		[ [ was, -1 ], [ next, 1 ] ].forEach( function ( change ) {
+			var count = document.querySelector( '[data-fa-status-count="' + change[ 0 ] + '"]' );
+			if ( count ) {
+				count.textContent = String( Math.max( 0, ( parseInt( count.textContent, 10 ) || 0 ) + change[ 1 ] ) );
+			}
+		} );
+	}
+
 	function markA11y( job, tagged ) {
 		if ( ! job.a11yEl ) {
 			return;
+		}
+		var fix = job.row.querySelector( '.fa-fix' );
+		if ( fix ) {
+			fix.hidden = tagged;
 		}
 		job.a11yEl.classList.remove( 'is-pending', 'is-ready', 'is-warn' );
 		if ( tagged ) {
@@ -334,7 +356,10 @@
 				}
 				return undefined;
 			} )
-			.then( processNext );
+			.then( function () {
+				settle( job );
+				processNext();
+			} );
 	}
 
 	processNext();

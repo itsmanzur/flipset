@@ -18,7 +18,7 @@ Flipset can find PDF.js Viewer blocks and shortcodes and rewrite them as Flipset
 ## How to switch from PDF.js Viewer to Flipset
 
 1. Install and activate Flipset. Leave PDF.js Viewer active for now.
-2. Open **Flipset → Switch to Flipset**. It lists the posts and pages with an embed, and shows what each one would become.
+2. Open **Flipset → Settings → Switch to Flipset**. It lists the posts and pages with an embed, and shows what each one would become.
 3. Tick the pages you want to change and press **Switch the ticked pages**.
 4. Look at those pages. Each one has an **Undo** button on the same screen.
 5. When nothing on your site needs PDF.js Viewer any more, deactivate it.

@@ -139,14 +139,8 @@ class Flipset_Admin_Documents {
 			}
 		}
 
-		$untagged_n = 0;
-		if ( $a11y_on && $query && $query->have_posts() ) {
-			foreach ( $query->posts as $attachment ) {
-				if ( Flipset_A11y::is_checked( $attachment->ID ) && ! Flipset_A11y::is_tagged( $attachment->ID ) ) {
-					++$untagged_n;
-				}
-			}
-		}
+		// Without an add-on that limits who reads a PDF, the answer is the same for every row.
+		$show_access = has_filter( 'flipset/document_access' );
 
 		$ledes = array(
 			'documents' => __( 'Every PDF in your Media Library, ready to embed. No duplicate storage.', 'flipset' ),
@@ -183,16 +177,16 @@ class Flipset_Admin_Documents {
 
 			<nav class="fa-segmented fa-docs-nav" aria-label="<?php esc_attr_e( 'My PDFs sections', 'flipset' ); ?>">
 				<a class="fa-segmented__btn<?php echo 'documents' === $current_tab ? ' is-active' : ''; ?>" href="<?php echo esc_url( $docs_url ); ?>"<?php echo 'documents' === $current_tab ? ' aria-current="page"' : ''; ?>>
-					<span aria-hidden="true">📄</span>
+					<span class="dashicons dashicons-media-document" aria-hidden="true"></span>
 					<span><?php esc_html_e( 'PDF list', 'flipset' ); ?></span>
 					<span class="fa-pill"><?php echo esc_html( (string) Flipset_Admin_Data::count_pdfs() ); ?></span>
 				</a>
 				<a class="fa-segmented__btn<?php echo 'docs' === $current_tab ? ' is-active' : ''; ?>" href="<?php echo esc_url( $guide_url ); ?>"<?php echo 'docs' === $current_tab ? ' aria-current="page"' : ''; ?>>
-					<span aria-hidden="true">📘</span>
+					<span class="dashicons dashicons-book-alt" aria-hidden="true"></span>
 					<span><?php esc_html_e( 'User Guide', 'flipset' ); ?></span>
 				</a>
 				<a class="fa-segmented__btn<?php echo 'features' === $current_tab ? ' is-active' : ''; ?>" href="<?php echo esc_url( $feat_url ); ?>"<?php echo 'features' === $current_tab ? ' aria-current="page"' : ''; ?>>
-					<span aria-hidden="true">⭐</span>
+					<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
 					<span><?php esc_html_e( 'All Features', 'flipset' ); ?></span>
 				</a>
 			</nav>
@@ -209,11 +203,11 @@ class Flipset_Admin_Documents {
 					<div class="fa-card__titles">
 						<h2 class="fa-card__title" id="fa-howto-title"><?php esc_html_e( '4 ways to embed your documents', 'flipset' ); ?></h2>
 					</div>
-					<button type="button" class="fa-btn fa-btn--secondary fa-btn--sm fa-card__action" id="fa-howto-toggle" aria-expanded="true" aria-controls="fa-howto-body" data-show="<?php esc_attr_e( 'Show', 'flipset' ); ?>" data-hide="<?php esc_attr_e( 'Hide', 'flipset' ); ?>">
-						<?php esc_html_e( 'Hide', 'flipset' ); ?>
+					<button type="button" class="fa-btn fa-btn--secondary fa-btn--sm fa-card__action" id="fa-howto-toggle" aria-expanded="false" aria-controls="fa-howto-body" data-show="<?php esc_attr_e( 'Show', 'flipset' ); ?>" data-hide="<?php esc_attr_e( 'Hide', 'flipset' ); ?>">
+						<?php esc_html_e( 'Show', 'flipset' ); ?>
 					</button>
 				</div>
-				<div class="fa-howto__body" id="fa-howto-body">
+				<div class="fa-howto__body" id="fa-howto-body" hidden>
 					<div class="fa-card__body">
 						<div class="fa-tiles fa-tiles--4">
 							<div class="fa-tile">
@@ -258,27 +252,6 @@ class Flipset_Admin_Documents {
 
 			<p class="flipset-thumb-status" hidden><?php esc_html_e( 'Getting your PDFs ready: covers, search and screen-reader checks. Please keep this page open.', 'flipset' ); ?></p>
 
-				<?php if ( $untagged_n ) : ?>
-				<div class="notice notice-warning inline flipset-a11y-notice">
-					<p>
-						<?php
-						echo esc_html(
-							sprintf(
-								/* translators: %s: number of untagged PDFs on this page. */
-								_n(
-									'%s PDF on this page is not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat.',
-									'%s PDFs on this page are not tagged. Screen readers may not follow the intended reading order. Export tagged PDFs from Word, InDesign, or Acrobat.',
-									$untagged_n,
-									'flipset'
-								),
-								number_format_i18n( $untagged_n )
-							)
-						);
-						?>
-					</p>
-				</div>
-				<?php endif; ?>
-
 			<section class="fa-card fa-docs-card" aria-label="<?php esc_attr_e( 'Documents', 'flipset' ); ?>">
 				<div class="fa-docs-toolbar">
 					<form method="get" class="fa-search flipset-docs-search" role="search">
@@ -315,7 +288,7 @@ class Flipset_Admin_Documents {
 							<a class="fa-chip fa-chip--light<?php echo $status === $key ? ' is-active' : ''; ?>" href="<?php echo esc_url( $link ); ?>"<?php echo $status === $key ? ' aria-current="true"' : ''; ?>>
 								<?php echo esc_html( $label ); ?>
 								<?php if ( $counts_ok ) : ?>
-									<span class="fa-chip__count"><?php echo esc_html( (string) $counts[ $key ] ); ?></span>
+									<span class="fa-chip__count" data-fa-status-count="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( (string) $counts[ $key ] ); ?></span>
 								<?php endif; ?>
 							</a>
 						<?php endforeach; ?>
@@ -347,6 +320,9 @@ class Flipset_Admin_Documents {
 							<th scope="col" class="fa-col-pick"><input type="checkbox" id="flipset-doc-pick-all" aria-label="<?php esc_attr_e( 'Select all PDFs on this page', 'flipset' ); ?>" /></th>
 							<th scope="col" class="flipset-docs-thumb-col"><?php esc_html_e( 'Preview', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Document', 'flipset' ); ?></th>
+							<?php if ( $show_access ) : ?>
+								<th scope="col"><?php esc_html_e( 'Who can open it', 'flipset' ); ?></th>
+							<?php endif; ?>
 							<th scope="col"><?php esc_html_e( 'Site search', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Accessibility', 'flipset' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Shortcode', 'flipset' ); ?></th>
@@ -381,6 +357,7 @@ class Flipset_Admin_Documents {
 								data-pdf-title="<?php echo esc_attr( $title ); ?>"
 								data-needs-thumb="<?php echo $thumb_id ? '0' : '1'; ?>"
 								data-has-cover="<?php echo $has_cover ? '1' : '0'; ?>"
+								data-status="<?php echo esc_attr( $this->doc_status( $attachment->ID, $index_on, $a11y_on ) ); ?>"
 								data-needs-index="<?php echo ( $index_on && ! $indexed ) ? '1' : '0'; ?>"
 								data-needs-a11y="<?php echo ( $a11y_on && ! $a11y_done ) ? '1' : '0'; ?>"
 							>
@@ -440,6 +417,15 @@ class Flipset_Admin_Documents {
 										<a class="fa-link" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open file', 'flipset' ); ?></a>
 									</div>
 								</td>
+								<?php if ( $show_access ) : ?>
+									<?php $access = Flipset_Admin_Data::document_access( $attachment->ID ); ?>
+									<td class="fa-col-access">
+										<span class="fa-status is-<?php echo esc_attr( $access['state'] ); ?>" title="<?php echo esc_attr( $access['hint'] ); ?>"><?php echo esc_html( $access['label'] ); ?></span>
+										<?php if ( $access['url'] ) : ?>
+											<a class="fa-link fa-doc__access" href="<?php echo esc_url( $access['url'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: PDF title. */ __( 'Change who can open %s', 'flipset' ), $title ) ); ?>"><?php esc_html_e( 'Change', 'flipset' ); ?></a>
+										<?php endif; ?>
+									</td>
+								<?php endif; ?>
 								<td class="fa-col-search">
 									<?php if ( $indexed && $has_text ) : ?>
 										<span class="fa-status flipset-index-status is-ready" title="<?php esc_attr_e( 'Done. The search on your site can find words inside this PDF.', 'flipset' ); ?>"><?php esc_html_e( 'Searchable', 'flipset' ); ?></span>
@@ -463,6 +449,12 @@ class Flipset_Admin_Documents {
 										<span class="fa-status is-empty" title="<?php esc_attr_e( 'Accessibility checks are turned off in Settings.', 'flipset' ); ?>"><?php esc_html_e( 'Off', 'flipset' ); ?></span>
 									<?php else : ?>
 										<span class="fa-status flipset-a11y-status is-pending" title="<?php esc_attr_e( 'Checking this PDF for screen readers. Please keep this page open.', 'flipset' ); ?>"><?php esc_html_e( 'Checking…', 'flipset' ); ?></span>
+									<?php endif; ?>
+									<?php if ( $a11y_on ) : ?>
+										<details class="fa-fix"<?php echo ( $a11y_done && ! $a11y_tagged ) ? '' : ' hidden'; ?>>
+											<summary><?php esc_html_e( 'How to fix', 'flipset' ); ?></summary>
+											<p><?php esc_html_e( 'Save the PDF again from Word, InDesign or Acrobat with the "tagged PDF" option on, then upload the new file.', 'flipset' ); ?></p>
+										</details>
 									<?php endif; ?>
 								</td>
 								<td class="fa-col-code">

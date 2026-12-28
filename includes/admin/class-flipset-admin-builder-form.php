@@ -108,35 +108,35 @@ class Flipset_Admin_Builder_Form {
 											<label class="flipset-theme-pill flipset-theme-pill-light">
 												<input type="radio" name="flipset_b_theme" value="light" <?php checked( $default_theme, 'light' ); ?> />
 												<span class="flipset-pill-box">
-													<span class="flipset-pill-icon">☀️</span>
+													<span class="fa-swatch fa-swatch--light" aria-hidden="true"><i></i><i></i><i></i></span>
 													<span class="flipset-pill-label"><?php esc_html_e( 'Light', 'flipset' ); ?></span>
 												</span>
 											</label>
 											<label class="flipset-theme-pill flipset-theme-pill-dark">
 												<input type="radio" name="flipset_b_theme" value="dark" <?php checked( $default_theme, 'dark' ); ?> />
 												<span class="flipset-pill-box">
-													<span class="flipset-pill-icon">🌙</span>
+													<span class="fa-swatch fa-swatch--dark" aria-hidden="true"><i></i><i></i><i></i></span>
 													<span class="flipset-pill-label"><?php esc_html_e( 'Dark Mode', 'flipset' ); ?></span>
 												</span>
 											</label>
 											<label class="flipset-theme-pill flipset-theme-pill-sepia">
 												<input type="radio" name="flipset_b_theme" value="sepia" <?php checked( $default_theme, 'sepia' ); ?> />
 												<span class="flipset-pill-box">
-													<span class="flipset-pill-icon">☕</span>
+													<span class="fa-swatch fa-swatch--sepia" aria-hidden="true"><i></i><i></i><i></i></span>
 													<span class="flipset-pill-label"><?php esc_html_e( 'Sepia (Warm)', 'flipset' ); ?></span>
 												</span>
 											</label>
 											<label class="flipset-theme-pill flipset-theme-pill-contrast">
 												<input type="radio" name="flipset_b_theme" value="contrast" <?php checked( $default_theme, 'contrast' ); ?> />
 												<span class="flipset-pill-box">
-													<span class="flipset-pill-icon">◐</span>
+													<span class="fa-swatch fa-swatch--contrast" aria-hidden="true"><i></i><i></i><i></i></span>
 													<span class="flipset-pill-label"><?php esc_html_e( 'High contrast', 'flipset' ); ?></span>
 												</span>
 											</label>
 											<label class="flipset-theme-pill flipset-theme-pill-auto">
 												<input type="radio" name="flipset_b_theme" value="auto" <?php checked( $default_theme, 'auto' ); ?> />
 												<span class="flipset-pill-box">
-													<span class="flipset-pill-icon">🌓</span>
+													<span class="fa-swatch fa-swatch--auto" aria-hidden="true"><i></i><i></i><i></i></span>
 													<span class="flipset-pill-label"><?php esc_html_e( 'Auto', 'flipset' ); ?></span>
 												</span>
 											</label>
@@ -225,7 +225,7 @@ class Flipset_Admin_Builder_Form {
 												</label>
 												<label class="flipset-view-pill flipset-view-pill-flip">
 													<input type="radio" name="flipset_b_view" value="flip" <?php checked( $default_view, 'flip' ); ?> />
-													<span>✨ <?php esc_html_e( '3D flip book', 'flipset' ); ?></span>
+													<span><span class="dashicons dashicons-book-alt" aria-hidden="true"></span> <?php esc_html_e( '3D flip book', 'flipset' ); ?></span>
 												</label>
 											</div>
 										</div>
@@ -252,62 +252,62 @@ class Flipset_Admin_Builder_Form {
 									<div class="flipset-tool-switches-grid">
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="download" data-attr="download" data-global="<?php echo ( ! isset( $settings['allow_download'] ) || ! empty( $settings['allow_download'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'download', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">📥 <?php esc_html_e( 'Download', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-download" aria-hidden="true"></span> <?php esc_html_e( 'Download', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-bar"><?php esc_html_e( 'Toolbar', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="print" data-attr="print" data-global="<?php echo ( ! isset( $settings['allow_print'] ) || ! empty( $settings['allow_print'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'print', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">🖨️ <?php esc_html_e( 'Print', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-printer" aria-hidden="true"></span> <?php esc_html_e( 'Print', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="search" data-attr="search" data-global="<?php echo ( ! isset( $settings['allow_search'] ) || ! empty( $settings['allow_search'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'search', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">🔍 <?php esc_html_e( 'Text Search (Ctrl+F)', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-search" aria-hidden="true"></span> <?php esc_html_e( 'Text Search (Ctrl+F)', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-bar"><?php esc_html_e( 'Toolbar', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="theme" data-attr="theme_btn" data-global="<?php echo ( ! isset( $settings['allow_theme'] ) || ! empty( $settings['allow_theme'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'theme', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">🎨 <?php esc_html_e( 'Theme Switcher', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-art" aria-hidden="true"></span> <?php esc_html_e( 'Theme Switcher', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="share" data-attr="share" data-global="<?php echo ( ! isset( $settings['allow_share'] ) || ! empty( $settings['allow_share'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'share', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">🔗 <?php esc_html_e( 'Share & Page Link', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-share" aria-hidden="true"></span> <?php esc_html_e( 'Share & Page Link', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="shortcuts" data-attr="shortcuts" data-global="<?php echo ( ! isset( $settings['allow_shortcuts'] ) || ! empty( $settings['allow_shortcuts'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'shortcuts', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">⌨️ <?php esc_html_e( 'Keyboard shortcuts (?)', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-editor-help" aria-hidden="true"></span> <?php esc_html_e( 'Keyboard shortcuts (?)', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="fullscreen" data-attr="fullscreen" data-global="<?php echo ( ! isset( $settings['allow_fullscreen'] ) || ! empty( $settings['allow_fullscreen'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'fullscreen', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">⛶ <?php esc_html_e( 'Full Screen', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-fullscreen-alt" aria-hidden="true"></span> <?php esc_html_e( 'Full Screen', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-bar"><?php esc_html_e( 'Toolbar', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="presentation" data-attr="presentation" data-global="<?php echo ( ! isset( $settings['allow_presentation'] ) || ! empty( $settings['allow_presentation'] ) ) ? '1' : '0'; ?>" <?php checked( ! in_array( 'presentation', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">📽️ <?php esc_html_e( 'Presentation Mode', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-slides" aria-hidden="true"></span> <?php esc_html_e( 'Presentation Mode', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="zoom" <?php checked( ! in_array( 'zoom', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">🔍 <?php esc_html_e( 'Zoom In / Out', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-plus-alt" aria-hidden="true"></span> <?php esc_html_e( 'Zoom In / Out', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-bar"><?php esc_html_e( 'Toolbar', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="rotate" <?php checked( ! in_array( 'rotate', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">🔄 <?php esc_html_e( 'Rotate Document', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-image-rotate" aria-hidden="true"></span> <?php esc_html_e( 'Rotate Document', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="textview" <?php checked( ! in_array( 'textview', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">📝 <?php esc_html_e( 'Text View', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-editor-alignleft" aria-hidden="true"></span> <?php esc_html_e( 'Text View', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 										<label class="flipset-tool-switch">
 											<input type="checkbox" class="flipset-tool-toggle" data-tool="pan" <?php checked( ! in_array( 'pan', $default_hide, true ) ); ?> />
-											<span class="flipset-switch-label">✋ <?php esc_html_e( 'Hand / Pan Tool', 'flipset' ); ?></span>
+											<span class="flipset-switch-label"><span class="dashicons dashicons-move" aria-hidden="true"></span> <?php esc_html_e( 'Hand / Pan Tool', 'flipset' ); ?></span>
 											<span class="flipset-loc-badge is-menu"><?php esc_html_e( '⋮ Menu', 'flipset' ); ?></span>
 										</label>
 									</div>

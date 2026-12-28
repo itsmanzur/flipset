@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Scanner, converter and the Flipset → Switch screen.
+ * Scanner, converter and the Flipset → Settings → Switch screen.
  */
 class Flipset_Switch {
 
@@ -718,7 +718,7 @@ class Flipset_Switch {
 	 */
 
 	/**
-	 * Register Flipset → Switch to Flipset.
+	 * Register Flipset → Settings → Switch to Flipset.
 	 *
 	 * @return void
 	 */
@@ -780,8 +780,21 @@ class Flipset_Switch {
 		}
 		$found = $this->scan();
 		?>
-		<div class="wrap">
-			<h1><?php esc_html_e( 'Switch to Flipset', 'flipset' ); ?></h1>
+		<div class="wrap flipset-admin fa-dash">
+			<hr class="wp-header-end" />
+			<div class="fa-hero">
+				<div class="fa-hero__top">
+					<div class="fa-hero__copy">
+						<div class="fa-hero__kicker">
+							<span class="fa-mark dashicons dashicons-randomize" aria-hidden="true"></span>
+							<h1 class="fa-hero__title"><?php esc_html_e( 'Switch to Flipset', 'flipset' ); ?></h1>
+						</div>
+						<p class="fa-hero__lede"><?php esc_html_e( 'Turn PDFs added with another plugin into Flipset viewers.', 'flipset' ); ?></p>
+					</div>
+				</div>
+			</div>
+			<?php Flipset_Admin::settings_nav( self::SLUG ); ?>
+			<div class="fa-card"><div class="fa-card__body">
 			<p><?php esc_html_e( 'Finds PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook and PDF.js Viewer, and shows what each would become. Only the pages you tick are changed. The original is kept, so you can undo. The other plugin and its data are not touched.', 'flipset' ); ?></p>
 			<p><?php esc_html_e( 'Not searched: widgets, theme files and page builder layouts.', 'flipset' ); ?></p>
 			<?php
@@ -802,6 +815,7 @@ class Flipset_Switch {
 				$this->render_done();
 				?>
 			</form>
+			</div></div>
 		</div>
 		<?php
 	}
