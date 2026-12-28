@@ -175,7 +175,8 @@ class Flipset_Thumbnails {
 			wp_send_json_error( array( 'message' => __( 'Invalid thumbnail data.', 'flipset' ) ) );
 		}
 
-		$filename = 'flipset-thumb-' . $pdf_id . '.png';
+		// The random part keeps one picture's address from giving away the others.
+		$filename = 'flipset-thumb-' . $pdf_id . '-' . strtolower( wp_generate_password( 16, false ) ) . '.png';
 		$upload   = wp_upload_bits( $filename, null, $binary );
 		if ( ! empty( $upload['error'] ) ) {
 			wp_send_json_error( array( 'message' => sanitize_text_field( $upload['error'] ) ) );
