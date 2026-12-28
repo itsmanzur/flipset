@@ -764,4 +764,58 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		// Social cards get the PNG.
 		$this->assertStringEndsWith( '.png', Flipset_Thumbnails::get_thumbnail_url( $pdf_id, 'large' ) );
 	}
+
+	public function test_pdf_of_a_draft_is_listed_only_for_people_who_may_read_it() {
+		$draft  = self::factory()->post->create( array( 'post_status' => 'draft' ) );
+		$public = self::factory()->post->create();
+		$secret = $this->create_pdf_attachment( 'Draft appendix' );
+		$open   = $this->create_pdf_attachment( 'Open appendix' );
+		wp_update_post( array( 'ID' => $secret, 'post_parent' => $draft ) );
+		wp_update_post( array( 'ID' => $open, 'post_parent' => $public ) );
+
+		$this->assertStringContainsString( 'Draft appendix', do_shortcode( '[flipset_library]' ) );
+
+		wp_set_current_user( 0 );
+		$html = do_shortcode( '[flipset_library]' );
+		$this->assertStringNotContainsString( 'Draft appendix', $html );
+		$this->assertStringContainsString( 'Open appendix', $html );
+		$this->assertStringContainsString( 'Draft appendix', do_shortcode( '[flipset_library ids="' . $secret . '"]' ), 'Naming a file is an explicit choice.' );
+
+		// The page a gallery stands on may be the parent, e.g. a private page its reader can open.
+		$GLOBALS['post'] = get_post( $draft );
+		$this->assertStringContainsString( 'Draft appendix', do_shortcode( '[flipset_library]' ) );
+		unset( $GLOBALS['post'] );
+	}
+
+	public function test_excluded_ids_filter_covers_list_ids_and_category_filter() {
+		$keep = $this->create_pdf_attachment( 'Keep me' );
+		$drop = $this->create_pdf_attachment( 'Drop me' );
+		$term = self::factory()->term->create( array( 'taxonomy' => Flipset_Terms::CATEGORY, 'name' => 'Onlydropped' ) );
+		wp_set_object_terms( $drop, array( $term ), Flipset_Terms::CATEGORY );
+		$calls  = array();
+		$filter = function ( $ids, $context, $chosen ) use ( $drop, &$calls ) {
+			$calls[] = array( $context, $chosen );
+			return array_merge( $ids, array( $drop ) );
+		};
+		add_filter( 'flipset/library_excluded_ids', $filter, 10, 3 );
+		$all    = do_shortcode( '[flipset_library filter="true"]' );
+		$chosen = do_shortcode( '[flipset_library ids="' . $keep . ',' . $drop . '"]' );
+		remove_filter( 'flipset/library_excluded_ids', $filter, 10 );
+
+		foreach ( array( $all, $chosen ) as $html ) {
+			$this->assertStringContainsString( 'Keep me', $html );
+			$this->assertStringNotContainsString( 'Drop me', $html );
+			$this->assertStringNotContainsString( 'Onlydropped', $html );
+		}
+		$this->assertSame( array( 'gallery', array() ), $calls[0] );
+		$this->assertSame( array( 'gallery', array( $keep, $drop ) ), $calls[1] );
+	}
+
+	public function test_category_filter_is_fresh_after_a_change() {
+		$pdf  = $this->create_pdf_attachment( 'Moving' );
+		$term = self::factory()->term->create( array( 'taxonomy' => Flipset_Terms::CATEGORY, 'name' => 'Newshelf' ) );
+		$this->assertStringNotContainsString( 'Newshelf', do_shortcode( '[flipset_library filter="true"]' ) );
+		wp_set_object_terms( $pdf, array( $term ), Flipset_Terms::CATEGORY );
+		$this->assertStringContainsString( 'Newshelf', do_shortcode( '[flipset_library filter="true"]' ) );
+	}
 }

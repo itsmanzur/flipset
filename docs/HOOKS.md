@@ -688,6 +688,26 @@ add_filter( 'flipset/library_snippet', function ( $html, $id, $terms ) {
 
 ---
 
+## `flipset/library_excluded_ids`
+
+**Type:** filter
+**Since:** 2.2.0
+**Fired from:** `Flipset_Library::selection_args()` in `includes/class-flipset-library.php`
+
+PDFs a library leaves out for the current visitor: from the list, the count, the search and the category filter. Use it for documents a visitor should not know about. To keep a document in the list but its text out of the search, use `flipset/library_text_excluded_ids`.
+
+**Parameters**
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$excluded` | `int[]` | Attachment IDs, empty by default |
+| `$context` | `string` | `gallery` for `[flipset_library]`, `rest` for the REST library |
+| `$ids` | `int[]` | PDFs the page named in the `ids` attribute; empty when it lists all |
+
+**Returns:** `int[]`
+
+---
+
 ## `flipset/library_text_excluded_ids`
 
 **Type:** filter

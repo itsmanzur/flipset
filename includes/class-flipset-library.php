@@ -51,6 +51,7 @@ class Flipset_Library {
 	 */
 	public function init() {
 		add_shortcode( 'flipset_library', array( $this, 'render_shortcode' ) );
+		add_filter( 'posts_where', array( $this, 'where_parent_is_public' ), 10, 2 );
 		add_action( 'wp_ajax_flipset_set_library_hidden', array( $this, 'ajax_set_hidden' ) );
 		add_action( 'wp_ajax_flipset_library_preview', array( $this, 'ajax_preview' ) );
 	}
@@ -168,13 +169,25 @@ class Flipset_Library {
 	 *
 	 * With ids, exactly those PDFs are listed (minus any in exclude), whether or not they are
 	 * hidden: naming a file is an explicit choice. Without ids, every PDF is listed except the
-	 * ones in exclude and the ones hidden in My PDFs.
+	 * ones in exclude, the ones hidden in My PDFs, and the ones attached to a post the visitor
+	 * cannot open.
 	 *
-	 * @param int[] $ids     IDs from the ids attribute.
-	 * @param int[] $exclude IDs from the exclude attribute.
+	 * @param int[]  $ids     IDs from the ids attribute.
+	 * @param int[]  $exclude IDs from the exclude attribute.
+	 * @param string $context 'gallery' for [flipset_library], 'rest' for the REST library.
 	 * @return array WP_Query arguments.
 	 */
-	private function selection_args( $ids, $exclude ) {
+	private function selection_args( $ids, $exclude, $context = 'gallery' ) {
+		/**
+		 * Filter PDFs a library leaves out for the current visitor.
+		 *
+		 * @param int[]  $excluded Attachment IDs, empty by default.
+		 * @param string $context  'gallery' or 'rest'.
+		 * @param int[]  $ids      PDFs the page named in the ids attribute; empty when it lists all.
+		 */
+		$excluded = apply_filters( 'flipset/library_excluded_ids', array(), $context, $ids );
+		$exclude  = array_values( array_unique( array_merge( $exclude, array_filter( array_map( 'absint', (array) $excluded ) ) ) ) );
+
 		if ( ! empty( $ids ) ) {
 			$ids = array_values( array_diff( $ids, $exclude ) );
 			// post__in with an empty array lists everything, so ask for a post that cannot exist.
@@ -190,6 +203,10 @@ class Flipset_Library {
 				),
 			),
 		);
+		if ( 'gallery' === $context && ! current_user_can( 'read_private_posts' ) ) {
+			$host                        = (int) get_the_ID();
+			$args['flipset_open_parent'] = $host ? $host : -1; // The page itself may be the parent.
+		}
 		if ( ! empty( $exclude ) ) {
 			$args['post__not_in'] = $exclude; // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- a short list the site owner typed.
 		}
@@ -235,6 +252,36 @@ class Flipset_Library {
 	 * @return WP_Term[]
 	 */
 	private function filter_terms( $selection, $categories, $tags ) {
+		// Listing every PDF is slow on a big site, so keep the answer until a post or term changes.
+		$key    = 'terms_' . md5( (string) wp_json_encode( array( $selection, $categories, $tags, wp_cache_get_last_changed( 'posts' ), wp_cache_get_last_changed( 'terms' ) ) ) );
+		$cached = wp_cache_get( $key, 'flipset_library' );
+		if ( is_array( $cached ) ) {
+			return array_values( array_filter( array_map( 'get_term', $cached ), array( $this, 'is_term' ) ) );
+		}
+		$terms = $this->find_filter_terms( $selection, $categories, $tags );
+		wp_cache_set( $key, wp_list_pluck( $terms, 'term_id' ), 'flipset_library', HOUR_IN_SECONDS );
+		return $terms;
+	}
+
+	/**
+	 * Whether get_term() found one.
+	 *
+	 * @param mixed $term Term, error or null.
+	 * @return bool
+	 */
+	private function is_term( $term ) {
+		return $term instanceof WP_Term;
+	}
+
+	/**
+	 * The uncached part of filter_terms().
+	 *
+	 * @param array    $selection  Query arguments from selection_args().
+	 * @param string[] $categories Category slugs from the shortcode.
+	 * @param string[] $tags       Tag slugs from the shortcode.
+	 * @return WP_Term[]
+	 */
+	private function find_filter_terms( $selection, $categories, $tags ) {
 		$pdfs = new WP_Query(
 			array_merge(
 				array(
@@ -600,7 +647,6 @@ class Flipset_Library {
 	 * @return array { items: array, total: int, pages: int }
 	 */
 	public function public_page( $args ) {
-		add_filter( 'posts_where', array( $this, 'where_parent_is_public' ), 10, 2 );
 		$query = new WP_Query(
 			array_merge(
 				array(
@@ -616,11 +662,10 @@ class Flipset_Library {
 					'flipset_content_search' => ( '' !== $args['search'] ),
 					'flipset_public_only'    => true,
 				),
-				$this->selection_args( array(), array() ),
+				$this->selection_args( array(), array(), 'rest' ),
 				$this->term_args( $args['category'], $args['tag'] )
 			)
 		);
-		remove_filter( 'posts_where', array( $this, 'where_parent_is_public' ), 10 );
 
 		$items = array();
 		foreach ( $query->posts as $attachment ) {
@@ -638,7 +683,8 @@ class Flipset_Library {
 	}
 
 	/**
-	 * Keep only PDFs that are unattached or attached to a public post without a password.
+	 * Keep only PDFs that are unattached or attached to a public post without a password
+	 * (or to the page a gallery stands on). Runs for library queries only.
 	 *
 	 * @param string   $where SQL WHERE clause.
 	 * @param WP_Query $query Query.
@@ -646,14 +692,15 @@ class Flipset_Library {
 	 */
 	public function where_parent_is_public( $where, $query ) {
 		global $wpdb;
-		if ( ! $query->get( 'flipset_public_only' ) ) {
+		$host = (int) $query->get( 'flipset_open_parent' );
+		if ( ! $host && ! $query->get( 'flipset_public_only' ) ) {
 			return $where;
 		}
 		$statuses = array_values( get_post_stati( array( 'public' => true ) ) );
 		$marks    = implode( ', ', array_fill( 0, count( $statuses ), '%s' ) );
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table names and a list of placeholders only.
-		return $where . $wpdb->prepare( " AND ( {$wpdb->posts}.post_parent = 0 OR EXISTS ( SELECT 1 FROM {$wpdb->posts} AS flipset_parent WHERE flipset_parent.ID = {$wpdb->posts}.post_parent AND flipset_parent.post_password = '' AND flipset_parent.post_status IN ( $marks ) ) )", $statuses );
+		return $where . $wpdb->prepare( " AND ( {$wpdb->posts}.post_parent IN ( 0, %d ) OR EXISTS ( SELECT 1 FROM {$wpdb->posts} AS flipset_parent WHERE flipset_parent.ID = {$wpdb->posts}.post_parent AND flipset_parent.post_password = '' AND flipset_parent.post_status IN ( $marks ) ) )", array_merge( array( $host ), $statuses ) );
 	}
 
 	/**
