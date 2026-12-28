@@ -166,13 +166,6 @@ class Flipset_Welcome {
 				'priority' => 10,
 				'callback' => array( $this, 'section_start' ),
 			),
-			'features'  => array(
-				'kicker'   => __( 'Features', 'flipset' ),
-				'title'    => __( 'Included in Flipset', 'flipset' ),
-				'sub'      => __( 'Nothing in this plugin is locked or limited.', 'flipset' ),
-				'priority' => 20,
-				'callback' => array( $this, 'section_features' ),
-			),
 			'changelog' => array(
 				'kicker'   => __( 'What\'s new', 'flipset' ),
 				'title'    => __( 'Recent releases', 'flipset' ),
@@ -325,6 +318,7 @@ class Flipset_Welcome {
 		?>
 		<div class="wrap flipset-admin fw-welcome">
 			<hr class="wp-header-end">
+			<?php Flipset_Admin::settings_nav( self::SLUG ); ?>
 			<div class="fa-hero fw-hero">
 				<div class="fw-hero__grid">
 					<div class="fw-hero__copy">
@@ -479,34 +473,6 @@ class Flipset_Welcome {
 	}
 
 	/**
-	 * Feature highlights: the first items of each Features tab card.
-	 */
-	public function section_features() {
-		$features_url = admin_url( 'admin.php?page=' . Flipset_Admin::DOCS_SLUG . '&tab=features' );
-		?>
-		<div class="fw-features">
-			<?php foreach ( Flipset_Admin::feature_cards() as $card ) : ?>
-				<div class="fa-card fw-feature">
-					<div class="fw-feature__head">
-						<span class="fa-tile-icon <?php echo esc_attr( $card['tint'] ); ?>"><span class="dashicons <?php echo esc_attr( $card['icon'] ); ?>" aria-hidden="true"></span></span>
-						<h3 class="fw-feature__title"><?php echo esc_html( $card['title'] ); ?></h3>
-					</div>
-					<ul class="fa-feature__list">
-						<?php foreach ( array_slice( $card['items'], 0, 3 ) as $item ) : ?>
-							<li>
-								<span class="fa-feature__check dashicons dashicons-yes" aria-hidden="true"></span>
-								<span><?php echo esc_html( rtrim( $item[0], ':' ) ); ?></span>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
-			<?php endforeach; ?>
-		</div>
-		<p class="fw-more"><a class="fa-link" href="<?php echo esc_url( $features_url ); ?>"><?php esc_html_e( 'See every feature', 'flipset' ); ?> <span aria-hidden="true">&rarr;</span></a></p>
-		<?php
-	}
-
-	/**
 	 * Short FAQ (items flagged `welcome`), with a way to the full answers.
 	 */
 	public function section_faq() {
@@ -550,7 +516,9 @@ class Flipset_Welcome {
 	 * The other Readscope plugins, with install state from this site.
 	 */
 	public function section_family() {
+		echo '<details class="fa-advanced"><summary>' . esc_html__( 'Show the plugins', 'flipset' ) . '</summary>';
 		( new Flipset_Readscope_Plugins( 'flipset' ) )->render();
+		echo '</details>';
 	}
 
 	/**

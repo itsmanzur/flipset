@@ -84,6 +84,29 @@ class Flipset_Admin_Data {
 	}
 
 	/**
+	 * Who can open a PDF, for the lists in the admin area.
+	 *
+	 * @param int $id Attachment ID.
+	 * @return array{label:string,state:string,hint:string,url:string}
+	 */
+	public static function document_access( $id ) {
+		$access = array(
+			'label' => __( 'Everyone', 'flipset' ),
+			'state' => 'empty',
+			'hint'  => __( 'Anyone who can see the page, or knows the address of the file.', 'flipset' ),
+			'url'   => '',
+		);
+
+		/**
+		 * Filter: flipset/document_access. Documented in docs/HOOKS.md.
+		 *
+		 * @param array $access { label, state, hint, url }.
+		 * @param int   $id     Attachment ID.
+		 */
+		return array_merge( $access, (array) apply_filters( 'flipset/document_access', $access, (int) $id ) );
+	}
+
+	/**
 	 * Number of PDFs in the Media Library.
 	 *
 	 * @return int

@@ -1062,6 +1062,70 @@ The groups of features listed on Flipset → Get Pro and, as one line each, on t
 
 ---
 
+## `flipset/settings_pages`
+
+**Type:** filter
+**Since:** 2.2.0
+**Fired from:** `Flipset_Admin::settings_pages()` in `includes/class-flipset-admin.php`
+
+Screens linked from a row under Flipset → Settings. A screen in this list is left out of the admin menu, and Settings is marked as current while it is open. Register the screen with `add_submenu_page()` as usual; its address stays the same.
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$pages` | `string[]` | Menu slug => link text |
+
+```php
+add_filter( 'flipset/settings_pages', function ( $pages ) {
+	$pages['my-addon-settings'] = __( 'My add-on', 'my-addon' );
+	return $pages;
+} );
+```
+
+---
+
+## `flipset/dashboard_metrics`
+
+**Type:** filter
+**Since:** 2.2.0
+**Fired from:** `Flipset_Admin_Dashboard::metrics()` in `includes/admin/class-flipset-admin-dashboard.php`
+
+The numbers across the top of the Dashboard.
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$metrics` | `array[]` | Key => `value` and `label` (required), `icon` (a Dashicon without `dashicons-`), `tone` (`indigo`, `violet`, `sky` or `green`) and `url` |
+
+---
+
+## `flipset/dashboard_attention`
+
+**Type:** filter
+**Since:** 2.2.0
+**Fired from:** `Flipset_Admin_Dashboard::attention_items()` in `includes/admin/class-flipset-admin-dashboard.php`
+
+Things the site owner should look at, shown at the top of the Dashboard. With none, the panel is not printed. Use it for real problems with something to do about them, not for tips or offers.
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$items` | `array[]` | Each has `text` (required), `url` and `action`, the text of the link |
+
+---
+
+## `flipset/document_access`
+
+**Type:** filter
+**Since:** 2.2.0
+**Fired from:** `Flipset_Admin_Data::document_access()` in `includes/admin/class-flipset-admin-data.php`
+
+Says who can open a PDF, for My PDFs and the Document Gallery screen. This only changes what the screens say. My PDFs shows the column when something uses this filter.
+
+| Name | Type | Meaning |
+|------|------|---------|
+| `$access` | `array` | `label`, `state` (`empty` for no limit, `ready` for limited, `warn` for a problem), `hint` (the tooltip) and `url`, where to change it |
+| `$id` | `int` | Attachment ID |
+
+---
+
 ## `flipset/health/optimizers`
 
 **Type:** filter

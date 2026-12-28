@@ -214,7 +214,7 @@
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 10px;
-	padding-top: 14px;
+	padding-top: 10px;
 	border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -473,8 +473,14 @@
 	transition: all 0.15s ease;
 }
 
-.flipset-pill-icon{
-	font-size: var(--fa-text-lg);
+.flipset-preset-chip .dashicons,
+.flipset-switch-label .dashicons,
+.flipset-file-name .dashicons{
+	width: 16px;
+	height: 16px;
+	font-size: var(--fa-text-md);
+	line-height: 1;
+	vertical-align: text-bottom;
 }
 
 .flipset-pill-label{
@@ -936,15 +942,6 @@
 	font-weight: 600;
 }
 
-.flipset-output-actions #flipset-builder-copy{
-	background: #4f46e5;
-	border-color: #4f46e5;
-}
-
-.flipset-output-actions #flipset-builder-copy:hover{
-	background: #4338ca;
-}
-
 /* ==========================================================================
    Shortcode Builder — Modern Polish (overrides)
    ========================================================================== */
@@ -954,13 +951,45 @@
 }
 
 /* Hero header */
+.flipset-builder-wrap .flipset-builder-header-copy{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+}
+
+.flipset-builder-wrap .flipset-builder-kicker{
+	margin: 0;
+}
+
+.flipset-builder-wrap .flipset-builder-kicker h1{
+	font-size: var(--fa-text-xl);
+	font-weight: 600;
+}
+
+.flipset-builder-wrap .flipset-builder-kicker .dashicons{
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	font-size: var(--fa-text-xl);
+}
+
+.flipset-builder-wrap .flipset-builder-lede{
+	font-size: var(--fa-text-sm);
+}
+
 .flipset-builder-wrap .flipset-builder-header{
 	position: relative;
 	overflow: hidden;
 	background: radial-gradient(1200px 300px at 0% 0%, rgba(124, 58, 237, 0.35), transparent 60%), radial-gradient(900px 300px at 100% 100%, rgba(79, 70, 229, 0.4), transparent 60%), linear-gradient(135deg, #0b1020 0%, #151a33 100%);
 	border: 1px solid rgba(255, 255, 255, 0.06);
-	border-radius: 18px;
-	box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.6);
+	border-radius: var(--fb-radius);
+	box-shadow: var(--fb-shadow);
+	gap: 10px;
+	padding: 12px 18px;
+	margin-block-end: 16px;
 }
 
 .flipset-builder-wrap .flipset-builder-kicker .dashicons{
@@ -1145,7 +1174,7 @@
 	width: 16px;
 	height: 16px;
 	font-size: var(--fa-text-md);
-	line-height: 1.4;
+	line-height: 1;
 	margin: 0;
 	vertical-align: baseline;
 }
@@ -1259,19 +1288,6 @@
 	line-height: var(--fa-lh);
 	padding: 14px 16px;
 	box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-
-.flipset-builder-wrap .flipset-output-actions #flipset-builder-copy{
-	background: linear-gradient(135deg, var(--fb-accent), var(--fb-accent-2));
-	border: 0;
-	color: #fff;
-	min-height: 44px;
-	box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.9);
-}
-
-.flipset-builder-wrap .flipset-output-actions #flipset-builder-copy:hover{
-	background: linear-gradient(135deg, #4338ca, #6d28d9);
-	transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -142,6 +142,9 @@ function flipset_add_default_options() {
 			'default_height'         => '600px',
 			'autoembed_url'          => true,
 			'embed_attachment_pages' => true,
+			// New sites start with the lighter choices. Sites that already have settings keep theirs.
+			'lazy_loading'           => true,
+			'toolbar_style'          => 'light',
 		)
 	);
 }

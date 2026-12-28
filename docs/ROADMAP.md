@@ -14,6 +14,14 @@ Building pages with Flipset in the block editor is easier, and a flipbook no lon
 | A video block for YouTube, Vimeo and video files that loads on click | Done |
 | A smoother 3D page turn | Done |
 
+## Next: 2.2.0, lighter and simpler
+
+| Item | Status |
+| --- | --- |
+| Galleries that send a fraction of the HTML | Done, waiting for release |
+| A simpler admin menu, and a Dashboard that shows what needs attention | Done, waiting for release |
+| A reader that fits the page on phones | Done, waiting for release |
+
 ## Recently released
 
 - **2.1.1** (December 2026): a new order of words in the plugin's name on WordPress.org, and a rewritten plugin page. Nothing changes in the viewer.

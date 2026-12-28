@@ -29,7 +29,9 @@ class Flipset_Admin_Assets {
 		$is_docs      = ( Flipset_Admin::DOCS_SLUG === $page || Flipset_Admin::PAGE_SLUG . '_page_' . Flipset_Admin::DOCS_SLUG === $hook || 'flipset_page_' . Flipset_Admin::DOCS_SLUG === $hook );
 		$is_gallery   = ( Flipset_Admin::GALLERY_SLUG === $page || Flipset_Admin::PAGE_SLUG . '_page_' . Flipset_Admin::GALLERY_SLUG === $hook || 'flipset_page_' . Flipset_Admin::GALLERY_SLUG === $hook );
 
-		if ( ! $is_dashboard && ! $is_builder && ! $is_settings && ! $is_docs && ! $is_gallery ) {
+		$is_switch    = Flipset_Switch::SLUG === $page;
+
+		if ( ! $is_dashboard && ! $is_builder && ! $is_settings && ! $is_docs && ! $is_gallery && ! $is_switch ) {
 			return;
 		}
 
@@ -48,7 +50,7 @@ class Flipset_Admin_Assets {
 			$this->asset_ver( 'assets/css/flipset-admin.css' )
 		);
 
-		if ( $is_dashboard ) {
+		if ( $is_dashboard || $is_switch ) {
 			wp_enqueue_style(
 				'flipset-dashboard',
 				Flipset::asset_url( 'assets/css/flipset-dashboard.css' ),

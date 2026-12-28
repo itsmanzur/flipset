@@ -126,6 +126,15 @@
 						shown++;
 					}
 				} );
+				$$( '.fa-advanced', panel ).forEach( function ( box ) {
+					var any = $$( '.fa-field', box ).some( function ( field ) {
+						return ! field.hidden;
+					} );
+					box.hidden = !! term && ! any;
+					if ( term && any ) {
+						box.open = true;
+					}
+				} );
 				$$( '.fa-subhead', panel ).forEach( function ( head ) {
 					var next = head.nextElementSibling;
 					var any = false;

@@ -7,7 +7,7 @@
  *
  * Components: fa-hero, fa-mark, fa-chip, fa-card (+ __head/__body), fa-subhead,
  * fa-btn (--primary / --secondary / --ghost-dark / --sm), fa-segmented,
- * fa-pill, fa-icon-btn, fa-link, fa-progress, fa-empty, fa-banner.
+ * fa-pill, fa-icon-btn, fa-link, fa-progress, fa-empty, fa-subnav, fa-advanced.
  */
 
 /* Inter (SIL OFL 1.1, see assets/fonts/inter/OFL.txt), bundled so no request leaves the site.
@@ -74,28 +74,34 @@
 	overflow: hidden;
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
-	padding: 24px 28px;
-	margin-block-end: 24px;
+	gap: 12px;
+	padding: 12px 18px;
+	margin-block-end: 16px;
 	border: 1px solid rgba(255, 255, 255, 0.06);
-	border-radius: 18px;
+	border-radius: var(--fb-radius);
 	background: var(--fb-hero-bg);
-	box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.6);
+	box-shadow: var(--fb-shadow);
 	color: #fff;
 }
 
 .fa-hero__title {
 	margin: 0;
 	padding: 0;
-	font-size: var(--fa-text-2xl);
+	font-size: var(--fa-text-lg);
+	font-weight: 600;
 	line-height: 1.2;
 	color: #fff;
+}
+
+.flipset-admin .fa-hero__title {
+	font-size: var(--fa-text-xl);
+	font-weight: 600;
 }
 
 .fa-hero__lede {
 	margin: 0;
 	max-width: 800px;
-	font-size: var(--fa-text-base);
+	font-size: var(--fa-text-sm);
 	line-height: 1.5;
 	color: var(--fb-hero-muted);
 }
@@ -125,7 +131,15 @@
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	margin-block-end: 6px;
+}
+
+/* The name and one line about the screen share a row when there is room. */
+.fa-hero__copy {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	min-width: 0;
 }
 
 .fa-hero__side {
@@ -156,70 +170,6 @@
 		flex-wrap: wrap;
 		width: 100%;
 	}
-}
-
-/* ---- Setup ring (shared component) ------------------------------------- */
-.fa-ring {
-	position: relative;
-	width: 56px;
-	height: 56px;
-	min-width: 56px;
-	min-height: 56px;
-	max-width: 56px;
-	max-height: 56px;
-	flex: 0 0 56px;
-	box-sizing: border-box;
-	display: block;
-	line-height: 1;
-}
-
-.fa-ring__svg {
-	display: block;
-	width: 56px;
-	height: 56px;
-	min-width: 56px;
-	min-height: 56px;
-	max-width: 56px;
-	max-height: 56px;
-	overflow: visible;
-	transform: rotate(-90deg);
-	box-sizing: border-box;
-}
-
-.fa-ring__track,
-.fa-ring__fill {
-	fill: none;
-	stroke-width: 3;
-	box-sizing: border-box;
-}
-
-.fa-ring__track {
-	stroke: rgba(255, 255, 255, 0.12);
-}
-
-.fa-ring__fill {
-	stroke: url(#fa-ring-grad);
-	stroke-linecap: round;
-	transition: stroke-dasharray 0.4s ease;
-}
-
-.fa-ring.is-complete .fa-ring__fill {
-	stroke: var(--fb-success);
-}
-
-.fa-ring__label {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: var(--fa-text-sm);
-	font-weight: 600;
-	line-height: 1;
-	color: #fff;
-	text-align: center;
-	box-sizing: border-box;
-	user-select: none;
 }
 
 /* ---- Mark (gradient icon square) --------------------------------------- */
@@ -390,12 +340,14 @@
 	transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
-.fa-btn .dashicons {
+.fa-btn .dashicons,
+.fa-segmented__btn .dashicons,
+.fa-link .dashicons {
 	width: 16px;
 	height: 16px;
 	margin: 0;
 	font-size: var(--fa-text-md);
-	line-height: 1.4;
+	line-height: 1;
 }
 
 .fa-btn--sm {
@@ -577,44 +529,7 @@
 	transition: width 0.3s ease;
 }
 
-/* ---- Banner / empty state ---------------------------------------------- */
-.fa-banner {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	padding: 12px 16px;
-	margin-block-end: 20px;
-	border: 1px solid #c7d2fe;
-	border-radius: 12px;
-	background: var(--fb-accent-soft);
-	color: #3730a3;
-	font-size: var(--fa-text-sm);
-}
-
-.fa-banner p {
-	margin: 0;
-}
-
-.fa-banner__dismiss {
-	flex: 0 0 auto;
-	width: 28px;
-	height: 28px;
-	padding: 0;
-	border: 0;
-	border-radius: 8px;
-	background: transparent;
-	color: #3730a3;
-	font-size: var(--fa-text-xl);
-	line-height: 1;
-	cursor: pointer;
-}
-
-.fa-banner__dismiss:hover,
-.fa-banner__dismiss:focus {
-	background: rgba(79, 70, 229, 0.12);
-}
-
+/* ---- Empty state -------------------------------------------------------- */
 .fa-empty {
 	display: flex;
 	flex-direction: column;
@@ -1212,6 +1127,114 @@
 	outline: 2px solid #fff;
 	outline-offset: 2px;
 	border-radius: 4px;
+}
+
+/* ---- Reading theme swatches --------------------------------------------- */
+.fa-swatch {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 3px;
+	width: 30px;
+	height: 38px;
+	padding: 6px 5px;
+	border: 1px solid rgba(15, 23, 42, 0.15);
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+.fa-swatch i {
+	display: block;
+	height: 2px;
+	border-radius: 1px;
+	background: currentColor;
+	opacity: 0.55;
+}
+
+.fa-swatch i:last-child {
+	width: 60%;
+}
+
+.fa-swatch--light {
+	background: #fff;
+	color: #1f2937;
+}
+
+.fa-swatch--dark {
+	background: #1e293b;
+	color: #e2e8f0;
+}
+
+.fa-swatch--sepia {
+	background: #f4ecd8;
+	color: #5b4636;
+}
+
+.fa-swatch--contrast {
+	background: #000;
+	color: #ffe500;
+}
+
+.fa-swatch--contrast i {
+	opacity: 1;
+}
+
+.fa-swatch--auto {
+	background: linear-gradient(105deg, #fff 0 50%, #1e293b 50% 100%);
+	color: #64748b;
+}
+
+.fa-swatch--glass {
+	background: linear-gradient(135deg, #24365c, #46315c);
+	color: #fff;
+}
+
+/* ---- Links between the Settings screens --------------------------------- */
+.fa-subnav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 22px;
+	margin-block-end: 16px;
+	border-block-end: 1px solid #d5daea;
+}
+
+.fa-subnav a {
+	padding: 8px 2px;
+	margin-block-end: -1px;
+	border-block-end: 2px solid transparent;
+	color: var(--fb-muted);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.fa-subnav a:hover {
+	color: var(--fb-ink);
+}
+
+.fa-subnav a[aria-current] {
+	border-block-end-color: var(--fb-accent);
+	color: var(--fb-accent);
+}
+
+/* ---- Fold-away parts ----------------------------------------------------- */
+.fa-advanced > summary,
+.fa-fix > summary {
+	padding: 10px 0;
+	color: var(--fb-accent);
+	font-size: var(--fa-text-sm);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.fa-fix > summary {
+	padding: 4px 0;
+}
+
+.fa-fix p {
+	max-width: 240px;
+	margin: 0;
+	font-size: var(--fa-text-xs);
+	color: var(--fb-muted);
 }
 
 /* ---- Toggle switch (real checkbox, restyled) --------------------------- */

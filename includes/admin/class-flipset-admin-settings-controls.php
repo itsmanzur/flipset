@@ -289,11 +289,11 @@ class Flipset_Admin_Settings_Controls {
 
 		if ( 'theme' === $field['type'] ) {
 			$themes = array(
-				'light'    => array( __( 'Light', 'flipset' ), '☀️' ),
-				'dark'     => array( __( 'Dark Mode', 'flipset' ), '🌙' ),
-				'sepia'    => array( __( 'Sepia (Warm)', 'flipset' ), '☕' ),
-				'contrast' => array( __( 'High contrast', 'flipset' ), '◐' ),
-				'auto'     => array( __( 'Auto', 'flipset' ), '🌓' ),
+				'light'    => __( 'Light', 'flipset' ),
+				'dark'     => __( 'Dark Mode', 'flipset' ),
+				'sepia'    => __( 'Sepia (Warm)', 'flipset' ),
+				'contrast' => __( 'High contrast', 'flipset' ),
+				'auto'     => __( 'Auto', 'flipset' ),
 			);
 			?>
 			<div class="flipset-theme-pills fa-theme-pills" role="radiogroup" aria-labelledby="<?php echo esc_attr( $id . '-label' ); ?>"<?php echo '' !== $described ? ' aria-describedby="' . esc_attr( $described ) . '"' : ''; ?>>
@@ -302,8 +302,7 @@ class Flipset_Admin_Settings_Controls {
 						<input type="radio" name="<?php echo esc_attr( Flipset_Admin::OPTION_NAME . '[' . $key . ']' ); ?>" value="<?php echo esc_attr( $slug ); ?>" <?php checked( $value, $slug ); ?> />
 						<span class="flipset-pill-box">
 							<span class="fa-swatch fa-swatch--<?php echo esc_attr( $slug ); ?>" aria-hidden="true"><i></i><i></i><i></i></span>
-							<span class="flipset-pill-icon" aria-hidden="true"><?php echo esc_html( $theme[1] ); ?></span>
-							<span class="flipset-pill-label"><?php echo esc_html( $theme[0] ); ?></span>
+							<span class="flipset-pill-label"><?php echo esc_html( $theme ); ?></span>
 						</span>
 					</label>
 				<?php endforeach; ?>

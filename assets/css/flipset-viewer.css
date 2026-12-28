@@ -885,7 +885,7 @@
 	}
 
 	.flipset-wrap .flipset-shell {
-		height: min(85dvh, 100svh - 4rem) !important;
+		height: min(85dvh, 100svh - 4rem, var(--flipset-phone-height, 100vh)) !important;
 		max-height: 85dvh;
 	}
 

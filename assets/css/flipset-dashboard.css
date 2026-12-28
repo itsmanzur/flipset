@@ -8,76 +8,48 @@
 	margin: 20px 20px 40px 0;
 }
 
-/* ---- Hero --------------------------------------------------------------- */
-.fa-hero__quick {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	min-width: 0;
+/* ---- Needs attention ---------------------------------------------------- */
+.fa-attention {
+	margin-block-end: 16px;
+	padding: 14px 18px;
+	border-inline-start: 4px solid #d97706;
 }
 
-.fa-hero__chips {
+.fa-attention__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px;
+	font-size: var(--fa-text-base);
+}
+
+.fa-attention__title .dashicons {
+	color: #b45309;
+}
+
+.fa-attention__list {
+	margin: 0;
+}
+
+.fa-attention__list li {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
-	min-width: 0;
-}
-
-/* ---- Two big choices: one PDF or many ----------------------------------- */
-.fa-choose {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 16px;
-	margin: 16px 0;
-}
-
-.fa-choose__card {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-	padding: 20px 22px;
-	color: inherit;
-	text-decoration: none;
-}
-
-.fa-choose__icon.dashicons {
-	flex: 0 0 auto;
-	width: 48px;
-	height: 48px;
-	font-size: 28px;
-	line-height: 48px;
-	text-align: center;
-	border-radius: 12px;
-	color: var(--fb-accent, #4f46e5);
-	background: #eef2ff;
-}
-
-.fa-choose__text {
-	display: grid;
-	gap: 2px;
-	min-width: 0;
-}
-
-.fa-choose__text strong {
-	font-size: 16px;
-}
-
-.fa-choose__text span {
-	color: #586274;
-}
-
-@media (max-width: 782px) {
-	.fa-choose {
-		grid-template-columns: 1fr;
-	}
+	gap: 2px 14px;
+	margin: 0;
+	padding-block: 4px;
 }
 
 /* ---- Metrics ------------------------------------------------------------ */
 .fa-metrics {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 	gap: 16px;
-	margin-block-end: 24px;
+	margin: 0 0 16px;
+	list-style: none;
+}
+
+.fa-metrics > li {
+	margin: 0;
 }
 
 .fa-metric {
@@ -126,11 +98,6 @@
 	color: var(--fb-muted);
 }
 
-.fa-metric.is-complete .fa-metric__icon.is-green {
-	background: var(--fb-success-soft);
-	color: var(--fb-success);
-}
-
 .fa-metric__body {
 	display: flex;
 	flex-direction: column;
@@ -149,20 +116,6 @@
 	color: var(--fb-muted);
 }
 
-.fa-metric__link {
-	margin-inline-start: auto;
-	font-size: var(--fa-text-xs);
-	font-weight: 600;
-	color: var(--fb-accent);
-	opacity: 0;
-	transition: opacity 0.15s ease;
-}
-
-.fa-metric:hover .fa-metric__link,
-.fa-metric:focus-visible .fa-metric__link {
-	opacity: 1;
-}
-
 /* ---- Workspace ---------------------------------------------------------- */
 .fa-workspace {
 	display: grid;
@@ -170,6 +123,10 @@
 	align-items: start;
 	gap: 24px;
 	margin-block-end: 24px;
+}
+
+.fa-workspace.is-single {
+	grid-template-columns: minmax(0, 1fr);
 }
 
 /* Get started */
@@ -260,29 +217,6 @@
 
 .fa-steps li .fa-btn {
 	flex: 0 0 auto;
-}
-
-/* Complete: compact state with a Show steps toggle */
-.fa-setup__done {
-	display: none;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	margin-block-start: 14px;
-}
-
-.fa-setup__done-text {
-	font-size: var(--fa-text-base);
-	font-weight: 600;
-	color: var(--fb-success);
-}
-
-.fa-setup.is-complete .fa-setup__done {
-	display: flex;
-}
-
-.fa-setup.is-complete:not(.is-open) .fa-steps {
-	display: none;
 }
 
 /* Embed card / stage */
@@ -547,12 +481,6 @@
 }
 
 /* ---- Responsive --------------------------------------------------------- */
-@media (max-width: 1280px) {
-	.fa-metrics {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
 @media (max-width: 1100px) {
 	.fa-workspace {
 		grid-template-columns: minmax(0, 1fr);
@@ -564,21 +492,14 @@
 		margin-inline-end: 10px;
 	}
 
-	.fa-hero__quick {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-
-	.fa-hero__chips {
-		flex-wrap: nowrap;
-		max-width: 100%;
-		overflow-x: auto;
-		padding-block-end: 4px;
-		-webkit-overflow-scrolling: touch;
-	}
-
 	.fa-metrics {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.fa-metric {
+		gap: 10px;
+		padding: 12px;
 	}
 
 	.fa-stage {
@@ -604,8 +525,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.fa-ring__fill,
-	.fa-metric__link,
 	.fa-cover {
 		transition: none;
 	}

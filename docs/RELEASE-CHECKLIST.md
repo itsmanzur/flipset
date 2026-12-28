@@ -1,11 +1,11 @@
-# Flipset 2.1.0 — manual release checklist
+# Flipset 2.2.0 — manual release checklist
 
 CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.5 and WordPress from 6.0 to the newest, with multisite, once a week), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
 
 ## Version
 
-- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 2.1.0.
-- [ ] `readme.txt` has a `= 2.1.0 =` changelog entry, an upgrade notice and a `= To 2.1.0 =` entry under Upgrading.
+- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 2.2.0.
+- [ ] `readme.txt` has a `= 2.2.0 =` changelog entry, an upgrade notice and a `= To 2.2.0 =` entry under Upgrading.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
 - [ ] Before a major release: the minimum PHP was checked against https://api.wordpress.org/stats/php/1.0/ (policy in `SECURITY.md`, "PHP and WordPress").
@@ -20,13 +20,13 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 ## Fresh install
 
 - [ ] Upload `flipset.zip` via Plugins → Add New → Upload and activate. The Welcome screen opens once.
-- [ ] One top-level **Flipset** menu: Dashboard, Embed a PDF, Document Gallery, My PDFs, Settings, Welcome.
+- [ ] One top-level **Flipset** menu: Dashboard, Embed a PDF, Document Gallery, My PDFs, Settings. Welcome and Switch are tabs on the Settings screen.
 - [ ] Upload a PDF, click **Embed**, paste the shortcode into a page. It renders on the front end.
 - [ ] No "Powered by Flipset" link under any viewer unless Settings → Credit link is ticked.
 
-## Upgrade from 2.0.0
+## Upgrade from 2.1.1
 
-- [ ] On a site with 2.0.0, saved embeds and settings, upload the 2.1.0 zip and choose **Replace current with uploaded**.
+- [ ] On a site with 2.1.1, saved embeds and settings, upload the 2.2.0 zip and choose **Replace current with uploaded**.
 - [ ] Settings, saved embeds, hidden-from-library flags and pages look as before.
 - [ ] No redirect to the Welcome screen and nothing new in `debug.log`.
 - [ ] Pages with Flipset blocks open in the editor without a "block contains unexpected content" message.

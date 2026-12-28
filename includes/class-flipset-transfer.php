@@ -145,13 +145,11 @@ class Flipset_Transfer {
 	public function render_card() {
 		$export_url = wp_nonce_url( admin_url( 'admin-post.php?action=flipset_export_settings' ), 'flipset_export_settings' );
 		?>
-		<section class="fa-card fa-transfer" aria-labelledby="fa-transfer-title">
-			<div class="fa-card__head">
+		<details class="fa-card fa-transfer">
+			<summary class="fa-card__head">
 				<span class="fa-card__icon dashicons dashicons-migrate" aria-hidden="true"></span>
-				<div class="fa-card__titles">
-					<h2 class="fa-card__title" id="fa-transfer-title"><?php esc_html_e( 'Move settings to another site', 'flipset' ); ?></h2>
-				</div>
-			</div>
+				<h2 class="fa-card__title"><?php esc_html_e( 'Move settings to another site', 'flipset' ); ?></h2>
+			</summary>
 			<div class="fa-transfer__body">
 				<p><?php esc_html_e( 'Download these settings as a file, or load a file saved on another site. PDFs and saved embeds are not included.', 'flipset' ); ?></p>
 				<div class="fa-transfer__row">
@@ -165,7 +163,7 @@ class Flipset_Transfer {
 					</form>
 				</div>
 			</div>
-		</section>
+		</details>
 		<?php
 	}
 }
