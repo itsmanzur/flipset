@@ -818,4 +818,53 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		wp_set_object_terms( $pdf, array( $term ), Flipset_Terms::CATEGORY );
 		$this->assertStringContainsString( 'Newshelf', do_shortcode( '[flipset_library filter="true"]' ) );
 	}
+
+	/** Undo Flipset_Compact the way flipset-library.js does. */
+	private function unpack( $html ) {
+		$this->assertSame( 1, preg_match( '#<script type="application/json" class="flipset-compact">(.*?)</script></div>$#s', $html, $m ) );
+		$data = json_decode( $m[1], true );
+		$out  = array();
+		foreach ( $data['items'] as $key => $item ) {
+			$out[ $key ] = str_replace( 'flipset-viewer-{n}', 'flipset-viewer-' . $item[1], implode( '', array_replace( $data['templates'][ $item[0] ], $item[2] ) ) );
+		}
+		return $out;
+	}
+
+	public function test_gallery_prints_shared_viewer_markup_once() {
+		$ids = array();
+		for ( $i = 0; $i < 24; $i++ ) {
+			$ids[] = $this->create_pdf_attachment( 'Book ' . $i . ( $i % 2 ? ' & "co" <i>' : '' ) );
+		}
+		$small = do_shortcode( '[flipset_library per_page="24"]' );
+		add_filter( 'flipset/compact_library', '__return_false' );
+		$large = do_shortcode( '[flipset_library per_page="24"]' );
+		remove_filter( 'flipset/compact_library', '__return_false' );
+
+		$this->assertLessThan( 80 * 1024, strlen( $small ) );
+		$this->assertStringNotContainsString( '<script', $large );
+		$viewers = $this->unpack( $small );
+		$this->assertCount( 24, $viewers );
+
+		// Put back together, each viewer is what a full gallery prints, apart from the running number.
+		$plain = function ( $html ) {
+			return preg_replace( '/flipset-viewer-\d+/', 'flipset-viewer-N', $html );
+		};
+		foreach ( $viewers as $key => $viewer ) {
+			$this->assertStringContainsString( 'id="' . $key . '"', $small );
+			$this->assertStringContainsString( $plain( $viewer ), $plain( $large ) );
+			$this->assertStringContainsString( 'data-flipset-defer="1"', $viewer );
+		}
+		foreach ( $ids as $id ) {
+			$this->assertStringContainsString( esc_url( wp_get_attachment_url( $id ) ), $small, 'A plain link stays for browsers without scripts.' );
+		}
+	}
+
+	public function test_gallery_is_not_compact_when_an_add_on_wraps_the_viewer() {
+		$this->create_pdf_attachment( 'Wrapped' );
+		add_filter( 'flipset/viewer_html', 'strval' );
+		$html = do_shortcode( '[flipset_library]' );
+		remove_filter( 'flipset/viewer_html', 'strval' );
+		$this->assertStringContainsString( 'class="flipset-viewer"', $html );
+		$this->assertStringNotContainsString( 'flipset-compact', $html );
+	}
 }

@@ -76,7 +76,43 @@
 		}
 	}
 
+	/**
+	 * Put a closed viewer's markup into the page. A gallery prints the parts its viewers share
+	 * once, in a data element; see includes/class-flipset-compact.php.
+	 */
+	function unpack( embed, source ) {
+		var data = embed && ! embed._flipsetUnpacked && $( 'script.flipset-compact', source );
+		if ( ! data ) {
+			return;
+		}
+		if ( ! data._flipsetData ) {
+			data._flipsetData = JSON.parse( data.textContent );
+		}
+		var entry = data._flipsetData.items[ embed._flipsetKey || embed.id ];
+		if ( ! entry ) {
+			return;
+		}
+		embed._flipsetUnpacked = true;
+		embed.innerHTML = data._flipsetData.templates[ entry[ 0 ] ]
+			.map( function ( piece, index ) {
+				return entry[ 2 ][ index ] === undefined ? piece : entry[ 2 ][ index ];
+			} )
+			.join( '' )
+			.split( 'flipset-viewer-{n}' )
+			.join( 'flipset-viewer-' + entry[ 1 ] );
+		if ( embed._flipsetSuffix ) {
+			renameIds( embed, embed._flipsetSuffix );
+		}
+		announce( embed );
+	}
+
+	// Tell other scripts that viewer markup arrived after the page loaded.
+	function announce( element ) {
+		element.dispatchEvent( new window.CustomEvent( 'flipset:inserted', { bubbles: true } ) );
+	}
+
 	function openItem( item ) {
+		unpack( $( '.flipset-library-embed', item ), item._flipsetSource || item.closest( '.flipset-library' ) );
 		var card = $( '.flipset-library-card', item );
 		var embed = $( '.flipset-library-embed', item );
 		var viewer = embed ? $( '.flipset-viewer', embed ) : null;
@@ -290,8 +326,15 @@
 				batch += 1;
 				Array.prototype.forEach.call( items, function ( item ) {
 					var node = document.importNode( item, true );
+					var embed = $( '.flipset-library-embed', node );
+					if ( embed ) {
+						embed._flipsetKey = embed.id;
+						embed._flipsetSuffix = '-more' + batch;
+						node._flipsetSource = fresh;
+					}
 					renameIds( node, '-more' + batch );
 					grid.appendChild( node );
+					announce( node );
 					var card = $( '.flipset-library-card', node );
 					if ( card ) {
 						card.addEventListener( 'click', onCardClick );
@@ -350,6 +393,7 @@
 				if ( newLibrary ) {
 					replaceContent( library, newLibrary );
 					bindLibrary( library );
+					announce( library );
 					if ( ! restoring ) {
 						focusAfterLoad( library, focus );
 						if ( window.history && window.history.pushState ) {

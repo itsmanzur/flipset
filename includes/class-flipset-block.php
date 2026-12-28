@@ -316,6 +316,6 @@ class Flipset_Block {
 		if ( function_exists( 'get_block_wrapper_attributes' ) ) {
 			$html = '<div ' . get_block_wrapper_attributes( array( 'class' => 'flipset-library-block' ) ) . '>' . $html . '</div>';
 		}
-		return wp_kses( $html, Flipset_Viewer::allowed_html() );
+		return $html; // Escaped by render_shortcode(); wp_kses() would drop its data element.
 	}
 }

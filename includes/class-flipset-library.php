@@ -505,6 +505,7 @@ class Flipset_Library {
 		}
 
 		$this->enqueue_assets();
+		$compact = Flipset_Compact::allowed() ? new Flipset_Compact() : null;
 
 		ob_start();
 		?>
@@ -512,7 +513,7 @@ class Flipset_Library {
 			<?php echo wp_kses( $head, Flipset_Viewer::allowed_html() ); ?>
 			<ul class="flipset-library-grid" role="list" style="--flipset-cols: <?php echo esc_attr( (string) $columns ); ?>;">
 				<?php foreach ( $query->posts as $attachment ) : ?>
-					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms, $described, $cover_sizes ), Flipset_Viewer::allowed_html() ); ?>
+					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms, $described, $cover_sizes, $compact ), Flipset_Viewer::allowed_html() ); ?>
 				<?php endforeach; ?>
 			</ul>
 				<?php
@@ -524,20 +525,26 @@ class Flipset_Library {
 		</div>
 		<?php
 		wp_reset_postdata();
-		return wp_kses( (string) ob_get_clean(), Flipset_Viewer::allowed_html() );
+		$html = trim( wp_kses( (string) ob_get_clean(), Flipset_Viewer::allowed_html() ) );
+		if ( $compact ) {
+			// Inside the wrapper, so that searching and paging in place replace it too.
+			$html = substr( $html, 0, -strlen( '</div>' ) ) . $compact->data_element() . '</div>';
+		}
+		return $html;
 	}
 
 	/**
 	 * Markup for one library card and its hidden in-place viewer.
 	 *
-	 * @param WP_Post $attachment PDF attachment.
-	 * @param array   $open_atts  How the viewer opens: any of view, theme and height (see open_atts()).
-	 * @param array   $terms      Searched words to show in context, or an empty array.
-	 * @param bool    $described  Whether to show the PDF's own description.
-	 * @param string  $cover_sizes The cover's sizes attribute, from cover_sizes().
+	 * @param WP_Post              $attachment PDF attachment.
+	 * @param array                $open_atts  How the viewer opens: any of view, theme and height (see open_atts()).
+	 * @param array                $terms      Searched words to show in context, or an empty array.
+	 * @param bool                 $described  Whether to show the PDF's own description.
+	 * @param string               $cover_sizes The cover's sizes attribute, from cover_sizes().
+	 * @param Flipset_Compact|null $compact Collects the viewer instead of printing it, see Flipset_Compact.
 	 * @return string HTML, or an empty string when the file has no URL.
 	 */
-	private function render_item( $attachment, $open_atts = array(), $terms = array(), $described = false, $cover_sizes = '' ) {
+	private function render_item( $attachment, $open_atts = array(), $terms = array(), $described = false, $cover_sizes = '', $compact = null ) {
 		$id  = (int) $attachment->ID;
 		$url = wp_get_attachment_url( $id );
 		if ( ! $url ) {
@@ -577,7 +584,7 @@ class Flipset_Library {
 		// A search result shows where the words were found instead of the general description.
 		$description = ( $described && '' === $snippet ) ? $this->item_description( $attachment ) : '';
 
-		$viewer = Flipset::instance()->viewer->render_shortcode(
+		$viewer = Flipset::instance()->viewer->render_deferred(
 			array_merge(
 				array(
 					'file'   => $url,
@@ -589,7 +596,12 @@ class Flipset_Library {
 				$open_atts
 			)
 		);
-		$viewer = str_replace( ' class="flipset-viewer"', ' class="flipset-viewer" data-flipset-defer="1"', $viewer );
+
+		// Until the card is opened, a compact gallery holds only the link for browsers without scripts.
+		if ( $compact ) {
+			$compact->add( $embed_id, $viewer );
+			$viewer = preg_match( '#<div class="flipset-noscript">.*?</div>#s', $viewer, $link ) ? $link[0] : '';
+		}
 
 		ob_start();
 		?>
