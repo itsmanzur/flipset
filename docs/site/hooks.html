@@ -391,7 +391,7 @@ add_filter( 'flipset/rest_library_item', function ( $item, $id ) {
 <hr>
 <h2 id="flipset-welcome-sections"><code>flipset/welcome/sections</code></h2>
 <p><strong>Type:</strong> filter <strong>Since:</strong> 1.2.0 <strong>Fired from:</strong> <code>Flipset_Welcome::sections()</code> in <code>includes/class-flipset-welcome.php</code></p>
-<p>Sections of the Welcome screen (Flipset → Welcome), below the hero. Add, reorder or remove them. Flipset prints each section's <code>h2</code> from <code>title</code>; the callback prints the body. Sections whose callback is not callable are skipped.</p>
+<p>Sections of the Welcome screen (Flipset → Settings → Welcome), below the hero. Add, reorder or remove them. Flipset prints each section's <code>h2</code> from <code>title</code>; the callback prints the body. Sections whose callback is not callable are skipped.</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$sections</code></td><td><code>array</code></td><td><code>id =&gt; [ 'kicker', 'title', 'sub', 'priority', 'callback' ]</code>. Built-in ids and priorities: <code>start</code> 10, <code>features</code> 20, <code>changelog</code> 30, <code>faq</code> 40, <code>help</code> 50, <code>get-pro</code> 55 (only while Flipset Pro is not active), <code>family</code> 60. <code>kicker</code> is the short name in the page menu</td></tr></tbody></table></div>
 <pre><code>add_filter( 'flipset/welcome/sections', function ( $sections ) {

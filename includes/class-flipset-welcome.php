@@ -1,6 +1,6 @@
 <?php
 /**
- * Welcome screen: Flipset → Welcome.
+ * Welcome screen: Flipset → Settings → Welcome.
  *
  * Opened once after the first activation (see flipset_maybe_activation_redirect()
  * in flipset.php) and always reachable from the menu afterwards. Every claim on
@@ -65,7 +65,7 @@ class Flipset_Welcome {
 	}
 
 	/**
-	 * Register Flipset → Welcome.
+	 * Register Flipset → Settings → Welcome.
 	 */
 	public function add_page() {
 		add_submenu_page(

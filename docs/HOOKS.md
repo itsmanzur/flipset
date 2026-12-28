@@ -958,7 +958,7 @@ add_filter( 'flipset/review_notice', '__return_false' );
 **Since:** 1.2.0
 **Fired from:** `Flipset_Welcome::sections()` in `includes/class-flipset-welcome.php`
 
-Sections of the Welcome screen (Flipset → Welcome), below the hero. Add, reorder or remove them. Flipset prints each section's `h2` from `title`; the callback prints the body. Sections whose callback is not callable are skipped.
+Sections of the Welcome screen (Flipset → Settings → Welcome), below the hero. Add, reorder or remove them. Flipset prints each section's `h2` from `title`; the callback prints the body. Sections whose callback is not callable are skipped.
 
 **Parameters**
 

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Scanner, converter and the Flipset → Switch screen.
+ * Scanner, converter and the Flipset → Settings → Switch screen.
  */
 class Flipset_Switch {
 
@@ -718,7 +718,7 @@ class Flipset_Switch {
 	 */
 
 	/**
-	 * Register Flipset → Switch to Flipset.
+	 * Register Flipset → Settings → Switch to Flipset.
 	 *
 	 * @return void
 	 */
