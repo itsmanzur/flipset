@@ -113,6 +113,10 @@
 	animation: fa-shimmer 1.4s ease-in-out infinite;
 }
 
+.fa-docs-card .flipset-thumb-placeholder.is-locked::after {
+	content: none;
+}
+
 @keyframes fa-shimmer {
 	to {
 		transform: translateX(100%);

@@ -23,6 +23,7 @@ function flipset_uninstall_site() {
 	delete_option( 'flipset_welcome_seen' );
 	delete_option( 'flipset_review' );
 	delete_option( 'flipset_rest_stamp' );
+	delete_option( 'flipset_data_repaired' );
 	delete_transient( 'flipset_embed_usage' );
 	delete_option( 'flipset_fresh_install' );
 	delete_transient( 'flipset_activation_redirect' );
@@ -77,6 +78,7 @@ function flipset_uninstall_site() {
 	delete_post_meta_by_key( '_flipset_search_index' );
 	delete_post_meta_by_key( '_flipset_pdf_tagged' );
 	delete_post_meta_by_key( '_flipset_a11y_checked' );
+	delete_post_meta_by_key( '_flipset_pdf_locked' );
 	delete_post_meta_by_key( '_flipset_thumbnail_id' );
 	delete_post_meta_by_key( '_flipset_cover_id' ); // The images stay in the Media Library; only the link is removed.
 	delete_post_meta_by_key( '_flipset_embed_config' );

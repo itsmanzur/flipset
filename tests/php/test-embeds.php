@@ -29,6 +29,31 @@ class Test_Flipset_Embeds extends Flipset_TestCase {
 		$this->assertSame( array(), Flipset_Embeds::get( $id )['tags'] );
 	}
 
+	public function test_a_save_without_them_keeps_the_settings_the_builder_does_not_show() {
+		$set = array(
+			'direction'     => 'rtl',
+			'autoflip'      => '5',
+			'autoflip_loop' => 'true',
+			'lightbox'      => 'button',
+			'label'         => 'Read it',
+		);
+		$id  = $this->embed( $set );
+		$this->embed_again( $id, array( 'name' => 'Renamed' ) );
+		$this->assertEquals( $set, array_intersect_key( Flipset_Embeds::get( $id ), $set ) );
+
+		$this->embed_again( $id, array( 'direction' => 'auto', 'label' => '' ) );
+		$this->assertSame( 'auto', Flipset_Embeds::get( $id )['direction'] );
+		$this->assertSame( '', Flipset_Embeds::get( $id )['label'] );
+	}
+
+	/**
+	 * @param int   $id   Embed ID.
+	 * @param array $data What is sent.
+	 */
+	private function embed_again( $id, $data ) {
+		Flipset_Embeds::save( array_merge( array( 'file' => 'https://example.org/a.pdf' ), $data ), $id );
+	}
+
 	public function test_reads_ids_from_shortcodes_blocks_and_builder_data() {
 		$content = '[flipset id="4"] [flipset title="x" id=5] <!-- wp:flipset/viewer {"id":6,"height":"400px"} /-->'
 			. ' {"shortcode":"[flipset id=\\"7\\"]"}'

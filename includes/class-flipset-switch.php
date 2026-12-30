@@ -658,8 +658,12 @@ class Flipset_Switch {
 			return new WP_Error( 'flipset_switch', __( 'Nothing on that page can be converted.', 'flipset' ) );
 		}
 
-		// Only the first original is kept, so Undo goes all the way back.
-		add_post_meta( $post->ID, self::BACKUP_META, wp_slash( $post->post_content ), true );
+		// The first original is kept, so Undo goes all the way back. If the page was edited since the
+		// last switch, the edited text is kept instead, so Undo never drops those edits.
+		$edited = md5( $post->post_content ) !== get_post_meta( $post->ID, self::HASH_META, true );
+		if ( $edited || ! metadata_exists( 'post', $post->ID, self::BACKUP_META ) ) {
+			update_post_meta( $post->ID, self::BACKUP_META, wp_slash( $post->post_content ) );
+		}
 
 		$result = wp_update_post(
 			wp_slash(

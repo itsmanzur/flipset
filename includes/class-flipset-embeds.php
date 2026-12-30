@@ -186,6 +186,11 @@ class Flipset_Embeds {
 			return is_wp_error( $post_id ) ? $post_id : new WP_Error( 'save_failed', __( 'Could not save embed.', 'flipset' ) );
 		}
 
+		// The Builder has no controls for these, so a save from there must not reset them.
+		$stored = $id ? get_post_meta( $id, self::META_KEY, true ) : array();
+		$stored = is_array( $stored ) ? $stored : array();
+		$data  += array_intersect_key( $stored, array_flip( array( 'direction', 'autoflip', 'autoflip_loop', 'lightbox', 'label' ) ) );
+
 		// Sanitize config fields.
 		$config = array(
 			'file'         => ! empty( $data['file'] ) ? Flipset_Viewer::sanitize_file_url( $data['file'] ) : '',
@@ -215,9 +220,8 @@ class Flipset_Embeds {
 			'fullscreen'   => Flipset_Viewer::sanitize_flag( $data['fullscreen'] ?? '' ),
 		);
 
-		// The Builder has no controls for these, so a save from there must not wipe them.
-		$stored = $id ? get_post_meta( $id, self::META_KEY, true ) : array();
-		$config = array_merge( $config, self::sanitize_layout( array_merge( is_array( $stored ) ? $stored : array(), $data ) ) );
+		// Nor for the layout settings.
+		$config = array_merge( $config, self::sanitize_layout( array_merge( $stored, $data ) ) );
 
 		update_post_meta( $post_id, self::META_KEY, $config );
 

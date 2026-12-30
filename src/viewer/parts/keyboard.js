@@ -81,6 +81,9 @@ export function setupKeyboard( viewer ) {
 			}
 			return;
 		}
+		if ( e.ctrlKey || e.metaKey ) {
+			return; // The browser's own shortcuts: reload, bookmark, page zoom.
+		}
 		if ( state.textView && textPanel.contains( e.target ) && [ 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ' ].indexOf( e.key ) !== -1 && ! e.altKey ) {
 			return; // Let the browser scroll the text.
 		}
@@ -93,6 +96,9 @@ export function setupKeyboard( viewer ) {
 			e.preventDefault();
 			goBackFromJump();
 			return;
+		}
+		if ( e.altKey && 0 === e.key.indexOf( 'Arrow' ) ) {
+			return; // The browser's Back and Forward.
 		}
 		if ( e.key === '?' ) {
 			e.preventDefault();

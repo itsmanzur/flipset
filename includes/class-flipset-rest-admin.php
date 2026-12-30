@@ -630,7 +630,7 @@ class Flipset_REST_Admin {
 			'parent'      => (int) $attachment->post_parent,
 			'hidden'      => Flipset_Library::is_hidden( $id ),
 			// Null until the file has been checked.
-			'tagged'      => Flipset_A11y::is_checked( $id ) ? Flipset_A11y::is_tagged( $id ) : null,
+			'tagged'      => Flipset_A11y::is_checked( $id ) && ! Flipset_A11y::is_locked( $id ) ? Flipset_A11y::is_tagged( $id ) : null,
 			'indexed'     => Flipset_SEO::is_indexed( $id ),
 			'thumbnail'   => (string) Flipset_Thumbnails::get_thumbnail_url( $id, 'medium' ),
 			'cover_id'    => Flipset_Thumbnails::get_cover_id( $id ),

@@ -345,6 +345,7 @@ class Flipset_Admin_Documents {
 							$has_cover   = (bool) Flipset_Thumbnails::get_cover_id( $attachment->ID );
 							$indexed     = Flipset_SEO::is_indexed( $attachment->ID );
 							$has_text    = $indexed && '' !== Flipset_SEO::get_extracted_text( $attachment->ID );
+							$locked      = Flipset_A11y::is_locked( $attachment->ID );
 							$a11y_done   = Flipset_A11y::is_checked( $attachment->ID );
 							$a11y_tagged = $a11y_done && Flipset_A11y::is_tagged( $attachment->ID );
 							$open_url    = add_query_arg( 'pdf_id', (int) $attachment->ID, $builder_url );
@@ -355,11 +356,11 @@ class Flipset_Admin_Documents {
 								data-library-hidden="<?php echo $lib_hidden ? '1' : '0'; ?>"
 								data-pdf-url="<?php echo esc_url( $url ); ?>"
 								data-pdf-title="<?php echo esc_attr( $title ); ?>"
-								data-needs-thumb="<?php echo $thumb_id ? '0' : '1'; ?>"
+								data-needs-thumb="<?php echo ( $thumb_id || $locked ) ? '0' : '1'; ?>"
 								data-has-cover="<?php echo $has_cover ? '1' : '0'; ?>"
 								data-status="<?php echo esc_attr( $this->doc_status( $attachment->ID, $index_on, $a11y_on ) ); ?>"
-								data-needs-index="<?php echo ( $index_on && ! $indexed ) ? '1' : '0'; ?>"
-								data-needs-a11y="<?php echo ( $a11y_on && ! $a11y_done ) ? '1' : '0'; ?>"
+								data-needs-index="<?php echo ( $index_on && ! $indexed && ! $locked ) ? '1' : '0'; ?>"
+								data-needs-a11y="<?php echo ( $a11y_on && ! $a11y_done && ! $locked ) ? '1' : '0'; ?>"
 							>
 								<td class="fa-col-pick">
 									<input type="checkbox" class="flipset-doc-pick" value="<?php echo esc_attr( (string) $attachment->ID ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: PDF title. */ __( 'Select %s', 'flipset' ), $title ) ); ?>" />
@@ -379,7 +380,7 @@ class Flipset_Admin_Documents {
 										?>
 									<?php else : ?>
 										<span
-											class="flipset-thumb-placeholder"
+											class="flipset-thumb-placeholder<?php echo $locked ? ' is-locked' : ''; ?>"
 											data-pdf-id="<?php echo esc_attr( (string) $attachment->ID ); ?>"
 											data-pdf-url="<?php echo esc_url( $url ); ?>"
 											data-pdf-title="<?php echo esc_attr( $title ); ?>"
@@ -427,7 +428,9 @@ class Flipset_Admin_Documents {
 									</td>
 								<?php endif; ?>
 								<td class="fa-col-search">
-									<?php if ( $indexed && $has_text ) : ?>
+									<?php if ( $locked ) : ?>
+										<span class="fa-status flipset-index-status is-empty" title="<?php esc_attr_e( 'This document is password-protected.', 'flipset' ); ?>"><?php esc_html_e( 'Password', 'flipset' ); ?></span>
+									<?php elseif ( $indexed && $has_text ) : ?>
 										<span class="fa-status flipset-index-status is-ready" title="<?php esc_attr_e( 'Done. The search on your site can find words inside this PDF.', 'flipset' ); ?>"><?php esc_html_e( 'Searchable', 'flipset' ); ?></span>
 									<?php elseif ( $indexed ) : ?>
 										<span class="fa-status flipset-index-status is-empty" title="<?php esc_attr_e( 'This PDF is a picture of pages, with no text to search.', 'flipset' ); ?>"><?php esc_html_e( 'Image only', 'flipset' ); ?></span>
@@ -438,7 +441,9 @@ class Flipset_Admin_Documents {
 									<?php endif; ?>
 								</td>
 								<td class="fa-col-a11y">
-									<?php if ( $a11y_done && $a11y_tagged ) : ?>
+									<?php if ( $locked ) : ?>
+										<span class="fa-status flipset-a11y-status is-empty" title="<?php esc_attr_e( 'This document is password-protected.', 'flipset' ); ?>"><?php esc_html_e( 'Password', 'flipset' ); ?></span>
+									<?php elseif ( $a11y_done && $a11y_tagged ) : ?>
 										<span class="fa-status flipset-a11y-status is-ready" title="<?php esc_attr_e( 'Good. Screen readers can follow this PDF.', 'flipset' ); ?>"><?php esc_html_e( 'Good', 'flipset' ); ?></span>
 									<?php elseif ( $a11y_done ) : ?>
 										<span
@@ -450,7 +455,7 @@ class Flipset_Admin_Documents {
 									<?php else : ?>
 										<span class="fa-status flipset-a11y-status is-pending" title="<?php esc_attr_e( 'Checking this PDF for screen readers. Please keep this page open.', 'flipset' ); ?>"><?php esc_html_e( 'Checking…', 'flipset' ); ?></span>
 									<?php endif; ?>
-									<?php if ( $a11y_on ) : ?>
+									<?php if ( $a11y_on && ! $locked ) : ?>
 										<details class="fa-fix"<?php echo ( $a11y_done && ! $a11y_tagged ) ? '' : ' hidden'; ?>>
 											<summary><?php esc_html_e( 'How to fix', 'flipset' ); ?></summary>
 											<p><?php esc_html_e( 'Save the PDF again from Word, InDesign or Acrobat with the "tagged PDF" option on, then upload the new file.', 'flipset' ); ?></p>
@@ -532,6 +537,9 @@ class Flipset_Admin_Documents {
 	 * @return string One of 'ready', 'pending', 'attention'.
 	 */
 	private function doc_status( $id, $index_on, $a11y_on ) {
+		if ( Flipset_A11y::is_locked( $id ) ) {
+			return 'ready'; // Nothing more can be read from it.
+		}
 		$a11y_done = Flipset_A11y::is_checked( $id );
 		if ( $a11y_on && $a11y_done && ! Flipset_A11y::is_tagged( $id ) ) {
 			return 'attention';
