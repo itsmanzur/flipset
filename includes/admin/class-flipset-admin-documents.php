@@ -139,6 +139,21 @@ class Flipset_Admin_Documents {
 			}
 		}
 
+		// PDFs that still need a cover, text or a check but are not among the rows shown.
+		$waiting = array();
+		if ( $query && current_user_can( 'upload_files' ) ) {
+			$shown = wp_list_pluck( $query->posts, 'ID' );
+			foreach ( array_diff( array_keys( $by_status ), $shown ) as $doc_id ) {
+				$job = $this->waiting_job( $doc_id, $index_on, $a11y_on );
+				if ( $job ) {
+					$waiting[] = $job;
+				}
+				if ( count( $waiting ) >= 300 ) {
+					break; // The rest follow on the next visit.
+				}
+			}
+		}
+
 		// Without an add-on that limits who reads a PDF, the answer is the same for every row.
 		$show_access = has_filter( 'flipset/document_access' );
 
@@ -250,7 +265,10 @@ class Flipset_Admin_Documents {
 				</div>
 			</section>
 
-			<p class="flipset-thumb-status" hidden><?php esc_html_e( 'Getting your PDFs ready: covers, search and screen-reader checks. Please keep this page open.', 'flipset' ); ?></p>
+			<p class="flipset-thumb-status" hidden><?php esc_html_e( 'Getting your PDFs ready: covers, search and screen-reader checks. Please keep this page open.', 'flipset' ); ?> <span class="flipset-thumb-progress"></span></p>
+				<?php if ( $waiting ) : ?>
+					<script type="application/json" id="flipset-waiting-docs"><?php echo wp_json_encode( $waiting, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES ); ?></script>
+				<?php endif; ?>
 
 			<section class="fa-card fa-docs-card" aria-label="<?php esc_attr_e( 'Documents', 'flipset' ); ?>">
 				<div class="fa-docs-toolbar">
@@ -550,6 +568,33 @@ class Flipset_Admin_Documents {
 			return 'pending';
 		}
 		return 'ready';
+	}
+
+	/**
+	 * What is still to be read from a PDF that is not in a row of the table, or null when nothing
+	 * is or the user may not change it.
+	 *
+	 * @param int  $id       PDF attachment ID.
+	 * @param bool $index_on Whether PDF text is stored for search.
+	 * @param bool $a11y_on  Whether PDFs are checked for tags.
+	 * @return array|null
+	 */
+	private function waiting_job( $id, $index_on, $a11y_on ) {
+		if ( Flipset_A11y::is_locked( $id ) ) {
+			return null;
+		}
+		$job = array(
+			'id'    => $id,
+			'thumb' => ! Flipset_Thumbnails::get_thumbnail_id( $id ),
+			'index' => $index_on && ! Flipset_SEO::is_indexed( $id ),
+			'a11y'  => $a11y_on && ! Flipset_A11y::is_checked( $id ),
+		);
+		if ( ( ! $job['thumb'] && ! $job['index'] && ! $job['a11y'] ) || ! current_user_can( 'edit_post', $id ) ) {
+			return null;
+		}
+		$job['url']    = (string) wp_get_attachment_url( $id );
+		$job['status'] = $this->doc_status( $id, $index_on, $a11y_on );
+		return $job['url'] ? $job : null;
 	}
 
 	/**

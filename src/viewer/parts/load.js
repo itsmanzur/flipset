@@ -395,6 +395,11 @@ export function setupLoad( viewer ) {
 					return isFinite( next ) ? setZoom( next ) : null;
 				} );
 			},
+			find: function ( text ) {
+				return ready.then( function () {
+					return viewer.findText( text );
+				} );
+			},
 			getPage: function () {
 				return state.page;
 			},

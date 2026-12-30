@@ -119,4 +119,19 @@ class Test_Flipset_SEO extends Flipset_TestCase {
 		Flipset::instance()->seo->maybe_repair_data();
 		$this->assertTrue( Flipset_SEO::is_indexed( $pdf ) );
 	}
+
+	public function test_only_pdfs_read_in_part_are_read_again() {
+		list( $short ) = $this->indexed_pdf();
+		update_post_meta( $short, Flipset_SEO::META_PAGES, 12 );
+		list( $long ) = $this->indexed_pdf();
+		update_post_meta( $long, Flipset_SEO::META_PAGES, 120 );
+		list( $dense ) = $this->indexed_pdf( str_repeat( 'a', 80000 ) );
+		update_post_meta( $dense, Flipset_SEO::META_PAGES, 30 );
+		delete_option( Flipset_SEO::REPAIR_OPTION );
+
+		Flipset::instance()->seo->maybe_repair_data();
+		$this->assertTrue( Flipset_SEO::is_indexed( $short ) );
+		$this->assertFalse( Flipset_SEO::is_indexed( $long ) );
+		$this->assertFalse( Flipset_SEO::is_indexed( $dense ) );
+	}
 }

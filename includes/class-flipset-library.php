@@ -449,7 +449,8 @@ class Flipset_Library {
 		}
 
 		// Words to show in context under each result, when the visitor searched.
-		$terms = $this->att_flag( $atts['snippets'] ?? 'true', true ) ? $this->search_terms( $search ) : array();
+		$terms    = $this->search_terms( $search );
+		$snippets = $this->att_flag( $atts['snippets'] ?? 'true', true );
 
 		$query = new WP_Query(
 			array_merge(
@@ -513,7 +514,7 @@ class Flipset_Library {
 			<?php echo wp_kses( $head, Flipset_Viewer::allowed_html() ); ?>
 			<ul class="flipset-library-grid" role="list" style="--flipset-cols: <?php echo esc_attr( (string) $columns ); ?>;">
 				<?php foreach ( $query->posts as $attachment ) : ?>
-					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms, $described, $cover_sizes, $compact ), Flipset_Viewer::allowed_html() ); ?>
+					<?php echo wp_kses( $this->render_item( $attachment, $open_atts, $terms, $described, $cover_sizes, $compact, $snippets ), Flipset_Viewer::allowed_html() ); ?>
 				<?php endforeach; ?>
 			</ul>
 				<?php
@@ -538,13 +539,14 @@ class Flipset_Library {
 	 *
 	 * @param WP_Post              $attachment PDF attachment.
 	 * @param array                $open_atts  How the viewer opens: any of view, theme and height (see open_atts()).
-	 * @param array                $terms      Searched words to show in context, or an empty array.
+	 * @param array                $terms      Searched words, or an empty array.
 	 * @param bool                 $described  Whether to show the PDF's own description.
 	 * @param string               $cover_sizes The cover's sizes attribute, from cover_sizes().
 	 * @param Flipset_Compact|null $compact Collects the viewer instead of printing it, see Flipset_Compact.
+	 * @param bool                 $snippets   Whether to show the searched words in context.
 	 * @return string HTML, or an empty string when the file has no URL.
 	 */
-	private function render_item( $attachment, $open_atts = array(), $terms = array(), $described = false, $cover_sizes = '', $compact = null ) {
+	private function render_item( $attachment, $open_atts = array(), $terms = array(), $described = false, $cover_sizes = '', $compact = null, $snippets = true ) {
 		$id  = (int) $attachment->ID;
 		$url = wp_get_attachment_url( $id );
 		if ( ! $url ) {
@@ -581,6 +583,20 @@ class Flipset_Library {
 
 		$meta    = $this->item_meta( $id );
 		$snippet = $this->search_snippet( $id, $terms );
+		// The longest words marked in the snippet are what the opened document goes to. No snippet,
+		// for example because an add-on holds it back, means no jump either.
+		$find = '';
+		if ( preg_match_all( '#<mark>(.*?)</mark>#s', $snippet, $marked ) ) {
+			foreach ( $marked[1] as $words ) {
+				if ( strlen( $words ) > strlen( $find ) ) {
+					$find = $words;
+				}
+			}
+			$find = html_entity_decode( $find, ENT_QUOTES, 'UTF-8' );
+		}
+		if ( ! $snippets ) {
+			$snippet = '';
+		}
 		// A search result shows where the words were found instead of the general description.
 		$description = ( $described && '' === $snippet ) ? $this->item_description( $attachment ) : '';
 
@@ -606,7 +622,7 @@ class Flipset_Library {
 		ob_start();
 		?>
 		<li class="flipset-library-item">
-			<button type="button" class="flipset-library-card" aria-expanded="false" aria-controls="<?php echo esc_attr( $embed_id ); ?>">
+			<button type="button" class="flipset-library-card" aria-expanded="false" aria-controls="<?php echo esc_attr( $embed_id ); ?>"<?php echo '' !== $find ? ' data-find="' . esc_attr( $find ) . '"' : ''; ?>>
 				<span class="flipset-library-thumb"><?php echo wp_kses( $image, Flipset_Viewer::allowed_html() ); ?></span>
 				<span class="flipset-library-body">
 					<span class="flipset-library-title"><?php echo esc_html( $title ); ?></span>
@@ -858,7 +874,9 @@ class Flipset_Library {
 				$terms
 			)
 		) . ')/iu';
-		if ( ! preg_match( $pattern, $text, $found, PREG_OFFSET_CAPTURE ) ) {
+		// The searched words side by side are a better place to show than the first of them alone.
+		$phrase = '/' . preg_quote( $terms[0], '/' ) . '/iu';
+		if ( ! preg_match( $phrase, $text, $found, PREG_OFFSET_CAPTURE ) && ! preg_match( $pattern, $text, $found, PREG_OFFSET_CAPTURE ) ) {
 			return '';
 		}
 		$word  = $found[0][0];

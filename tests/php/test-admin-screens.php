@@ -97,6 +97,29 @@ class Test_Flipset_Admin_Screens extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'flipset-setup-panel', $this->dashboard() );
 	}
 
+	public function test_pdfs_beyond_the_first_page_are_handed_to_the_browser_too() {
+		$ids = array();
+		for ( $i = 0; $i < 22; $i++ ) {
+			$ids[] = self::factory()->attachment->create_object(
+				array(
+					'file'           => 'doc-' . $i . '.pdf',
+					'post_mime_type' => 'application/pdf',
+					'post_date'      => gmdate( 'Y-m-d H:i:s', 1600000000 + $i * DAY_IN_SECONDS ),
+				)
+			);
+		}
+		ob_start();
+		( new Flipset_Admin_Documents() )->render_documents_page();
+		$html = ob_get_clean();
+
+		$this->assertSame( 1, preg_match( '#<script type="application/json" id="flipset-waiting-docs">(.*?)</script>#s', $html, $match ) );
+		$waiting = json_decode( $match[1], true );
+		// Newest first, 20 to a page: the two oldest are not in the table.
+		$this->assertSame( array( $ids[1], $ids[0] ), wp_list_pluck( $waiting, 'id' ) );
+		$this->assertTrue( $waiting[0]['index'] );
+		$this->assertStringEndsWith( 'doc-1.pdf', $waiting[0]['url'] );
+	}
+
 	public function test_access_column_shows_only_when_an_add_on_answers() {
 		self::factory()->attachment->create_object(
 			array(

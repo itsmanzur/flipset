@@ -1,6 +1,7 @@
 /**
  * Generate persistent first-page PNG thumbnails and extract searchable
- * PDF text on the Documents admin screen. One PDF at a time: load once,
+ * PDF text on the Documents admin screen: first the PDFs in the table, then
+ * the others still waiting. One PDF at a time: load once,
  * then save a thumbnail (flipset_save_thumbnail), text
  * (flipset_save_extracted_text), and/or tagged-PDF flag
  * (flipset_save_a11y).
@@ -43,9 +44,27 @@
 		} );
 	}
 
+	// PDFs on other pages of the list. They have no row here, only their data.
+	var waiting = document.getElementById( 'flipset-waiting-docs' );
+	( waiting ? parseJson( '{"docs":' + waiting.textContent + '}' ).docs : [] ).forEach( function ( doc ) {
+		jobs.push( {
+			row: null,
+			id: String( doc.id ),
+			url: doc.url,
+			title: '',
+			status: doc.status,
+			needsThumb: doc.thumb,
+			needsIndex: doc.index,
+			needsA11y: doc.a11y,
+		} );
+	} );
+
 	if ( ! jobs.length ) {
 		return;
 	}
+
+	var total = jobs.length;
+	var progressEl = document.querySelector( '.flipset-thumb-progress' );
 
 	if ( statusEl ) {
 		statusEl.hidden = false;
@@ -98,26 +117,32 @@
 	}
 
 	function extractText( pdf ) {
-		var maxPages = parseInt( config.maxPages, 10 ) || 40;
-		var maxChars = parseInt( config.maxChars, 10 ) || 80000;
-		var num = Math.min( pdf.numPages, maxPages );
+		var maxChars = parseInt( config.maxChars, 10 ) || 300000;
 		var parts = [];
+		var length = 0;
 		var chain = Promise.resolve();
 		var pageNum;
 
-		for ( pageNum = 1; pageNum <= num; pageNum++ ) {
+		for ( pageNum = 1; pageNum <= pdf.numPages; pageNum++ ) {
 			chain = chain.then(
 				( function ( n ) {
 					return function () {
+						if ( length >= maxChars ) {
+							return undefined; // Enough: the rest of a very long PDF is not stored.
+						}
 						return pdf.getPage( n ).then( function ( page ) {
 							return page.getTextContent().then( function ( content ) {
 								var items = content && content.items ? content.items : [];
 								var text = items
 									.map( function ( item ) {
-										return item.str || '';
+										// PDF.js gives the spaces between words as items of their own.
+										return ( item.str || '' ) + ( item.hasEOL ? '\n' : '' );
 									} )
-									.join( ' ' );
+									.join( '' )
+									.replace( /\s+/g, ' ' );
 								parts.push( text );
+								length += text.length;
+								page.cleanup();
 							} );
 						} );
 					};
@@ -130,7 +155,7 @@
 			if ( all.length > maxChars ) {
 				all = all.slice( 0, maxChars );
 			}
-			return { text: all, pages: pdf.numPages }; // Only the first pages are read; the count is of the whole PDF.
+			return { text: all, pages: pdf.numPages };
 		} );
 	}
 
@@ -197,6 +222,12 @@
 
 	/** Move a finished PDF from "Getting ready" to its new filter, so the counts match the rows. */
 	function settle( job ) {
+		if ( ! job.row ) {
+			if ( job.done ) {
+				moveCount( job.status, job.tagged === false || 'attention' === job.status ? 'attention' : 'ready' );
+			}
+			return;
+		}
 		var left = job.row.querySelector( '.flipset-thumb-placeholder:not( .is-locked ), .flipset-index-status.is-pending, .flipset-a11y-status.is-pending' );
 		var next = job.row.querySelector( '.flipset-a11y-status.is-warn' ) ? 'attention' : 'ready';
 		var was = job.row.getAttribute( 'data-status' );
@@ -204,6 +235,13 @@
 			return;
 		}
 		job.row.setAttribute( 'data-status', next );
+		moveCount( was, next );
+	}
+
+	function moveCount( was, next ) {
+		if ( was === next ) {
+			return;
+		}
 		[ [ was, -1 ], [ next, 1 ] ].forEach( function ( change ) {
 			var count = document.querySelector( '[data-fa-status-count="' + change[ 0 ] + '"]' );
 			if ( count ) {
@@ -317,6 +355,9 @@
 	}
 
 	function processNext() {
+		if ( progressEl && total > 1 && jobs.length ) {
+			progressEl.textContent = ( total - jobs.length + 1 ) + ' / ' + total;
+		}
 		var job = jobs.shift();
 		if ( ! job ) {
 			if ( statusEl ) {
@@ -363,14 +404,19 @@
 						return checkTagged( pdf ).then( function ( tagged ) {
 							return saveA11y( job.id, tagged ).then( function ( json ) {
 								if ( json && json.success ) {
-									markA11y( job, !!( json.data && json.data.tagged ) );
+									job.tagged = !!( json.data && json.data.tagged );
+									markA11y( job, job.tagged );
 								}
 							} );
 						} );
 					} );
 				}
 
-				return chain;
+				return chain.then( function () {
+					job.done = true;
+				} ).finally( function () {
+					return pdf.loadingTask ? pdf.loadingTask.destroy() : undefined; // Free it before the next one.
+				} );
 			} )
 			.catch( function ( err ) {
 				if ( isPasswordError( err ) ) {

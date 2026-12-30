@@ -512,14 +512,52 @@
 	user-select: text;
 	-webkit-user-select: text;
 	z-index: 1;
+	transform-origin: 0 0;
+	/* PDF.js works out each word's place and stretch for plain text: nothing from the theme. */
+	font-weight: 400;
+	font-style: normal;
+	letter-spacing: normal;
+	word-spacing: normal;
+	text-align: initial;
+	text-indent: 0;
+	text-transform: none;
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
+	--scale-round-x: 1px;
+	--scale-round-y: 1px;
+	--min-font-size: 1;
+	--text-scale-factor: calc(var(--total-scale-factor, 1) * var(--min-font-size));
+	--min-font-size-inv: calc(1 / var(--min-font-size));
 }
 
+.flipset-text-layer[data-main-rotation="90"] {
+	transform: rotate(90deg) translateY(-100%);
+}
+
+.flipset-text-layer[data-main-rotation="180"] {
+	transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.flipset-text-layer[data-main-rotation="270"] {
+	transform: rotate(270deg) translateX(-100%);
+}
+
+/* The sizes PDF.js sets on each piece of text, put to use the way its own stylesheet does. */
 .flipset-text-layer span {
+	--font-height: 0;
+	--scale-x: 1;
+	--rotate: 0deg;
 	position: absolute;
 	white-space: pre;
 	color: transparent;
 	cursor: text;
+	font-size: calc(var(--text-scale-factor) * var(--font-height));
+	transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
 	transform-origin: 0% 0%;
+}
+
+.flipset-text-layer span.markedContent {
+	display: contents;
 }
 
 .flipset-text-layer span::selection {
@@ -527,9 +565,19 @@
 	color: transparent;
 }
 
-.flipset-text-layer span.flipset-hl {
+/* A search match: only the words found, and the one the reader is at in a stronger colour. */
+.flipset-text-layer mark.flipset-hl {
+	margin: 0;
+	padding: 0;
+	border-radius: 2px;
 	background: rgba(255, 213, 0, 0.45);
 	color: transparent;
+	font: inherit;
+}
+
+.flipset-text-layer mark.flipset-hl.is-current {
+	background: rgba(255, 120, 0, 0.55);
+	box-shadow: 0 0 0 1px rgba(190, 70, 0, 0.9);
 }
 
 .flipset-annotation-layer {
@@ -1054,6 +1102,7 @@
 }
 
 .flipset-pages.is-scroll {
+	overflow-anchor: none; /* The viewer keeps the reader's place itself, in every browser: sizeSlot(). */
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-start;
@@ -1062,6 +1111,10 @@
 	height: 100%;
 	min-height: 0;
 	overflow: auto;
+}
+
+.flipset-pages.is-scroll > .flipset-page-wrap {
+	flex: none; /* A page not drawn yet keeps its full height. */
 }
 
 .flipset-pages.is-spread {
@@ -2605,8 +2658,12 @@ html.flipset-lightbox-open body {
 		forced-color-adjust: none;
 	}
 
-	.flipset-text-layer span.flipset-hl {
-		outline: 2px solid Highlight;
+	.flipset-text-layer mark.flipset-hl {
+		outline: 1px solid Highlight;
+	}
+
+	.flipset-text-layer mark.flipset-hl.is-current {
+		outline-width: 3px;
 	}
 
 	/* Switched-on buttons and open panels were shown by a tint only. */

@@ -111,6 +111,18 @@
 		element.dispatchEvent( new window.CustomEvent( 'flipset:inserted', { bubbles: true } ) );
 	}
 
+	// Opened from a search: go to the first place the searched words are in the document. Only the
+	// first time, so a reader who comes back finds the page they left.
+	function showSearched( card, viewer ) {
+		var words = card ? card.getAttribute( 'data-find' ) : '';
+		var book = words && window.Flipset && window.Flipset.get ? window.Flipset.get( viewer ) : null;
+		if ( ! book || ! book.find ) {
+			return;
+		}
+		card.removeAttribute( 'data-find' );
+		book.find( words );
+	}
+
 	function openItem( item ) {
 		unpack( $( '.flipset-library-embed', item ), item._flipsetSource || item.closest( '.flipset-library' ) );
 		var card = $( '.flipset-library-card', item );
@@ -128,6 +140,7 @@
 		if ( viewer && window.FlipsetViewer && typeof window.FlipsetViewer.bind === 'function' ) {
 			viewer.removeAttribute( 'data-flipset-defer' );
 			window.FlipsetViewer.bind( viewer );
+			showSearched( card, viewer );
 		}
 
 		// The viewer root is focusable (tabindex 0): it takes the arrow/PageUp/Esc keys.

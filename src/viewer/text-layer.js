@@ -7,6 +7,8 @@ import { clearChildren } from './utils.js';
 export function renderTextLayer( page, viewport, layerEl ) {
 	clearChildren( layerEl );
 	layerEl.style.setProperty( '--scale-factor', String( viewport.scale ) );
+	// PDF.js 6 sizes the words with this one (see .flipset-text-layer in flipset-viewer.css).
+	layerEl.style.setProperty( '--total-scale-factor', String( viewport.scale ) );
 	layerEl.style.width = viewport.width + 'px';
 	layerEl.style.height = viewport.height + 'px';
 

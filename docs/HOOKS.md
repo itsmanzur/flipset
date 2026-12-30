@@ -600,7 +600,7 @@ The Schema.org `DigitalDocument` array printed as JSON-LD for each PDF embedded 
 **Since:** 1.1.0
 **Fired from:** `Flipset_SEO::ajax_save_extracted_text()` in `includes/class-flipset-seo.php`
 
-Alters plain text extracted from a PDF before it is stored on the attachment. Runs after sanitizing and clipping to `flipset/extracted_text_max_chars` (default 80,000).
+Alters plain text extracted from a PDF before it is stored on the attachment. Runs after sanitizing and clipping to `flipset/extracted_text_max_chars` (default 300,000; 80,000 before 2.3.0).
 
 **Parameters**
 
@@ -657,7 +657,7 @@ Combined text copied onto a host post so core search can match PDF contents.
 **Since:** 1.1.0
 **Fired from:** `Flipset_SEO` when clipping extracted text
 
-Default `80000`. Return a positive integer.
+Default `300000` (`80000` before 2.3.0). Return a positive integer. A new value counts for PDFs read after the change.
 
 ---
 

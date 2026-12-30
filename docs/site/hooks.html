@@ -252,7 +252,7 @@ add_filter( 'flipset/book_direction', function ( $direction, $atts ) {
 <hr>
 <h2 id="flipset-extracted-text"><code>flipset/extracted_text</code></h2>
 <p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_SEO::ajax_save_extracted_text()</code> in <code>includes/class-flipset-seo.php</code></p>
-<p>Alters plain text extracted from a PDF before it is stored on the attachment. Runs after sanitizing and clipping to <code>flipset/extracted_text_max_chars</code> (default 80,000).</p>
+<p>Alters plain text extracted from a PDF before it is stored on the attachment. Runs after sanitizing and clipping to <code>flipset/extracted_text_max_chars</code> (default 300,000; 80,000 before 2.3.0).</p>
 <p><strong>Parameters</strong></p>
 <div class="table"><table><thead><tr><th>Name</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>$text</code></td><td><code>string</code></td><td>Sanitized PDF text</td></tr><tr><td><code>$pdf_id</code></td><td><code>int</code></td><td>Attachment ID</td></tr></tbody></table></div>
 <pre><code>add_filter( 'flipset/extracted_text', function ( $text, $pdf_id ) {
@@ -272,7 +272,7 @@ add_filter( 'flipset/book_direction', function ( $direction, $atts ) {
 <hr>
 <h2 id="flipset-extracted-text-max-chars"><code>flipset/extracted_text_max_chars</code></h2>
 <p><strong>Type:</strong> filter <strong>Since:</strong> 1.1.0 <strong>Fired from:</strong> <code>Flipset_SEO</code> when clipping extracted text</p>
-<p>Default <code>80000</code>. Return a positive integer.</p>
+<p>Default <code>300000</code> (<code>80000</code> before 2.3.0). Return a positive integer. A new value counts for PDFs read after the change.</p>
 <hr>
 <h2 id="flipset-library-snippet"><code>flipset/library_snippet</code></h2>
 <p><strong>Type:</strong> filter <strong>Since:</strong> 1.4.0 <strong>Fired from:</strong> <code>Flipset_Library::search_snippet()</code> in <code>includes/class-flipset-library.php</code></p>
