@@ -97,11 +97,12 @@ test.describe( 'Flipset right-to-left book', () => {
 		await page.goto( '/flipset-e2e-rtl/' );
 		await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
 		const input = page.locator( '.flipset-page-input' );
-		const box = await page.locator( '.flipset-pages' ).boundingBox();
-		await page.mouse.click( box.x + box.width * 0.1, box.y + box.height * 0.95 );
+		const pages = page.locator( '.flipset-pages' );
+		const box = await pages.boundingBox();
+		await pages.click( { position: { x: box.width * 0.1, y: box.height * 0.95 } } ); // Scrolls the book into view first.
 		await expect( input ).toHaveValue( '2' );
 		await expect( page.locator( '.flipset-flip-stage' ) ).toHaveCount( 0 );
-		await page.mouse.click( box.x + box.width * 0.9, box.y + box.height * 0.95 );
+		await pages.click( { position: { x: box.width * 0.9, y: box.height * 0.95 } } );
 		await expect( input ).toHaveValue( '1' );
 	} );
 
