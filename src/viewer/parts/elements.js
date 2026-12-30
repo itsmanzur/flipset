@@ -35,14 +35,15 @@ export function setupElements( viewer ) {
 		}
 		var rect = pagesEl.getBoundingClientRect();
 		var clickX = e.clientX - rect.left;
-		if ( clickX > rect.width * 0.55 ) {
-			if ( state.page < state.numPages ) {
-				viewer.nextPage();
-			}
-		} else if ( clickX < rect.width * 0.45 ) {
-			if ( state.page > 1 ) {
-				viewer.prevPage();
-			}
+		if ( clickX >= rect.width * 0.45 && clickX <= rect.width * 0.55 ) {
+			return;
+		}
+		// A right-to-left book goes on to the left.
+		var forward = ( clickX > rect.width / 2 ) !== state.rtl;
+		if ( forward && state.page < state.numPages ) {
+			viewer.nextPage();
+		} else if ( ! forward && state.page > 1 ) {
+			viewer.prevPage();
 		}
 	} );
 

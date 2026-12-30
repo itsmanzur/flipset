@@ -130,7 +130,7 @@
 			if ( all.length > maxChars ) {
 				all = all.slice( 0, maxChars );
 			}
-			return { text: all, pages: num };
+			return { text: all, pages: pdf.numPages }; // Only the first pages are read; the count is of the whole PDF.
 		} );
 	}
 
@@ -197,7 +197,7 @@
 
 	/** Move a finished PDF from "Getting ready" to its new filter, so the counts match the rows. */
 	function settle( job ) {
-		var left = job.row.querySelector( '.flipset-thumb-placeholder, .flipset-index-status.is-pending, .flipset-a11y-status.is-pending' );
+		var left = job.row.querySelector( '.flipset-thumb-placeholder:not( .is-locked ), .flipset-index-status.is-pending, .flipset-a11y-status.is-pending' );
 		var next = job.row.querySelector( '.flipset-a11y-status.is-warn' ) ? 'attention' : 'ready';
 		var was = job.row.getAttribute( 'data-status' );
 		if ( ( left && next === 'ready' ) || was === next ) {
@@ -292,6 +292,30 @@
 			: 'Searchable';
 	}
 
+	/** The PDF asks for a password: nothing can be read from it, so stop trying. */
+	function markLocked( job ) {
+		return postForm( {
+			action: 'flipset_mark_locked',
+			attachment_id: String( job.id ),
+		} ).then( function ( json ) {
+			if ( ! json || ! json.success ) {
+				return;
+			}
+			if ( job.placeholder ) {
+				job.placeholder.classList.add( 'is-locked' );
+			}
+			[ job.statusEl, job.a11yEl ].forEach( function ( el ) {
+				if ( ! el ) {
+					return;
+				}
+				el.classList.remove( 'is-pending', 'is-ready', 'is-warn' );
+				el.classList.add( 'is-empty' );
+				el.textContent = config.i18n && config.i18n.locked ? config.i18n.locked : 'Password';
+				el.setAttribute( 'title', config.i18n && config.i18n.lockedHint ? config.i18n.lockedHint : 'This document is password-protected.' );
+			} );
+		} );
+	}
+
 	function processNext() {
 		var job = jobs.shift();
 		if ( ! job ) {
@@ -349,12 +373,13 @@
 				return chain;
 			} )
 			.catch( function ( err ) {
-				if ( job.needsIndex && isPasswordError( err ) ) {
-					return saveIndex( job.id, '', 0 ).then( function () {
-						markIndexed( job, true );
-					} );
+				if ( isPasswordError( err ) ) {
+					return markLocked( job );
 				}
 				return undefined;
+			} )
+			.catch( function () {
+				return undefined; // Could not be stored: tried again on the next visit.
 			} )
 			.then( function () {
 				settle( job );

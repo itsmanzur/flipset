@@ -9,45 +9,69 @@ const content = fs.readFileSync(poFile, 'utf8');
 const lines = content.split(/\r?\n/);
 
 let entries = [];
-let currentMsgid = null;
-let currentMsgstr = null;
-let reading = null;
 
 function unescapeStr(str) {
-    return str.replace(/\\"/g, '"').replace(/\\\\/g, '\\').replace(/\\n/g, '\n');
+    const map = { n: '\n', t: '\t', r: '\r' };
+    return str.replace(/\\(.)/g, (_, c) => map[c] || c);
 }
 
-for (let line of lines) {
-    if (line.startsWith('msgid "')) {
-        if (currentMsgid !== null && currentMsgstr !== null) {
-            entries.push({ id: currentMsgid, str: currentMsgstr });
+// One entry: { ctxt, id, plural, strs, fuzzy }. A new one starts at msgctxt, or at msgid without it.
+let current = null;
+let append = null;
+let fuzzy = false;
+
+function finish() {
+    if (current && current.id !== null && !current.fuzzy && current.strs.some(s => s !== '')) {
+        // The .mo key: context, EOT, singular, NUL, plural. Plural forms are joined with NUL.
+        const key = (current.ctxt === null ? '' : current.ctxt + '\u0004') + current.id + (current.plural === null ? '' : '\0' + current.plural);
+        entries.push({ id: key, str: current.strs.join('\0') });
+    }
+    current = null;
+    append = null;
+}
+
+function start() {
+    finish();
+    current = { ctxt: null, id: null, plural: null, strs: [], fuzzy };
+    fuzzy = false;
+}
+
+for (const line of lines) {
+    const match = line.match(/^(?:(msgctxt|msgid_plural|msgid|msgstr)(?:\[(\d+)\])?\s+)?"(.*)"\s*$/);
+    if (!match) {
+        if (/^#,.*\bfuzzy\b/.test(line)) {
+            fuzzy = true;
         }
-        currentMsgid = unescapeStr(line.slice(7, -1));
-        currentMsgstr = null;
-        reading = 'msgid';
-    } else if (line.startsWith('msgstr "')) {
-        currentMsgstr = unescapeStr(line.slice(8, -1));
-        reading = 'msgstr';
-    } else if (line.startsWith('"') && line.endsWith('"')) {
-        const text = unescapeStr(line.slice(1, -1));
-        if (reading === 'msgid') {
-            currentMsgid += text;
-        } else if (reading === 'msgstr') {
-            currentMsgstr += text;
+        continue;
+    }
+    const [, keyword, index, raw] = match;
+    const text = unescapeStr(raw);
+    if (!keyword) {
+        if (append) {
+            append(text);
         }
+    } else if (keyword === 'msgctxt') {
+        start();
+        current.ctxt = text;
+        append = t => { current.ctxt += t; };
+    } else if (keyword === 'msgid') {
+        if (!current || current.id !== null) {
+            start();
+        }
+        current.id = text;
+        append = t => { current.id += t; };
+    } else if (keyword === 'msgid_plural') {
+        current.plural = text;
+        append = t => { current.plural += t; };
+    } else {
+        const n = Number(index || 0);
+        current.strs[n] = text;
+        append = t => { current.strs[n] += t; };
     }
 }
-if (currentMsgid !== null && currentMsgstr !== null) {
-    entries.push({ id: currentMsgid, str: currentMsgstr });
-}
+finish();
 
-entries = entries.filter(e => e.id === '' || e.str.length > 0);
-
-entries.sort((a, b) => {
-    if (a.id < b.id) return -1;
-    if (a.id > b.id) return 1;
-    return 0;
-});
+entries.sort((a, b) => Buffer.compare(Buffer.from(a.id), Buffer.from(b.id)));
 
 const numStrings = entries.length;
 const originalsTableOffset = 28;
@@ -64,7 +88,7 @@ header.writeUInt32LE(numStrings, 8); // Number of strings
 header.writeUInt32LE(originalsTableOffset, 12); // Offset of originals table
 header.writeUInt32LE(translationsTableOffset, 16); // Offset of translations table
 header.writeUInt32LE(0, 20); // Hash table size
-header.writeUInt32LE(0, 24); // Hash table offset
+header.writeUInt32LE(translationsTableOffset + numStrings * 8, 24); // Hash table offset; WordPress before 6.5 rejects 0
 
 const originalsTable = Buffer.alloc(numStrings * 8);
 const translationsTable = Buffer.alloc(numStrings * 8);

@@ -157,6 +157,18 @@ class Test_Flipset_Switch extends Flipset_TestCase {
 		$this->assertSame( 'My new text', get_post( $id )->post_content );
 	}
 
+	public function test_undo_after_a_second_switch_keeps_the_edits_in_between() {
+		$this->admin();
+		$id = self::factory()->post->create( array( 'post_content' => 'Old [dflip source="https://example.com/a.pdf"]' ) );
+		$this->switcher()->convert_post( $id );
+		$edited = get_post( $id )->post_content . ' My edit [dflip source="https://example.com/b.pdf"]';
+		wp_update_post( array( 'ID' => $id, 'post_content' => $edited ) );
+
+		$this->assertTrue( $this->switcher()->convert_post( $id ) );
+		$this->assertTrue( $this->switcher()->undo_post( $id ) );
+		$this->assertSame( $edited, get_post( $id )->post_content );
+	}
+
 	public function test_every_source_has_a_built_switching_guide() {
 		foreach ( array_keys( Flipset_Switch::sources() ) as $source ) {
 			$url = Flipset_Switch::guide_url( $source );

@@ -146,6 +146,8 @@ class Flipset_Admin_Assets {
 						'untaggedHint' => __( 'Blind visitors may find this PDF hard to follow. To improve it, save the PDF again from Word, InDesign or Acrobat with the "tagged PDF" option on.', 'flipset' ),
 						'taggedHint'   => __( 'Good. Screen readers can follow this PDF.', 'flipset' ),
 						'indexedHint'  => __( 'Done. The search on your site can find words inside this PDF.', 'flipset' ),
+						'locked'       => __( 'Password', 'flipset' ),
+						'lockedHint'   => __( 'This document is password-protected.', 'flipset' ),
 						'noTextHint'   => __( 'This PDF is a picture of pages, with no text to search.', 'flipset' ),
 					),
 				)

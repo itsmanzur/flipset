@@ -214,14 +214,14 @@
       }
       var rect = pagesEl.getBoundingClientRect();
       var clickX = e.clientX - rect.left;
-      if (clickX > rect.width * 0.55) {
-        if (state.page < state.numPages) {
-          viewer.nextPage();
-        }
-      } else if (clickX < rect.width * 0.45) {
-        if (state.page > 1) {
-          viewer.prevPage();
-        }
+      if (clickX >= rect.width * 0.45 && clickX <= rect.width * 0.55) {
+        return;
+      }
+      var forward = clickX > rect.width / 2 !== state.rtl;
+      if (forward && state.page < state.numPages) {
+        viewer.nextPage();
+      } else if (!forward && state.page > 1) {
+        viewer.prevPage();
       }
     });
     container.appendChild(pagesEl);
@@ -4633,6 +4633,9 @@
         }
         return;
       }
+      if (e.ctrlKey || e.metaKey) {
+        return;
+      }
       if (state.textView && textPanel.contains(e.target) && ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1 && !e.altKey) {
         return;
       }
@@ -4644,6 +4647,9 @@
       if (e.altKey && e.key === "ArrowLeft" && jumpBack.length) {
         e.preventDefault();
         goBackFromJump();
+        return;
+      }
+      if (e.altKey && 0 === e.key.indexOf("Arrow")) {
         return;
       }
       if (e.key === "?") {

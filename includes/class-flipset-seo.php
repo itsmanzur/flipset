@@ -23,6 +23,9 @@ class Flipset_SEO {
 	const META_PAGES   = '_flipset_extracted_pages';
 	const META_INDEXED = '_flipset_text_indexed';
 	const META_SEARCH  = '_flipset_search_index';
+
+	/** Set once the stored data of earlier versions has been put right. */
+	const REPAIR_OPTION = 'flipset_data_repaired';
 	const MAX_CHARS    = 80000;
 	const MAX_INDEX    = 200000;
 
@@ -32,6 +35,10 @@ class Flipset_SEO {
 	public function init() {
 		add_action( 'wp_ajax_flipset_save_extracted_text', array( $this, 'ajax_save_extracted_text' ) );
 		add_action( 'save_post', array( $this, 'on_save_post' ), 20, 2 );
+		add_action( 'added_post_meta', array( $this, 'on_embed_config' ), 10, 3 );
+		add_action( 'updated_post_meta', array( $this, 'on_embed_config' ), 10, 3 );
+		add_action( 'deleted_post', array( $this, 'on_embed_deleted' ), 10, 2 );
+		add_action( 'admin_init', array( $this, 'maybe_repair_data' ) );
 		add_filter( 'posts_join', array( $this, 'filter_posts_join' ), 10, 2 );
 		add_filter( 'posts_search', array( $this, 'filter_posts_search' ), 10, 2 );
 		add_filter( 'posts_distinct', array( $this, 'filter_posts_distinct' ), 10, 2 );
@@ -156,6 +163,63 @@ class Flipset_SEO {
 		}
 
 		$this->rebuild_post_index( (int) $post_id, $post->post_content );
+	}
+
+	/**
+	 * Reindex the posts that show a saved embed when its settings, and so maybe its PDF, change.
+	 *
+	 * @param int    $meta_id  Meta row ID (unused).
+	 * @param int    $embed_id Post ID the meta belongs to.
+	 * @param string $meta_key Meta key.
+	 */
+	public function on_embed_config( $meta_id, $embed_id, $meta_key ) {
+		unset( $meta_id );
+		if ( Flipset_Embeds::META_KEY === $meta_key ) {
+			$this->rebuild_posts( $this->posts_showing_embeds( array( $embed_id ) ) );
+		}
+	}
+
+	/**
+	 * Reindex the posts that showed a saved embed after it is deleted.
+	 *
+	 * @param int     $post_id Post ID.
+	 * @param WP_Post $post    Deleted post.
+	 */
+	public function on_embed_deleted( $post_id, $post ) {
+		if ( $post instanceof WP_Post && Flipset_Embeds::POST_TYPE === $post->post_type ) {
+			$this->rebuild_posts( $this->posts_showing_embeds( array( $post_id ) ) );
+		}
+	}
+
+	/**
+	 * Once per site: put right what versions up to 2.2.0 stored.
+	 *
+	 * Posts that show a saved embed were left out of the search index. The page count of a PDF
+	 * stopped at 40, so those PDFs are read again the next time My PDFs is open; their text
+	 * stays searchable until then.
+	 */
+	public function maybe_repair_data() {
+		if ( wp_doing_ajax() || (int) get_option( self::REPAIR_OPTION ) >= 1 || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		update_option( self::REPAIR_OPTION, 1 );
+
+		$capped = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'any',
+				'post_mime_type' => 'application/pdf',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'meta_key'       => self::META_PAGES, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- runs once per site.
+				'meta_value'     => '40', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- runs once per site.
+			)
+		);
+		foreach ( $capped as $pdf_id ) {
+			delete_post_meta( $pdf_id, self::META_INDEXED );
+		}
+
+		$this->rebuild_posts( $this->posts_showing_embeds( array_keys( Flipset_Embeds::usage() ) ) );
 	}
 
 	/**
@@ -303,7 +367,8 @@ class Flipset_SEO {
 		}
 
 		$post = get_queried_object();
-		if ( ! $post instanceof WP_Post ) {
+		// A password-protected page must not give its PDF away before the password is entered.
+		if ( ! $post instanceof WP_Post || post_password_required( $post ) ) {
 			return;
 		}
 
@@ -549,13 +614,66 @@ class Flipset_SEO {
 			}
 		}
 
-		$found = array_unique( array_map( 'absint', $found ) );
-		foreach ( $found as $post_id ) {
+		// Posts that show the PDF through a saved embed hold only the embed's ID.
+		$embeds = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- LIKE across saved embed settings; runs when a PDF's text is stored.
+			$wpdb->prepare(
+				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s",
+				Flipset_Embeds::META_KEY,
+				'%' . $wpdb->esc_like( (string) wp_parse_url( $url, PHP_URL_PATH ) ) . '%'
+			)
+		);
+
+		$this->rebuild_posts( array_merge( $found, $this->posts_showing_embeds( $embeds ) ) );
+	}
+
+	/**
+	 * Posts that show any of these saved embeds.
+	 *
+	 * @param int[] $embed_ids Saved embed IDs.
+	 * @return int[]
+	 */
+	private function posts_showing_embeds( $embed_ids ) {
+		if ( empty( $embed_ids ) ) {
+			return array();
+		}
+		$usage = Flipset_Embeds::usage();
+		$posts = array();
+		foreach ( $embed_ids as $embed_id ) {
+			$posts = array_merge( $posts, $usage[ (int) $embed_id ]['posts'] ?? array() );
+		}
+		return $posts;
+	}
+
+	/**
+	 * Rebuild the search text of several posts.
+	 *
+	 * @param int[] $post_ids Post IDs.
+	 */
+	private function rebuild_posts( $post_ids ) {
+		foreach ( array_unique( array_map( 'absint', $post_ids ) ) as $post_id ) {
 			$post = get_post( $post_id );
 			if ( $post instanceof WP_Post ) {
 				$this->rebuild_post_index( $post_id, $post->post_content );
 			}
 		}
+	}
+
+	/**
+	 * The PDF address a shortcode, block or widget shows: its own file, or that of its saved embed.
+	 *
+	 * @param mixed $atts Attributes.
+	 * @return string Address, or an empty string.
+	 */
+	private function file_of( $atts ) {
+		if ( ! is_array( $atts ) ) {
+			return '';
+		}
+		// The file written in the page wins over the saved one, as in Flipset_Viewer::render_shortcode().
+		if ( ! empty( $atts['file'] ) && is_string( $atts['file'] ) ) {
+			return $atts['file'];
+		}
+		$saved = ! empty( $atts['id'] ) && is_scalar( $atts['id'] ) ? Flipset_Embeds::get( absint( $atts['id'] ) ) : null;
+		return $saved && ! empty( $saved['file'] ) && is_string( $saved['file'] ) ? $saved['file'] : '';
 	}
 
 	/**
@@ -573,6 +691,9 @@ class Flipset_SEO {
 			$elementor_data = get_post_meta( $post_id, '_elementor_data', true );
 			if ( is_string( $elementor_data ) && '' !== $elementor_data ) {
 				$urls = array_merge( $urls, $this->extract_urls_from_elementor( $elementor_data ) );
+				foreach ( Flipset_Embeds::ids_in( $elementor_data ) as $embed_id ) {
+					$urls[] = $this->file_of( array( 'id' => $embed_id ) );
+				}
 			}
 
 			// Beaver Builder support.
@@ -623,10 +744,7 @@ class Flipset_SEO {
 				$pattern = get_shortcode_regex( array( $tag ) );
 				if ( preg_match_all( '/' . $pattern . '/s', $content, $matches, PREG_SET_ORDER ) ) {
 					foreach ( $matches as $shortcode ) {
-						$atts = shortcode_parse_atts( $shortcode[3] );
-						if ( is_array( $atts ) && ! empty( $atts['file'] ) && is_string( $atts['file'] ) ) {
-							$urls[] = $atts['file'];
-						}
+						$urls[] = $this->file_of( shortcode_parse_atts( $shortcode[3] ) );
 					}
 				}
 			}
@@ -639,14 +757,11 @@ class Flipset_SEO {
 		} elseif ( preg_match_all( '/<!--\s+wp:flipset\/viewer\s+(\{.*?\})\s+\/?-->/s', $content, $blocks ) ) {
 			// Fallback regex for block comments.
 			foreach ( $blocks[1] as $json ) {
-				$data = json_decode( $json, true );
-				if ( is_array( $data ) && ! empty( $data['file'] ) && is_string( $data['file'] ) ) {
-					$urls[] = $data['file'];
-				}
+				$urls[] = $this->file_of( json_decode( $json, true ) );
 			}
 		}
 
-		return $urls;
+		return array_values( array_filter( $urls ) );
 	}
 
 	/**
@@ -661,9 +776,7 @@ class Flipset_SEO {
 		}
 		foreach ( $blocks as $block ) {
 			if ( isset( $block['blockName'] ) && 'flipset/viewer' === $block['blockName'] ) {
-				if ( ! empty( $block['attrs']['file'] ) && is_string( $block['attrs']['file'] ) ) {
-					$urls[] = $block['attrs']['file'];
-				}
+				$urls[] = $this->file_of( $block['attrs'] ?? array() );
 			}
 			if ( ! empty( $block['innerBlocks'] ) && is_array( $block['innerBlocks'] ) ) {
 				$this->extract_block_urls( $block['innerBlocks'], $urls );
@@ -750,7 +863,7 @@ class Flipset_SEO {
 	 */
 	private function get_singular_pdf_image_url() {
 		$post = get_queried_object();
-		if ( ! $post instanceof WP_Post ) {
+		if ( ! $post instanceof WP_Post || post_password_required( $post ) ) {
 			return '';
 		}
 

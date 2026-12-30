@@ -1,6 +1,6 @@
 # Keyboard shortcuts
 
-Click the viewer (or Tab to it) so it has focus, then press `?` to open the guide inside the viewer. The same list is under **More tools → Shortcuts Guide**. Press `?` or `Esc` again to close it. Keys are ignored while you type in the page box or the search box.
+Click the viewer (or Tab to it) so it has focus, then press `?` to open the guide inside the viewer. The same list is under **More tools → Shortcuts Guide**. Press `?` or `Esc` again to close it. Keys are ignored while you type in the page box or the search box. Apart from `Ctrl` + `F`, keys pressed with `Ctrl` or `⌘` are left to the browser, so reload, bookmark and page zoom work as usual.
 
 | Action | Keys |
 |--------|------|
