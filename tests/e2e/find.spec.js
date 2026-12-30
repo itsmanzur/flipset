@@ -2,10 +2,10 @@ const { test, expect } = require( '@playwright/test' );
 
 // docs/playground/flipset-demo.pdf: eight pages. "lighthouse" is on pages 4 and 5.
 
-async function open( page, slug ) {
+async function open( page, slug, pages = '8' ) {
 	await page.goto( `/${ slug }/` );
 	await expect( page.locator( '.flipset-viewer canvas' ).first() ).toBeVisible();
-	await expect( page.locator( '.flipset-page-count' ) ).toHaveText( '8' );
+	await expect( page.locator( '.flipset-page-count' ) ).toHaveText( pages );
 }
 
 test.describe( 'Find in the PDF', () => {
@@ -54,15 +54,16 @@ test.describe( 'Scroll view', () => {
 	};
 
 	test( 'pages not drawn yet hold their place, so the scrollbar is right', async ( { page } ) => {
-		await open( page, 'flipset-e2e-scroll' );
+		await open( page, 'flipset-e2e-tagged-scroll', '3' );
+		// Page 3 is out of sight and has not been drawn.
 		const heights = await page.evaluate( () => Array.from( document.querySelectorAll( '.flipset-page-wrap' ), ( el ) => el.offsetHeight ) );
-		expect( heights ).toHaveLength( 8 );
+		expect( heights ).toHaveLength( 3 );
 		expect( new Set( heights ).size ).toBe( 1 );
 	} );
 
 	test( 'zooming keeps the reader at the same spot of the page', async ( { page } ) => {
-		await open( page, 'flipset-e2e-scroll' );
-		await page.evaluate( () => window.Flipset.get( '.flipset-viewer' ).goTo( 5 ) );
+		await open( page, 'flipset-e2e-tagged-scroll', '3' );
+		await page.evaluate( () => window.Flipset.get( '.flipset-viewer' ).goTo( 2 ) );
 		await page.evaluate( () => {
 			document.querySelector( '.flipset-pages' ).scrollTop += 200;
 		} );

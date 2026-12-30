@@ -62,7 +62,6 @@ function seed() {
 
 	upsertPage( 'flipset-e2e-viewer', 'Flipset E2E Viewer', `[flipset file="${ url }"]` );
 	upsertPage( 'flipset-e2e-multipage', 'Flipset E2E Multipage', `[flipset file="${ multiUrl }" view="page"]` );
-	upsertPage( 'flipset-e2e-scroll', 'Flipset E2E Scroll', `[flipset file="${ multiUrl }" view="scroll" resume="false" hash="false"]` );
 	upsertPage( 'flipset-e2e-rtl', 'Flipset E2E RTL', `[flipset file="${ multiUrl }" view="flip" direction="rtl" resume="false"]` );
 	upsertPage( 'flipset-e2e-autoflip', 'Flipset E2E Autoflip', `[flipset file="${ multiUrl }" view="page" autoflip="2" resume="false"]` );
 	upsertPage( 'flipset-e2e-lightbox', 'Flipset E2E Lightbox', `<p>Before.</p>[flipset file="${ multiUrl }" lightbox="button" label="Open the booklet" resume="false"]<p>After.</p>` );
