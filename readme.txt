@@ -4,7 +4,7 @@ Tags: pdf, pdf viewer, pdf embed, flipbook, document library
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -462,6 +462,11 @@ Flipset is developed and maintained by itsmanzur.
 
 Updates keep your settings, saved embeds, shortcodes, blocks and pages. This is what works differently, newest first. Versions not listed need nothing.
 
+= To 2.3.0 =
+
+* Longer PDFs become searchable in full: up to 300,000 characters of text are kept, up from 80,000. PDFs that were cut short are read again when you open My PDFs; leave that screen open until it finishes.
+* Developers: `flipset/extracted_text_max_chars` now defaults to 300000. A site that sets its own number keeps it.
+
 = To 2.2.0 =
 
 * The admin menu is shorter. Switch to Flipset and the welcome page are now tabs on the Settings screen; their addresses did not change.
@@ -494,6 +499,14 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. This is 
 Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 
 == Changelog ==
+
+= 2.3.0 =
+* Security: a password-protected page no longer shows its PDF's link and text in the page code. We recommend updating soon.
+* Improved: search inside a PDF marks the exact words, and also finds them across line breaks and with or without accents.
+* Improved: gallery search reads much more of long PDFs, and a result opens at the words found.
+* Improved: scroll view and pinch zoom keep your place, also in long PDFs.
+* Fix: selected text lines up with the page again.
+* Minor fixes and improvements.
 
 = 2.2.0 =
 * New: a simpler admin. The Dashboard shows what needs your attention, your numbers and your latest PDFs, and the menu holds only the screens you use every day. Switch to Flipset and the welcome page are tabs under Settings.
@@ -673,6 +686,9 @@ Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 * Public hooks and WP-CLI commands for developers.
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+Fixes a leak of the PDF link and text on password-protected pages. Better search, scrolling and pinch zoom. We recommend updating soon.
 
 = 2.2.0 =
 Stricter rules for which PDFs a gallery lists, much lighter galleries, a better fit on phones and a simpler admin. We recommend updating soon.
