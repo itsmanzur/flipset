@@ -18,7 +18,7 @@ Add a PDF with a block, a page-builder widget, a shortcode, or a PDF link on its
 
 https://youtu.be/RGBoQxO4mUM
 
-👉 [Live demo](https://flipset.thereadscope.com) · [Documentation](https://flipset.thereadscope.com/flipset-docs/) · [Playground](https://flipset.thereadscope.com/#playground) · [Support](https://wordpress.org/support/plugin/flipset/) · [Roadmap](https://flipset.thereadscope.com/docs/roadmap.html)
+👉 [Live demo](https://flipset.thereadscope.com) · [Documentation](https://flipset.thereadscope.com/flipset-docs/) · [Playground](https://flipset.thereadscope.com/#playground) · [Support](https://wordpress.org/support/plugin/flipset/) · [Roadmap](https://flipset.thereadscope.com/docs/roadmap.html) · [Flipset Pro](https://flipset.thereadscope.com/#pricing)
 
 = What you can build =
 
@@ -114,9 +114,23 @@ The FAQ lists every shortcode attribute.
 
 Flipset finds PDFs added with DearFlip, PDF Embedder, EmbedPress, Real3D Flipbook or PDF.js Viewer. Preview each change, convert the pages you pick, and undo it if you want.
 
-= Free and extendable =
+= Flipset Pro =
 
-Nothing in this plugin is locked or limited. A separate paid add-on, Flipset Pro, is described on Flipset → Get Pro. Developers get public filters and actions, DOM events, a JavaScript API and a REST API.
+Everything described above is free, and nothing in this plugin is locked or limited. [Flipset Pro](https://flipset.thereadscope.com/#pricing) is a separate paid add-on for sites that protect, sell or measure their documents:
+
+* **Secure Mode:** the PDF moves to a protected folder and opens through short-lived signed links.
+* **Access rules and previews:** choose who reads the full file by login, role, membership or purchase; everyone else sees the first pages.
+* **WooCommerce:** sell a document with a product and let buyers read it in My Account.
+* **Watermark and protected links:** the reader's name or email on every page, and links with a password, end date or view limit.
+* **Analytics and lead capture:** reading time, time per page, and an email form inside the viewer.
+* **More for readers:** EPUB reader, bookshelf, hotspots, and bookmarks with notes.
+* **Your brand:** your own logo, colors and toolbar layout.
+
+[See plans and prices](https://flipset.thereadscope.com/#pricing)
+
+= For developers =
+
+Public filters and actions, DOM events, a JavaScript API and a REST API.
 
 = External services =
 
@@ -206,7 +220,7 @@ Flipset needs Chrome or Edge 125 or newer, Safari 18 or newer, or a current Fire
 
 = Is Flipset a free WordPress PDF viewer? =
 
-Yes, Flipset is free. The viewer, the 3D flipbook, the document library, PDF text search and the page-builder widgets are all in this plugin. Nothing in this plugin is locked or limited. A separate paid add-on, Flipset Pro, is described on Flipset → Get Pro.
+Yes, Flipset is free. The viewer, the 3D flipbook, the document library, PDF text search and the page-builder widgets are all in this plugin. Nothing in this plugin is locked or limited. A separate paid add-on, [Flipset Pro](https://flipset.thereadscope.com/#pricing), adds file protection, WooCommerce sales, analytics and more.
 
 = What can the PDF viewer do? =
 
@@ -481,20 +495,6 @@ Updates keep your settings, saved embeds, shortcodes, blocks and pages. This is 
 * The five old block patterns are replaced by ten new templates. Pages already made from the old ones stay as they are.
 * The 3D page turn moves at an even pace and takes 0.9 seconds.
 * If your privacy policy lists outside services, add YouTube or Vimeo when you start using the Flipset Video block.
-
-= To 2.0.0 =
-
-* Older browsers: the new PDF.js needs Chrome or Edge 125, Safari 18, or a current Firefox. Older ones see "This browser cannot show the PDF here" with a link to open the file.
-* Drawing pages in a background worker is off by default: on most desktop screens it leaves out thin letters in small text. To try it: `add_filter( 'flipset/worker_rendering', '__return_true' );`
-* Optimization plugins: WP Rocket, LiteSpeed Cache, Autoptimize, W3 Total Cache and SiteGround Optimizer are still kept away from Flipset's files. If you excluded Flipset's scripts by hand elsewhere, also exclude `flipset-pdfjs-loader.js` and everything under `assets/vendor/pdfjs/` (now in `modern/` and `legacy/` folders).
-* PHP 7.4 and WordPress 6.0 are still the minimum.
-* Developers: `Flipset.pdfjsLib` exists only after `Flipset.loadPdfjs()` has resolved, `FlipsetConfig.workerSrc` is gone, and direct PDF.js code must follow the PDF.js 6 API (docs/JS-API.md).
-* Developers: the admin screens moved from `Flipset_Admin` to classes in `includes/admin/`. `Flipset_Admin` keeps its constants and `sanitize_settings()`, `enqueue_admin_assets()`, `faq_items()`, `render_faq_list()` and `feature_cards()`.
-* Developers: the viewer's source is the ES modules in `src/viewer`, built into `assets/js/flipset-viewer.js` by `npm run build`; change the modules, not the built file.
-
-= To 1.4.0 =
-
-* Gallery search results show the matching text from inside each PDF. Add `snippets="false"` to a gallery to turn that off.
 
 Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 
