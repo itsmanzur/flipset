@@ -38,22 +38,6 @@ export function touchDistance( a, b ) {
 	return Math.sqrt( dx * dx + dy * dy );
 }
 
-export function countNeedle( text, needle ) {
-	if ( ! needle ) {
-		return 0;
-	}
-	var hay = ( text || '' ).toLowerCase();
-	var n = needle.toLowerCase();
-	var count = 0;
-	var from = 0;
-	var at;
-	while ( ( at = hay.indexOf( n, from ) ) !== -1 ) {
-		count += 1;
-		from = at + n.length;
-	}
-	return count;
-}
-
 export function clearChildren( el ) {
 	if ( ! el ) {
 		return;

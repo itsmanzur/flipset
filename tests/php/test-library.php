@@ -626,6 +626,26 @@ class Test_Flipset_Library extends Flipset_TestCase {
 		$this->assertStringNotContainsString( 'flipset-library-snippet', $html );
 	}
 
+	public function test_search_result_opens_at_the_words_found() {
+		$id = $this->create_pdf_attachment( 'Handbook' );
+		update_post_meta( $id, Flipset_SEO::META_TEXT, 'The annual fee. ' . str_repeat( 'Filler text. ', 40 ) . 'The Annual Report is out.' );
+
+		// The words side by side win over the first of them alone.
+		$html = $this->render_search( 'annual report' );
+		$this->assertElement( '//button[@data-find="Annual Report"]', $html );
+
+		$html = $this->render_search( 'annual report', array( 'snippets' => 'false' ) );
+		$this->assertElement( '//button[@data-find="Annual Report"]', $html );
+
+		$this->assertStringNotContainsString( 'data-find', $this->render_search( 'handbook' ) );
+
+		// An add-on that holds back the snippet holds back the jump too.
+		add_filter( 'flipset/library_snippet', '__return_empty_string' );
+		$html = $this->render_search( 'annual report' );
+		remove_filter( 'flipset/library_snippet', '__return_empty_string' );
+		$this->assertStringNotContainsString( 'data-find', $html );
+	}
+
 	public function test_title_only_match_has_no_snippet() {
 		$id = $this->create_pdf_attachment( 'Warranty card' );
 		update_post_meta( $id, Flipset_SEO::META_TEXT, 'Nothing to see.' );

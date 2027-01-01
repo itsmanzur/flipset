@@ -136,8 +136,7 @@ class Flipset_Admin_Assets {
 				array(
 					'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
 					'nonce'    => wp_create_nonce( 'flipset_admin' ),
-					'maxPages' => 40,
-					'maxChars' => 80000,
+					'maxChars' => Flipset_SEO::max_chars(),
 					'i18n'     => array(
 						'indexed'      => __( 'Searchable', 'flipset' ),
 						'noText'       => __( 'Image only', 'flipset' ),

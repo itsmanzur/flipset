@@ -26,8 +26,8 @@ class Flipset_SEO {
 
 	/** Set once the stored data of earlier versions has been put right. */
 	const REPAIR_OPTION = 'flipset_data_repaired';
-	const MAX_CHARS    = 80000;
-	const MAX_INDEX    = 200000;
+	const MAX_CHARS    = 300000;
+	const MAX_INDEX    = 300000;
 
 	/**
 	 * Register the indexing, search, social-meta and AJAX hooks.
@@ -112,7 +112,7 @@ class Flipset_SEO {
 		}
 
 		// Cut oversized input before any parsing: UTF-8 uses at most 4 bytes a character.
-		$raw   = substr( $raw, 0, $this->max_chars() * 4 );
+		$raw   = substr( $raw, 0, self::max_chars() * 4 );
 		$text  = $this->sanitize_extracted_text( $raw );
 		$pages = isset( $_POST['pages'] ) ? min( 100000, absint( wp_unslash( $_POST['pages'] ) ) ) : 0;
 
@@ -127,7 +127,7 @@ class Flipset_SEO {
 		 */
 		$filtered = apply_filters( 'flipset/extracted_text', $text, $pdf_id );
 		if ( is_string( $filtered ) ) {
-			$text = $this->clip( $filtered, $this->max_chars() );
+			$text = $this->clip( $filtered, self::max_chars() );
 		}
 
 		update_post_meta( $pdf_id, self::META_TEXT, $text );
@@ -194,15 +194,24 @@ class Flipset_SEO {
 	/**
 	 * Once per site: put right what versions up to 2.2.0 stored.
 	 *
-	 * Posts that show a saved embed were left out of the search index. The page count of a PDF
-	 * stopped at 40, so those PDFs are read again the next time My PDFs is open; their text
-	 * stays searchable until then.
+	 * Posts that show a saved embed were left out of the search index. Only the first 40 pages and
+	 * 80,000 characters of a PDF were read, so longer PDFs are read again the next time My PDFs is
+	 * open; the text stored so far stays searchable until then.
 	 */
 	public function maybe_repair_data() {
 		if ( wp_doing_ajax() || (int) get_option( self::REPAIR_OPTION ) >= 1 || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		update_option( self::REPAIR_OPTION, 1 );
+
+		global $wpdb;
+		$cut = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- runs once per site.
+			$wpdb->prepare(
+				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND CHAR_LENGTH(meta_value) >= %d",
+				self::META_TEXT,
+				79990 // Trimming can take a few characters off the old limit.
+			)
+		);
 
 		$capped = get_posts(
 			array(
@@ -211,11 +220,17 @@ class Flipset_SEO {
 				'post_mime_type' => 'application/pdf',
 				'posts_per_page' => -1,
 				'fields'         => 'ids',
-				'meta_key'       => self::META_PAGES, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- runs once per site.
-				'meta_value'     => '40', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- runs once per site.
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- runs once per site.
+					array(
+						'key'     => self::META_PAGES,
+						'value'   => 40,
+						'compare' => '>=',
+						'type'    => 'NUMERIC',
+					),
+				),
 			)
 		);
-		foreach ( $capped as $pdf_id ) {
+		foreach ( array_unique( array_map( 'intval', array_merge( $capped, $cut ) ) ) as $pdf_id ) {
 			delete_post_meta( $pdf_id, self::META_INDEXED );
 		}
 
@@ -957,7 +972,7 @@ class Flipset_SEO {
 		$raw = preg_replace( '/[ \t]+/', ' ', $raw );
 		$raw = preg_replace( '/\n{3,}/', "\n\n", (string) $raw );
 		$raw = trim( (string) $raw );
-		return $this->clip( $raw, $this->max_chars() );
+		return $this->clip( $raw, self::max_chars() );
 	}
 
 	/**
@@ -989,7 +1004,7 @@ class Flipset_SEO {
 	 *
 	 * @return int
 	 */
-	private function max_chars() {
+	public static function max_chars() {
 		$max = absint( apply_filters( 'flipset/extracted_text_max_chars', self::MAX_CHARS ) );
 		return $max > 0 ? $max : self::MAX_CHARS;
 	}

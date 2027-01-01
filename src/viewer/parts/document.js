@@ -26,6 +26,7 @@ export function setupDocument( viewer ) {
 	var pagesEl = viewer.pagesEl;
 	var prevBtn = viewer.prevBtn;
 	var reducedMotion = viewer.reducedMotion;
+	var rememberPageSize = viewer.rememberPageSize;
 	var restoreZoom = viewer.restoreZoom;
 	var resumeKey = viewer.resumeKey;
 	var revealPanelButton = viewer.revealPanelButton;
@@ -88,7 +89,21 @@ export function setupDocument( viewer ) {
 	function afterDocumentReady( pdf ) {
 		return resolveDirection( pdf ).then( function ( rtl ) {
 			applyDirection( rtl );
+			return measureFirstPage( pdf );
+		} ).then( function () {
 			return documentReady( pdf );
+		} );
+	}
+
+	// Before anything is laid out: scroll view shows every page at once, so it needs to know how
+	// big a page is, and "Fit to the book" and phones give the frame the shape of the first one.
+	function measureFirstPage( pdf ) {
+		return pdf.getPage( 1 ).then( function ( first ) {
+			var size = first.getViewport( { scale: 1 } );
+			viewer.firstPageSize = { w: size.width, h: size.height };
+			rememberPageSize( 1, first );
+		} ).catch( function () {
+			return undefined;
 		} );
 	}
 
@@ -133,13 +148,7 @@ export function setupDocument( viewer ) {
 		} );
 		restoreZoom();
 		if ( fitBook || viewer.wantsPhoneFit() ) {
-			pdf.getPage( 1 ).then( function ( first ) {
-				var size = first.getViewport( { scale: 1 } );
-				viewer.firstPageSize = { w: size.width, h: size.height };
-				fitShellToBook();
-			} ).catch( function () {
-				return undefined;
-			} );
+			fitShellToBook();
 		}
 		if ( viewer.loader ) {
 			viewer.loader.fill.style.width = '100%';

@@ -23,6 +23,7 @@ book.goTo( 5 );
 | `goTo( page )` | Show a page. Numbers outside the document are brought inside it |
 | `next()`, `prev()` | Turn forward or back. In two-page and flip views this moves a spread |
 | `zoom( value )` | A number from `0.4` to `3`, or `'page'` or `'width'` to fit |
+| `find( text )` | Search the document, mark the matches and show the first one, as if the reader had used the find box. Returns a promise of the number of matches (since 2.3.0) |
 | `getPage()` | The current page number |
 | `getNumPages()` | Pages in the document, `0` until it has loaded |
 | `getRotation()` | How far the pages are turned with Rotate: `0`, `90`, `180` or `270` (since 1.5.0) |
@@ -31,7 +32,7 @@ book.goTo( 5 );
 | `ready()` | A promise that resolves when the document has loaded |
 | `element` | The `.flipset-viewer` element |
 
-`goTo`, `next`, `prev` and `zoom` return a promise. They can be called straight away: a call made while the file is still loading runs when it arrives. If the file never loads (not found, or a password nobody types), the promise stays pending; listen for `flipset:error` to handle that.
+`goTo`, `next`, `prev`, `zoom` and `find` return a promise. They can be called straight away: a call made while the file is still loading runs when it arrives. If the file never loads (not found, or a password nobody types), the promise stays pending; listen for `flipset:error` to handle that.
 
 A handle belongs to the viewer as it was when you asked. If the viewer is rebuilt (`FlipsetViewer.rebind`), call `Flipset.get` again.
 

@@ -1,7 +1,7 @@
 /**
  * Viewer: Searching the document's text.
  */
-import { countNeedle } from '../utils.js';
+import { findAll, foldQuery } from '../search-text.js';
 
 /**
  * Searching the document's text.
@@ -20,22 +20,22 @@ export function setupFind( viewer ) {
 	var updateFindStatus = viewer.updateFindStatus;
 	viewer.clearFind = clearFind;
 	viewer.findInDocument = findInDocument;
+	viewer.findText = findText;
 	viewer.focusFind = focusFind;
 
+	// Every match in the document, in reading order: { page, index }, index counting on its page.
 	function collectHits( query ) {
-		var needle = query.toLowerCase();
+		var needle = foldQuery( query );
 		var hits = [];
 		var chain = Promise.resolve();
 		var n;
 		for ( n = 1; n <= state.numPages; n++ ) {
 			( function ( pageNum ) {
 				chain = chain.then( function () {
-					return pageText( pageNum ).then( function ( text ) {
-						var c = countNeedle( text, needle );
-						var i;
-						for ( i = 0; i < c; i++ ) {
-							hits.push( pageNum );
-						}
+					return state.query === query ? pageText( pageNum ) : ''; // A newer search took over.
+				} ).then( function ( text ) {
+					findAll( text, needle ).forEach( function ( at, index ) {
+						hits.push( { page: pageNum, index: index } );
 					} );
 				} );
 			} )( n );
@@ -46,20 +46,42 @@ export function setupFind( viewer ) {
 	}
 
 	function findInDocument( dir ) {
-		var query = findInput ? findInput.value.trim() : '';
+		return search( findInput ? findInput.value.trim() : '', dir, state.page );
+	}
+
+	/**
+	 * Find text and show the first match, as if the reader had typed it in the find box.
+	 *
+	 * @param {string} text What to look for.
+	 * @return {Promise<number>} How many matches there are.
+	 */
+	function findText( text ) {
+		var query = String( text || '' ).trim();
+		if ( findInput ) {
+			findInput.value = query;
+		}
+		state.findQuery = '';
+		return search( query, 0, 1 ).then( function () {
+			return state.query === query ? state.findHits.length : 0;
+		} );
+	}
+
+	// Look for `query`; a new search starts at the first match on or after page `from`.
+	function search( query, dir, from ) {
 		state.query = query;
-		if ( ! query || ! state.pdf ) {
+		if ( ! foldQuery( query ) || ! state.pdf ) {
+			state.query = '';
 			state.findHits = [];
 			state.findAt = 0;
 			state.findQuery = '';
-			highlightAll( '' );
+			highlightAll();
 			updateFindStatus();
-			return;
+			return Promise.resolve();
 		}
 
 		function jump() {
 			if ( ! state.findHits.length ) {
-				highlightAll( query );
+				highlightAll();
 				updateFindStatus();
 				dispatchEvent( 'flipset:search', { query: query, hitsCount: 0 } );
 				return Promise.resolve();
@@ -67,24 +89,25 @@ export function setupFind( viewer ) {
 			if ( dir ) {
 				state.findAt = ( state.findAt + dir + state.findHits.length ) % state.findHits.length;
 			}
-			var page = state.findHits[ state.findAt ];
-			return goTo( page ).then( function () {
-				highlightAll( query );
+			var hit = state.findHits[ state.findAt ];
+			viewer.findTarget = hit;
+			return goTo( hit.page ).then( function () {
+				highlightAll();
 				updateFindStatus();
 				dispatchEvent( 'flipset:search', { query: query, hitsCount: state.findHits.length, currentHit: state.findAt + 1 } );
 			} );
 		}
 
 		if ( state.findQuery !== query ) {
-			state.findQuery = query;
-			state.findAt = 0;
 			return collectHits( query ).then( function ( hits ) {
+				if ( state.query !== query ) {
+					return undefined; // The reader is already looking for something else.
+				}
+				state.findQuery = query;
 				state.findHits = hits;
 				var i = 0;
-				for ( ; i < hits.length; i++ ) {
-					if ( hits[ i ] >= state.page ) {
-						break;
-					}
+				while ( i < hits.length && hits[ i ].page < from ) {
+					i++;
 				}
 				state.findAt = i < hits.length ? i : 0;
 				dir = 0;
@@ -102,7 +125,8 @@ export function setupFind( viewer ) {
 		state.findHits = [];
 		state.findAt = 0;
 		state.findQuery = '';
-		highlightAll( '' );
+		viewer.findTarget = null;
+		highlightAll();
 		updateFindStatus();
 	}
 

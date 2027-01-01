@@ -168,17 +168,35 @@ export function setupGestures( viewer ) {
 		}
 	}, true );
 
-	// Zoom to a level and keep the spot under the pointer where it was.
+	// The page under (or nearest to) a point.
+	function slotAt( clientX, clientY ) {
+		var best = null;
+		var bestGap = Infinity;
+		viewer.slots.forEach( function ( slot ) {
+			var r = slot.wrap.getBoundingClientRect();
+			var gap = Math.max( r.left - clientX, clientX - r.right, 0 ) + Math.max( r.top - clientY, clientY - r.bottom, 0 );
+			if ( gap < bestGap ) {
+				bestGap = gap;
+				best = slot;
+			}
+		} );
+		return best;
+	}
+
+	// Zoom to a level and keep the spot of the page under the pointer where it was.
 	function zoomAround( next, clientX, clientY ) {
-		var rect = pagesEl.getBoundingClientRect();
-		var px = clientX - rect.left;
-		var py = clientY - rect.top;
-		var fx = ( pagesEl.scrollLeft + px ) / Math.max( 1, pagesEl.scrollWidth );
-		var fy = ( pagesEl.scrollTop + py ) / Math.max( 1, pagesEl.scrollHeight );
+		var slot = slotAt( clientX, clientY );
+		var before = slot ? slot.wrap.getBoundingClientRect() : null;
+		var fx = before && before.width ? ( clientX - before.left ) / before.width : 0;
+		var fy = before && before.height ? ( clientY - before.top ) / before.height : 0;
 		var done = next === null ? fitPage() : setZoom( next );
 		return Promise.resolve( done ).then( function () {
-			pagesEl.scrollLeft = fx * pagesEl.scrollWidth - px;
-			pagesEl.scrollTop = fy * pagesEl.scrollHeight - py;
+			if ( ! slot || slot.retired ) {
+				return;
+			}
+			var after = slot.wrap.getBoundingClientRect();
+			pagesEl.scrollLeft += after.left + fx * after.width - clientX;
+			pagesEl.scrollTop += after.top + fy * after.height - clientY;
 		} );
 	}
 
@@ -239,7 +257,8 @@ export function setupGestures( viewer ) {
 			pagesEl.style.transformOrigin = '';
 			pagesEl.style.willChange = '';
 			if ( pinchRatio && isFinite( pinchRatio ) && Math.abs( pinchRatio - 1 ) > 0.04 ) {
-				setZoom( pinchStartZoom * pinchRatio );
+				var pane = pagesEl.getBoundingClientRect();
+				zoomAround( pinchStartZoom * pinchRatio, pane.left + pinchCenter.x, pane.top + pinchCenter.y );
 			}
 			didPinch = false;
 			pinchStartDist = 0;

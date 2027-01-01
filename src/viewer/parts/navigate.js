@@ -31,6 +31,7 @@ export function setupNavigate( viewer ) {
 	var renderSlot = viewer.renderSlot;
 	var retireSlots = viewer.retireSlots;
 	var runFlip = viewer.runFlip;
+	var scrollSlotSize = viewer.scrollSlotSize;
 	var scrollToSpot = viewer.scrollToSpot;
 	var showCurrentThumb = viewer.showCurrentThumb;
 	var state = viewer.state;
@@ -113,6 +114,61 @@ export function setupNavigate( viewer ) {
 		}
 	}
 
+	// Where the reader is in scroll view: how far down the current page the top of the view lies,
+	// as a share of the page's height. Null when that page is not on screen.
+	function scrollAnchor() {
+		var slot = slotOf( state.page );
+		var box = pagesEl.getBoundingClientRect();
+		var r = slot ? slot.wrap.getBoundingClientRect() : null;
+		if ( ! r || ! r.height || r.bottom <= box.top || r.top >= box.bottom ) {
+			return null;
+		}
+		return ( box.top - r.top ) / r.height;
+	}
+
+	function restoreScrollAnchor( share ) {
+		var slot = slotOf( state.page );
+		var box = pagesEl.getBoundingClientRect();
+		var r = slot.wrap.getBoundingClientRect();
+		pagesEl.scrollTop += r.top + share * r.height - box.top;
+	}
+
+	function slotOf( pageNum ) {
+		return viewer.slots.filter( function ( s ) {
+			return s.pageNum === pageNum;
+		} )[ 0 ];
+	}
+
+	// The view or the zoom changed: every page takes its new size at once, and pages out of sight
+	// give their pixels back. The observer then draws the ones in view.
+	function resizeScrollSlots() {
+		viewer.slots.forEach( function ( slot ) {
+			var size = scrollSlotSize( slot.pageNum );
+			if ( size ) {
+				slot.wrap.style.width = size.w + 'px';
+				slot.wrap.style.height = size.h + 'px';
+			}
+		} );
+	}
+
+	function redrawScrollSlots() {
+		var box = pagesEl.getBoundingClientRect();
+		viewer.slots.forEach( function ( slot ) {
+			if ( slot.rendered ) {
+				var r = slot.wrap.getBoundingClientRect();
+				if ( r.bottom < box.top - 300 || r.top > box.bottom + 300 ) {
+					releaseSlotCanvas( slot );
+				}
+				slot.rendered = false;
+			}
+			if ( viewer.pageObserver ) {
+				// Observing again makes it report, so pages already in view are drawn anew.
+				viewer.pageObserver.unobserve( slot.wrap );
+				viewer.pageObserver.observe( slot.wrap );
+			}
+		} );
+	}
+
 	function updateVisibleScrollPage() {
 		if ( viewMode() !== 'scroll' || ! viewer.slots.length ) {
 			return;
@@ -182,16 +238,23 @@ export function setupNavigate( viewer ) {
 		fitShellToBook();
 		var mode = viewMode();
 		var expected = visibleNums();
+		var share = null;
 		if ( ! slotsMatch( expected ) ) {
 			rebuildSlots();
+		} else if ( mode === 'scroll' && ! viewer.linkSpot ) {
+			share = scrollAnchor();
 		}
 		container.style.overflow = 'hidden';
 		pagesEl.style.overflow = ( mode === 'scroll' || state.fitMode === 'none' || state.tool === 'pan' ) ? 'auto' : 'hidden';
 
 		if ( mode === 'scroll' ) {
-			viewer.slots.forEach( function ( slot ) {
-				slot.rendered = false;
-			} );
+			resizeScrollSlots();
+			if ( share !== null ) {
+				restoreScrollAnchor( share );
+			} else {
+				scrollSlotIntoView( state.page );
+			}
+			redrawScrollSlots();
 			var nearby = viewer.slots.filter( function ( slot ) {
 				return Math.abs( slot.pageNum - state.page ) <= 1;
 			} );
@@ -201,8 +264,11 @@ export function setupNavigate( viewer ) {
 					return renderSlot( slot );
 				} );
 			} );
+			var target = state.page;
 			return chain.then( function () {
-				scrollSlotIntoView( state.page );
+				if ( share === null && target === state.page ) {
+					scrollSlotIntoView( target );
+				}
 				updateToolbar();
 			} ).catch( showRenderError );
 		}

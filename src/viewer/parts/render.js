@@ -11,12 +11,15 @@ import { clearChildren, isLowMemoryDevice } from '../utils.js';
  * @param {Object} viewer Shared viewer state (see bind-viewer.js).
  */
 export function setupRender( viewer ) {
-	var highlightQuery = viewer.highlightQuery;
+	var highlightSlot = viewer.highlightSlot;
 	var i18n = viewer.i18n;
 	var labelFor = viewer.labelFor;
 	var linkService = viewer.linkService;
 	var nameLinks = viewer.nameLinks;
+	var pagesEl = viewer.pagesEl;
+	var rememberPageSize = viewer.rememberPageSize;
 	var scaleForPage = viewer.scaleForPage;
+	var scrollSlotSize = viewer.scrollSlotSize;
 	var state = viewer.state;
 	var viewMode = viewer.viewMode;
 	viewer.cancelPrefetch = cancelPrefetch;
@@ -26,6 +29,7 @@ export function setupRender( viewer ) {
 	viewer.prefetchNext = prefetchNext;
 	viewer.releaseSlotCanvas = releaseSlotCanvas;
 	viewer.renderSlot = renderSlot;
+	viewer.sizeSlot = sizeSlot;
 	viewer.retireSlots = retireSlots;
 	viewer.spreadPages = spreadPages;
 	viewer.visibleNums = visibleNums;
@@ -103,7 +107,11 @@ export function setupRender( viewer ) {
 		wrap.appendChild( canvas );
 		wrap.appendChild( textLayer );
 		wrap.appendChild( annotLayer );
-		if ( state.slotSize ) {
+		var size = viewMode() === 'scroll' ? scrollSlotSize( pageNum ) : null;
+		if ( size ) {
+			wrap.style.width = size.w + 'px';
+			wrap.style.height = size.h + 'px';
+		} else if ( state.slotSize ) {
 			wrap.style.width = state.slotSize.w + 'px';
 			wrap.style.height = state.slotSize.h + 'px';
 		}
@@ -144,6 +152,19 @@ export function setupRender( viewer ) {
 			return spreadPages( state.page );
 		}
 		return [ state.page ];
+	}
+
+	// Give a slot its size. In scroll view a page that turns out taller or shorter than expected
+	// must not move the text the reader is looking at, so when it lies above, scroll along.
+	function sizeSlot( slot, width, height ) {
+		var before = slot.wrap.offsetHeight;
+		var above = viewMode() === 'scroll' && ! slot.rendered && before > 0 && before !== height
+			&& slot.wrap.getBoundingClientRect().top < pagesEl.getBoundingClientRect().top;
+		slot.wrap.style.width = width + 'px';
+		slot.wrap.style.height = height + 'px';
+		if ( above ) {
+			pagesEl.scrollTop += height - before;
+		}
 	}
 
 	function noop() {}
@@ -190,6 +211,7 @@ export function setupRender( viewer ) {
 			if ( gen !== slot.renderGen || slot.retired ) {
 				return undefined;
 			}
+			rememberPageSize( slot.pageNum, page );
 			var scale = scaleForPage( page );
 			var viewport = page.getViewport( { scale: scale, rotation: state.rotation } );
 			var outputScale = outputScaleFor( viewport );
@@ -197,8 +219,7 @@ export function setupRender( viewer ) {
 			slot.canvas.height = Math.floor( viewport.height * outputScale );
 			slot.canvas.style.width = Math.floor( viewport.width ) + 'px';
 			slot.canvas.style.height = Math.floor( viewport.height ) + 'px';
-			slot.wrap.style.width = Math.floor( viewport.width ) + 'px';
-			slot.wrap.style.height = Math.floor( viewport.height ) + 'px';
+			sizeSlot( slot, Math.floor( viewport.width ), Math.floor( viewport.height ) );
 			state.slotSize = {
 				w: Math.floor( viewport.width ),
 				h: Math.floor( viewport.height ),
@@ -222,7 +243,7 @@ export function setupRender( viewer ) {
 							} )
 							.then( function () {
 								if ( state.query ) {
-									highlightQuery( state.query, slot.textLayer );
+									highlightSlot( slot );
 								}
 							} )
 							.catch( function () {

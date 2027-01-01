@@ -1,11 +1,11 @@
-# Flipset 2.2.0 — manual release checklist
+# Flipset 2.3.0 — manual release checklist
 
 CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.5 and WordPress from 6.0 to the newest, with multisite, once a week), PHPCS, Plugin Check, Playwright and the Lighthouse budget. The items below need a person: a real device, assistive technology, another plugin or the WordPress.org account. Run them on a site with `WP_DEBUG` and `WP_DEBUG_LOG` on, and read `wp-content/debug.log` after each step. Mark each PASS / FAIL.
 
 ## Version
 
-- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 2.2.0.
-- [ ] `readme.txt` has a `= 2.2.0 =` changelog entry, an upgrade notice and a `= To 2.2.0 =` entry under Upgrading.
+- [ ] `Version:` and `FLIPSET_VERSION` in `flipset.php` and `Stable tag` in `readme.txt` all say 2.3.0.
+- [ ] `readme.txt` has a `= 2.3.0 =` changelog entry, an upgrade notice and a `= To 2.3.0 =` entry under Upgrading.
 - [ ] `languages/flipset.pot` was generated after the last string change.
 - [ ] CI is green on the commit being released.
 - [ ] Before a major release: the minimum PHP was checked against https://api.wordpress.org/stats/php/1.0/ (policy in `SECURITY.md`, "PHP and WordPress").
@@ -24,9 +24,9 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 - [ ] Upload a PDF, click **Embed**, paste the shortcode into a page. It renders on the front end.
 - [ ] No "Powered by Flipset" link under any viewer unless Settings → Credit link is ticked.
 
-## Upgrade from 2.1.1
+## Upgrade from 2.2.0
 
-- [ ] On a site with 2.1.1, saved embeds and settings, upload the 2.2.0 zip and choose **Replace current with uploaded**.
+- [ ] On a site with 2.2.0, saved embeds and settings, upload the 2.3.0 zip and choose **Replace current with uploaded**.
 - [ ] Settings, saved embeds, hidden-from-library flags and pages look as before.
 - [ ] No redirect to the Welcome screen and nothing new in `debug.log`.
 - [ ] Pages with Flipset blocks open in the editor without a "block contains unexpected content" message.
@@ -37,7 +37,15 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 - [ ] Block editor: insert **Flipset Viewer**, pick a PDF, preview shows page 1. Insert it with a saved embed.
 - [ ] A core File block with a PDF turns into Flipset Viewer from the block switcher. The Viewer, Flipbook and Lightbox Button variations insert.
 
-## New in 2.1.0
+## New in 2.3.0
+
+- [ ] **Search in a PDF**: the marks sit exactly on the words in page, spread, flip and scroll view, also after zooming.
+- [ ] **Scroll view** on a long PDF: scrolling up does not jump, and zoom keeps the place.
+- [ ] **Pinch zoom** on a real iPhone and Android phone: the spot between the fingers stays put.
+- [ ] **Gallery search**: open My PDFs until it finishes reading, then search for a word from late in a long PDF; the result opens at that word.
+- [ ] **Password-protected page** with a PDF: before the password, the page source has no PDF link or text.
+
+## From 2.1.0
 
 - [ ] **Viewer block**: on the newest WordPress and on 6.0, add a PDF by drop, upload, Media Library and link; change every sidebar control; type the title in the page; save, reload and check the front end.
 - [ ] **Templates**: "Flipset Templates" shows in the top bar next to the document tools (also with Elementor active). Search, filter, preview and insert; a selected Viewer block's PDF goes into the template.
@@ -130,10 +138,10 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 
 - [ ] Plugin Check on the uploaded zip shows 0 errors.
 - [ ] `readme.txt` passes the WordPress.org readme validator.
-- [ ] SVN: `trunk/` matches the zip, `tags/2.1.0/` copied from it.
+- [ ] SVN: `trunk/` matches the zip, `tags/2.3.0/` copied from it.
 - [ ] SVN `assets/` matches `.wordpress-org/`, including the new banner, `screenshot-1.png` to `screenshot-11.png` and `blueprints/blueprint.json`. Live Preview opens the demo.
-- [ ] The plugin page shows 2.1.0 and an update appears on a 2.0.0 site.
-- [ ] `git tag 2.1.0` on the released commit and push the tag.
+- [ ] The plugin page shows 2.3.0 and an update appears on a 2.2.0 site.
+- [ ] `git tag 2.3.0` on the released commit and push the tag.
 
 ## What Print should produce
 

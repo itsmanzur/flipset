@@ -45,21 +45,6 @@
     var dy = a.clientY - b.clientY;
     return Math.sqrt(dx * dx + dy * dy);
   }
-  function countNeedle(text, needle) {
-    if (!needle) {
-      return 0;
-    }
-    var hay = (text || "").toLowerCase();
-    var n = needle.toLowerCase();
-    var count = 0;
-    var from = 0;
-    var at;
-    while ((at = hay.indexOf(n, from)) !== -1) {
-      count += 1;
-      from = at + n.length;
-    }
-    return count;
-  }
   function clearChildren(el) {
     if (!el) {
       return;
@@ -1019,54 +1004,180 @@
     }
   }
 
+  // src/viewer/search-text.js
+  var ACCENTS = /[\u0300-\u036f]/g;
+  var HANGUL = /[\u1100-\u11ff\uac00-\ud7af]/;
+  function foldChar(ch) {
+    if (ch === "­" || ch === "​") {
+      return "";
+    }
+    if (/\s/.test(ch)) {
+      return " ";
+    }
+    if (ch === "‘" || ch === "’") {
+      return "'";
+    }
+    if (ch === "“" || ch === "”") {
+      return '"';
+    }
+    var plain = HANGUL.test(ch) ? ch : ch.normalize("NFKD").replace(ACCENTS, "");
+    return plain.toLowerCase().replace(ACCENTS, "").replace(/\s+/g, " ");
+  }
+  function foldText(text) {
+    var out = "";
+    var map = [];
+    var ends = [];
+    var at = 0;
+    Array.from(String(text || "")).forEach(function(ch) {
+      var folded = foldChar(ch);
+      var i;
+      if (!folded && ch !== "­" && ch !== "​" && ends.length && ends[ends.length - 1] === at) {
+        ends[ends.length - 1] = at + ch.length;
+      }
+      for (i = 0; i < folded.length; i++) {
+        if (folded[i] === " " && (!out || out[out.length - 1] === " ")) {
+          continue;
+        }
+        out += folded[i];
+        map.push(at);
+        ends.push(at + ch.length);
+      }
+      at += ch.length;
+    });
+    return { text: out, map, ends };
+  }
+  function foldQuery(query) {
+    return foldText(query).text.trim();
+  }
+  function findAll(text, needle) {
+    var found = [];
+    var at = needle ? text.indexOf(needle) : -1;
+    while (at !== -1) {
+      found.push(at);
+      at = text.indexOf(needle, at + needle.length);
+    }
+    return found;
+  }
+
   // src/viewer/parts/highlight.js
   function setupHighlight(viewer) {
+    var pagesEl = viewer.pagesEl;
     var state = viewer.state;
     viewer.highlightAll = highlightAll;
-    viewer.highlightQuery = highlightQuery;
+    viewer.highlightSlot = highlightSlot;
     viewer.pageText = pageText;
+    viewer.findTarget = null;
+    ["wheel", "touchstart", "pointerdown"].forEach(function(type) {
+      pagesEl.addEventListener(type, function() {
+        viewer.findTarget = null;
+      }, { passive: true });
+    });
     function pageText(n) {
-      if (state.textCache[n]) {
+      if (state.textCache[n] !== void 0) {
         return Promise.resolve(state.textCache[n]);
       }
       return state.pdf.getPage(n).then(function(page) {
         return page.getTextContent().then(function(tc) {
-          var text = (tc.items || []).map(function(item) {
-            return item.str || "";
-          }).join(" ");
+          var text = foldText((tc.items || []).map(function(item) {
+            return (item.str || "") + (item.hasEOL ? "\n" : "");
+          }).join("")).text;
           state.textCache[n] = text;
           return text;
         });
       });
     }
-    function highlightQuery(query, layerEl) {
-      if (!layerEl) {
-        return false;
-      }
-      var spans = layerEl.querySelectorAll("span");
-      var q = (query || "").toLowerCase();
-      var first = null;
-      for (var i = 0; i < spans.length; i++) {
-        var hit = q && spans[i].textContent.toLowerCase().indexOf(q) !== -1;
-        spans[i].classList.toggle("flipset-hl", !!hit);
-        if (hit && !first) {
-          first = spans[i];
+    function clearMarks(layerEl) {
+      Array.prototype.forEach.call(layerEl.querySelectorAll("mark.flipset-hl"), function(mark) {
+        var parent = mark.parentNode;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+      });
+    }
+    function layerText(layerEl) {
+      var nodes = [];
+      var text = "";
+      var walker = document.createTreeWalker(layerEl, window.NodeFilter.SHOW_TEXT | window.NodeFilter.SHOW_ELEMENT);
+      var node;
+      while (node = walker.nextNode()) {
+        if (node.nodeType === 3) {
+          nodes.push({ node, start: text.length, end: text.length + node.data.length });
+          text += node.data;
+        } else if (node.nodeName === "BR") {
+          text += "\n";
         }
       }
-      if (first && first.scrollIntoView) {
-        first.scrollIntoView({ block: "center", inline: "nearest" });
-      }
-      return !!first;
+      return { nodes, text };
     }
-    function highlightAll(query) {
-      var q = query == null ? state.query : query;
-      var any = false;
-      viewer.slots.forEach(function(slot) {
-        if (highlightQuery(q, slot.textLayer)) {
-          any = true;
+    function markRange(node, from, to, current) {
+      var range = document.createRange();
+      range.setStart(node, from);
+      range.setEnd(node, to);
+      var mark = document.createElement("mark");
+      mark.className = "flipset-hl" + (current ? " is-current" : "");
+      range.surroundContents(mark);
+      return mark;
+    }
+    function markLayer(layerEl, needle, current) {
+      clearMarks(layerEl);
+      if (!needle) {
+        return null;
+      }
+      var layer = layerText(layerEl);
+      var folded = foldText(layer.text);
+      var first = null;
+      var pieces = [];
+      var n = 0;
+      findAll(folded.text, needle).forEach(function(at, index) {
+        var start = folded.map[at];
+        var end = folded.ends[at + needle.length - 1];
+        while (n < layer.nodes.length && layer.nodes[n].end <= start) {
+          n++;
+        }
+        var i;
+        for (i = n; i < layer.nodes.length && layer.nodes[i].start < end; i++) {
+          var item = layer.nodes[i];
+          var from = Math.max(start, item.start) - item.start;
+          var to = Math.min(end, item.end) - item.start;
+          if (to > from) {
+            pieces.push({ node: item.node, from, to, current: index === current });
+          }
         }
       });
-      return any;
+      pieces.reverse().forEach(function(piece) {
+        var mark = markRange(piece.node, piece.from, piece.to, piece.current);
+        if (piece.current) {
+          first = mark;
+        }
+      });
+      return first;
+    }
+    function showMark(mark) {
+      var box = pagesEl.getBoundingClientRect();
+      var r = mark.getBoundingClientRect();
+      if (r.top < box.top + 8 || r.bottom > box.bottom - 8) {
+        pagesEl.scrollTop += r.top + r.height / 2 - (box.top + box.height / 2);
+      }
+      if (r.left < box.left + 8 || r.right > box.right - 8) {
+        pagesEl.scrollLeft += r.left + r.width / 2 - (box.left + box.width / 2);
+      }
+      mark.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    function highlightSlot(slot) {
+      if (!slot || !slot.textLayer) {
+        return;
+      }
+      var hit = state.findHits[state.findAt];
+      var mark = markLayer(slot.textLayer, foldQuery(state.query), hit && hit.page === slot.pageNum ? hit.index : -1);
+      if (mark && viewer.findTarget === hit) {
+        viewer.findTarget = null;
+        showMark(mark);
+      }
+    }
+    function highlightAll() {
+      viewer.slots.forEach(highlightSlot);
     }
   }
 
@@ -1077,7 +1188,9 @@
     var pagesEl = viewer.pagesEl;
     var state = viewer.state;
     var viewMode = viewer.viewMode;
+    viewer.rememberPageSize = rememberPageSize;
     viewer.scaleForPage = scaleForPage;
+    viewer.scrollSlotSize = scrollSlotSize;
     function availableBox() {
       var cs = window.getComputedStyle(pagesEl);
       var padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
@@ -1092,9 +1205,27 @@
       }
       return { width: w, height: h };
     }
+    var pageSizes = {};
+    function rememberPageSize(pageNum, page) {
+      var size = page.getViewport({ scale: 1 });
+      pageSizes[pageNum] = { width: size.width, height: size.height };
+    }
+    function scrollSlotSize(pageNum) {
+      var size = pageSizes[pageNum] || pageSizes[1];
+      if (!size) {
+        return null;
+      }
+      if (state.rotation % 180 !== 0) {
+        size = { width: size.height, height: size.width };
+      }
+      var scale = scaleForSize(size);
+      return { w: Math.floor(size.width * scale), h: Math.floor(size.height * scale) };
+    }
     function scaleForPage(page) {
+      return scaleForSize(page.getViewport({ scale: 1, rotation: state.rotation }));
+    }
+    function scaleForSize(base) {
       var box = availableBox();
-      var base = page.getViewport({ scale: 1, rotation: state.rotation });
       var scale;
       var mode = viewMode();
       if (mode === "scroll") {
@@ -1638,6 +1769,7 @@
   function renderTextLayer(page, viewport, layerEl) {
     clearChildren(layerEl);
     layerEl.style.setProperty("--scale-factor", String(viewport.scale));
+    layerEl.style.setProperty("--total-scale-factor", String(viewport.scale));
     layerEl.style.width = viewport.width + "px";
     layerEl.style.height = viewport.height + "px";
     var addEnd = function() {
@@ -1676,12 +1808,15 @@
 
   // src/viewer/parts/render.js
   function setupRender(viewer) {
-    var highlightQuery = viewer.highlightQuery;
+    var highlightSlot = viewer.highlightSlot;
     var i18n = viewer.i18n;
     var labelFor = viewer.labelFor;
     var linkService = viewer.linkService;
     var nameLinks = viewer.nameLinks;
+    var pagesEl = viewer.pagesEl;
+    var rememberPageSize = viewer.rememberPageSize;
     var scaleForPage = viewer.scaleForPage;
+    var scrollSlotSize = viewer.scrollSlotSize;
     var state = viewer.state;
     var viewMode = viewer.viewMode;
     viewer.cancelPrefetch = cancelPrefetch;
@@ -1691,6 +1826,7 @@
     viewer.prefetchNext = prefetchNext;
     viewer.releaseSlotCanvas = releaseSlotCanvas;
     viewer.renderSlot = renderSlot;
+    viewer.sizeSlot = sizeSlot;
     viewer.retireSlots = retireSlots;
     viewer.spreadPages = spreadPages;
     viewer.visibleNums = visibleNums;
@@ -1764,7 +1900,11 @@
       wrap.appendChild(canvas);
       wrap.appendChild(textLayer);
       wrap.appendChild(annotLayer);
-      if (state.slotSize) {
+      var size = viewMode() === "scroll" ? scrollSlotSize(pageNum) : null;
+      if (size) {
+        wrap.style.width = size.w + "px";
+        wrap.style.height = size.h + "px";
+      } else if (state.slotSize) {
         wrap.style.width = state.slotSize.w + "px";
         wrap.style.height = state.slotSize.h + "px";
       }
@@ -1804,6 +1944,15 @@
       }
       return [state.page];
     }
+    function sizeSlot(slot, width, height) {
+      var before = slot.wrap.offsetHeight;
+      var above = viewMode() === "scroll" && !slot.rendered && before > 0 && before !== height && slot.wrap.getBoundingClientRect().top < pagesEl.getBoundingClientRect().top;
+      slot.wrap.style.width = width + "px";
+      slot.wrap.style.height = height + "px";
+      if (above) {
+        pagesEl.scrollTop += height - before;
+      }
+    }
     function noop() {
     }
     var MAX_OUTPUT_SCALE = 2;
@@ -1836,6 +1985,7 @@
         if (gen !== slot.renderGen || slot.retired) {
           return void 0;
         }
+        rememberPageSize(slot.pageNum, page);
         var scale = scaleForPage(page);
         var viewport = page.getViewport({ scale, rotation: state.rotation });
         var outputScale = outputScaleFor(viewport);
@@ -1843,8 +1993,7 @@
         slot.canvas.height = Math.floor(viewport.height * outputScale);
         slot.canvas.style.width = Math.floor(viewport.width) + "px";
         slot.canvas.style.height = Math.floor(viewport.height) + "px";
-        slot.wrap.style.width = Math.floor(viewport.width) + "px";
-        slot.wrap.style.height = Math.floor(viewport.height) + "px";
+        sizeSlot(slot, Math.floor(viewport.width), Math.floor(viewport.height));
         state.slotSize = {
           w: Math.floor(viewport.width),
           h: Math.floor(viewport.height)
@@ -1865,7 +2014,7 @@
               return renderAnnotations(page, viewport, slot.annotLayer);
             }).then(function() {
               if (state.query) {
-                highlightQuery(state.query, slot.textLayer);
+                highlightSlot(slot);
               }
             }).catch(function() {
               return void 0;
@@ -2528,6 +2677,7 @@
     var renderSlot = viewer.renderSlot;
     var retireSlots = viewer.retireSlots;
     var runFlip = viewer.runFlip;
+    var scrollSlotSize = viewer.scrollSlotSize;
     var scrollToSpot = viewer.scrollToSpot;
     var showCurrentThumb = viewer.showCurrentThumb;
     var state = viewer.state;
@@ -2604,6 +2754,51 @@
         slot.wrap.scrollIntoView({ block: "start", inline: "nearest" });
       }
     }
+    function scrollAnchor() {
+      var slot = slotOf(state.page);
+      var box = pagesEl.getBoundingClientRect();
+      var r = slot ? slot.wrap.getBoundingClientRect() : null;
+      if (!r || !r.height || r.bottom <= box.top || r.top >= box.bottom) {
+        return null;
+      }
+      return (box.top - r.top) / r.height;
+    }
+    function restoreScrollAnchor(share) {
+      var slot = slotOf(state.page);
+      var box = pagesEl.getBoundingClientRect();
+      var r = slot.wrap.getBoundingClientRect();
+      pagesEl.scrollTop += r.top + share * r.height - box.top;
+    }
+    function slotOf(pageNum) {
+      return viewer.slots.filter(function(s) {
+        return s.pageNum === pageNum;
+      })[0];
+    }
+    function resizeScrollSlots() {
+      viewer.slots.forEach(function(slot) {
+        var size = scrollSlotSize(slot.pageNum);
+        if (size) {
+          slot.wrap.style.width = size.w + "px";
+          slot.wrap.style.height = size.h + "px";
+        }
+      });
+    }
+    function redrawScrollSlots() {
+      var box = pagesEl.getBoundingClientRect();
+      viewer.slots.forEach(function(slot) {
+        if (slot.rendered) {
+          var r = slot.wrap.getBoundingClientRect();
+          if (r.bottom < box.top - 300 || r.top > box.bottom + 300) {
+            releaseSlotCanvas(slot);
+          }
+          slot.rendered = false;
+        }
+        if (viewer.pageObserver) {
+          viewer.pageObserver.unobserve(slot.wrap);
+          viewer.pageObserver.observe(slot.wrap);
+        }
+      });
+    }
     function updateVisibleScrollPage() {
       if (viewMode() !== "scroll" || !viewer.slots.length) {
         return;
@@ -2670,15 +2865,22 @@
       fitShellToBook();
       var mode = viewMode();
       var expected = visibleNums();
+      var share = null;
       if (!slotsMatch(expected)) {
         rebuildSlots();
+      } else if (mode === "scroll" && !viewer.linkSpot) {
+        share = scrollAnchor();
       }
       container.style.overflow = "hidden";
       pagesEl.style.overflow = mode === "scroll" || state.fitMode === "none" || state.tool === "pan" ? "auto" : "hidden";
       if (mode === "scroll") {
-        viewer.slots.forEach(function(slot) {
-          slot.rendered = false;
-        });
+        resizeScrollSlots();
+        if (share !== null) {
+          restoreScrollAnchor(share);
+        } else {
+          scrollSlotIntoView(state.page);
+        }
+        redrawScrollSlots();
         var nearby = viewer.slots.filter(function(slot) {
           return Math.abs(slot.pageNum - state.page) <= 1;
         });
@@ -2688,8 +2890,11 @@
             return renderSlot(slot);
           });
         });
+        var target = state.page;
         return chain.then(function() {
-          scrollSlotIntoView(state.page);
+          if (share === null && target === state.page) {
+            scrollSlotIntoView(target);
+          }
           updateToolbar();
         }).catch(showRenderError);
       }
@@ -3203,21 +3408,20 @@
     var updateFindStatus = viewer.updateFindStatus;
     viewer.clearFind = clearFind;
     viewer.findInDocument = findInDocument;
+    viewer.findText = findText;
     viewer.focusFind = focusFind;
     function collectHits(query) {
-      var needle = query.toLowerCase();
+      var needle = foldQuery(query);
       var hits = [];
       var chain = Promise.resolve();
       var n;
       for (n = 1; n <= state.numPages; n++) {
         (function(pageNum) {
           chain = chain.then(function() {
-            return pageText(pageNum).then(function(text) {
-              var c = countNeedle(text, needle);
-              var i;
-              for (i = 0; i < c; i++) {
-                hits.push(pageNum);
-              }
+            return state.query === query ? pageText(pageNum) : "";
+          }).then(function(text) {
+            findAll(text, needle).forEach(function(at, index) {
+              hits.push({ page: pageNum, index });
             });
           });
         })(n);
@@ -3227,19 +3431,32 @@
       });
     }
     function findInDocument(dir) {
-      var query = findInput ? findInput.value.trim() : "";
+      return search(findInput ? findInput.value.trim() : "", dir, state.page);
+    }
+    function findText(text) {
+      var query = String(text || "").trim();
+      if (findInput) {
+        findInput.value = query;
+      }
+      state.findQuery = "";
+      return search(query, 0, 1).then(function() {
+        return state.query === query ? state.findHits.length : 0;
+      });
+    }
+    function search(query, dir, from) {
       state.query = query;
-      if (!query || !state.pdf) {
+      if (!foldQuery(query) || !state.pdf) {
+        state.query = "";
         state.findHits = [];
         state.findAt = 0;
         state.findQuery = "";
-        highlightAll("");
+        highlightAll();
         updateFindStatus();
-        return;
+        return Promise.resolve();
       }
       function jump() {
         if (!state.findHits.length) {
-          highlightAll(query);
+          highlightAll();
           updateFindStatus();
           dispatchEvent("flipset:search", { query, hitsCount: 0 });
           return Promise.resolve();
@@ -3247,23 +3464,24 @@
         if (dir) {
           state.findAt = (state.findAt + dir + state.findHits.length) % state.findHits.length;
         }
-        var page = state.findHits[state.findAt];
-        return goTo(page).then(function() {
-          highlightAll(query);
+        var hit = state.findHits[state.findAt];
+        viewer.findTarget = hit;
+        return goTo(hit.page).then(function() {
+          highlightAll();
           updateFindStatus();
           dispatchEvent("flipset:search", { query, hitsCount: state.findHits.length, currentHit: state.findAt + 1 });
         });
       }
       if (state.findQuery !== query) {
-        state.findQuery = query;
-        state.findAt = 0;
         return collectHits(query).then(function(hits) {
+          if (state.query !== query) {
+            return void 0;
+          }
+          state.findQuery = query;
           state.findHits = hits;
           var i = 0;
-          for (; i < hits.length; i++) {
-            if (hits[i] >= state.page) {
-              break;
-            }
+          while (i < hits.length && hits[i].page < from) {
+            i++;
           }
           state.findAt = i < hits.length ? i : 0;
           dir = 0;
@@ -3280,7 +3498,8 @@
       state.findHits = [];
       state.findAt = 0;
       state.findQuery = "";
-      highlightAll("");
+      viewer.findTarget = null;
+      highlightAll();
       updateFindStatus();
     }
     function focusFind() {
@@ -3646,6 +3865,7 @@
     var pagesEl = viewer.pagesEl;
     var prevBtn = viewer.prevBtn;
     var reducedMotion = viewer.reducedMotion;
+    var rememberPageSize = viewer.rememberPageSize;
     var restoreZoom = viewer.restoreZoom;
     var resumeKey = viewer.resumeKey;
     var revealPanelButton = viewer.revealPanelButton;
@@ -3701,7 +3921,18 @@
     function afterDocumentReady(pdf) {
       return resolveDirection(pdf).then(function(rtl) {
         applyDirection(rtl);
+        return measureFirstPage(pdf);
+      }).then(function() {
         return documentReady(pdf);
+      });
+    }
+    function measureFirstPage(pdf) {
+      return pdf.getPage(1).then(function(first) {
+        var size = first.getViewport({ scale: 1 });
+        viewer.firstPageSize = { w: size.width, h: size.height };
+        rememberPageSize(1, first);
+      }).catch(function() {
+        return void 0;
       });
     }
     function documentReady(pdf) {
@@ -3745,13 +3976,7 @@
       });
       restoreZoom();
       if (fitBook || viewer.wantsPhoneFit()) {
-        pdf.getPage(1).then(function(first) {
-          var size = first.getViewport({ scale: 1 });
-          viewer.firstPageSize = { w: size.width, h: size.height };
-          fitShellToBook();
-        }).catch(function() {
-          return void 0;
-        });
+        fitShellToBook();
       }
       if (viewer.loader) {
         viewer.loader.fill.style.width = "100%";
@@ -4440,16 +4665,32 @@
         e.preventDefault();
       }
     }, true);
+    function slotAt(clientX, clientY) {
+      var best = null;
+      var bestGap = Infinity;
+      viewer.slots.forEach(function(slot) {
+        var r = slot.wrap.getBoundingClientRect();
+        var gap = Math.max(r.left - clientX, clientX - r.right, 0) + Math.max(r.top - clientY, clientY - r.bottom, 0);
+        if (gap < bestGap) {
+          bestGap = gap;
+          best = slot;
+        }
+      });
+      return best;
+    }
     function zoomAround(next, clientX, clientY) {
-      var rect = pagesEl.getBoundingClientRect();
-      var px = clientX - rect.left;
-      var py = clientY - rect.top;
-      var fx = (pagesEl.scrollLeft + px) / Math.max(1, pagesEl.scrollWidth);
-      var fy = (pagesEl.scrollTop + py) / Math.max(1, pagesEl.scrollHeight);
+      var slot = slotAt(clientX, clientY);
+      var before = slot ? slot.wrap.getBoundingClientRect() : null;
+      var fx = before && before.width ? (clientX - before.left) / before.width : 0;
+      var fy = before && before.height ? (clientY - before.top) / before.height : 0;
       var done = next === null ? fitPage() : setZoom(next);
       return Promise.resolve(done).then(function() {
-        pagesEl.scrollLeft = fx * pagesEl.scrollWidth - px;
-        pagesEl.scrollTop = fy * pagesEl.scrollHeight - py;
+        if (!slot || slot.retired) {
+          return;
+        }
+        var after = slot.wrap.getBoundingClientRect();
+        pagesEl.scrollLeft += after.left + fx * after.width - clientX;
+        pagesEl.scrollTop += after.top + fy * after.height - clientY;
       });
     }
     function toggleZoomAt(clientX, clientY) {
@@ -4502,7 +4743,8 @@
         pagesEl.style.transformOrigin = "";
         pagesEl.style.willChange = "";
         if (pinchRatio && isFinite(pinchRatio) && Math.abs(pinchRatio - 1) > 0.04) {
-          setZoom(pinchStartZoom * pinchRatio);
+          var pane = pagesEl.getBoundingClientRect();
+          zoomAround(pinchStartZoom * pinchRatio, pane.left + pinchCenter.x, pane.top + pinchCenter.y);
         }
         didPinch = false;
         pinchStartDist = 0;
@@ -5227,6 +5469,11 @@
             }
             var next = parseFloat(value);
             return isFinite(next) ? setZoom(next) : null;
+          });
+        },
+        find: function(text) {
+          return ready.then(function() {
+            return viewer.findText(text);
           });
         },
         getPage: function() {
