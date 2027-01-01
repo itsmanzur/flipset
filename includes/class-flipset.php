@@ -250,6 +250,9 @@ class Flipset {
 	 * reliable everywhere below.
 	 */
 	public function run() {
+		add_action( 'init', array( $this, 'load_translations' ), 0 );
+		add_action( 'change_locale', array( $this, 'load_translations' ) );
+
 		$this->embeds->init();
 		$this->viewer->init();
 		$this->thumbnails->init();
@@ -284,5 +287,22 @@ class Flipset {
 		 * Flipset's classes to already exist.
 		 */
 		do_action( 'flipset/loaded' );
+	}
+
+	/**
+	 * Load the bundled translations next to the WordPress.org language pack.
+	 *
+	 * WordPress reads only one of the two, so an older pack would leave the
+	 * newest strings in English. The file loaded first wins: the pack, which
+	 * the community reviews, and ours fills in what it lacks.
+	 */
+	public function load_translations() {
+		$locale = determine_locale();
+		foreach ( array( WP_LANG_DIR . '/plugins/', FLIPSET_DIR . 'languages/' ) as $dir ) {
+			$file = $dir . 'flipset-' . $locale . '.mo';
+			if ( is_readable( $file ) ) {
+				load_textdomain( 'flipset', $file, $locale );
+			}
+		}
 	}
 }

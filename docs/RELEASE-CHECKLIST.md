@@ -122,8 +122,9 @@ CI already runs PHPUnit (PHP 7.4 and 8.2 on every push; every PHP from 7.4 to 8.
 
 ## Languages
 
-- [ ] Site Language = **বাংলা**: note which new 2.1.0 strings are still English until translate.wordpress.org has them.
-- [ ] Upload the drafts in `translations-src/` to translate.wordpress.org for review (they are not in the zip).
+- [ ] After a string change: update `translations-src/*.po`, then run `node bin/build-languages.js`. It writes the `.mo` and `.json` files in `languages/`, which ship in the zip.
+- [ ] Site Language = **বাংলা** and one more: the admin and the block editor sidebar show no English strings.
+- [ ] Upload `translations-src/*.po` to translate.wordpress.org for review (the `.po` files are not in the zip).
 
 ## Uninstall (disposable site)
 

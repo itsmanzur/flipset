@@ -55,7 +55,7 @@ class Flipset_Video {
 			FLIPSET_VERSION,
 			true
 		);
-		wp_set_script_translations( 'flipset-video-block-editor', 'flipset' );
+		wp_set_script_translations( 'flipset-video-block-editor', 'flipset', FLIPSET_DIR . 'languages' );
 
 		register_block_type(
 			FLIPSET_DIR . 'blocks/video',
