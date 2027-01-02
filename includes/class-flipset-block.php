@@ -73,8 +73,7 @@ class Flipset_Block {
 			FLIPSET_VERSION
 		);
 
-		// Editor strings come from WordPress.org language packs (no bundled JSON).
-		wp_set_script_translations( 'flipset-block-editor', 'flipset' );
+		wp_set_script_translations( 'flipset-block-editor', 'flipset', FLIPSET_DIR . 'languages' );
 
 		wp_localize_script(
 			'flipset-block-editor',
@@ -101,7 +100,7 @@ class Flipset_Block {
 			true
 		);
 
-		wp_set_script_translations( 'flipset-library-block-editor', 'flipset' );
+		wp_set_script_translations( 'flipset-library-block-editor', 'flipset', FLIPSET_DIR . 'languages' );
 
 		register_block_type(
 			FLIPSET_DIR . 'blocks/viewer',

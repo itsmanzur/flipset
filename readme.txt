@@ -345,7 +345,7 @@ The PDF has no accessibility tags (its MarkInfo dictionary is not marked). Scree
 
 = Does Flipset include translations? =
 
-Flipset is translation-ready (text domain `flipset`). Translations are delivered through translate.wordpress.org and installed automatically by WordPress for your site language. Contributions are welcome at https://translate.wordpress.org/projects/wp-plugins/flipset/ .
+Yes. Flipset comes in English, Arabic, Bengali, French, German, Hindi, Indonesian, Japanese, Portuguese (Brazil), Russian, Spanish and Turkish, and follows your site language. Translations from translate.wordpress.org are used first when WordPress has them. Corrections and new languages are welcome at https://translate.wordpress.org/projects/wp-plugins/flipset/ .
 
 = Can WordPress search find text inside PDFs? =
 
@@ -502,6 +502,7 @@ Older versions: https://github.com/itsmanzur/flipset/blob/main/docs/UPGRADING.md
 
 = 2.3.0 =
 * Security: a password-protected page no longer shows its PDF's link and text in the page code. We recommend updating soon.
+* New: Flipset now comes in Arabic, Bengali, French, German, Hindi, Indonesian, Japanese, Portuguese (Brazil), Russian, Spanish and Turkish.
 * Improved: search inside a PDF marks the exact words, and also finds them across line breaks and with or without accents.
 * Improved: gallery search reads much more of long PDFs, and a result opens at the words found.
 * Improved: scroll view and pinch zoom keep your place, also in long PDFs.
